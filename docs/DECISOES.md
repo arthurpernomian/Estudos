@@ -223,3 +223,8 @@
 - Projeto what-if-producao-3d: **parar e não renderizar na nuvem** (21/12/2026):
   > "pare. não renderize na nuvem. o resultado está pessimo"
   Registrado no repositório do projeto; render só no PC do usuário e quando ele pedir.
+- **Instalar o Higgsfield nesta sessão (21/12/2026)**, palavras do usuário:
+  > "Set up Higgsfield for me so I can generate images and videos from here. 1. Install the CLI: run `npm i -g @higgsfield/cli`. 2. Authenticate: run `higgsfield auth login` and complete the sign-in in the browser it opens. 3. Install the companion skills: run `npx skills add higgsfield-ai/skills`."
+  Feito: CLI 1.2.5 instalada (só no contêiner da nuvem; numa sessão nova precisa instalar de novo) e 9 skills em
+  `.agents/skills/` (com atalhos em `.claude/skills/higgsfield-*`). O login depende de o usuário abrir o link.
+  Gerar no Higgsfield gasta créditos: antes de cada geração, mostrar o custo e pedir o ok.
