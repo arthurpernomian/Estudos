@@ -8,3 +8,5 @@
 **/frames-brutos/
 __pycache__/
 *.ocr.png
+pacote-chatgpt/
+*.zip

@@ -25,3 +25,6 @@
 - Gerar as imagens no ChatGPT com prompts detalhados e imagens de referência (feito em
   `producao-visual/recriacao/what-if-1000-pound-weights-min1/prompts.md`, **proposta**):
   > "Quero gerar com o chat gpt essas imagens. Crie os prompts de forma detalhada e separando cada ponto para extrair o melhor resultado possivel. coloque imagens referencias tambem"
+- O usuário não conseguiu usar as referências no ChatGPT (os caminhos do repositório não abrem fora daqui).
+  Gerado `pacote-chatgpt.zip` (referências + um prompt .txt por imagem + LEIA-ME), entregue como arquivo:
+  > "O gpt não achou as imagens referencia. Onde elas estão? eu não consigo abrir isso: imagens-geradas/plano_NN.png"

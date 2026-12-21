@@ -23,3 +23,8 @@ pertencem ao canal original. Os quadros originais ficam aqui só como material d
 2. Montar o vídeo com FFmpeg no tempo do `montagem.csv` (movimentos e transições da coluna *edição*).
 3. Narração e trilha próprias (roteiro novo, a definir com o usuário).
 4. `ferramentas/comparar.py` original × recriação.
+
+## Pacote para o ChatGPT
+O ChatGPT não acessa os arquivos do repositório. Por isso o usuário recebe `pacote-chatgpt.zip` (fora do git):
+`referencias/plano_NN.jpg`, `prompts/<id>.txt` (1ª linha: o que anexar) e `LEIA-ME.txt`. Os prompts .txt
+são extraídos dos blocos de código do `prompts.md`.
