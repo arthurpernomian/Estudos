@@ -1,0 +1,15 @@
+# versões testadas em 21/12/2026 (Python 3.13)
+numpy==2.5.3
+scipy==1.18.1
+opencv-python-headless==5.1.0.95
+scikit-learn==1.10.0
+librosa==1.1.0
+matplotlib==3.11.2
+PyYAML==6.0.3
+pillow==11.3.0
+faster-whisper==1.2.1
+# programas do sistema: ffmpeg/ffprobe, tesseract-ocr (+ tesseract-ocr-por), espeak-ng (só para a calibração)
+# conferência de estilo (estilo.py), testado em 21/12/2026; torch da versão CPU:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch==2.16.0
+open_clip_torch==4.3.0

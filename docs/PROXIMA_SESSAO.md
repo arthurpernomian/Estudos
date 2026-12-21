@@ -20,6 +20,10 @@ _Última atualização: 21/12/2026 18:00 (sessão da nuvem session_013mA3F74U4j2
   `producao-visual/referencias/recriacao-limites-e-linguagens.md` (proposta).
 
 ## Onde parou
+- **21/12 — skill nova `iniciar-projeto-audiovisual`** (`.claude/skills/iniciar-projeto-audiovisual/`): geral, para o começo de
+  qualquer projeto novo; leva a base aprovada (referencias/), o kit de ferramentas (kit/, calibração 39/39 isolada) e os
+  modelos (CLAUDE do projeto, decisões, estado, ficha do projeto). A skill `recriar-video-no-padrao` continua como está.
+  O usuário vai testar num projeto novo.
 - **21/12 ~22:00 — revisão do GPT aplicada à base; base APROVADA pelo usuário ("pode aprovar tudo assim mesmo").** Conferida por 4 revisores + código + testes; registros em
   `producao-visual/referencias/estudos/revisoes/2026-12-21-gpt/`. Lacunas: `estudos/lacunas-da-base.md`. A checagem
   completa agora inclui 8c (controles das ferramentas novas). Padrão de estudo v2.0 em vigor. Próximo: escolher o próximo estudo (lacunas de cobertura em `estudos/lacunas-da-base.md`).

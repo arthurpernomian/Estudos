@@ -209,3 +209,5 @@
   > "Esses arquivos base juntos serviriam como uma skill com qual finalidade?"
   > "Eu não quero substituir. Existem coisas na skill que temos que não tem nessa nova skill que quero criar. Faça a união das duas."
   Feito: união da skill `recriar-video-no-padrao` com a base aprovada, sem perder nada da antiga.
+- Skill nova, geral (21/12/2026). A união com `recriar-video-no-padrao` foi descartada:
+  > "deixa quieto, essa nova skill não é para a produção desse estilo em especifico, quero que ela seja usada sempre no começo dos novos projetos. Crie ela. vou testar em um novo projeto"
