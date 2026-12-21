@@ -5,7 +5,7 @@ Estados: a fazer · fazendo · bloqueada · feita. Passagens em `docs/passagens/
 
 | id | tarefa | tipo | sessão | estado | entra | sai | desbloqueia |
 |---|---|---|---|---|---|---|---|
-| T01 | Ter o projeto Estudos no PC: clonar arthurpernomian/Estudos numa pasta própria, ao lado de "Recriando-videos", e o usuário adicionar a pasta ao Remote Control | preparação | LOCAL | fazendo (clone feito; falta o usuário adicionar a pasta ao Remote Control) | — | pasta Estudos no PC | T03 |
+| T01 | Ter o projeto Estudos no PC: clonar arthurpernomian/Estudos numa pasta própria, ao lado de "Recriando-videos", e o usuário adicionar a pasta ao Remote Control | preparação | LOCAL | feita (pasta no Remote Control: env_01515aAaEEKfBMz2fUFFUYX4) | — | pasta Estudos no PC | T03 |
 | T02 | Testar o Blender 5.3.1 do PC renderizando `producao-visual/recriacao/what-if-1000-pound-weights-min1/3d/teste_toon.py` com a placa de vídeo (sem tela, `blender -b`); medir o tempo e comparar a imagem com `3d/teste_toon.png` | teste | LOCAL | feita (`passagens/2026-12-21_1456_local-para-nuvem.md`) | teste_toon.py | imagem + tempo na passagem | T04 |
 | T03 | Escrever a cena 3D do plano 40 (estádio, prédio, 4 corpos MPFB, caminhada da CMU, câmera avançando, sombra de 2 tons, contorno, névoa, foco) como script do Blender compatível com 4.5 e 5.3 | construção por código | NUVEM | feita 21/12 18:00 (testada no 4.5; passagem 2026-12-21_1800) | Estudo C §9; v5/plano40 (caixas, referência) | script em `3d/plano40/` | T04 |
 | T04 | Renderizar o plano 40 em 1920x1080 (56 quadros; antes: instalar MPFB e baixar 08_01.bvh, ver passagem 1800) na placa de vídeo e guardar o vídeo no Drive (G:) | render | LOCAL | a fazer (T02 e T03 feitas) | script T03 | vídeo no Drive + passagem | T05 |
