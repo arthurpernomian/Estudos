@@ -142,3 +142,8 @@
   usuário, guiado pela sessão local: eu não crio contas nem pago no nome dele). T07: personagens modelados por código em
   `producao-visual/recriacao/what-if-1000-pound-weights-min1/3d/personagens.py` (roupa, cabelo, barba, olhos e sobrancelhas
   como peças próprias sobre o corpo do MPFB), **proposta aguardando aprovação**.
+- Avaliação da 1ª versão dos personagens do plano 40 (21/12/2026, ~19:00). **Reprovada**, com ajustes em cabelos, rostos,
+  detalhes dos designs e aproximação da referência:
+  > "Eu acho que você está passando pano para suas decisões e não está me entregando o que estou pedindo. preciso que você revise as informções para garantir que elas estão sendo executadas direito. o jeito de caminhar dos personagens não está acelerado e não está natural. as roupas estão parecendo tinta no corpo. cabelos simples que parecem um bloco único. Quero conectar você em outra IA para ela ir corrigindo os seus erros enquanto você faz"
+  Regra que tiro disso: cada versão é conferida contra o ORIGINAL (medida + lado a lado), não contra a versão anterior;
+  "melhorou" não é entrega. Uma segunda IA revisa os erros durante o trabalho.
