@@ -216,3 +216,5 @@
   > "vamos usar ela no vídeo de referencia que temos. quero um projeto desenvolvido na linguagem C++ ou three.js . Use a versão mais recente do blender também. Você sabe usar o blender? consegue extrair e usar todos os recursos dele. Quero que voce tire o maior potencial dele, producoes cinemátograficas que saiba usar luz, sombra, profundidade, criação adaptada de personagens de acordo com o estilo que eu quiser, fluidez..."
   Escolhas (21/12/2026, nas opções oferecidas): "Blender + three.js web (Recommended)"; "Repositório novo (Recommended)";
   estilo "O do vídeo What If". Blender mais recente conferido: 5.3.1 (download.blender.org, 21/12/2026).
+  Feito: repositório novo `arthurpernomian/what-if-producao-3d` (privado) com a estrutura da skill, kit calibrado (39/39),
+  referência e ficha com caminhos e teto. Blender 5.3.1 instalado na nuvem. Aguardando as escolhas do usuário na ficha.
