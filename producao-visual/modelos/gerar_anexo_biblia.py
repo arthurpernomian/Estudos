@@ -32,7 +32,7 @@ for it in M["itens"]:
     for ref in it["biblia"].split(";"):
         grupos[chave(ref)].append(it)
 L = ["# Anexo · Como medir cada fundamento", "",
-     "_Gerado de `producao-visual/modelos/checklist.yaml` por `producao-visual/modelos/gerar_anexo_biblia.py`. O catálogo de 94 itens "
+     "_Gerado de `producao-visual/modelos/checklist.yaml` por `producao-visual/modelos/gerar_anexo_biblia.py`. " f"O catálogo de {len(M['itens'])} itens "
      "foi fundido na Bíblia: o que observar e por quê está nos estudos; aqui fica COMO extrair cada fundamento e com qual "
      "ferramenta. Um item pode medir mais de um fundamento._", "",
      "Legenda: " + " · ".join(COMO.values()) + ".", ""]
@@ -40,10 +40,10 @@ secao_atual = None
 for k in sorted(grupos):
     sec = {0: "Estudo A · Direção visual", 1: "Estudo B · Direção de áudio", 2: "Novos estudos", 3: "Seções gerais da Bíblia"}[k[0]]
     if sec != secao_atual:
-        L += [f"## {sec}", "", "| fundamento | itens de medição | como extrair | ferramenta |", "|---|---|---|---|"]
+        L += [f"## {sec}", "", "| fundamento | itens de medição | como extrair | ferramenta | critério e limites |", "|---|---|---|---|---|"]
         secao_atual = sec
     for it in grupos[k]:
-        L.append(f"| {k[2]} | {it['id']} {it['item']} | {COMO[it['como']]} | {it.get('ferramenta', '—')} |")
+        L.append(f"| {k[2]} | {it['id']} {it['item']} | {COMO[it['como']]} | {it.get('ferramenta', '—')} | {it['detalhe']} |")
 L += ["", "Itens sem ferramenta são de olho e ouvido. Ferramentas: `ferramentas/README.md`. Limites de cada medição: Estudo E."]
 out = RAIZ / "producao-visual/referencias/estudos/anexo-medicao.md"
 out.write_text("\n".join(L) + "\n", encoding="utf-8")

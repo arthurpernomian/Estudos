@@ -1,12 +1,14 @@
 # Estudo E · Verificação e identidade
 
-**Edição 0.1 (proposta) · 21/12/2026 · Como saber se uma análise ou uma produção está certa, e como uma série mantém a mesma cara ao longo do tempo**
+**Edição 0.2 (proposta) · 21/12/2026 · Como saber se uma análise ou uma produção está certa, e como uma série mantém a mesma cara ao longo do tempo**
 
-> **Estado:** PROPOSTA. O teste no caso real (anexo `casos/what-if/estudo-E.md`) e a seção 8 (protocolo de avaliação) estão **aguardando aprovação do usuário**.
+> **Estado:** PROPOSTA, aguardando aprovação do usuário. A edição 0.2 incorpora a revisão externa do GPT de 21/12/2026, conferida item a item
+> (registro em `revisoes/2026-12-21-gpt/`). O teste no caso real (anexo `casos/what-if/estudo-E.md`) e a seção 8 (protocolo de avaliação) também estão **aguardando aprovação do usuário**.
 > Este estudo complementa a *Bíblia de produção audiovisual 1.0* e não a substitui. Ele aprofunda três pontos que a Bíblia já cita:
 > a linha "Fundamentar a análise" (observado, medido, inferido, proposto), o fundamento visual 30 ("Consistência temporal e entrega")
 > e o fundamento sonoro 20 ("Finalização e controle de qualidade"). O catálogo de 94 itens (`producao-visual/modelos/checklist.yaml`)
-> deve ser fundido aos estudos, e não virar um documento paralelo: aqui entram só os itens de verificação e identidade.
+> deve ser fundido aos estudos, e não virar um documento paralelo. Os itens de verificação e identidade já estão **ligados** a este estudo
+> na tabela do `anexo-medicao.md` (ligação, não fusão do conteúdo); aqui entram só esses itens.
 
 **Pedido do usuário que orienta este estudo (21/12/2026):**
 > "Você não pode fixar parametros, porque cada tipo de vídeo e público tem suas preferencias. [...] Eu quero que você consiga a maior variedade de parâmetros, porque ao analisar um vídeo referencia voce vai saber o que ele usa. O que é bom em um estilo, não necessariamente é bom em outro."
@@ -47,11 +49,11 @@ Para qualquer produção que precise de **uma decisão repetível** sobre "está
 |---|---|---|
 | **Verificação** | "Fizemos certo o que dissemos que faríamos?" Confere contra uma especificação | O vídeo tem −14 LUFS como pede `identidade.yaml` |
 | **Validação** | "A especificação é a certa?" Confere contra quem decide ou contra o público | O usuário acha que −14 LUFS e o desenho estão "na cara" do original |
-| **Fidelidade** | Quanto o resultado reproduz **estes** pixels ou **esta** onda sonora | SSIM entre a edição e o quadro original |
+| **Fidelidade** | Quanto o resultado reproduz **estes** pixels ou **esta** onda sonora — ou outro atributo combinado antes de comparar (por exemplo, o tempo exato dos cortes ou a forma de uma silhueta) | SSIM entre a edição e o quadro original (com as imagens alinhadas; o SSIM só mede parte da estrutura) |
 | **Qualidade** | Ausência de defeitos percebidos (ruído, borrão, cintilação, distorção) | VMAF de uma exportação comprimida |
 | **Estilo** | O conjunto de escolhas que se repete com conteúdos diferentes (linha, sombra, proporção, paleta, ritmo) | Dois planos diferentes do mesmo vídeo têm o mesmo estilo e pixels diferentes |
 | **Identidade** | Estilo + voz + estrutura + regras que fazem uma série ser reconhecida ao longo do tempo | O padrão em `padrao/identidade.yaml` |
-| **Deriva** | Mudança lenta que nenhuma conferência isolada vê | Cortes ficando 5% mais longos a cada episódio |
+| **Deriva** | Mudança lenta, ao longo de uma série, que nenhuma conferência isolada vê; compara-se com a referência ou com a faixa de variação que a série permite de propósito | Cortes ficando 5% mais longos a cada episódio. Antes de chamar de erro, ver se o formato mudou de propósito |
 | **Medida válida** | Medida que concorda com quem decide, **em casos que ela não viu**, e pelo motivo certo | Ainda não temos nenhuma para estilo (ver anexo de caso) |
 
 **A confusão mais comum:** fidelidade, qualidade e estilo são perguntas diferentes. Uma métrica de fidelidade (SSIM) não responde a uma pergunta de estilo. O teste em caso real (anexo `casos/what-if/estudo-E.md`) mostra isso com números.
@@ -84,13 +86,14 @@ Avaliação humana é a referência contra a qual as métricas são calibradas. 
 | Nº | Recurso | O que garante | Como usar | Limite |
 |---|---|---|---|---|
 | H13 | **Teste cego** | Nome de arquivo, versão e autor não influenciam | Renomear com código aleatório; sortear lado e ordem | O avaliador às vezes reconhece a imagem pelo conteúdo |
-| H14 | **Referência escondida e âncoras** (inspirado em BS.1534) | Detecta avaliador distraído e fixa as pontas da escala | Misturar o original (deve ganhar) e um anti-exemplo conhecido (deve perder) | Se o original também perde, o avaliador está cansado **ou** a pergunta está mal feita |
-| H15 | **Repetição escondida** (teste-reteste) | Mede a coerência da própria pessoa | Repetir 10–15% dos pares sem avisar | Com uma pessoa só, é a única medida de confiabilidade possível |
+| H14 | **Referência escondida e âncoras** (inspirado em BS.1534) | Mostra se a rodada é confiável: o avaliador reconhece a cópia exata e o defeito conhecido? Também fixa as pontas da escala | Misturar, sem aviso, o original (espera-se que fique entre os mais parecidos) e um anti-exemplo conhecido (espera-se que fique entre os menos parecidos) | Se o original perde, a causa pode ser cansaço, pergunta mal feita, empate, interpretação diferente da pergunta ou tela ruim: investigar antes de descartar. O original e o anti-exemplo **não entram** na nota de acerto das ferramentas; servem só de controle |
+| H15 | **Repetição escondida** (teste-reteste) | Mede a coerência da própria pessoa: ela dá a mesma resposta ao ver o mesmo item de novo? | Repetir parte dos itens sem avisar, em outra ordem; ponto de partida **proposto, a validar**: 10–15% dos pares. Anotar quantas repetições houve de fato | Com uma pessoa só, é a única medida de confiabilidade possível. Ela pode lembrar da resposta anterior, aprender com a prática ou estar cansada. Não mede se outras pessoas concordam (isso é H16) |
 | H16 | **Concordância entre avaliadores** | Se "estilo" é compartilhado ou pessoal | **Cohen κ** (2 avaliadores, categorias); **Fleiss κ** (vários avaliadores, categorias); **α de Krippendorff** (qualquer número, dados faltantes, escalas nominal a razão); **ICC** (notas contínuas); **τ de Kendall / ρ de Spearman** (ordens) | κ depende da proporção de cada categoria (o "paradoxo do kappa"); faixas como "0,61–0,80 = substancial" (Landis & Koch 1977) são convenção, não lei — *não conferido* |
 
 ### C. Tamanho de amostra (orientações, não leis)
-- BT.500 e P.910 trazem números mínimos de observadores para testes formais (da ordem de 15 em BT.500 — *não conferido nesta sessão*). Para um único decisor, o que importa é **quantos itens** e **quantas rodadas** ele avalia, não quantas pessoas.
-- Com **2 itens**, qualquer métrica que os ordene concorda com o usuário por acaso em 50% dos casos. Para separar "acerto" de "sorte" em comparações pareadas, são necessárias dezenas de pares (com 30 pares, acertar 21 ou mais tem probabilidade < 3% por acaso — **medido**: cauda binomial, p = 0,5).
+- BT.500 e P.910 trazem números mínimos de observadores para testes formais (da ordem de 15 em BT.500 — *não conferido nesta sessão*). Antes de usar um desses números, conferir a versão e o método exatos da norma. Para um único decisor, o que importa é **quantos itens** e **quantas rodadas** ele avalia, não quantas pessoas; e o resultado descreve **a preferência dele**, não o gosto de um público.
+- Com **2 itens**, qualquer métrica que os ordene concorda com o usuário por acaso em 50% dos casos. Para separar "acerto" de "sorte" em comparações pareadas, são necessárias dezenas de pares. Exemplo **medido** (cauda binomial, p = 0,5): em 30 pares independentes, acertar 21 ou mais por puro acaso tem probabilidade 0,0214 (cerca de 2%), se a pergunta for só "acerta mais que o acaso?" e tiver sido escolhida antes de ver os dados. Se a pergunta for "acerta diferente do acaso, para mais ou para menos?", a probabilidade dobra (0,0428). Conferido com `scipy.stats.binomtest(21, 30, 0.5)` em 21/12/2026.
+- **Cuidado com pares que não são independentes:** a conta acima vale para pares independentes. Pares tirados da mesma ordenação não são. Ordenar 5 versões de um plano gera 10 pares, mas é **uma** resposta, não dez provas separadas. Contar planos, não pares (ver 8.4).
 - **Rodadas separadas** (treino × teste) valem mais que muitos itens da mesma rodada: itens da mesma rodada compartilham o mesmo erro.
 
 ---
@@ -104,7 +107,7 @@ Para cada métrica: **o que mede**, **com o que se correlaciona**, **onde falha*
 | Nº | Métrica | Tipo | Mede | Correlaciona com | Falha conhecida (com exemplo) | Quando usar | Quando não usar |
 |---|---|---|---|---|---|---|---|
 | M01 | **PSNR** | ref. completa | Erro médio quadrático, em dB | Qualidade de codec em um mesmo conteúdo | Um deslocamento de 1 px derruba o valor sem mudar nada para o olho; borrão e ruído com o mesmo PSNR parecem muito diferentes | Regressão técnica (o render mudou?) | Qualquer pergunta de estilo |
-| M02 | **SSIM** (Wang et al. 2004) | ref. completa | Semelhança local de luminância, contraste e estrutura (janela 11×11 gaussiana, σ 1,5) | Percepção de degradação **do mesmo conteúdo** melhor que PSNR | Sensível a deslocamento, rotação e troca de textura; dá nota baixa a dois quadros do **mesmo estilo** com conteúdo diferente (medido num caso real: 0,56–0,60; anexo `casos/what-if/estudo-E.md`) | Edição localizada, compressão, "mexeu onde não devia?" | Comparar estilos; comparar recriação autoral com original |
+| M02 | **SSIM** (Wang et al. 2004) | ref. completa | Semelhança local de luminância, contraste e estrutura (no artigo original, janela gaussiana 11×11 com σ 1,5; outras bibliotecas podem usar outra janela por padrão — conferir a usada) | Percepção de degradação **do mesmo conteúdo** melhor que PSNR | Sensível a deslocamento, rotação e troca de textura; dá nota baixa a dois quadros do **mesmo estilo** com conteúdo diferente (medido num caso real: 0,56–0,60; anexo `casos/what-if/estudo-E.md`) | Edição localizada, compressão, "mexeu onde não devia?" | Comparar estilos; comparar recriação autoral com original |
 | M03 | **MS-SSIM** | ref. completa | SSIM em várias escalas | Melhor que SSIM em resoluções e distâncias de exibição variadas | Mesmas limitações de conteúdo | Exportações em telas diferentes | Estilo |
 | M04 | **VMAF** (Netflix) | ref. completa, vídeo | Fusão aprendida de medidas elementares, treinada em notas humanas de streaming | Qualidade de compressão/escalonamento em streaming | Fora do domínio de treino perde validade; operações de realce (nitidez, contraste) inflam a nota — por isso existe o modo "NEG" (repositório Netflix/vmaf); modelos diferentes para TV, celular e 4K (*detalhes não conferidos*) | Controle de qualidade de exportação | Animação estilizada x outro estilo; vídeo gerado sem original |
 | M05 | **LPIPS** (Zhang et al. 2018) | ref. completa, aprendida | Distância entre ativações de rede profunda | Julgamentos humanos de semelhança perceptual de recortes, bem melhor que PSNR/SSIM no conjunto dos autores | Ainda mede "estes pixels": troca de pose ou de enquadramento afasta muito; depende da rede escolhida (AlexNet, VGG) | Comparar variantes do **mesmo** plano com a mesma composição | Imagens de composição diferente |
@@ -208,14 +211,15 @@ Identidade é o que permite reconhecer a série sem ver o logo. Ela vive em trê
 - **CUSUM (soma acumulada dos desvios):** segundo o NIST, mais eficiente que Shewhart para desvios pequenos da média (2σ ou menos). Bom para "a narração está ficando mais rápida".
 - **EWMA (média móvel com peso exponencial):** meio-termo; suaviza ruído (*não conferido*).
 - **Regras de sequência** (ex.: vários pontos seguidos do mesmo lado da média — regras da Western Electric, *não conferido*).
-- **Tendência por correlação de postos** (o que o `revisar_deriva.py` faz: Spearman |ρ| ≥ 0,8 e diferença acumulada > 10%). Funciona com poucas entregas, mas os números de corte são **propostos**, não validados.
+- **Tendência por correlação de postos** (o que o `revisar_deriva.py` faz). Ele avisa quando duas coisas acontecem juntas: a medida anda quase sempre no mesmo sentido ao longo das entregas (correlação de Spearman, |ρ| ≥ 0,8) **e** a diferença entre a primeira e a última entrega passa de 10% do valor da primeira (no loudness, passa de 1 LU). Funciona com poucas entregas, mas os números de corte são **propostos, não validados**. Dois limites do código: (1) se o valor da primeira entrega for zero, a variação percentual vira 0 e o aviso nunca dispara — nesse caso, comparar nas unidades da própria medida; (2) como só olha as pontas, não vê uma medida que muda e volta ao ponto de partida — olhar a série inteira.
 - **Limite comum a todas:** só vigiam o que é medido. Deriva de desenho (o rosto ficando mais "anime") não aparece em loudness nem em brilho médio. Para isso: **revisão periódica humana** lado a lado com as referências-ouro (I18), a cada N episódios.
 
 ---
 
 ## 7. Teste em caso real
 O método deste estudo é testado em vídeos reais, cada um num anexo de caso em `casos/<video>/estudo-E.md`.
-Casos feitos: What If, 1º minuto (`casos/what-if/estudo-E.md`).
+Casos feitos: What If, 1º minuto (`casos/what-if/estudo-E.md`; medições em `evidencias/E/`). O caso tem só 2 veredictos do usuário
+sobre imagens paradas: serve de exemplo do método, não para generalizar.
 
 ## 8. Protocolo de avaliação humana para calibrar as ferramentas — **aguardando aprovação do usuário**
 
@@ -224,7 +228,7 @@ Desenhado para **um decisor** (o usuário), pouco tempo por sessão e as ferrame
 ### 8.1 Material de cada rodada
 Para cada plano testado (começar com 6–10 planos):
 - **K variantes** do personagem ou da região (3 a 5), **todas alterando a mesma área** do quadro (controla C07);
-- **referência escondida:** o quadro original, sem aviso (deve ganhar quase sempre);
+- **referência escondida:** o quadro original, sem aviso (deve ficar entre os mais parecidos; é controle da rodada e fica fora da nota das ferramentas);
 - **âncora baixa:** uma imagem com defeito conhecido de estilo (ex.: anti-exemplo v1 recortado na mesma área);
 - **âncora média:** uma imagem que o usuário já julgou "próxima" (hoje: o juiz v4), para fixar o meio da escala.
 
@@ -236,13 +240,14 @@ Para cada plano testado (começar com 6–10 planos):
 Tempo estimado: 10–15 min por rodada de 8 planos (**proposto**, não medido).
 
 ### 8.3 Controles de qualidade da avaliação
-- Se a referência escondida não ficar entre as duas primeiras em ≥ 90% dos planos, revisar a pergunta ou o cansaço antes de usar a rodada (**proposto**).
+- Se a referência escondida não ficar entre as duas primeiras em ≥ 90% dos planos, revisar a pergunta ou o cansaço antes de usar a rodada (**proposto, a validar**). Anotar como contagem, não só porcentagem, e contar os empates: com 8 planos, 7 de 8 = 87,5%, então "≥ 90%" exige 8 de 8. Investigar o motivo de cada falha antes de descartar a rodada.
 - Se a âncora baixa não ficar entre as duas últimas, o mesmo.
-- Coerência teste-reteste: τ de Kendall entre as duas ordenações do mesmo plano.
+- Coerência teste-reteste: comparar as duas ordenações do mesmo plano com o **τ-b de Kendall** (medida de concordância entre duas ordens, de −1 a 1, na variante "b", que lida com empates). Informar quantas ordenações repetidas foram usadas. Se todas as posições empatarem, o valor fica indefinido: anotar assim.
 
 ### 8.4 Como as ferramentas são calibradas contra a avaliação
 - Para cada ferramenta (sonda `estilo.py`, LPIPS/DISTS na região, medidas da `ficha_visual.py`, Gram): calcular a **concordância em pares** com as ordenações do usuário e o τ de Kendall, **só em rodadas que não entraram em nenhum treino**.
-- A ferramenta só passa de "indício" para "triagem" se acertar bem acima do acaso em pelo menos **duas rodadas novas** e de **planos diferentes**; o valor de corte é decisão do usuário (sugestão a discutir: ≥ 80% de pares, com ≥ 30 pares por rodada).
+- A ferramenta só passa de "indício" para "triagem" se acertar bem acima do acaso em pelo menos **duas rodadas novas** e de **planos diferentes**. O corte é decisão do usuário e deve ser escolhido **antes** de ver os resultados. Ponto de partida **proposto, a validar**: ≥ 80% dos pares, com ≥ 30 pares por rodada — mas contando também os **planos**, porque pares do mesmo plano não são provas independentes (5 versões geram 10 pares por plano; 8 planos dão 80 pares, mas continuam sendo 8 planos).
+- Relatar o acerto de cada plano, a média entre os planos, quantos planos ficaram sem resposta clara, e cada rodada separadamente. Métodos que reamostram planos inteiros para medir a incerteza ("bootstrap por grupo") só fazem sentido com muitos planos; com poucos, dizer que a incerteza é grande.
 - Nunca vira "aprovação". A aprovação final continua humana no `portao.py`.
 - Tudo registrado: `evidencias/E/avaliacoes/rodada_NN.csv` (plano, código, posição, motivo, data) e resultado por ferramenta.
 
@@ -440,11 +445,13 @@ Decisor: [nome/papel] · aprovação registrada em: [arquivo]
 5. **Gabarito humano de cortes** de um trecho real para medir precisão e revocação do `extrair.py` em vídeo real (C11).
 6. **Model sheets reais** dos personagens próprios, já que a decisão de 21/12 é não gerar personagens como imagem: a identidade de personagem passa a depender de I01–I03 e I11.
 7. **Conferir as fontes "não conferido"** (Montgomery, κ/α, CIEDE2000, normalização das plataformas).
-8. **Fundir** os itens de verificação do catálogo de 94 itens a este estudo, sem documento paralelo.
+8. **Fundir** os itens de verificação do catálogo de 94 itens a este estudo, sem documento paralelo. A ligação já existe no `anexo-medicao.md`; falta trazer o conteúdo. Ao alterar o catálogo, conferir essas ligações.
 
 ---
 
-## 16. Autoavaliação contra o padrão de estudo (`padrao-de-estudo.md`)
+## 16. Autoavaliação histórica — padrão de sete itens (`padrao-de-estudo-v1.md`)
+
+> Esta autoavaliação usa o padrão antigo de sete itens. O padrão novo (`padrao-de-estudo.md`, critério v2.0) ainda é **proposta**; a avaliação por ele está pendente.
 
 | # | Item | Situação | Observação |
 |---|---|---|---|
@@ -455,3 +462,22 @@ Decisor: [nome/papel] · aprovação registrada em: [arquivo]
 | 5 | Método passo a passo | **cumprido** | Seção 9 (análise, produção, escolha do método) |
 | 6 | Teste num caso real | **parcial** | Feito com evidência rotulada e refazível (7.2), mas com só 2 veredictos e imagens paradas, sem intervalos de tempo; marcado "aguardando aprovação do usuário" |
 | 7 | Fecho prático | **cumprido** | Seções 11, 14 e 15 |
+
+## 17. Como testar a avaliação antes de liberar uma entrega — **proposta, aguardando aprovação do usuário**
+
+Origem: revisão externa do GPT (21/12/2026), conferida e reescrita. É uma adaptação para este projeto; **não** segue à risca as normas formais de teste de áudio ou vídeo e não afirma estar de acordo com elas.
+
+| Pergunta | Quando serve e para quem | O que separar ou guardar | Como testar | Como conferir |
+|---|---|---|---|---|
+| A edição mexeu só onde devia? | Edições localizadas (trocar um personagem, apagar um objeto); quem faz composição | Deixar as duas imagens com o mesmo tamanho, a mesma cor e a mesma transparência (canal alfa). Dividir o quadro em três áreas: a intocada, a faixa de transição e a editada | Rodar a conferência numa cópia intacta (deve dar zero mudança) e numa alteração conhecida feita de propósito fora da máscara (deve ser apanhada) | Informar, por área, quanto mudou e qual foi a maior diferença. Um SSIM do quadro inteiro pode esconder um defeito pequeno e localizado |
+| O estilo continua reconhecível? | Séries com personagens; direção de arte | Comparar vistas e tamanhos equivalentes, incluindo planos que a ferramenta nunca viu | Fazer variantes que mudam uma coisa só (só a linha, só a cor, só a silhueta). Esconder os nomes dos arquivos e sortear a ordem | Dar o resultado por atributo (linha, cor, silhueta). Deixar o original e o anti-exemplo fora da nota da ferramenta (ver H14) |
+| As pessoas concordam? | Equipe que classifica em categorias (ex.: "no estilo" / "fora") | Guardar a resposta de cada pessoa e a tabela de contagens | Duas pessoas classificam os mesmos itens sem conversar | Informar a porcentagem de acordo simples, quantos itens caíram em cada categoria e o κ de Cohen (H16) quando der para calcular. Para ordenações, usar o τ-b de Kendall |
+| O resultado vale para outros episódios ou obras? | Quem quer usar a ferramenta além do caso testado | Agrupar os itens pela origem (episódio, obra) antes de ajustar qualquer coisa | Separar grupos inteiros para o teste, sem deixar no treino versões "irmãs" do mesmo plano | Dar o resultado de cada grupo e as falhas. A preferência de uma pessoa não vira gosto universal |
+
+**Exemplo de contagem:** cinco versões de um plano geram dez comparações em pares. Oito planos geram 80 pares, mas continuam sendo **oito** planos (ver seção 3.C).
+
+**Ao usar SSIM, anotar:** qual programa calculou, em que tamanho de imagem, faixa de valores, como as imagens foram alinhadas, a janela, os canais de cor e a máscara. O `comparar.py` deste projeto usa o filtro SSIM do FFmpeg em tons de cinza, com as imagens redimensionadas para 360×640. Os números de outra biblioteca não valem aqui sem um teste mostrando que dão o mesmo resultado.
+
+**O portão (`portao.py`):** só libera com as regras numéricas aprovadas e com a declaração humana explícita (cada item da conferência marcado `true`, nome e data). O resultado de estilo é só informativo. O arquivo de aprovação não prova **quem** o preencheu. Quando a entrega mudar, refazer a conferência, de preferência numa pasta nova para cada versão.
+
+Fontes: [SciPy binomtest](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.binomtest.html) (aberta e conferida em 21/12/2026, inclusive o cálculo). [SciPy kendalltau](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.kendalltau.html), [scikit-learn cohen_kappa_score](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html) e [scikit-image metrics](https://scikit-image.org/docs/stable/api/skimage.metrics.html): citadas pela revisão do GPT; *não conferido* por mim.

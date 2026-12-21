@@ -1,6 +1,6 @@
-<!-- Estudo F da série de estudos por divisão da skill. Criado em 21/12/2026. PROPOSTA: aguardando aprovação do usuário. -->
+<!-- Estudo F da série de estudos por divisão da skill. Criado em 21/12/2026. PROPOSTA: aguardando aprovação do usuário. Edição 0.2 incorpora a revisão do GPT de 21/12/2026, conferida item a item (revisoes/2026-12-21-gpt/). -->
 # Estudo F · Limites das ferramentas de IA na produção de vídeo
-**Versão 0.1 (proposta) · 21/12/2026 · complementa a Bíblia de produção audiovisual 1.0 sem repeti-la**
+**Versão 0.2 (proposta) · 21/12/2026 · complementa a Bíblia de produção audiovisual 1.0 sem repeti-la**
 
 Use este estudo antes de escolher uma ferramenta de IA para uma etapa do vídeo, quando um resultado gerado
 "sai errado", e quando uma ferramenta de análise (OCR, transcrição, detecção de corte, modelo de visão)
@@ -10,11 +10,16 @@ de ferramenta consegue, onde costuma falhar, como reconhecer a falha, como conto
 **Rótulos de evidência** (os mesmos da Bíblia): **observado** (visível ou audível no material), **medido**
 (calculado, com o método indicado), **inferido** (hipótese explicada), **indeterminado** (faltam dados),
 **proposto** (decisão ou recomendação ainda não testada). Afirmações sobre ferramentas trazem a **data em que
-foram conferidas**; as que vieram de memória estão marcadas **"não conferido"**.
+foram conferidas**; as que vieram de memória estão marcadas **"não conferido"** (ou "de memória, não conferido").
+A revisão do GPT propôs um esquema mais detalhado (origem, situação e decisão, em `padrao-de-estudo.md`, critério v2.0);
+ele ainda é **proposta** e não substitui estes rótulos até o usuário aprovar.
 
 > **Aviso de validade.** Modelos de IA mudam de versão, de nome e de limite em semanas. Durante este próprio
-> estudo, a página da Google sobre o Veo 3.1 informava que a versão de pré-visualização foi desligada em
-> 22/10/2026 (conferido em 21/12/2026). Todo parâmetro abaixo é um retrato datado. Antes de usar, confira na
+> estudo, a página da Google sobre vídeo na API Gemini informava que a pré-visualização do Veo 3.1 foi desligada em
+> **22/10/2026**, com orientação de migrar para o Gemini Omni Flash ou para as versões GA da plataforma empresarial
+> (conferido em 21/12/2026 em [aistudio.google.com/docs/video](https://aistudio.google.com/docs/video); o endereço antigo
+> `ai.google.dev/gemini-api/docs/video` agora redireciona para lá). **Todo parâmetro abaixo é um retrato datado.** Antes de usar,
+> confira de novo o modelo, a versão, onde ele é usado (aplicativo de chat ou API) e as permissões da conta na
 > documentação oficial (ver §14, "Como reconferir").
 
 ---
@@ -128,13 +133,13 @@ não regras: confira no seu caso.
 **Parâmetros que existem (faixa conhecida em 21/12/2026):**
 | Parâmetro | Faixa | Fonte e estado |
 |---|---|---|
-| Tamanho e proporção | OpenAI: recomendados 1024×1024, 1536×1024, 1024×1536; modelos mais novos aceitam tamanho livre com lados múltiplos de 16, proporção entre 1:3 e 3:1, lado até 3840 px; acima de 2560×1440 é "experimental" na 2.5 | documentação OpenAI, conferido 21/12/2026 |
-| Qualidade | OpenAI: low, medium, high, auto; nos modelos mais novos também xhigh e max | idem |
+| Tamanho e proporção | API da OpenAI: 1024×1024, 1536×1024 e 1024×1536 são os tamanhos comuns. Tamanho livre só nas variantes Sunburst e Flare: largura e altura múltiplas de 16, proporção entre 1:3 e 3:1, nenhum lado acima de 3840 px **e** total de pixels entre 655.360 e 8.294.400 (o 4K, 3840×2160). Ex.: 3840×3840 respeita o lado, mas passa do total; 1536×864 (exemplo da própria página) cabe. Na 2.5, acima de 2560×1440 é "experimental" | guia de imagens da OpenAI, conferido 21/12/2026 |
+| Qualidade da imagem | OpenAI: low, medium, high e auto; Sunburst e Flare da 2.5 e da 2.6 aceitam também xhigh e max (padrão: auto); modelos anteriores vão só até high. Não confundir com o "esforço de raciocínio" do assistente, que é outro controle | idem |
 | Fundo transparente | transparent / opaque / auto (exige PNG ou WebP) | idem |
-| Formato de saída | PNG, JPEG, WebP (com compressão 0–100), SVG e GIF em modelos com acesso | idem |
+| Formato de saída | OpenAI: PNG (padrão), JPEG e WebP; em JPEG e WebP a compressão vai de 0 a 100. **GIF** animado: documentado para os modelos 2.6, em geração e em edição, sem streaming, sem imagens parciais e sem ajuste de compressão. **SVG**: só com modelo compatível **e** acesso liberado para o projeto, uma imagem por pedido (n = 1), sem streaming nem compressão; para editar, a entrada tem de ser imagem comum (raster), não SVG | guia de imagens da OpenAI, conferido 21/12/2026 |
 | Imagens de entrada | várias (exemplo oficial com 4); na edição a primeira é a editada e as outras são referências | idem |
 | Semente (seed) | exposta em modelos abertos (Stable Diffusion, FLUX local) e em alguns serviços; **não exposta** no ChatGPT | registro.csv do projeto (observado); demais serviços: não conferido |
-| Prompt negativo, peso da referência, escala de orientação (CFG) | existem em modelos abertos e em alguns serviços; ausentes no ChatGPT | não conferido por serviço |
+| Prompt negativo, peso da referência, escala de orientação (CFG) | existem em modelos abertos (no Diffusers: `negative_prompt`, `guidance_scale`) e em alguns serviços; **ausentes no ChatGPT** (observado no projeto). Registrar só os controles que a versão usada mostra; se a interface não mostra, o valor usado por dentro é **indeterminado** | Diffusers conferido 21/12/2026; demais serviços não conferido |
 | Controle por estrutura (contorno, profundidade, pose: ControlNet, T2I-Adapter) | modelos abertos e alguns serviços | Zhang et al., 2023 (ControlNet), não conferido nesta sessão |
 | Nomes dos modelos | a página da OpenAI cita "gpt-image-2.5" e "gpt-image-2.6" (variantes "sunburst" e "flare") e gpt-image-2 | conferido 21/12/2026; muda com frequência |
 
@@ -160,13 +165,13 @@ marcas recorrentes "may occasionally struggle"; "composition control" em layouts
 |---|---|---|
 | Edição por seleção na interface (pincel) | ChatGPT: o usuário pinta a área e descreve a mudança | observado no projeto (v4) |
 | Máscara por API | OpenAI: a máscara "é guia"; "masking is entirely prompt-based"; com várias imagens a máscara vale para a primeira | documentação OpenAI, conferido 21/12/2026 |
-| Inpainting com máscara exata | modelos abertos (difusão com máscara rígida) preservam os pixels de fora por construção | não conferido nesta sessão |
+| Inpainting (repintar só a área da máscara) em modelos abertos | A máscara sozinha **não** garante que o resto fique igual: segundo o Diffusers, os modelos treinados para inpainting fazem transições mais naturais, mas por isso têm mais chance de mudar a área de fora. Para forçar o resto igual, colar de volta o original fora da máscara (`apply_overlay()`), aceitando uma costura menos natural. Conferir de novo depois de exportar | documentação Diffusers (inpainting), conferido 21/12/2026 |
 | Outpainting (ampliar o quadro) | maioria dos serviços | não conferido |
-| Força da edição / quanto preservar | alguns serviços expõem; ChatGPT não | não conferido |
+| Força da edição / quanto preservar | alguns serviços expõem (no Diffusers, `strength`: mais alto = mais diferente do original); **ChatGPT não**. Anotar se existe em cada modo e versão: o que vale numa interface não vale na outra | Diffusers conferido 21/12/2026; serviços não conferido |
 
 | Falha típica | Limite | Contorno | Como conferir |
 |---|---|---|---|
-| A área fora da seleção mudou de cor ou de nitidez | L08 | colar de volta, por código, os pixels originais de fora da máscara (com borda suavizada) | diferença fora da máscara contra linha de base (anexo de caso, §9.3) |
+| A área fora da seleção mudou de cor ou de nitidez | L08 | colar de volta, por código, os pixels originais de fora da máscara (com borda suavizada — escolher onde suavizar: só por dentro da máscara deixa a área protegida intacta, mas a costura pode aparecer; dos dois lados da linha a transição fica natural, mas a área protegida muda um pouco. **Inferido**, a testar caso a caso) | diferença fora da máscara contra linha de base (anexo de caso, §9.3) |
 | Resolução de saída diferente da entrada | L16 | redimensionar de volta e conferir proporção | leitura do tamanho do arquivo |
 | O sujeito editado copia a referência anexada (estilo, anatomia) | L04 | anexar só referências no estilo desejado; um sujeito por edição; dizer o papel de cada anexo | gerar com e sem o anexo |
 | O sujeito editado fica parecido demais com o original | L04, L14 | mudar silhueta e proporção, não só cor e cabelo | sobrepor contornos do original e do editado |
@@ -418,7 +423,7 @@ marcas recorrentes "may occasionally struggle"; "composition control" em layouts
 
 ## 9. Teste em caso real
 O método deste estudo é testado em vídeos reais, cada um num anexo de caso em `casos/<video>/estudo-F.md`.
-Casos feitos: What If, 1º minuto (`casos/what-if/estudo-F.md`).
+Casos feitos: What If, 1º minuto (`casos/what-if/estudo-F.md`). As imagens v1, v2 e v4 estão no repositório; as da v5 não estão (o anexo registra isso). As rodadas ainda não foram refeitas por outra pessoa.
 
 ## 10. Do problema visível à correção
 
@@ -558,7 +563,9 @@ e imagens, `padrao/prompts/registro.csv`, `imagens-geradas/avaliacao-v1.md` e `a
 
 ---
 
-## 15. Autoavaliação contra o padrão de estudo (`padrao-de-estudo.md`)
+## 15. Autoavaliação histórica — padrão de sete itens (`padrao-de-estudo-v1.md`)
+
+> Esta autoavaliação usa o padrão antigo de sete itens. O padrão novo (`padrao-de-estudo.md`, critério v2.0) ainda é **proposta**; a avaliação por ele está pendente.
 
 | # | Item | Estado | Onde / o que falta |
 |---|---|---|---|
@@ -569,3 +576,20 @@ e imagens, `padrao/prompts/registro.csv`, `imagens-geradas/avaliacao-v1.md` e `a
 | 5 | Método de análise e criação passo a passo | cumprido | §8 |
 | 6 | Teste num caso real | parcial | anexo de caso: 15 casos classificados e 1 medida nova reproduzível; v5 sem imagens no repositório; v4.1 não testada; **aguardando aprovação do usuário** |
 | 7 | Fecho prático | cumprido | §10 (problema → correção → conferir), §12 checklist, §13 lacunas |
+
+## 16. Ensaio por versão e interface — **proposta, aguardando aprovação do usuário**
+
+Origem: revisão externa do GPT (21/12/2026), conferida e reescrita. Serve para testar uma ferramenta de IA antes de confiar nela num fluxo.
+
+**O que anotar em cada teste:** data; serviço; se foi pelo aplicativo (ex.: ChatGPT) ou pela API (acesso por programa); o nome exato do modelo; o modo; o formato; os parâmetros disponíveis; o custo observado; as entradas; a saída bruta; e o resultado depois do tratamento. Separar quatro coisas que costumam ser confundidas: o que a **documentação** diz, o que a **interface mostra**, o que o serviço **aceitou** no pedido e o que **saiu de fato**. Uma opção da API pode não existir no chat. O que não foi testado fica como "não confirmado". Guardar também as saídas rejeitadas.
+
+| Operação | Quando serve e para quem | O que guardar antes | Como fazer | Como conferir |
+|---|---|---|---|---|
+| Edição de um detalhe | Manter o mesmo personagem numa série | O original, a máscara em preto e branco, a faixa de transição e o perfil de cor | Gerar a variante; colar de volta o original na área protegida (incluindo a transparência); suavizar só onde for permitido | Comparar os pixels protegidos num formato sem perda (PNG) e anotar a maior diferença e quantos pixels mudaram. Em JPEG, comparar também com o original apenas recomprimido, sem edição, porque o JPEG muda pixels sozinho |
+| Referência de identidade (manter o mesmo personagem) | Vários planos, para um público que reconhece o elenco | Escolher vistas e traços que não podem mudar (ex.: formato do rosto, cor do cabelo) | Fixar as entradas e mudar uma coisa por vez (só a pose, ou só a luz). Guardar também as falhas | Testar um perfil e uma parte encoberta que a ferramenta não viu. Conferir os traços do personagem separado do acabamento |
+| Geração de vídeo | Prévia ou plano com movimento | Marcar o início, o momento de contato e o fim da ação | Gerar uma ação completa de cada vez e guardar a versão e todas as tentativas | Olhar os quadros do meio, o som e a continuidade com os planos vizinhos. Contar quantas tentativas serviram sobre o total |
+| Troca de versão do modelo | Fluxos que se repetem | Guardar um conjunto fixo de exemplos, controles e critérios de avaliação | Rodar o mesmo conjunto nas duas versões, se ainda houver as duas | Separar custo por saída aprovada, tempo e tipos de falha. Se a versão antiga saiu do ar, comparar com as saídas guardadas |
+
+**Conta de controle (medido):** 3840×3840 respeita o limite de lado (3840), mas tem 14.745.600 pixels, acima do máximo de 8.294.400. 1536×864 cumpre todas as regras numéricas citadas na §5. Isso não prova que uma conta específica aceite o pedido.
+
+Fontes oficiais abertas e conferidas em 21/12/2026: [OpenAI, geração, edição e máscara](https://developers.openai.com/api/docs/guides/image-generation/), [Diffusers, inpainting](https://huggingface.co/docs/diffusers/en/using-diffusers/inpaint) e [Google, vídeo na API Gemini](https://aistudio.google.com/docs/video) (o endereço antigo `ai.google.dev/gemini-api/docs/video` redireciona para lá). A página do Google identifica o `gemini-omni-1.2-flash`, que gera vídeos de 3 a 15 s com áudio nativo a partir de texto e imagens de referência. Não presumir que esteja disponível em toda conta. Nenhuma chamada paga foi feita.

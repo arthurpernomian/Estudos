@@ -1,18 +1,22 @@
-<!-- Edição 1.1 montada por estudos/montar_biblia.py. Estudos A e B: texto do usuário (1.0) com 4 correções revisadas. Edite as partes em estudos/. -->
+<!-- Edição 1.1 montada por estudos/montar_biblia.py. Estudos A e B: texto do usuário (1.0) com 4 correções revisadas, mais a revisão do GPT de 21/12/2026 conferida pelo revisor Claude (ver estudos/revisoes/2026-12-21-gpt/). Edite as partes em estudos/. -->
 # Bíblia de produção audiovisual
-**Edição 1.1 (revisada em 21/12/2026; ver revisao-biblia-1.0.md) · Direção, imagem e som para qualquer estilo**
+**Edição 1.1 (revisada em 21/12/2026; ver revisao-biblia-1.0.md) · Direção, imagem e som para qualquer estilo · PROPOSTA, aguardando aprovação do usuário**
 
-> **Edição 1.1 — o que mudou:** 4 itens de checklist revisados para não tratar escolha de estilo como regra (ver `estudos/revisao-biblia-1.0.md`); novos Estudos C (produção de personagens e cenários), D (roteiro e texto), E (verificação e identidade) e F (limites das ferramentas de IA); anexo "Como medir cada fundamento", que incorpora o catálogo de 94 itens. Estudos A e B são do autor original. Regra da edição: nenhum parâmetro é "o ideal"; cada opção vale para um estilo e um público.
+> **Edição 1.1 — o que mudou:** Estudos A e B atualizados, com revisão de movimento, cor, acessibilidade e mixagem (revisão de 21/12/2026 em `estudos/revisoes/`); novos Estudos C (produção de personagens e cenários), D (roteiro e texto), E (verificação e identidade) e F (limites das ferramentas de IA); anexo "Como medir cada fundamento", que incorpora o catálogo de 94 itens. Os estudos A e B partem do texto do autor. Regra da edição: nenhum parâmetro é "o ideal"; cada opção vale para um estilo e um público.
 
 
-Use esta Bíblia para analisar referências, planejar uma gravação ou animação e revisar o vídeo entregue. Comece pelo perfil da obra. Em seguida, use os dois estudos completos ao final como repertório de decisões. Os exemplos de Kromo, do herói e dos grandes filmes ilustram escolhas locais.
+Use esta Bíblia para analisar referências, planejar uma gravação ou animação e revisar o vídeo entregue. Comece pelo perfil da obra. Em seguida, use os estudos A (imagem), B (som), C (personagens e cenários), D (roteiro), E (verificação) e F (ferramentas de IA) como repertório de decisões. Os exemplos de Kromo, do herói e dos grandes filmes ilustram escolhas locais.
+
+### Como usar esta edição
+
+Os Estudos A (imagem) e B (som) partem do texto escrito pelo usuário (edição 1.0, guardada intacta). As correções desta edição, incluindo as da revisão de 21/12/2026, são **propostas aguardando aprovação do usuário**; nada aqui está aprovado até que ele decida e isso fique registrado em `docs/DECISOES.md`. As notas de proposta e os testes antigos registram o histórico dos estudos. Aceitar uma produção exige evidência daquela produção: os exemplos desta Bíblia não substituem as referências que faltam. Os critérios de qualidade dos estudos estão em `estudos/padrao-de-estudo.md` (proposta v2.0; em vigor, a v1) e os testes de caso ficam em `estudos/casos/`.
 
 ## 1. O que permanece em qualquer produção
 
 | Critério permanente | O que pode variar | Como conferir |
 |---|---|---|
 | Definir o que o público precisa compreender, sentir ou se perguntar | Emoção, ambiguidade e ordem das revelações | Ao fim do trecho, qual pergunta ficou na cabeça do espectador? É a pergunta pretendida? |
-| Dirigir a atenção pelo olhar e pela escuta | Foco, composição, contraste, voz, música, silêncio e som fora de quadro | Assista uma vez. O que você percebeu primeiro? O detalhe decisivo chegou a tempo? |
+| Dirigir a atenção pelo olhar e pela escuta | Foco, composição, contraste, voz, música, silêncio e som fora de quadro | Registre sua impressão de primeira passagem. Qual pista foi percebida por espectadores sem instrução prévia? O detalhe decisivo chegou a tempo? |
 | Sustentar as regras do universo criado | Realismo, exagero, física, cor, acústica e deformação | Compare planos vizinhos. Uma ruptura tem causa perceptível ou produz a sensação pretendida? |
 | Controlar a passagem do tempo | Duração dos planos, pausas, antecipações, velocidade e elipses | Há tempo para reconhecer a pista, entender a piada ou sentir a reação? |
 | Relacionar imagem e som na mesma linha do tempo | Sincronia, antecipação, atraso, contraponto e ausência de música | Marque o instante de cada virada e qual elemento a anuncia. |
@@ -38,6 +42,26 @@ Preencha estes campos com o roteiro e as preferências do criador. Um campo em a
 
 **Escopo das decisões.** A Bíblia define os critérios de revisão. A série fixa sua identidade. O episódio define seu arco. A cena escolhe os recursos e suas intensidades. Uma diretriz da série, como o corpo em blocos de Kromo, pode ser obrigatória em todos os seus episódios e irrelevante para outra obra.
 
+### Ficha técnica e teste de compreensão
+
+Esta ficha descreve o arquivo e as condições em que o público o recebe. Preencha uma coluna para a referência, outra para o projeto e uma para cada entrega. O arquivo distribuído quase nunca revela como a obra foi captada: registre como desconhecido o que não puder ser lido nele, em vez de deduzir.
+
+| Campo | O que extrair | Como reproduzir | Como conferir |
+|---|---|---|---|
+| Tela e tempo | Com o `ffprobe` (programa que lê os dados técnicos do arquivo): área útil da imagem, dimensões, proporção dos pixels e da tela, quadros repetidos e o PTS de cada quadro (*presentation timestamp*, o instante em que o quadro deve aparecer). | Ajustar composição, recorte e cadência. | Examinar geometria, duração, margens e a reprodução na interface final. |
+| Cor | Como a cor está codificada: primárias (quais cores puras o sistema usa), função de transferência (como o brilho é codificado), matriz (como a cor é separada em brilho e cor), faixa de níveis (limitada ou total) e profundidade em bits. | Configurar o espaço de entrada, o de trabalho, o do monitor e o de saída. | Comparar alvos conhecidos (cartela de cinza, pele, objeto de referência) depois da exportação. |
+| Som | Número da faixa, idioma, função (diálogo, mix completo, comentário), layout de canais (estéreo, 5.1…), frequência de amostragem e codec. | Roteamento dos canais e versões de mixagem. | Conferir os canais e decodificar a entrega. |
+| Acesso e destino | Aparelho, público, condições de escuta, legendas, audiodescrição, perfil e limites exigidos por quem recebe. | Gerar as versões necessárias e registrar orçamento e limitações. | Testar a versão já processada pela plataforma e anotar qual requisito foi usado. |
+
+**Teste de compreensão com espectadores.** Quem fez ou analisou o vídeo não representa o público: já sabe o que procurar. Para saber o que o público percebe:
+
+1. Antes de exibir, anote qual informação o trecho deve passar e quais elementos competem com ela. Registre a ordem de percepção que você prevê.
+2. Mostre a sequência sem revelar o objetivo. Pergunte "O que aconteceu?" e depois "Que detalhe ajudou você a perceber isso?". Guarde as respostas de cada pessoa, com perfil, tarefa, aparelho e momento.
+3. Mantenha separadas coisas diferentes: a inspeção de quem editou, a saliência calculada por software, as fixações medidas com rastreamento ocular, o que a pessoa lembra, o que ela entendeu e a emoção que relata. Uma não comprova as outras. Por exemplo, Hutson, Smith, Magliano e Loschky (2017) mostraram que espectadores com níveis muito diferentes de compreensão olharam para quase os mesmos pontos do filme: olhar para o detalhe não prova que ele foi entendido. [Hutson et al., 2017, "What is the role of the film viewer?"](https://pmc.ncbi.nlm.nih.gov/articles/PMC5698392/) (aberto em 21/12/2026).
+4. Para comparar duas versões, use grupos parecidos ou alterne a ordem de exibição e anote se a pessoa já conhecia o material. Com uma única pessoa, a conclusão vale só para ela. Sem público disponível, declare a interpretação como hipótese. (Este desenho de teste é método geral de pesquisa, de memória, não conferido numa fonte específica.)
+
+Em todos os mapas desta Bíblia, registre em campos separados a origem da informação (observada, medida, inferida…), a situação (confirmada, indeterminada…) e a decisão de produção (reproduzir, adaptar, propor). Acrescente a evidência localizada, a explicação alternativa e o teste que poderia mudar a conclusão. As definições estão no padrão de estudo, §3. As referências S01 e S02 continuam sem escuta comprovada nesta edição.
+
 ## 3. A mesma porta em quatro produções
 
 | Perfil e intenção | Imagem e montagem | Som e ponto de sincronização | Teste da cena |
@@ -51,7 +75,7 @@ Preencha estes campos com o roteiro e as preferências do criador. Um campo em a
 
 > Ao analisar uma referência ou gerar um vídeo, percorra o estudo visual e o estudo de áudio completos. Extraia a maior quantidade possível de informações pertinentes, inclusive decisões discretas e relações entre som e imagem. Para cada técnica, identifique sua função, sua evidência e sua compatibilidade com público, gênero e intenção emocional. Na criação, aplique a seleção que melhor realize a cena. Avalie o resultado pelo que o público percebe.
 
-**Análise.** Identifique a finalidade da referência. Divida em planos e mudanças sonoras. Para cada evento relevante, anote o intervalo, a pista visual ou sonora, sua função, a confiança e o que pode ser transferido. Se o material só puder ser visto ou apenas ouvido, limite as conclusões à modalidade acessível.
+**Análise.** Identifique a finalidade da referência. Divida em planos e mudanças sonoras. Para cada evento relevante, anote o intervalo, a pista visual ou sonora, sua função, a confiança e o que pode ser transferido. Quando a leitura for uma hipótese, registre a explicação alternativa e o indício ou teste que distinguiria uma da outra. Se o material só puder ser visto ou apenas ouvido, limite as conclusões à modalidade acessível.
 
 **Criação.** Preencha o perfil. Em cada virada, determine quem guia o olhar e a escuta. Especifique quadro inicial e final, gesto, posição de câmera, entrada e saída dos sons e ligação com o plano seguinte. Na revisão, assista com som, confira a leitura visual isolada e escute a mixagem. Registre o trecho que precisa de ajuste e o resultado observável esperado.
 
@@ -86,10 +110,10 @@ Este guia funciona sozinho ou em conjunto com o Guia de Áudio Cinematográfico 
 
 1. **Delimite o que está disponível.** Informe duração examinada, resolução, proporção e taxa de quadros quando verificáveis. Se for uma gravação de tela, diferencie o vídeo interno da interface, das bordas e da cadência da captura. Com imagens isoladas, limite a análise temporal aos estados visíveis.
 2. **Veja a sequência inteira.** Faça uma passagem sem som para identificar o que a imagem comunica sozinha. Depois observe como falas, ruídos e música modificam a leitura. Identifique apresentação, viradas emocionais, revelação, clímax e consequência.
-3. **Divida por planos.** Um plano vai de um corte ao próximo. Dentro de um plano longo, marque também cada mudança de intenção, foco, gesto, luz ou velocidade. Registre tempos de entrada, saída e duração. Se parte do vídeo estiver inacessível, delimite o intervalo coberto.
+3. **Divida por planos.** Um plano vai de um corte ao próximo. No corte direto, o plano começa no seu primeiro quadro e termina logo antes do primeiro quadro do plano seguinte: o início do próximo plano não pertence ao anterior (é a mesma convenção do OpenTimelineIO, em que o fim de um clipe coincide com o início do seguinte, sem sobreposição). Exemplo: se o corte acontece em 00:04,00, o plano A vai de 00:00,00 até antes de 00:04,00 e o plano B começa em 00:04,00. Numa fusão, os dois planos aparecem juntos por um tempo: anote cada plano com seus próprios tempos e anote à parte o intervalo em que se misturam. Em tela dividida, use uma linha para cada parte da tela. Num corte escondido (por exemplo, atrás de um objeto que passa diante da lente), anote o intervalo em que o corte pode estar. Ao somar a duração da sequência, conte uma única vez o tempo em que dois planos se sobrepõem: dois planos de 3 s com 1 s de fusão ocupam 5 s, não 6 s. Dentro de um plano longo, marque também cada mudança de intenção, foco, gesto, luz ou velocidade. Registre tempos de entrada, saída e duração. Se parte do vídeo estiver inacessível, delimite o intervalo coberto.
 4. **Percorra os 30 fundamentos da seção 2.** Faça uma leitura global e outra por plano. Descreva primeiro o padrão recorrente e depois as variações. Localize o quadro ou intervalo que sustenta cada interpretação importante.
 5. **Inspecione quadro a quadro os trechos críticos.** Examine os instantes antes, durante e depois de cortes, contatos, mudanças de direção, rampas de velocidade, transições e efeitos. Se o usuário pedir análise quadro a quadro integral, cubra todo o intervalo solicitado e indique eventuais lacunas.
-6. **Classifique as afirmações.** Use “observado” para o visível, “medido” para o que foi calculado, “inferido” para uma hipótese explicada, “indeterminado” para dados inacessíveis e “proposto” para decisões criativas. Se um elemento couber em duas explicações, indique o indício que permitiria distingui-las.
+6. **Classifique cada afirmação.** Use “observado” para o que se vê, “medido” para o que foi calculado, “inferido” para uma hipótese explicada, “indeterminado” para o que os dados não permitem decidir e “proposto” para decisões criativas. Quando for útil separar mais, registre três campos: a origem (observada, medida, documentada numa fonte, declarada por alguém da equipe, inferida ou simulada), a situação (confirmada, parcialmente confirmada, não confirmada, indeterminada ou contraditória) e a decisão de produção (reproduzir, aproximar, adaptar ou propor). As definições estão no padrão de estudo, §3. Se um elemento couber em duas explicações, indique o indício que permitiria distingui-las.
 7. **Converta observações em instruções.** “A imagem é épica” descreve uma impressão. “Comece no rosto, recue até revelar o grupo e mantenha a figura central recortada contra o céu” permite executar uma tomada.
 8. **Se houver várias referências**, identifique de onde vem cada recurso e resolva conflitos de direção, paleta, escala ou ritmo antes de combiná-los.
 
@@ -122,7 +146,7 @@ Avalie todos os fundamentos. Registre “não se aplica” quando a cena dispens
 
 | Nº | Fundamento | O que extrair ou decidir |
 |---|---|---|
-| 07 | Hierarquia visual | Determine o primeiro, segundo e terceiro pontos de atenção. Examine brilho, contraste, foco, movimento, rostos e cor. |
+| 07 | Hierarquia visual | Proponha o primeiro, o segundo e o terceiro pontos de atenção, como hipótese. Examine brilho, contraste, foco, movimento, rostos e cor. Em cinema narrativo, o olhar de espectadores diferentes costuma convergir para os mesmos pontos (Hutson et al., 2017); quando a imagem tem vários focos equivalentes, a atenção pode se dividir. Diga qual dos dois casos você supõe. Separe a sua previsão das fixações medidas com rastreamento ocular e das respostas de espectadores. |
 | 08 | Composição | Examine equilíbrio, simetria, diagonais, linhas de direção, molduras internas, espaço vazio e margens para olhar ou movimento. |
 | 09 | Escala do plano | Identifique quanto do corpo e do ambiente aparece. Relacione cada mudança de escala à informação revelada. |
 | 10 | Altura e ângulo | Compare câmera e olhos do personagem. Registre inclinação vertical, horizonte, rotação lateral e efeito sobre a relação entre figuras. |
@@ -147,7 +171,7 @@ Avalie todos os fundamentos. Registre “não se aplica” quando a cena dispens
 
 | Nº | Fundamento | O que extrair ou decidir |
 |---|---|---|
-| 22 | Peso e mecânica corporal | Analise apoio, centro de massa, antecipação, impulso, contato, absorção, equilíbrio e recuperação. |
+| 22 | Peso e mecânica corporal | Analise apoio, projeção estimada da distribuição de massa (sem recuperar o centro 3D apenas pela silhueta), antecipação, impulso, contato, absorção, equilíbrio e recuperação. |
 | 23 | Ritmo interno e movimentos secundários | Examine pausas, arcos, sobreposição, atrasos de cabelo ou tecido, respiração e movimentos do ambiente. |
 | 24 | Cadência e manipulação do tempo | Diferencie velocidade da ação, movimento de câmera, duração dos planos e alterações da reprodução. Procure rastros, imagens duplicadas e interpolação. |
 | 25 | Montagem e ritmo | Registre duração dos planos, motivo de cada corte, tempo de reação e alternância entre preparação, ação e consequência. |
@@ -187,7 +211,7 @@ Um ângulo baixo pode sugerir força, vulnerabilidade de quem observa ou apenas 
 | Travelling lateral (truck) | A câmera se desloca de lado e os planos de profundidade deslizam de maneira diferente. | Acompanhar uma caminhada ou descobrir algo atrás de um obstáculo. |
 | Subida ou descida | A altura física da câmera muda e revela novas superfícies. | Passar de uma pessoa para a dimensão de uma multidão. |
 | Órbita | O ângulo em relação ao sujeito muda durante o percurso. | Revelar o entorno e transformar a relação entre figuras. |
-| Câmera na mão | Há pequenas oscilações de posição e orientação. | Dar proximidade ou instabilidade à experiência. |
+| Aparência de câmera na mão | Há pequenas oscilações de posição e orientação, também simuláveis em pós. | Dar proximidade ou instabilidade à experiência. |
 | Zoom ou recorte animado | O campo enquadrado se fecha ou abre, com perspectiva estável se a posição não mudar. | Selecionar um detalhe. A imagem final pode deixar o método exato incerto. |
 | Dolly zoom | A câmera se desloca e o campo de visão compensa o tamanho aparente do sujeito. | Alterar a percepção do fundo durante uma descoberta. |
 | Panorâmica rápida (whip pan) | Rotação veloz com borrão direcional. | Conectar duas ações por direção e velocidade. |
@@ -203,7 +227,24 @@ Uma troca de foco, conhecida como rack focus, pode transferir a atenção sem de
 5. Para reproduzir a fluidez, entregue uma tabela de quadros-chave com tempos, posições, escala e interpolação sugerida. Declare aproximações. Uma curva visual semelhante pode ser criada com parâmetros diferentes em cada editor.
 6. Verifique se a desaceleração conserva o peso da ação. Procure pés deslizando, mãos que atravessam objetos, halos, rastros duplicados e distorções em quadros interpolados.
 
-**Exemplo proposto.** Em um movimento de 1 segundo, a posição horizontal do rosto passa por 30%, 33%, 45%, 57% e 60% nos instantes 0, 0,25, 0,50, 0,75 e 1 segundo. Os deslocamentos são 3, 12, 12 e 3 pontos percentuais. O movimento começa devagar, ganha velocidade no meio e termina suavemente. Esses valores descrevem a trajetória na tela. Para atribuí-la à câmera, examine o fundo e o deslocamento do personagem.
+**Exemplo proposto.** Em um movimento de 1 segundo, a posição horizontal do rosto passa por 30%, 33%, 45%, 57% e 60% nos instantes 0, 0,25, 0,50, 0,75 e 1 segundo. Os deslocamentos são 3, 12, 12 e 3 pontos percentuais. Como cada intervalo dura 0,25 s, as velocidades médias são 12, 48, 48 e 12 pontos percentuais da largura por segundo. Leitura aproximada: o movimento começa devagar, ganha velocidade no meio e termina devagar. Cinco posições, porém, não provam que o movimento é suave entre uma amostra e outra; para isso é preciso examinar mais quadros. Esses valores descrevem a trajetória na tela. Para atribuí-la à câmera, examine o fundo e o deslocamento do personagem.
+
+#### Reconstrução por pontos e por camadas
+
+O objetivo aqui é separar o que se move por conta própria (o personagem) do que se move porque a câmera se mexeu (o cenário inteiro).
+
+1. **Escolha os pontos.** Em cada objeto que importa, escolha um ponto fácil de reconhecer (um olho, a ponta de um pé). No cenário, escolha vários pontos parados, de preferência em profundidades diferentes (um perto, um no meio, um ao fundo). Anote quando um ponto some atrás de algo (oclusão) ou quando o rastreio se perde.
+2. **Registre o tempo certo de cada quadro.** Para cada ponto e cada quadro, anote: identificação do ponto, camada (personagem, cenário próximo, fundo), instante, posição x e y, largura, altura e confiança. O instante deve ser o PTS (*presentation timestamp*, o momento em que o quadro deve aparecer na tela), lido com `ffprobe -show_frames` ou com `ferramentas/auditar_midia.py`. Não calcule o instante como "número do quadro ÷ taxa de quadros": em vídeo de taxa variável (VFR, comum em gravações de celular e de tela), essa conta pode deslocar eventos no tempo. Se não houver tempo confiável, descreva só a ordem dos acontecimentos e marque o resultado como aproximado.
+3. **Converta para porcentagem da tela.** Posição horizontal = 100 × x ÷ largura da imagem; vertical = 100 × y ÷ altura. Assim, vídeos de tamanhos diferentes ficam comparáveis.
+4. **Calcule as velocidades.** Velocidade média num eixo = diferença de posição ÷ tempo real entre os dois quadros. Para a velocidade na diagonal, os dois eixos precisam estar na mesma escala (em pixels, corrigindo pixels não quadrados, quando o arquivo os tiver). Aceleração = diferença entre duas velocidades seguidas ÷ tempo entre os meios dos dois intervalos. Diga se suavizou os dados e o que se perdeu com isso.
+
+| Recurso | Quando funciona e para quem | Como extrair | Como reproduzir | Como verificar |
+|---|---|---|---|---|
+| Trajetória local (o caminho de uma parte do corpo ou objeto) | Gestos, animação e ação, para quem acompanha um personagem | Rastrear olhos, mãos, pés e apoios em relação ao cenário | O animador ajusta poses e curvas de movimento | Sobrepor posições, contatos e velocidades de cada intervalo à referência |
+| Movimento global (o da câmera, que desloca o cenário inteiro) | Filmagem ou câmera virtual com cenário estável | Medir o movimento do fundo sem o personagem; estimar linhas de fuga e horizonte. Se a distância focal da lente for conhecida em pixels (fx), o campo de visão horizontal é 2 × arctan(largura ÷ (2 × fx)), num modelo de lente simples (pinhole), de memória, não conferido na documentação do OpenCV. Sem essa calibração, várias combinações de lente e posição explicam a mesma imagem: teste mais de uma | O operador ajusta posição, perspectiva e campo de visão antes de recortar | Projetar de novo pontos que não foram usados no ajuste, em várias profundidades, e medir o erro em pixels |
+| Fluxo óptico denso (o movimento de todos os pixels) | Triagem de ação, multidões e efeitos | Comparar regiões e vetores de movimento. O extrator do projeto reduz a imagem para 160 px de largura, tira cerca de cinco amostras por segundo e calcula a média do movimento em pixels por amostra | Ajustar a distribuição de movimentos por camada | Conferir com pontos rastreados à parte e revisar os cortes. O número global mistura câmera, personagem e partículas |
+
+Controle proposto para o rastreio: testar com um quadro parado, com um deslocamento conhecido e com um personagem que se move diante de câmera fixa. Relatar o erro em cada eixo, as perdas e os trechos indeterminados. O extrator atual (`ferramentas/extrair.py`) ainda calcula o tempo das amostras visuais como "índice ÷ taxa de quadros". Para medidas de tempo, use `ferramentas/auditar_midia.py`, que lê os PTS; essa ferramenta é nova e **ainda não foi calibrada** (regra 3 do projeto: nenhum método é aceito sem calibração). [OpenCV](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html) · [Fluxo óptico](https://docs.opencv.org/4.x/d4/dee/tutorial_optical_flow.html) · [FFprobe](https://ffmpeg.org/ffprobe.html) · [OpenTimelineIO](https://opentimelineio.readthedocs.io/en/latest/tutorials/time-ranges.html). OpenTimelineIO aberto e conferido em 21/12/2026; OpenCV e FFprobe citados pela revisão do GPT, não conferidos pelo revisor Claude.
 
 ### Montagem e transições
 
@@ -212,13 +253,14 @@ Uma troca de foco, conhecida como rack focus, pode transferir a atenção sem de
 - **Correspondência de olhar.** Confira se o segundo plano ocupa a direção sugerida pelos olhos no primeiro.
 - **Plano e contraplano.** Observe a relação entre os interlocutores, a altura dos olhos e o instante em que vale mostrar quem escuta.
 - **Corte por semelhança (match cut).** Identifique a forma, cor, posição, ideia ou movimento que conecta duas imagens.
-- **Elipse e jump cut.** Determine que intervalo foi removido e como a descontinuidade afeta urgência ou compreensão.
+- **Elipse.** Identifique o tempo da história que foi omitido (por exemplo, a personagem sai de casa e no plano seguinte já está no trabalho), inclusive quando a montagem parece contínua. Avalie como a omissão afeta urgência ou compreensão.
+- **Jump cut.** Marque o salto visível entre dois enquadramentos muito parecidos do mesmo assunto: quadros foram retirados da sequência e a imagem "pula" ([Columbia Film Glossary](https://filmglossary.ccnmtl.columbia.edu/term/jump-cut/)). Pode produzir uma elipse ou apenas chamar atenção para a própria montagem. Não estime quanto tempo foi retirado sem evidência.
 - **Montagem paralela.** Localize os acontecimentos intercalados e a relação que o espectador deve estabelecer entre eles.
 - **Oclusão ou corte oculto.** Examine a passagem de um elemento diante da lente e compare direção, textura, luz e velocidade na emenda.
 - **Fusão e fade.** Registre duração, sobreposição e efeito na percepção de passagem do tempo.
 - **Ponte sonora.** Verifique se a próxima cena começa pelo som (J-cut) ou se o som anterior permanece sobre a nova imagem (L-cut).
 
-Ao mudar de plano, marque onde estava o olhar do público e onde surge a próxima informação. Se houver grande deslocamento, dê tempo para o espectador se orientar ou use um gesto, olhar, som ou contraste para guiá-lo.
+Ao mudar de plano, marque onde você prevê que estava o olhar do público (ou onde ele estava de fato, se houver medição com espectadores) e onde surge a próxima informação. Se houver grande deslocamento, dê tempo para o espectador se orientar ou use um gesto, olhar, som ou contraste para guiá-lo.
 
 ## 4. Do problema visível à correção
 
@@ -230,7 +272,7 @@ Ao mudar de plano, marque onde estava o olhar do público e onde surge a próxim
 | A cena de ação tem energia, mas o destino é confuso. | Mostre em um mesmo quadro a origem, o obstáculo e o destino. Preserve uma referência espacial nos planos curtos. | Pause no meio e aponte quem avança, de onde e para onde. |
 | A iluminação deixa todas as superfícies com o mesmo peso. | Escolha uma fonte dominante, controle o preenchimento e separe figura e fundo. | Confira se o gesto continua legível em escala de cinza. |
 | A imagem escura perde a expressão. | Preserve uma pequena diferença de luz no olhar, no contorno ou no gesto que importa. | Reproduza no celular com brilho habitual. |
-| A cor muda sem explicação a cada corte. | Iguale primeiro a exposição e os neutros dos planos vizinhos. Depois aplique a intenção de cor. | Compare um objeto recorrente sob a mesma luz. |
+| A cor muda sem explicação a cada corte. | Se a continuidade exigir luz equivalente, iguale a exposição e os neutros dos planos vizinhos. Preserve diferenças motivadas por luz, filtros ou linguagem. | Compare um objeto recorrente sob a mesma luz. |
 | O cenário parece genérico. | Escolha poucos objetos com marcas de uso ligadas à história. | Pergunte o que o ambiente revela sobre quem vive ali. |
 | O movimento parece sem peso. | Ajuste preparação, apoio, deslocamento do quadril, contato e recuperação. | Avance quadro a quadro entre o apoio e a saída do pé. |
 | O personagem parece colado sobre o fundo. | Iguale perspectiva, direção da luz, sombra de contato, reflexos, bordas e desfoque. | Observe pés, cabelo, mãos e objetos próximos em movimento. |
@@ -251,12 +293,35 @@ Ao mudar de plano, marque onde estava o olhar do público e onde surge a próxim
 
 Uma imagem pronta raramente identifica com certeza câmera, sensor, lente em milímetros, abertura, ISO, obturador, filtro, LUT, programa, porcentagem de uma rampa ou curva Bézier original. Use metadados confiáveis quando disponíveis. Descreva o efeito observado e forneça parâmetros de partida para reproduzi-lo. Em uma captura de tela, compressão, redimensionamento e taxa de reprodução podem alterar as conclusões. Rotule aproximações.
 
+### Cor, aparência e acessibilidade
+
+A mesma imagem pode parecer diferente conforme a forma como a cor foi codificada e a tela em que é exibida. Por isso, registre a codificação do arquivo de entrada: faixa de níveis, matriz, primárias, função de transferência e profundidade em bits (definidos na ficha técnica da seção 2). Confira de onde vieram esses dados e anote quando estiverem ausentes ou se contradisserem. Diferencie os casos mais comuns: vídeo de faixa dinâmica padrão (SDR) em Rec.709; imagens em sRGB; primárias amplas Rec.2020; vídeo de alta faixa dinâmica (HDR) com transferência PQ ou HLG; e perfis Log, próprios de cada câmera, que guardam mais informação e parecem "lavados" antes do tratamento. Não deduza um campo a partir de outro (por exemplo, Rec.2020 não implica HDR). Documente em separado a conversão técnica (de um espaço de cor para outro), a aparência criativa (o "look") e a saída para cada tela, incluindo a versão da LUT (tabela de conversão de cor) e a configuração ACES ou OpenColorIO (sistemas de gerenciamento de cor), quando usadas. Cuidado para não aplicar a mesma conversão duas vezes.
+
+| Opção | Quando funciona e para quem | Extração | Reprodução | Verificação |
+|---|---|---|---|---|
+| Continuidade neutra | Entrevistas ou documentos sob a mesma luz | Amostrar pele, objeto conhecido, sombras e altas luzes depois de converter tudo para o mesmo espaço de cor | Equilibrar exposição e canais | Waveform (gráfico do brilho ao longo da imagem) para os níveis, RGB Parade (o mesmo gráfico, um por canal de cor) para os canais, e comparação visual |
+| Dominante intencional | Fantasia, horror e infância, conforme a atmosfera | Seguir as relações de cor por região com o vectorscope (gráfico que mostra matiz e saturação) | Coordenar fonte, arte e tratamento | Conferir identidade, gesto e variação no tempo |
+| Contraste seletivo | Explicativos e ação com vários focos | Medir separação local entre alvo e fundo | Ajustar arte, luz e máscara | Comparar com o teste de atenção |
+| Versões HDR e SDR | Exibição em telas distintas | Identificar sinal, tela e ambiente | Gerar saídas específicas do projeto | Conferir textura, recorte e cor na tela de cada versão |
+
+A média de cinza e os valores HSV (matiz, saturação e brilho) que o extrator calcula descrevem a cópia decodificada do arquivo. Eles não informam a luminância física da cena, a exposição original nem a temperatura de cor da luz. Para controlar, acompanhe uma escala de cinza e amostras conhecidas ao longo de toda a cadeia, da entrada à saída. [ACES, transformações de saída](https://docs.acescentral.com/system-components/output-transforms/).
+
+| Recurso | Quando funciona e para quem | Extração | Reprodução | Verificação |
+|---|---|---|---|---|
+| Legenda traduzida | Espectadores de outro idioma | Localizar falas e referências culturais | Traduzir com quebras por sentido | Conferir tempo, leitura e significado |
+| Legenda acessível (legenda para surdos e ensurdecidos) | Público surdo ou reprodução sem som | Inventariar falas, quem fala e os sons que importam para entender a cena | Nomear fontes ambíguas e sons narrativos sem antecipar revelações | Ver sem áudio com usuários e conferir perdas |
+| Audiodescrição (narração da informação visual importante) | Pessoas cegas ou com baixa visão | Marcar a informação visual que o som não transmite | Descrever nas pausas, sem cobrir falas e efeitos | Escutar sem imagem e testar a compreensão |
+| Descrição estendida (o vídeo pausa para caber a descrição) | Informação visual densa sem pausas suficientes no áudio | Identificar trechos insuficientes | Produzir versão com pausas | Conferir retomada e sincronização |
+| Grafismo legível | Celulares, aulas e informação essencial | Localizar sobreposições e mudanças de fundo | Ajustar tamanho, contraste, margens e permanência | Testar na menor tela prevista e com a interface ativa |
+
+[W3C, legendas](https://www.w3.org/WAI/media/av/captions/) · [W3C, descrição](https://www.w3.org/WAI/media/av/description/) (abertos em 21/12/2026). [ACES, transformações de saída](https://docs.acescentral.com/system-components/output-transforms/) aberto em 21/12/2026.
+
 ## 5. Estudos de caso e aplicação
 
 ### Três decisões documentadas em grandes produções
 
-- **Vingadores — Ultimato.** A equipe da Weta ajustou os ângulos dos mundos vistos pelos portais para facilitar o reconhecimento e clareou o ambiente na chegada dos aliados. Os cenários digitais acompanhavam a câmera, preservando a paralaxe. Jeff Ford relatou que voltou à montagem dessa passagem ao longo de nove meses. Ao analisar uma revelação, confira reconhecimento, mudança de luz, perspectiva e tempo de reação em conjunto. [Entrevista com a Weta](https://www.artofvfx.com/avengers-endgame-matt-aitken-vfx-supervisor-sidney-kombo-kintombo-animation-supervisor-gerardo-aguilera-fx-supervisor-weta-digital/) · [Relato da equipe de montagem e efeitos](https://www.slashfilm.com/570137/avengers-endgame-final-battle-oral-history/)
-- **1917.** Roger Deakins descreveu ensaios com atores antes da construção dos cenários para determinar o tempo dos percursos. Em uma tomada longa, cronometre o diálogo e a caminhada antes de fixar a distância até o próximo acontecimento. [American Cinematographer](https://theasc.com/article/lives-under-siege-the-goldfinch-and-1917/)
+- **Vingadores — Ultimato.** A equipe da Weta ajustou os ângulos dos mundos vistos pelos portais para facilitar o reconhecimento e clareou o ambiente quando os portais se abrem. Nas palavras de Matt Aitken à Art of VFX, a vista de cada lugar foi orquestrada plano a plano para dar "an immediately recognisable view of the location through each portal, even though this required cheating the view to be different from shot to shot", e "when the portals open up, it becomes brighter again because we're playing the environment lighting to match the mood". Os cenários digitais acompanhavam a câmera, preservando a paralaxe ([AnimationXpress](https://www.animationxpress.com/latest-news/how-weta-digital-shot-visual-effects-for-the-epic-climax-of-avengers-endgame/)). Fontes abertas e conferidas em 21/12/2026. Jeff Ford relatou que voltou à montagem dessa passagem ao longo de nove meses. Ao analisar uma revelação, confira reconhecimento, mudança de luz, perspectiva e tempo de reação em conjunto. [Entrevista com a Weta](https://www.artofvfx.com/avengers-endgame-matt-aitken-vfx-supervisor-sidney-kombo-kintombo-animation-supervisor-gerardo-aguilera-fx-supervisor-weta-digital/) · [Relato da equipe de montagem e efeitos](https://www.slashfilm.com/570137/avengers-endgame-final-battle-oral-history/)
+- **1917.** Roger Deakins descreveu ensaios com atores antes da construção dos cenários para determinar o tempo dos percursos. Em uma tomada longa, cronometre o diálogo e a caminhada antes de fixar a distância até o próximo acontecimento. [American Cinematographer](https://theasc.com/article/lives-under-siege-the-goldfinch-and-1917/) (aberta e conferida em 21/12/2026).
 - **WALL·E.** A Pixar descreve como as luzes de Natal transformam o interior do caminhão em um espaço íntimo quando EVA chega. O ambiente muda porque o personagem faz algo que revela sua intenção. Procure uma fonte de luz que pertença à história e que o personagem possa controlar. [Pixar](https://www.pixar.com/wall-e/)
 
 ### Exemplo de 30 segundos — o retorno do herói
@@ -296,7 +361,7 @@ Mostre primeiro um reflexo inesperado sob a porta. O personagem percebe a luz, e
 
 | Plano e intervalo | Ação e mudança | Caminho do olhar | Enquadramento, foco e câmera | Luz, arte e cor | Montagem, efeito e áudio | Evidência e confiança |
 |---|---|---|---|---|---|---|
-| [ID e tempo] | [estado inicial → final] | [primeiro → segundo] | [de onde, para onde e como] | [fonte, paleta, continuidade] | [gatilho e conexão] | [observado, medido ou inferido] |
+| [ID e tempo] | [estado inicial → final] | [primeiro → segundo] | [de onde, para onde e como] | [fonte, paleta, continuidade] | [gatilho e conexão] | [observado, medido ou inferido; outra explicação possível e como testar] |
 
 ### Para geração de vídeo
 
@@ -362,7 +427,7 @@ Atue como responsável pela direção de som, edição de diálogos, criação d
 3. Se possível, ouça novamente sem olhar a tela. Faça passagens dedicadas a vozes, ambiente, ações, efeitos, música e mixagem. Procure detalhes que a imagem possa ter desviado da sua atenção.
 4. Divida a linha do tempo a cada mudança sonora relevante, mesmo dentro do mesmo plano. Marque entradas, saídas, picos, pausas, sobreposições e sons que atravessam cortes. Use minutos e segundos, com frações apenas quando houver precisão suficiente.
 5. Para cada evento, descreva a fonte provável, a textura, a posição, a distância, a intensidade relativa, a evolução, a relação com a imagem e a função narrativa. Registre também o que perde destaque quando outro som assume o primeiro plano.
-6. Classifique os achados como **observado**, **inferido** ou **indeterminado**. Indique a evidência e o intervalo. Uma queda de volume da música durante a fala é observável. O uso de um compressor específico é uma hipótese. Em uma mixagem pronta, trate camadas isoladas, instrumentos e processos incertos como estimativas.
+6. Classifique os achados como **observado**, **inferido** ou **indeterminado** (ou, quando for útil, em três campos: origem, situação e decisão, como no Estudo A e no padrão de estudo, §3). Indique a evidência e o intervalo. Uma queda de volume da música durante a fala é observável. O uso de um compressor específico é uma hipótese. Atenção: a música pode apenas *parecer* mais baixa porque a voz a encobre (mascaramento, quando um som dificulta ouvir outro), sem que o volume dela tenha mudado. Só confirme que o nível baixou com pistas separadas ou com a automação documentada na sessão. Em uma mixagem pronta, trate camadas isoladas, instrumentos e processos incertos como estimativas e registre as explicações concorrentes.
 7. Conclua com instruções de recriação. Para cada técnica relevante, explique o que fazer, quando, com que intensidade e como verificar o efeito. Se houver várias referências, identifique a origem de cada decisão.
 
 ### Quando gerar um vídeo
@@ -380,18 +445,18 @@ Atue como responsável pela direção de som, edição de diálogos, criação d
 | 01 | Desenho de som (sound design) | Quais sons tornam este universo reconhecível? Como se transformam ao longo da história? |
 | 02 | Edição de diálogos (dialogue editing) | Confira clareza, ritmo, cortes, respirações, sincronia labial e continuidade entre tomadas. |
 | 03 | Interpretação vocal (voice acting) | Observe intenção, dicção, velocidade, timbre, hesitações, ênfases e mudanças de energia. |
-| 04 | Foley | Detalhe passos, peso, piso, atrito de roupas e contato com objetos. Marque cada gesto decisivo. |
+| 04 | Sons de ação e Foley | Detalhe passos, peso, piso, atrito de roupas e contato com objetos. Marque cada gesto decisivo. Foley (sons de ação gravados em estúdio, em sincronia com a imagem) é uma das formas de produzi-los; o som captado na filmagem e os sons de biblioteca podem dar resultado parecido, então a origem fica como hipótese. |
 | 05 | Ambientação (ambience) | Diferencie sons contínuos e pontuais, próximos e distantes. Identifique lugar, horário e clima. |
 | 06 | Som de fundo do local (room tone) | Verifique se o fundo permanece coerente entre falas e cortes. Localize interrupções involuntárias. |
 | 07 | Efeitos sonoros (SFX) | Identifique origem, ataque, corpo, duração e cauda de cada acontecimento importante. |
 | 08 | Sobreposição de camadas (sound layering) | Descreva o que cada camada acrescenta ao conjunto, como textura, peso, movimento ou dimensão. |
 | 09 | Trilha musical (film score) | Mapeie entradas, saídas, andamento, pulsação, instrumentos prováveis, melodia, harmonia, crescendos e pausas. Diferencie música ouvida pelos personagens de música destinada ao público. |
 | 10 | Tema recorrente (leitmotiv) | Localize motivos associados a personagens, lugares ou ideias. Compare suas variações de ritmo, timbre e emoção. |
-| 11 | Faixa dinâmica (dynamic range) | Compare os trechos mais íntimos com os mais intensos. Descreva a preparação e a recuperação de cada pico. |
+| 11 | Faixa dinâmica (dynamic range) | Compare os trechos mais íntimos com os mais intensos. Descreva a preparação e a recuperação de cada pico. Se for medir, diga qual grandeza usou (variação de intensidade percebida, LRA, ou relação entre pico e média, fator de crista; ver 4.1): são coisas diferentes. |
 | 12 | Silêncio estratégico | Indique o que desaparece, o que permanece audível, por quanto tempo e com qual efeito. |
-| 13 | Espaço sonoro (spatial audio) | Localize centro, laterais, deslocamentos e envolvimento conforme os canais disponíveis. |
+| 13 | Espaço sonoro (spatial audio) | Localize centro, laterais, deslocamentos e envolvimento conforme os canais disponíveis. Uma cópia em estéreo não mostra como era a mixagem original em 5.1 ou Atmos (ver 4.2, passo 2). |
 | 14 | Perspectiva sonora | Relacione proximidade, obstáculos, mudanças de câmera e ponto de escuta do personagem. |
-| 15 | Reverberação e acústica | Observe reflexos, duração da cauda, sensação de tamanho e transição entre espaços. |
+| 15 | Reverberação e acústica | Observe reflexos, duração da cauda, sensação de tamanho e transição entre espaços. A cauda que se ouve na mixagem não é o RT60 da sala (o tempo que o som leva para cair 60 dB, medido com uma resposta de impulso; [Room EQ Wizard](https://www.roomeqwizard.com/help/help/html/graph_rt60.html), aberto em 21/12/2026): música e ruído encobrem o fim da cauda. Trate a duração ouvida como estimativa. |
 | 16 | Transições sonoras | Marque antecipações, prolongamentos, cortes secos, fusões e pontes entre cenas. |
 | 17 | Equilíbrio de frequências | Identifique graves dominantes, médios congestionados, agudos ásperos e sons que encobrem palavras. |
 | 18 | Automação | Descreva a evolução de volume, posição, filtros e reverberação durante cada ação. |
@@ -443,15 +508,63 @@ Na análise, descreva primeiro o resultado audível. Na criação, escolha os pr
 | De-esser | Sibilância de consoantes como S e X. |
 | Equalização (EQ) | Clareza, ressonâncias, timbre e espaço para cada fonte. |
 | Compressão | Diferenças de nível entre frases, controle de picos e naturalidade. |
-| Ducking e sidechain | Recuo de música ou efeitos durante falas e retorno gradual. |
+| Ducking e sidechain | Ducking é o efeito: a música ou os efeitos recuam durante as falas e voltam gradualmente depois. Pode ser feito à mão, com automação de volume, ou com um compressor controlado por outro sinal. Sidechain é essa via de controle (o compressor da música "escuta" a voz); ela também serve para outros usos, como o "bombeado" rítmico na música eletrônica (exemplo de memória). O manual do Ableton descreve o ducking da música pela narração com sidechain ([Ableton, referência de efeitos](https://www.ableton.com/en/manual/live-audio-effect-reference/), aberto em 21/12/2026). |
 | Saturação | Densidade, harmônicos e textura quando pertinentes. |
 | Panorâmica (panning) | Posição lateral, direção e movimento. |
 | Reverberação (reverb) | Integração de vozes e efeitos ao espaço representado. |
 | Delay | Repetições, ecos e relação com o ritmo. |
 | Automação | Ajustes precisos nas entradas, saídas, palavras e ações. |
-| Limitador (limiting) | Controle dos picos finais com preservação dos ataques. |
+| Limitador (limiting) | Controle dos picos finais, buscando preservar os ataques. O limitador pode achatar os ataques (o início das batidas e impactos), conforme o modo usado ([iZotope Ozone 9, Maximizer](https://downloads.izotope.com/docs/ozone9/en/maximizer/index.html), aberto em 21/12/2026). Para saber se isso aconteceu, compare antes e depois com o mesmo volume percebido, porque a versão mais alta sempre parece "melhor" (recomendação de método, não vem dessa fonte). |
 | Medição de intensidade (loudness metering) | Intensidade percebida ao longo do programa e nos trechos críticos. |
 | Verificação de fase | Perdas de som ou mudanças importantes ao combinar canais em mono. |
+
+### 4.1 Medição e entrega
+
+Estas medidas descrevem o volume e os picos do som. Use-as para comparar e para cumprir uma especificação de entrega, nunca como meta de estilo: cada destino tem seus próprios números, e um filme, um anúncio de TV e um vídeo de rede social podem ter metas diferentes e todas corretas.
+
+Unidades usadas abaixo: **LUFS** mede a intensidade percebida em relação ao máximo digital (−23 LUFS é mais baixo que −14 LUFS); **LU** é a diferença entre duas medidas em LUFS (1 LU equivale a 1 dB); **dBFS** é o nível de uma amostra digital em relação ao máximo; **dBTP** é o pico real (*true peak*), que estima o pico do sinal depois de reconstruído, às vezes acima do maior valor de amostra.
+
+| Medida | Para que serve | Como extrair | Como reproduzir | Como verificar |
+|---|---|---|---|---|
+| Pico de amostra e pico real | Controle de entrega, para evitar distorção na distribuição digital | Medir o maior valor de amostra em dBFS e estimar o pico real em dBTP | Ajustar o ganho e, se preciso, limitar | Decodificar a entrega e medir de novo |
+| Intensidade integrada (I) | O "volume médio percebido" de um programa inteiro ou de um trecho identificado | Medidor que siga a ITU-R BS.1770, em LUFS | Equilibrar os grupos de som e ajustar o ganho | Repetir no mesmo trecho, faixa e layout de canais |
+| Momentânea (M) e de curto prazo (S) | Eventos e frases dentro da narrativa | Médias móveis em janelas de 0,4 s (M) e de 3 s (S), no "EBU Mode" ([EBU Tech 3341](https://tech.ebu.ch/docs/tech/tech3341.pdf), aberta em 21/12/2026) | Ajustar automação, transientes e pausas | Comparar as curvas alinhadas no tempo e os valores máximos |
+| Variação de intensidade (LRA, *Loudness Range*) | Quanto o programa varia entre partes calmas e intensas, em material longo o bastante | Calculada segundo a EBU Tech 3342, em LU (Tech 3342 não aberta nesta revisão, não conferida) | Trabalhar os contrastes entre passagens | Não usar como meta em peças curtas: a R 128 s1 diz que a LRA não é útil para anúncios e chamadas |
+| Fator de crista | Quanto os ataques se destacam da média, em efeitos e música | Na mesma janela e no mesmo canal: 20 × log10(pico absoluto ÷ valor eficaz, RMS), quando o RMS for maior que zero | Ajustar ataque e compressão | Comparar antes e depois com a mesma fórmula |
+| Espectro | Timbre e conflitos entre camadas | Registrar a janela de análise, o tamanho da FFT, a frequência de amostragem e a escala | Ajustar a fonte, o arranjo ou a equalização | Ouvir o conjunto e comparar nas mesmas condições |
+
+**Norma de radiodifusão europeia, como exemplo de especificação de destino.** A [ITU-R BS.1770](https://www.itu.int/rec/R-REC-BS.1770/en) define como medir; a versão atual é a BS.1770-5, de 11/2023 (só a página de identificação foi aberta). A [EBU R 128](https://tech.ebu.ch/docs/r/r128.pdf), na versão **R 128-2023** (aberta e conferida em 21/12/2026), recomenda para radiodifusão:
+- intensidade integrada do programa de **−23,0 LUFS**; quando atingir esse valor não for praticável (por exemplo, ao vivo), admite-se **±1,0 LU**;
+- em fluxos de controle de qualidade, uma tolerância de **±0,2 LU** para erros de medição;
+- nível propositalmente mais baixo é permitido em casos especiais, desde que sinalizado;
+- pico real de no máximo **−1 dBTP** durante a produção (áudio linear), com tolerância de medição de **±0,3 dB**; sistemas de distribuição e codificação com perdas podem exigir picos máximos menores.
+
+A [R 128 s1](https://tech.ebu.ch/docs/r/r128s1.pdf) (aberta e conferida em 21/12/2026), para conteúdo curto como anúncios, chamadas e vinhetas (em geral com menos de 30 s), acrescenta: intensidade de curto prazo (S) de no máximo **−18,0 LUFS**, com tolerância de **+0,2 LU**, e LRA "não aplicável". Esses números valem para esse destino. Não os transporte para cinema, streaming ou redes sociais: cada plataforma publica a sua especificação, que deve ser consultada na versão vigente para cada entrega (não conferido nesta revisão).
+
+### 4.2 Extração e reconstrução da mixagem
+
+1. **Faça o inventário do arquivo.** Rode, da raiz do projeto:
+   ```bash
+   python3 ferramentas/auditar_midia.py VIDEO.mp4 > inventario.json
+   ```
+   O arquivo `inventario.json` lista todas as faixas (vídeo, áudio, legendas), com idioma, layout de canais e codec, e o PTS de cada quadro da primeira faixa de vídeo. Escolha a faixa de áudio que interessa e anote a posição dela entre as faixas de **áudio**, contando a partir de zero (a primeira faixa de áudio é 0, a segunda é 1…). Depois rode de novo, pedindo a medição dessa faixa, e salve em outro arquivo:
+   ```bash
+   python3 ferramentas/auditar_midia.py VIDEO.mp4 --audio 1 > audio_faixa1.json
+   ```
+   O resultado traz `indice_global_audio` (a posição da faixa entre todas as faixas do arquivo; confira se é a que você queria), o resumo do medidor `ebur128` do FFmpeg e a curva de intensidade momentânea (M) e de curto prazo (S) ao longo do tempo, sem misturar os canais em estéreo. Os valores M antes de 0,4 s e S antes de 3 s ficam vazios, porque a janela ainda não está completa. Antes de alinhar referência e recriação, confira se faltam PTS, se o tempo começa em zero e se a duração bate. O campo `best_effort_timestamp_time` é uma estimativa do FFmpeg, não o PTS original. **A ferramenta é nova e ainda não foi calibrada** (regra 3 do projeto: nenhum método é aceito sem calibração contra respostas conhecidas, em `ferramentas/teste_calibracao.py`). Até lá, trate os resultados como indicativos. Num teste com arquivo sintético (21/12/2026), a seleção de faixa e as janelas M/S se comportaram como descrito.
+2. **Preserve o original com todos os canais.** O extrator geral (`ferramentas/extrair.py`) escolhe a faixa automaticamente e faz uma cópia em dois canais a 22.050 Hz para parte da análise; a medição de intensidade dele é feita à parte, no arquivo original. A cópia em dois canais não mostra como o som estava distribuído na mixagem original. Confira os rótulos dos canais e ouça cada canal isolado: onde está o diálogo (em 5.1, normalmente no canal central), o que há nos canais de surround e no LFE (o canal de graves de efeito, o ".1"). Em áudio baseado em objetos (como Dolby Atmos), o arquivo distribuído não basta: peça o projeto e a renderização adequada.
+3. **Escute por camadas.** Na escuta completa, marque vozes, ambientes, ações, efeitos e trilha. Use as pistas originais separadas quando existirem; quando usar separação automática por software, marque o resultado como estimativa. Compare o espectro e os eventos no tempo. Organize os grupos de som conforme a escala do projeto, automatize as prioridades e confira o sincronismo no início, no meio e no fim.
+4. **Compare a recriação com a referência.** Compare primeiro como foram entregues e depois com a intensidade igualada (para que a mais alta não pareça melhor só por ser mais alta). Teste no layout original e nas reduções para estéreo e mono que forem usadas, anotando a fórmula de mistura dos canais. Ouça cancelamentos, perda de fala, mudanças nos graves e nos ataques. Exporte, decodifique, meça de novo e registre as diferenças. [FFmpeg, seleção de faixas](https://ffmpeg.org/ffmpeg.html) · [Filtros](https://ffmpeg.org/ffmpeg-filters.html) (não conferidos nesta revisão).
+
+| Fenômeno | Quando investigar | Como extrair | Como reproduzir | Como verificar |
+|---|---|---|---|---|
+| Ducking | Fala sobre trilha em aulas e documentários | Marcar o recuo percebido da música e o retorno | Desenhar a curva de ganho à mão ou usar o ducking automático do editor, que cria [quadros-chave](https://helpx.adobe.com/premiere/desktop/add-audio-effects/adjust-volume-and-levels/automatically-duck-audio.html) de volume (página da Adobe não carregou o texto; não conferido) | Conferir o nível da pista e a inteligibilidade da fala |
+| Sidechain | Controle de dinâmica em voz ou música | Inspecionar a sessão e o roteamento, quando disponíveis | Configurar a [entrada de controle](https://www.ableton.com/en/manual/live-audio-effect-reference/) do compressor | Acompanhar o detector e a redução de ganho |
+| Mascaramento | Conflitos entre diálogo e efeitos | Comparar pistas isoladas com a mixagem. Conceito: um som dificulta ouvir outro, por energia (mascaramento energético) ou por confusão entre sons audíveis (informacional) ([Wang e Xu, revisão](https://pmc.ncbi.nlm.nih.gov/articles/PMC7985001/), aberta em 21/12/2026) | Mudar arranjo, nível, posição ou espectro | Repetir o teste de compreensão |
+| Silêncio digital | Interrupção total desejada | Verificar amostras de valor zero | Silenciar o trecho | Conferir a versão decodificada |
+| Baixo nível | Busca técnica de pausas | O extrator marca trechos abaixo de −40 dB por pelo menos 0,5 s (limiar escolhido pelo projeto, não uma norma) | Ajustar o limiar conforme o ruído de fundo | Ouvir falsos positivos e omissões |
+| Quietude perceptiva | Suspense ou contemplação | Comparar com contexto e ruído da sala | Preservar detalhes discretos | Escutar no ambiente previsto |
+| Ausência narrativa | Humor e tensão por expectativa | Identificar som esperado que falta | Omitir apenas esse elemento | Comparar interpretação com e sem a omissão |
 
 ## 5. Aplicação prática e critérios de qualidade
 
@@ -465,7 +578,7 @@ Na análise, descreva primeiro o resultado audível. Na criação, escolha os pr
 
 | Sinal na reprodução | Correção a testar |
 |---|---|
-| A trilha permanece igual apesar das viradas emocionais | Ajuste fraseado, instrumentação, entrada e saída aos momentos decisivos. |
+| A trilha permanece igual apesar das viradas emocionais, e isso prejudica uma virada que deveria ser marcada | Primeiro confirme se não é escolha: música que segue indiferente à cena (contraponto), por humor ou distância, pode ser deliberada e deve ser preservada. Se não for, ajuste fraseado, instrumentação, entrada e saída aos momentos decisivos. |
 | Os passos soam idênticos | Varie apoio, intensidade e textura conforme piso, peso e estado emocional. |
 | O ambiente desaparece entre palavras | Recupere um fundo contínuo do local e suavize as emendas. |
 | A voz soa deslocada da cena | Confira interpretação, perspectiva, timbre, reflexos e relação com o ambiente. |
@@ -493,7 +606,7 @@ Este exemplo é uma proposta de criação. Adapte os tempos à montagem real.
 | 00:15–00:18 | Fecha os punhos | O atrito da roupa marca o gesto. As cordas crescem. |
 | 00:18–00:21 | Amigos surgem | Novos passos chegam pelas laterais. O tema ganha harmonia. |
 | 00:21–00:24 | Grupo se reúne | Metais assumem a melodia e tambores firmam o pulso. |
-| 00:24–00:26 | A ameaça aparece | Um grave distante cresce enquanto os metais recuam. |
+| 00:24–00:26 | O portão aparece à direita | Um grave distante cresce enquanto os metais recuam, sugerindo uma ameaça além do portão, ainda fora de quadro. (Na versão 1.0 do usuário a linha dizia "A ameaça aparece"; ajustada em 21/12/2026 porque o roteiro visual, no mesmo intervalo, mostra o portão e nenhuma ameaça. Proposta, aguardando aprovação.) |
 | 00:26–00:27 | Primeiro passo | A música abre espaço para o contato do pé com o chão. |
 | 00:27–00:30 | Todos avançam | A orquestra cresce no passo coletivo. O pulso mantém a tensão para a cena seguinte. |
 
@@ -511,7 +624,7 @@ Repita as linhas quantas vezes forem necessárias. Registre eventos simultâneos
 
 | Início–fim | Ação ou corte | Camada e som | Posição e evolução | Prioridade e emoção | Evidência ou decisão de criação |
 |---|---|---|---|---|---|
-| [tempo] | [marco visual] | [fonte e textura] | [distância, entrada, pico e saída] | [o que ganha ou perde destaque e por quê] | [observado, inferido, indeterminado ou proposto] |
+| [tempo] | [marco visual] | [fonte e textura] | [distância, entrada, pico e saída] | [o que ganha ou perde destaque e por quê] | [observado, inferido, indeterminado ou proposto; outra explicação possível e como testar] |
 
 ### Cobertura e instruções de execução
 
@@ -541,13 +654,29 @@ Marque cada item como verificado, a corrigir, não aplicável ou não verificáv
 - [ ] O arquivo final foi conferido quanto a cortes, cliques, distorção, sincronia, início, término e especificações de entrega?
 
 **Regra de encerramento.** Antes de concluir, volte aos trechos com mudanças de emoção, sons discretos e transições. Recupere detalhes que passaram despercebidos. Mantenha a análise tão completa quanto as evidências permitirem e a criação tão clara quanto a história exigir.
+
+
+## Aplicação integrada dos Estudos A e B · Laboratório de produção (PROPOSTA)
+
+Esta tabela junta imagem e som numa rotina de trabalho entre funções. São **propostas de produção a testar em cada projeto**, escritas a partir de prática geral (de memória), não de uma fonte conferida, e aguardam aprovação do usuário. Escolha as linhas que se aplicam. Cada responsável recebe um material identificado, uma instrução do que mudar, um teste e uma versão de saída. Numa equipe pequena, uma pessoa pode acumular várias funções; mantenha o registro das decisões mesmo assim.
+
+| Opção | Quando funciona, estilo e público | Como extrair | Como reproduzir | Como verificar |
+|---|---|---|---|---|
+| Diálogo direto ou ADR (*automated dialogue replacement*: a fala regravada em estúdio pelo ator, sincronizada com a imagem) | Ficção, entrevista ou dublagem, para quem depende de fala clara | Marcar ruído, distância do microfone, consoantes visíveis nos lábios, respirações e falas sobrepostas | O editor mantém a fala gravada na filmagem quando ela serve. Se for preciso regravar, a nova fala acompanha o gesto e a distância da câmera. Em documentário, informe se houve reconstrução | Alternar as versões com o mesmo volume percebido, testar se as palavras são entendidas e se o ambiente continua igual |
+| Foley, biblioteca ou síntese | Ação realista ou animação estilizada | Separar ataque, corpo e cauda do som de cada gesto. Indicar quais origens são hipóteses | Gravar o gesto em sincronia (Foley), editar um som de biblioteca identificado ou sintetizar camadas | Escutar isolado e na mixagem. Testar material e distância, sem confundir "parece Foley" com origem comprovada |
+| Luz prática (fontes visíveis na cena) ou simulada | Interior dramático ou cena virtual | Registrar a direção das sombras, os reflexos, a suavidade da borda da sombra e onde o contraste se inverte | Usar um objeto de controle (uma esfera ou cabeça de referência); acertar primeiro a posição e o tamanho aparente da fonte, depois o preenchimento | Comparar as mesmas regiões depois da mesma conversão de cor e girar o objeto. Registrar as soluções que dão o mesmo resultado |
+| Composição por camadas | Personagem integrado a imagem real, ou arte híbrida | Identificar o que fica na frente de quê, bordas, grão, sombra e movimento relativo | Separar fundo, máscara, personagem, sombra de contato e efeitos. Registrar se as cores estão pré-multiplicadas pela transparência (alfa), porque misturar os dois modos cria bordas escuras ou claras | Ver contra fundo claro e escuro, em movimento e onde as camadas se cruzam |
+| Continuidade ou montagem associativa | Diálogo, ensaio, videoclipe e narrativa experimental | Marcar continuidade de movimento, ligação de ideias ou ruptura | Montar uma versão guiada pela ação e outra pela associação de ideias | Comparar o que o público lembra e o efeito buscado. A desorientação pode ser intencional |
+| Intercâmbio e reconformação (levar a montagem de um programa para outro, por exemplo do editor para o som ou a cor) | Equipes de montagem, som e cor | Registrar a origem do tempo, a versão, a cadência e os identificadores de cada clipe | Exportar a lista de decisões de edição e uma prévia com referência de tempo. Manter as faixas separadas e listar os efeitos que não passam de um programa para outro. O OpenTimelineIO é um formato aberto para isso ([documentação](https://opentimelineio.readthedocs.io/en/latest/tutorials/time-ranges.html)) | Reimportar e conferir início, fim, primeiro corte, uma transição complexa, mudanças de velocidade e som |
+| Distribuição e compressão | Tela de cinema, TV, navegador ou celular | Identificar a especificação real do destino e os trechos difíceis para a compressão: grão, texto e degradês | Guardar uma matriz de alta qualidade e gerar cada versão a partir dela, em vez de gerar uma versão a partir de outra já comprimida | Decodificar e comparar recorte, cadência, legibilidade, blocos de compressão, cor, canais e acessibilidade |
+
+As fontes abertas nesta revisão sustentam apenas conceitos usados em outras partes da Bíblia ([Columbia, jump cut](https://filmglossary.ccnmtl.columbia.edu/term/jump-cut/); [Room EQ Wizard, RT60](https://www.roomeqwizard.com/help/help/html/graph_rt60.html); [revisão sobre mascaramento](https://pmc.ncbi.nlm.nih.gov/articles/PMC7985001/); [iZotope, transientes](https://downloads.izotope.com/docs/ozone9/en/maximizer/index.html)), não as linhas desta tabela. A página da [ScreenSkills sobre Foley](https://www.screenskills.com/job-profiles/browse/post-production/sound-studios/foley-artist-post-production/) bloqueou o acesso (erro 403): não conferida.
 ---
 
 # Estudo integral C · Produção de personagens e cenários
 
-_Estudo novo da edição 1.1 (21/12/2026). Status: **aguardando aprovação do usuário**. Critério de qualidade: `estudos/padrao-de-estudo.md`. Evidências: `estudos/evidencias/`._
-# Estudo C · Produção de personagens e cenários: construir, articular, animar e compor
-**Versão 0.1 (proposta) · 21/12/2026 · complementa a Bíblia de produção audiovisual 1.0 sem repeti-la**
+_Estudo novo da edição 1.1 (21/12/2026). Status: **aguardando aprovação do usuário**. Revisado pelo GPT e conferido em 21/12/2026 (`estudos/revisoes/`). Casos reais ficam em `estudos/casos/`. [Padrão v2.0](estudos/padrao-de-estudo.md) · [Evidências](estudos/evidencias/)._
+**Versão 0.2 (proposta) · 21/12/2026 · aguardando aprovação do usuário · complementa a Bíblia de produção audiovisual (1.0; a 1.1 também aguarda aprovação) sem repeti-la**
 
 Use este estudo para três tarefas: descobrir **como** os personagens e os cenários de uma referência foram
 construídos e animados; escolher um caminho de produção para recriar ou criar um vídeo; e revisar se o
@@ -559,10 +688,15 @@ O que é bom num estilo não é necessariamente bom em outro.
 **construídos uma vez e animados** (regra do usuário, 21/12/2026; a origem da regra está no anexo de caso). Este estudo ensina como se constrói, articula (rig), anima e compõe um
 personagem e um cenário, em todos os estilos.
 
-**Rótulos de evidência** (os mesmos da Bíblia): **observado** (visível no material), **medido** (calculado, com
-o método indicado), **inferido** (hipótese explicada), **indeterminado** (faltam dados), **proposto** (decisão
-ainda não testada). Afirmações sobre livros e ferramentas trazem a situação da fonte: **conferido em
-21/12/2026** ou **não conferido** (veio de memória e não foi aberto nesta sessão). Lista completa na §13.
+**Rótulos de evidência** (os mesmos da Bíblia, usados em todo este estudo): **observado** (visível no material),
+**medido** (calculado, com o método indicado), **inferido** (hipótese explicada), **indeterminado** (faltam dados),
+**proposto** (decisão ainda não testada). Afirmações sobre livros e ferramentas trazem a situação da fonte:
+**conferido em 21/12/2026** (aberto na sessão) ou **não conferido** (veio de memória e não foi aberto). Lista de fontes na §13.
+
+*Proposta em avaliação (não aprovada):* um esquema mais detalhado, que separa a **origem** da informação (observada,
+medida, documentada, declarada, inferida ou simulada), a sua **situação** (confirmada, parcial, não confirmada,
+indeterminada ou contraditória) e a **decisão** tomada com ela (reproduzir, aproximar, adaptar ou propor). Enquanto o
+usuário não aprovar, valem os rótulos acima.
 
 **Jargão traduzido na primeira vez em que aparece.** Rig = esqueleto de controle que move as partes de um
 personagem. Cel shading ou toon shading = sombreamento em faixas chapadas, imitando desenho. Composição
@@ -684,7 +818,7 @@ e a decisão de criação.
 
 ---
 
-## 5. Taxonomia completa de opções
+## 5. Opções de produção documentadas nesta edição
 
 Cada tabela lista opções lado a lado, sem "ideal". Colunas: **como reconhecer** (sinais visíveis), **efeito**,
 **funciona em**, **atrapalha em**. Quando útil, também custo e se dá para fazer por código aqui.
@@ -696,7 +830,7 @@ Cada tabela lista opções lado a lado, sem "ideal". Colunas: **como reconhecer*
 | **2D recortado com rig** (partes separadas movidas por ossos ou pivôs) | partes rígidas giram em torno de pivôs; juntas com sobreposição visível; troca súbita de desenho (mão, boca, cabeça) em ângulos-chave; linha com espessura constante; volume não muda ao girar | produção rápida, consistência total, visual "de papel" | séries de TV, explicativos, YouTube, jogos, motion graphics | giros em perspectiva, ação física intensa, estilos orgânicos | médio no rig, baixo por plano |
 | **2D recortado com malha deformável** (pele de triângulos dobrada por ossos e pesos) | partes dobram suavemente; o desenho "estica" como borracha; textura e linha esticam junto | movimento mais orgânico sem redesenhar | personagens de jogo, VTubers (Live2D), explicativos com respiração | giros grandes (o desenho estica e denuncia); linhas esticadas ficam com espessura irregular | médio a alto no rig |
 | **Motion comic** (ilustrações de quadrinho com poucos movimentos) | imagens paradas, câmera passeando, partes isoladas (olhos, boca) mexendo pouco; paralaxe entre camadas pintadas | leitura de quadrinho, foco na narração | adaptações de HQ, documentário ilustrado, orçamentos baixíssimos | ação contínua, atuação | baixo |
-| **3D com cel shading** (modelo 3D renderizado com sombra em faixas e contorno) | volume perfeito em qualquer ângulo; sombra que desliza suavemente sobre o rosto quando a cabeça gira; contorno de espessura uniforme ou ligada à distância; objetos giram com perspectiva exata | consistência total entre ângulos; visual de desenho com câmera 3D | séries e jogos com muitos ângulos e câmera livre (Guilty Gear Xrd, Spider-Verse), YouTube de estúdio | sem ajuste manual de normais e cadência, parece "3D barato"; expressões caricatas difíceis | alto para construir, médio por plano |
+| **3D com cel shading** (modelo 3D renderizado com sombra em faixas e contorno) | volume aparentemente estável em diferentes vistas, sujeito a deformação de rig e ajustes artísticos; sombra que desliza suavemente sobre o rosto quando a cabeça gira; contorno de espessura uniforme ou ligada à distância; objetos giram com perspectiva exata | consistência total entre ângulos; visual de desenho com câmera 3D | séries e jogos com muitos ângulos e câmera livre (Guilty Gear Xrd, Spider-Verse), YouTube de estúdio | sem ajuste manual de normais e cadência, parece "3D barato"; expressões caricatas difíceis | alto para construir, médio por plano |
 | **3D com texturas pintadas à mão** (luz e sombra pintadas na textura) | pinceladas visíveis que acompanham o modelo; sombra que não muda com a luz da cena | aparência de pintura com câmera 3D | Arcane (Fortiche), jogos estilizados | iluminação dinâmica (a sombra pintada contradiz a luz) | alto |
 | **3D realista ou semi-realista** | sombras suaves, oclusão ambiente, materiais físicos, borrão de movimento | presença física | publicidade, filme de estúdio, divulgação científica | integração com linguagem de desenho | alto |
 | **Híbrido: personagem 2D sobre cenário 3D** | personagem com contorno e sombra em faixas; cenário sem contorno, com luz suave, névoa e desfoque | destaque forte do personagem; profundidade do cenário | séries de TV modernas, YouTube de estúdio, Klaus (cenários pintados com luz volumétrica) | quando contato, luz e névoa não concordam (personagem "colado") | médio a alto |
@@ -730,7 +864,7 @@ Cada tabela lista opções lado a lado, sem "ideal". Colunas: **como reconhecer*
 | Contorno externo grosso e linhas internas finas | silhueta forte, detalhes delicados | leitura de silhueta + detalhe | personagens em telas pequenas | — |
 | Linhas internas como textura (rugas, dobras pintadas no modelo) | linhas finas que deslizam junto com a superfície 3D | detalhe de desenho em 3D | 3D cel shading (Guilty Gear Xrd usa linhas na textura, não conferido nos detalhes) | câmera muito próxima (a linha pixeliza) |
 | Casco invertido (inverted hull: cópia do modelo, inflada, com faces de trás pretas) | contorno que fica mais grosso em partes próximas da câmera; falhas em cantos vivos; espessura controlável por vértice | contorno 3D barato, em tempo real | jogos, séries 3D cel shading | interseções (a linha some onde objetos se cruzam) |
-| Contorno por pós-processamento (detecção de bordas de profundidade e normais na imagem) | espessura em pixels constante, independente da distância; linhas em interseções | contorno uniforme e completo | render de vídeo, estilos gráficos | objetos distantes ficam "pretos" de tanta linha; serrilhado |
+| Contorno por pós-processamento (detecção de bordas de profundidade e normais na imagem) | pode manter espessura em pixels se o filtro operar em espaço de tela com raio fixo; linhas em interseções | contorno uniforme e completo | render de vídeo, estilos gráficos | objetos distantes ficam "pretos" de tanta linha; serrilhado |
 | Linhas geradas por análise da geometria (Freestyle, Line Art do Blender, Sketch and Toon do Cinema 4D) | linhas vetoriais com estilo (pincel, afinamento nas pontas), tipos separados: contorno, vinco, borda de material, interseção | traço "desenhado" controlável por tipo de aresta | render de série e filme, ilustração técnica | tempo de render; ajuste fino por plano |
 | Linha que "ferve" (boil: pequena variação em cada desenho) | contorno tremendo levemente mesmo em pausa | vida, artesanal | quadro a quadro, estilos rabiscados, efeitos de giz | corporativo e infantil muito limpo |
 
@@ -877,17 +1011,17 @@ Fonte: Thomas e Johnston, *The Illusion of Life* (1981); lista conferida em font
 | Os 12 princípios | base universal da animação | foram formulados para o estilo Disney; anime, animação limitada e motion design quebram vários de propósito | tratados como parâmetros com intensidade, não regras |
 | Sincronia labial detalhada | mais bocas = mais crível | bocas demais em cadência alta parecem "mastigar"; anime usa 3 | escolher pelo plano (close ou distante) e pela cadência do corpo |
 | Linhas em cenários | unificam o mundo | poluem e competem com o personagem | escolha de hierarquia |
-| IA para personagens | acelera | não mantém identidade nem construção; falhou no caso real | uso só em partes sem continuidade (Estudo F) |
+| IA para personagens | acelera estudos de variação (poses, roupas, expressões) | perde identidade e construção entre gerações: no caso What If, a recriação com IA mudou o personagem de um plano para outro (anexo de caso; Estudo F, limite L02). Um caso não prova que toda ferramenta falhe sempre | uso só em partes sem continuidade (Estudo F); para personagem recorrente, testar antes por ângulo e por cena, comparando todas as aparições lado a lado |
 
 **O que a imagem pronta não revela.** O programa usado; se um personagem é 3D com cel shading ou 2D muito bem
 desenhado, em muitos planos isolados; a taxa de quadros da animação antes da conversão para a entrega; se uma
 sombra foi pintada ou calculada; se houve IA em alguma etapa. Esses itens só se tornam **inferidos** com
 vários indícios convergentes; nunca **observados**.
 
-**Limites dos métodos deste estudo.** O resíduo com compensação de movimento (§7.1) separa pose nova de pose
+**Limites dos métodos deste estudo.** O resíduo com compensação de movimento (§7.1) ajuda a distinguir pose nova de pose
 repetida, mas perde precisão em séries curtas (menos de ~20 pares), em objetos pequenos e quando partes do
 cenário entram na região medida. O teste de paralaxe só vale com pontos rastreáveis no fundo; superfícies
-lisas (céu, grama desfocada) dão poucos pontos. A largura de linha medida tem precisão de ±1 pixel.
+lisas (céu, grama desfocada) dão poucos pontos. A precisão da largura de linha medida (±1 pixel no anexo de caso) é uma **estimativa não calibrada**: depende da escala, da suavização das bordas (antisserrilhamento) e do limiar escolhido. Para calibrar, meça traços sintéticos de largura conhecida (§15).
 
 ---
 
@@ -931,8 +1065,11 @@ quadro de evidência, confiança e o que distinguiria a hipótese concorrente.
 **Cadência de cada personagem (resíduo com compensação de movimento).** Para cada personagem: uma caixa inicial; a cada
 par de quadros, localiza-se a caixa no quadro seguinte (correlação de modelo), estima-se uma transformação afim (ECC do
 OpenCV) usando só os pixels de contorno (pixels escuros < 80, dilatados 5x5), desfaz-se essa transformação e mede-se a
-diferença residual média nesses pixels. Pose repetida, apenas deslocada pela câmera: resíduo baixo; pose nova: resíduo
-alto. A **razão de periodicidade** r2 (ou r3) é a média da fase mais alta dividida pela média das outras fases, para
+diferença residual média nesses pixels. **Princípio:** se a pose se repete e só foi deslocada pela câmera, o resíduo
+fica baixo; se a pose é nova, o resíduo sobe. **Limites:** um resíduo alto também pode vir de mudança de luz, textura,
+compressão do vídeo ou erro no alinhamento; um resíduo baixo pode esconder um movimento pequeno. Por isso o resultado é
+indício, a ser conferido quadro a quadro.
+A **razão de periodicidade** r2 (ou r3) é a média da fase mais alta dividida pela média das outras fases, para
 período 2 (ou 3).
 Calibração (medido, em clipes sintéticos feitos de quadros reais, zoom 0,3% e 0,8 px por quadro, H.264 9 Mbit/s):
 
@@ -943,23 +1080,43 @@ Calibração (medido, em clipes sintéticos feitos de quadros reais, zoom 0,3% e
 | em dois | **2,28–3,36** | 1,11–1,13 |
 | em três | 1,02–1,04 | **2,53–3,93** |
 
-Limiar proposto: r ≥ 1,8 indica degraus daquele período; r ≤ 1,2, ausência de degraus regulares. Pose fixa e "em uns"
+Limiar exploratório desta calibração local (clipes sintéticos do anexo de caso), sem validação externa: r ≥ 1,8 indica degraus daquele período; r ≤ 1,2, ausência de degraus regulares. Pose fixa e "em uns"
 têm a mesma razão: distinguem-se pelo nível do resíduo (controle pose fixa: 4–14) e pela conferência visual.
 
 **Paralaxe do cenário (resíduo de homografia por faixa).** Pontos de canto rastreados quadro a quadro (Lucas-Kanade com
-verificação de ida e volta < 0,3 px), nas áreas sem personagem. Ajusta-se uma homografia, que explica qualquer movimento
-de uma imagem **plana**. Resíduo baixo em toda a imagem = fundo plano (foto com zoom); resíduo que cresce numa faixa de
-profundidade = paralaxe real (cena 3D ou multiplano). Controle sintético (quadro parado, zoom 0,4%, 1 px por quadro):
+verificação de ida e volta < 0,3 px neste ensaio), nas áreas sem personagem. Ajusta-se uma **homografia** (a transformação
+que leva uma imagem plana para outra). Separe alguns pontos que **não** entram no ajuste (pontos de conferência) e veja se
+a homografia também os explica; isso evita que o ajuste "decore" os próprios pontos.
+**O que um resíduo baixo em toda a imagem significa.** A homografia explica exatamente três situações: (a) o fundo é
+**plano** (uma foto ou pintura movida); (b) a câmera só **gira** em torno do próprio centro óptico, sem se deslocar, mesmo
+diante de uma cena 3D com várias profundidades; (c) a câmera só faz **zoom** (muda a distância focal), também sem se
+deslocar. Logo, resíduo baixo = fundo plano **ou** câmera parada no lugar que gira ou faz zoom. Só quando a câmera **se
+desloca** (translação) a profundidade aparece: resíduo que cresce numa faixa de profundidade indica paralaxe real (cena 3D
+ou multiplano). Fonte: tutorial de homografia do OpenCV, conferido em 21/12/2026 pelo código-fonte oficial
+(`opencv/doc/tutorials/features2d/homography/homography.markdown`: "a rotating camera around its axis of projection" e
+"The homography transformation applies only for planar structure. But in the case of a rotating camera […] an arbitrary
+world can be considered"; o zoom entra porque a homografia de rotação inclui a matriz da câmera, H = K₂·R·K₁⁻¹).
+Antes de concluir, descarte outras causas de resíduo: distorção da lente, objetos que se movem sozinhos (folhas, água,
+multidão) e deformações aplicadas na pós-produção. O ajuste mostra a geometria do movimento; não identifica sozinho a
+técnica de produção. Controle sintético local (quadro parado, zoom 0,4%, 1 px por quadro):
 92,5% dos pontos na homografia, resíduo mediano 0,44 px, percentil 90 = 0,90 px (medido). Poucos pontos (borrão, céu,
 grama desfocada) tornam o método indeterminado.
 
 **Testes para distinguir 3D com cel shading de 2D (quadro a quadro ou recortado).**
-1. Sobrepor o mesmo personagem em ângulos diferentes e medir razões de proporção: um modelo 3D mantém as razões em
-   perspectiva; desenhos variam.
+1. **Proporções entre vistas.** Atenção: num modelo 3D as razões de proporção **não** ficam iguais em ângulos diferentes,
+   porque a perspectiva muda as medidas na tela (o que está perto cresce mais; o que gira encurta). Exemplo calculado na
+   §15: a razão entre dois objetos rígidos passa de 2 para 2,25 só porque a câmera avançou. O que um modelo 3D mantém é a
+   **coerência**: existe uma única câmera (posição, direção e lente) que explica todas as medidas daquela vista. Teste:
+   marque 5 a 6 pontos do corpo (topo da cabeça, queixo, ombros, cintura, pés) em duas vistas e procure uma **câmera
+   candidata** (uma câmera hipotética que, aplicada ao mesmo boneco, produziria aqueles pontos). Se uma câmera explica
+   todos os pontos, isso favorece 3D; se nenhuma explica, favorece desenho. Ressalvas: desenho feito com guias de
+   construção pode ser coerente; um rig 3D pode deformar o boneco de propósito.
 2. Procurar artefatos típicos de 3D: mão atravessando o corpo, contorno que falha em interseções, sombra com "dentes".
-3. Procurar giros lentos de cabeça: o 2D tende a trocar de desenho em ângulos-chave; o 3D gira continuamente.
-4. Fronteira de sombra que desliza a cada quadro acompanhando a forma, em uns: indica sombra calculada por luz (3D).
-5. Procurar créditos e vagas de emprego do estúdio (programas exigidos) — fonte externa.
+3. **Giros lentos de cabeça ou corpo.** Indício (não prova): o 2D recortado tende a **trocar de desenho** em ângulos-chave
+   (um "estalo" de uma vista para outra); o 3D tende a girar de forma contínua. Exceções: desenhos interpolados ou muito
+   bem animados podem girar de forma contínua, e um plano 3D pode segurar uma pose fixa.
+4. Sombra contínua pode ser calculada, desenhada ou composta. Compare as hipóteses com giros, oclusões e alterações independentes de luz.
+5. Créditos ajudam a identificar equipes. Uma vaga indica ferramentas de interesse do estúdio. Para atribuir a técnica ao plano, procure um arquivo de produção ou demonstração identificada.
 Aplicação e resultados num caso real: `casos/what-if/estudo-C.md`.
 
 ## 8. Do problema visível à correção
@@ -983,7 +1140,7 @@ Aplicação e resultados num caso real: `casos/what-if/estudo-C.md`.
 
 ## 9. Teste em caso real
 O método deste estudo é testado em vídeos reais, cada um num anexo de caso em `casos/<video>/estudo-C.md`.
-Casos feitos: What If, 1º minuto (`casos/what-if/estudo-C.md`).
+Casos feitos: What If, 1º minuto (`casos/what-if/estudo-C.md`), com evidências em `evidencias/C/` (13 imagens anotadas). O vídeo (`min1.mp4`) fica fora do git por regra do projeto; para repetir as medições é preciso baixá-lo de novo.
 
 ## 10. Modelo de entrega para outra IA
 
@@ -1093,7 +1250,9 @@ resultado de busca nesta sessão. "Não conferido" = veio de memória.
 
 ---
 
-## 14. Autoavaliação contra o padrão de estudo (`padrao-de-estudo.md`)
+## 14. Autoavaliação histórica — padrão de sete itens (`padrao-de-estudo-v1.md`)
+
+> Avaliação pelo padrão v2.0 pendente (o padrão v2.0 também é proposta, aguardando aprovação do usuário).
 
 | # | Item | Situação | Observação |
 |---|---|---|---|
@@ -1105,13 +1264,59 @@ resultado de busca nesta sessão. "Não conferido" = veio de memória.
 | 6 | Teste num caso real | cumprido, aguardando aprovação | anexo de caso, com calibração, intervalos, rótulos e evidências em `evidencias/C/` |
 | 7 | Fecho prático | cumprido | §8 (problema → correção → conferência), §11 (checklist), §12 (lacunas) |
 
+## 15. Ensaio de personagem e cenário por camada (proposto)
+
+**Marcar referências.** Defina a área que será medida e marque pontos de referência no personagem (nariz, queixo,
+ombros, pés) e no cenário (cantos de prédios, postes). Registre, para cada quadro, as posições relativas desses pontos,
+o tamanho da caixa que envolve o personagem e de que lado ele é visto.
+
+**Medir a largura do traço.** Meça a linha atravessando-a em ângulo reto (perfil perpendicular), na resolução original
+do vídeo, e anote o limiar de escuro usado. Antes de confiar no número, meça do mesmo jeito traços sintéticos de largura
+**conhecida** (por exemplo 1, 2, 4 e 8 px), com várias inclinações e contrastes, e anote quanto a medição erra em cada
+caso (erro médio e dispersão). Só assim o "±1 px" do anexo de caso deixa de ser estimativa. Cuidado com a máscara de
+pixels escuros (< 80): ela pode incluir cabelo e sombra escura e deixar de fora linhas claras. Olhe a máscara antes de
+comparar.
+
+**Tendências de uso das técnicas (não regras).** Cada técnica aparece com mais frequência em certos contextos, mas todas
+têm exceções conhecidas; o público e o gênero não determinam a técnica.
+
+| Opção | Onde costuma aparecer (tendência) | Exceções e outros usos | Como extrair | Como reproduzir | Como verificar |
+|---|---|---|---|---|---|
+| Recorte e substituição | séries com muitas poses recorrentes e prazo curto (TV, explicativos, YouTube) | também em séries adultas e em motion design; não é exclusivo de público infantil | registrar pivôs, sobreposições (o que passa na frente do quê) e troca de boca por vista | um artista separa as partes; quem anima testa poses extremas e intermediárias | conferir articulações, silhueta e leitura no tamanho final de exibição |
+| Cel shading em rig 3D | ação com câmera livre e muitos ângulos | também em cenas calmas, publicidade e videoclipes | rastrear os pontos marcados e a fronteira da sombra em diferentes profundidades | modelar um volume simples, ajustar as normais (direção da superfície) e os degraus da luz | comparar o giro com câmera parada e com câmera em movimento, separadamente |
+| Multiplano | ilustração com profundidade aparente | também em documentário, abertura de série e animação de recortes | medir quanto cada faixa da imagem se desloca em relação às outras | separar planos e pintar as áreas que ficavam escondidas atrás deles | conferir bordas, buracos e velocidades de cada plano durante o movimento |
+| Desenho livre (quadro a quadro) | deformação expressiva, frequente em comédia | também em drama, ação, anime e animação autoral | localizar pose de partida, extremo e retorno | desenhar as poses e escolher quantos quadros cada uma dura, por camada | conferir a leitura em movimento, sem tratar como erro a deformação intencional |
+
+**Cuidados com as razões de periodicidade r2 e r3.** Agrupe os pares de quadros consecutivos pela posição dentro do
+período (em r2: pares de índice par contra ímpar; em r3: resto da divisão por 3). Não junte pares que atravessem um corte,
+uma lacuna ou uma mudança de taxa de quadros. A razão fica **inconclusiva** quando o denominador é zero ou próximo do
+**piso de ruído** — o resíduo que aparece mesmo sem nenhuma mudança de pose, só por compressão e ruído do vídeo (no
+controle "pose fixa" do anexo de caso, resíduo 4 a 14). Mostre o número de pares em cada fase, o resíduo absoluto (não só
+a razão) e se o resultado muda quando se começa a contar um quadro depois. Use controles conhecidos: pose fixa, pose
+nova a cada quadro, cada pose durando dois quadros e cada pose durando três. Inclua um trecho de controle com cadência
+mista. Não deduza a cadência da obra inteira pela boca de um único personagem.
+
+**Controle geométrico calculado (perspectiva muda razões).** Na projeção de câmera simples, a posição na tela é
+x = f·X/Z (f = distância focal em pixels, X = posição lateral, Z = distância). Com f = 1000 px e dois segmentos rígidos de
+1 unidade de largura, paralelos ao sensor, a Z = 5 e Z = 10, as larguras na tela são 200 e 100 px (razão 2). Se a câmera
+avança 1 unidade (Z = 4 e Z = 9), as larguras passam a 250 e cerca de 111,1 px (razão 2,25). A geometria não mudou e a
+razão mudou: por isso "razão de proporção igual entre vistas" não serve como teste de 3D (ver §7.1, teste 1). O tamanho
+físico real só pode ser recuperado se houver uma referência de tamanho conhecido na cena.
+
+Fontes: tutorial de homografia do OpenCV, **conferido** em 21/12/2026 pelo código-fonte oficial
+(`https://github.com/opencv/opencv/blob/4.x/doc/tutorials/features2d/homography/homography.markdown`; a página
+[docs.opencv.org](https://docs.opencv.org/4.x/d9/dab/tutorial_homography.html) estava bloqueada na conferência).
+[OpenCV, modelo de câmera (calib3d)](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html): **não conferido** nesta
+verificação (página bloqueada); a fórmula x = f·X/Z foi conferida por cálculo. As tendências da tabela e os ensaios por
+camada são **propostos** (não medidos).
+
 ---
 
 # Estudo integral D · Roteiro e texto
 
-_Estudo novo da edição 1.1 (21/12/2026). Status: **aguardando aprovação do usuário**. Critério de qualidade: `estudos/padrao-de-estudo.md`. Evidências: `estudos/evidencias/`._
+_Estudo novo da edição 1.1 (21/12/2026). Status: **aguardando aprovação do usuário**. Revisado pelo GPT e conferido em 21/12/2026 (`estudos/revisoes/`). Casos reais ficam em `estudos/casos/`. [Padrão v2.0](estudos/padrao-de-estudo.md) · [Evidências](estudos/evidencias/)._
 
-**Proposta de 21/12/2026 · Aguardando aprovação do usuário.** Complementa a *Bíblia de produção audiovisual 1.0*
+**Proposta de 21/12/2026 (versão revisada no mesmo dia) · Aguardando aprovação do usuário.** Complementa a *Bíblia de produção audiovisual 1.0*
 (`producao-visual/referencias/biblia-producao-audiovisual-1.0.md`), que cobre imagem (Estudo A) e som (Estudo B)
 mas não cobre o que se diz, em que ordem e com que palavras. Este estudo não substitui nada da Bíblia: ele se liga a
 ela nos pontos de contato (Bíblia, fundamentos visuais 01–03 e 29; fundamentos de áudio 02, 03 e 12).
@@ -1121,9 +1326,15 @@ ela nos pontos de contato (Bíblia, fundamentos visuais 01–03 e 29; fundamento
 estilo, não necessariamente é bom em outro." Números (palavras por minuto, caracteres por segundo, tamanho de frase)
 aparecem como **faixas observadas ou recomendadas por uma fonte para um contexto**, nunca como regra universal.
 
-**Rótulos de evidência** (os mesmos da Bíblia): **observado** (lido/ouvido na referência), **medido** (calculado,
-com método), **inferido** (hipótese explicada), **indeterminado** (falta dado), **proposto** (decisão criativa).
-Nas fontes: **conferido** (aberto nesta sessão, 21/12/2026) e **não conferido** (vem de memória ou de fonte secundária).
+**Rótulos de evidência** (os mesmos da Bíblia, usados em todo este estudo): **observado** (lido/ouvido na referência),
+**medido** (calculado, com método), **inferido** (hipótese explicada), **indeterminado** (falta dado), **proposto**
+(decisão criativa). Nas fontes: **conferido** (aberto na sessão, com data) e **não conferido** (vem de memória ou de fonte
+secundária).
+
+*Proposta em avaliação (não aprovada):* um esquema mais detalhado, que separa a **origem** da informação (observada,
+medida, documentada, declarada, inferida ou simulada), a sua **situação** (confirmada, parcial, não confirmada,
+indeterminada ou contraditória) e a **decisão** tomada com ela (reproduzir, aproximar, adaptar ou propor). Enquanto o
+usuário não aprovar, valem os rótulos acima.
 
 ---
 
@@ -1175,14 +1386,24 @@ reais ficam nos anexos de caso (`casos/`); os parâmetros em português são cit
    Liste os **laços abertos** (4.6): onde abre, onde fecha (ou se fica aberto), e o intervalo entre os dois.
 6. **Meça o ritmo verbal** (4.7): palavras totais, palavras por minuto (sobre a janela e sobre o tempo com fala),
    frases (média, mediana, mínimo, máximo, quantas com ≤ 4 palavras), pausas > 0,3 s e > 1 s, números por minuto.
-   Script reprodutível: `producao-visual/referencias/estudos/evidencias/D/analise_texto.py`.
+   Script reprodutível: `producao-visual/referencias/estudos/evidencias/D/analise_texto.py` (com os resultados em
+   `evidencias/D/metricas_min1.json` e `metricas_video_inteiro.json`). Complemento: `ferramentas/ritmo_texto.py` (§13),
+   que une falas sobrepostas e calcula caracteres por segundo; é ferramenta nova, **ainda não calibrada** (regra 3 do
+   projeto) e não substitui o script.
 7. **Meça o nível de linguagem** (4.8): índice de legibilidade **da língua do texto** (Flesch inglês para inglês; Flesch
    adaptado por Martins et al. para português). Trate o índice como sinal, não como veredito (ver seção 5).
 8. **Inventarie retórica, humor e números** (4.9, 4.10): cada número com unidade, cada comparação, cada lista de três,
    cada contraste, cada retomada (callback).
 9. **Cruze texto e corte** (4.17): com os tempos dos planos (ex.: `planos.csv`), meça quantos cortes caem dentro de
-   palavras ou em pausas, e se o corte vem antes, junto ou depois do início da frase. Compare com uma **linha de base
-   aleatória** (cortes sorteados) para não confundir padrão com acaso.
+   palavras ou em pausas, e se o corte vem antes, junto ou depois do início da frase. Compare com uma **linha de base**
+   (o que se esperaria por acaso) para não confundir padrão com coincidência. Há duas formas, e vale registrar as duas:
+   (a) **cortes sorteados** ao acaso na janela (forma usada no anexo de caso; simples, mas ignora que os cortes têm um
+   ritmo próprio); (b) **deslocamento circular dentro do bloco**: mantém todos os cortes do bloco com as mesmas
+   distâncias entre si e desloca o conjunto inteiro por um atraso sorteado; o que passa do fim do bloco volta pelo
+   começo. Exemplo: cortes em 2, 5 e 6 s num bloco de 10 s, deslocados 7 s, viram 9, 2 e 3 s. Assim o acaso preserva o
+   ritmo de corte e só muda o alinhamento com a fala. Registre a semente do sorteio e o número de repetições; não use
+   como corte as emendas que só existem porque os blocos foram colados na análise. Mesmo um alinhamento acima do acaso
+   não prova que o editor cortou pensando na frase (correlação, não causa).
 10. **Texto na tela e legendas** (4.13, 4.14): o que aparece escrito, quanto tempo fica, se repete ou complementa a fala;
     calcule caracteres por segundo quando houver legenda.
 11. **Arco emocional e final** (4.11, 4.12): desenhe o sobe-e-desce da sorte do protagonista ou da tensão do argumento;
@@ -1386,11 +1607,11 @@ plataformas não publicam esses limites).
 |---|---|---|
 | Palavras por minuto (janela) | palavras ÷ duração da janela × 60 | Conversa telefônica em inglês (corpus Switchboard): ~196 ppm em média, variando por método e falante (Yuan, Liberman & Cieri 2006) — **conferido via resumo da busca**. Narração de audiolivro em inglês: ~150–160 ppm — **não conferido**. Valores medidos em casos: ver `casos/`. |
 | Palavras por minuto (só fala) | palavras ÷ tempo com fala × 60 | Depende de como se mede a pausa: o mesmo corpus dá números diferentes com e sem pausas (Yuan et al.). |
-| Sílabas por segundo | sílabas ÷ tempo com fala | Mais comparável entre línguas que palavras por minuto (português tem palavras mais longas que inglês: o mesmo texto dá menos ppm). Faixas por língua: **não conferido**. |
-| Fração do tempo com fala | soma da fala ÷ janela | Narração densa: próxima de 1; documentário observacional: baixa. |
+| Sílabas por segundo | sílabas ÷ segundos com fala | Mais comparável entre línguas que palavras por minuto, porque o tamanho médio das palavras muda de língua para língua (o português tem palavras mais longas que o inglês: o mesmo conteúdo dá menos ppm). Mesmo assim, as línguas não ficam equivalentes: a taxa de sílabas também varia por língua (faixas por língua: **não conferido**). Declarar como as sílabas foram contadas, o idioma e as reduções da fala ("pra", "tá"); conferir ouvindo. |
+| Fração do tempo com fala | tempo em que alguém está falando ÷ duração da janela (quando duas pessoas falam ao mesmo tempo, esse trecho conta uma vez só: "união dos intervalos") | Narração densa: próxima de 1; documentário observacional: baixa. Com um só narrador, união e soma dão o mesmo; com diálogo sobreposto, a soma passaria do real. Registrar também por falante. |
 | Tamanho de frase (palavras) | média, mediana, mínimo, máximo | Textos acadêmicos têm frases muito mais longas; textos infantis, mais curtas (tendência geral; faixas **não conferidas**). |
 | Frases-soco (≤ 4 palavras) | contagem e posição | Costumam fechar ou abrir blocos (ver casos). |
-| Pausas | intervalos entre palavras > 0,3 s e > 1 s | Contar e localizar; comparar com a estrutura dos blocos. |
+| Pausas | intervalos entre palavras > 0,3 s e > 1 s | Limiares exploratórios. As contagens são aninhadas: uma pausa de 1,2 s entra nas duas, então não some as colunas. Contar e localizar; comparar com a estrutura dos blocos. |
 | Densidade de números | números e quantificadores por minuto | Alta em explicativos baseados em dados; baixa em narrativa emocional (tendência). |
 
 **Regra de uso:** derive as faixas do projeto **das referências escolhidas pelo usuário**, medidas com o mesmo método.
@@ -1403,7 +1624,7 @@ Uma faixa só vale para comparar textos na mesma língua, com a mesma forma de m
 | Vocabulário cotidiano | Palavras frequentes, curtas, concretas | Acessível, rápido | Público amplo, infantil, vídeos curtos | Público especialista (soa raso) |
 | Jargão com tradução imediata | Termo técnico + explicação na mesma frase | Ensina sem perder | Divulgação científica | Repetir tradução de termo já conhecido |
 | Jargão sem tradução | Termos técnicos soltos | Sinaliza pertença ao grupo | Nichos especialistas | Público geral |
-| Registro infantil | Repetição, onomatopeias, frases curtas, perguntas | Participação | Pré-escolar | A partir de ~8–10 anos pode soar infantilizado (**inferido**) |
+| Registro infantil | Repetição, onomatopeias, frases curtas, perguntas | Participação | Pré-escolar | Pode soar infantilizado para crianças mais velhas (hipótese: a partir de ~8–10 anos, **inferido, não conferido**). Testar compreensão e aceitação com o público; não usar a idade como corte fixo. |
 | Gíria e meme | Expressões do momento | Proximidade, atualidade | Redes, público jovem | Envelhece rápido; tradução difícil |
 | **Flesch Reading Ease (inglês)** | 206,835 − 1,015 × (palavras/frase) − 84,6 × (sílabas/palavra) | Quanto maior, mais fácil | Comparar textos em inglês | Não mede coerência nem conhecimento prévio |
 | **Flesch–Kincaid (série escolar, inglês)** | 0,39 × (palavras/frase) + 11,8 × (sílabas/palavra) − 15,59 | Série escolar dos EUA | Comparar textos em inglês | Não transferível para o português |
@@ -1508,15 +1729,20 @@ Para vídeo: **não há estudo equivalente conferido** — use as formas como vo
 | Netflix, guia de português do Brasil — legenda para surdos (SDH) | adulto 20 car./s; infantil 17 car./s | idem | **conferido** |
 | BBC / Ofcom | ~160–180 palavras/min (citado como alvo ou como teto, conforme a fonte) | — | **não conferido na fonte primária** (só em fontes secundárias; o site da BBC não abriu nesta sessão) |
 
-Leitura: a mesma plataforma usa velocidades diferentes por **idioma, tipo de legenda e idade do público**. Narração
-acima de ~200 palavras/min não cabe inteira em legenda a 17 car./s: a legenda precisa **condensar** (inferido; exemplo
-medido no anexo de caso).
+Leitura: a mesma plataforma usa velocidades diferentes por **idioma, tipo de legenda e idade do público**. Se a narração cabe ou não na legenda depende de quantos caracteres cada palavra tem, não só das palavras por minuto.
+A conta é: caracteres por segundo = (palavras por minuto ÷ 60) × caracteres por palavra (contando o espaço).
+Exemplo: 210 palavras/min = 3,5 palavras/s; com palavras de 4 caracteres em média, dá 14 car./s (cabe em 17); com 6,
+dá 21 car./s (não cabe). No caso What If (anexo `casos/what-if/estudo-D.md`), a narração tem 212 palavras/min na fala
+e cerca de 5,1 caracteres por palavra com o espaço (medido aproximado na transcrição automática do vídeo, não conferida
+palavra a palavra), o que dá cerca de 18 car./s: acima dos 17 da legenda de tradução, então ali a legenda precisaria
+**condensar** (inferido). Calcule em cada legenda (evento) antes de condensar. O guia PT-BR da Netflix **não diz** se
+espaços e pontuação contam como caracteres (conferido em 21/12/2026); confirme a regra de contagem no guia do destino.
 
 ### 4.15 Localização e dublagem
 
 | Restrição / opção | O que observar | Onde pesa mais |
 |---|---|---|
-| Expansão de texto | Português costuma ocupar mais sílabas que o inglês para o mesmo conteúdo (proporção **não conferida**) | Narração cronometrada; legendas |
+| Expansão de texto | O português costuma ocupar mais sílabas que o inglês para o mesmo conteúdo (hipótese; proporção **não conferida**). A expansão real depende da tradução e da interpretação: cronometre as duas versões do mesmo trecho | Narração cronometrada; legendas |
 | Sincronia labial (dublagem) | Abertura de boca em vogais e bilabiais (p, b, m) em close; duração da fala na tela (isocronia) | Personagens em close; animação tem mais margem |
 | Voz em off (voice-over) | Sem boca na tela: só a duração precisa caber | Documentário, "e se" com narrador sem rosto |
 | Unidades e números | libras → quilos; milhas → km; quando a régua muda, a frase muda ("um carro de família" pesa diferente) | Ciência, esportes |
@@ -1567,7 +1793,7 @@ olhar 7%, plano 2D 5%, espaço 3D 4%). Use como lembrete de prioridade, não com
 | Conflito é obrigatório? | Tradição ocidental (três atos, McKee): sem conflito não há história | Kishōtenketsu, fatia de vida, poético: contraste e recontextualização bastam | Registrar qual a referência usa |
 | Suspense × surpresa | Hitchcock: informe o público sempre que possível (suspense > surpresa) | Thriller e comédia vivem de surpresa bem plantada; Bordwell observa que a parábola deixa ambíguo o desfecho | Ambas são opções; ver 4.5 |
 | "Mostre, não diga" | Regra clássica de ficção | Narração expositiva (Nichols, modo expositivo) diz por definição, e funciona | Depende do modo e do público |
-| Velocidade da fala | Mais rápido = mais energia e retenção (prática de redes) | Mais lento = compreensão, público infantil, segunda língua | Medir a referência; testar com o público |
+| Velocidade da fala | Ritmo acelerado pode sugerir energia. Retenção exige dados de audiência | Pausas podem favorecer compreensão, público infantil, segunda língua | Medir a referência; testar com o público |
 | Índices de legibilidade | Úteis para comparar | NILC-Metrix: medem superfície, não devem ser usados como guia prescritivo | Usar só para comparar versões do mesmo texto |
 | Legendas: palavras por min. × caracteres por seg. | BBC/Ofcom em palavras por minuto | Netflix em caracteres por segundo | Usar a unidade da plataforma de destino |
 | Arcos emocionais "de sucesso" | Reagan et al.: alguns arcos têm mais downloads | Os próprios autores: download é indicador grosseiro; corpus é ficção literária em inglês, não vídeo | Vocabulário, não meta |
@@ -1611,7 +1837,7 @@ olhar 7%, plano 2D 5%, espaço 3D 4%). Use como lembrete de prioridade, não com
 
 ## 7. Teste em caso real
 O método deste estudo é testado em vídeos reais, cada um num anexo de caso em `casos/<video>/estudo-D.md`.
-Casos feitos: What If, 1º minuto (`casos/what-if/estudo-D.md`).
+Casos feitos: What If, 1º minuto (`casos/what-if/estudo-D.md`), com script e resultados em `evidencias/D/` (`analise_texto.py`, `metricas_min1.json`, `metricas_video_inteiro.json`, transcrição automática). O vídeo fica fora do git por regra do projeto; para repetir as medições é preciso baixá-lo de novo.
 
 ## 8. Modelo de entrega para outra IA
 
@@ -1665,13 +1891,13 @@ outra língua, som desligado).
    até lá, alinhamentos abaixo de ~0,2 s ficam indeterminados.
 2. **Conferir fontes primárias** marcadas "não conferido": BBC Subtitle Guidelines (site bloqueado nesta sessão),
    faixas do Flesch para português, Murch, McKee, Snyder, Vogler, Mayer, Barthes, Loewenstein.
-3. **Medir mais referências** (ao menos 3 de gêneros diferentes) com `analise_texto.py` para ter faixas reais em vez de
+3. **Medir mais referências** (ao menos 3 de gêneros diferentes) com `evidencias/D/analise_texto.py` (e `ferramentas/ritmo_texto.py` como complemento, depois de calibrado) e conferência linguística para obter faixas por contexto em vez de
    uma única medição.
 4. **Faixas em português**: medir narrações brasileiras de referência (ppm, sílabas/s, frases) — hoje só há o inglês.
 5. **Ler o texto na tela** com conferência humana (o OCR falhou nos quadros ilustrados — `camadas-de-analise.md`).
 6. **Dados de retenção**: se o usuário tiver acesso a painéis, cruzar ganchos e laços com quedas de audiência.
-7. **Integrar à Bíblia**: decidir com o usuário se este estudo vira "Estudo integral D" dentro da Bíblia e se
-   `padrao/texto-e-tom.md` (estilo de uma referência) passa a citar estas opções.
+7. **Integrar à Bíblia**: decidir com o usuário se este estudo vira "Estudo integral D" dentro da Bíblia (a 1.1 também
+   aguarda aprovação) e se `padrao/texto-e-tom.md` (estilo de uma referência) passa a citar estas opções.
 
 ---
 
@@ -1712,7 +1938,9 @@ Data de acesso de todas as fontes conferidas: **21/12/2026**.
 
 ---
 
-## 12. Autoavaliação contra o padrão de estudo (`padrao-de-estudo.md`)
+## 12. Autoavaliação histórica — padrão de sete itens (`padrao-de-estudo-v1.md`)
+
+> Avaliação pelo padrão v2.0 pendente (o padrão v2.0 também é proposta, aguardando aprovação do usuário).
 
 | # | Item do padrão | Situação | Onde / o que falta |
 |---|---|---|---|
@@ -1724,19 +1952,68 @@ Data de acesso de todas as fontes conferidas: **21/12/2026**.
 | 6 | Teste em caso real | cumprido, aguardando aprovação | Seção 7: 1º minuto com planos conferidos + vídeo inteiro por transcrição automática; rótulos e tempos; ressalva: erro de tempo por palavra não calibrado |
 | 7 | Fecho prático | cumprido | Seção 6 (problema → correção → conferir), seção 9 (checklist), seção 10 (lacunas) |
 
+
+## 13. Do texto ao tempo verificável (proposto)
+
+**Preparar a transcrição.** Declare o idioma, quantos falantes há e qual unidade será contada (palavras, sílabas ou
+caracteres). Revise à mão nomes, numerais, palavras compostas e hesitações ("é…", "hã"), porque a transcrição automática
+erra justamente aí. Guarde separados o **texto escrito** e o **que foi de fato falado**: o numeral "2026" é um item
+escrito, mas falado vira "dois mil e vinte e seis" (seis palavras) ou, em inglês, "twenty twenty-six" (duas ou três,
+conforme a grafia). Conte o que foi falado para medir ritmo, e o escrito para medir legenda.
+
+**Contar numa janela de tempo.** Numa janela que começa em *a* e termina antes de *b*, conte as palavras que **começam**
+dentro dela (uma palavra que começou antes de *a* não entra, mesmo que termine dentro). Para o tempo com fala, corte
+primeiro cada intervalo de palavra nos limites da janela e só depois junte os que se sobrepõem. A duração das palavras
+alinhadas é uma aproximação do tempo em que há voz: respirações e sons prolongados precisam ser conferidos ouvindo. Se
+não há fala nenhuma na janela, a taxa "palavras por minuto de fala" não existe (não é zero).
+
+**Alternativas de texto e como verificá-las.** As colunas de público são tendências, não regras.
+
+| Alternativa | Onde costuma funcionar (tendência) | Como extrair | Como reproduzir | Como verificar |
+|---|---|---|---|---|
+| Narração expositiva | público que precisa entender dados (divulgação, explicativos) | identificar frase, dado, unidade e a primeira imagem que mostra o dado | o roteiro distribui a informação; a edição ajusta as pausas ao gráfico | pedir a alguém que explique o dado sem pistas |
+| Diálogo sobreposto | comédia ou conflito, quando a disputa pela fala faz parte da cena | anotar os intervalos de cada falante e o tempo total com fala (sobreposição conta uma vez) | gravar cada voz em pista separada e marcar qual fala conduz | comparar o que se ouve, a transcrição e a legenda de cada falante |
+| Narrativa sem fala | ensaio visual, gag física, contemplação | marcar mudanças de situação, ritmo e o que o público precisa deduzir | montar pela ação, pelo som ou por contraste | pedir a alguém que reconte a ordem dos fatos ou a leitura pretendida, sem exigir um gancho |
+| Legenda traduzida ou para surdos (SDH) | outros idiomas e necessidades de acesso | calcular caracteres por segundo em cada legenda, marcar quebras de linha, sons e falantes | ajustar duração, divisão ou texto mantendo o sentido | rever em velocidade normal e sem som; usar o guia certo para cada modalidade (Netflix PT-BR: tradução 17 car./s adulto e 13 infantil; SDH 20 adulto e 17 infantil) |
+
+**Ferramenta complementar `ferramentas/ritmo_texto.py` — AINDA NÃO CALIBRADA.** Pela regra 3 do projeto, não deve ser
+usada como medida até passar por `ferramentas/teste_calibracao.py` com respostas conhecidas. Ela **complementa** o script
+do caso (`evidencias/D/analise_texto.py`) e não o substitui. Funções:
+- `medir(inicio, fim, intervalos)`: recebe um par (início, fim) em segundos para cada palavra revisada e devolve número
+  de palavras, palavras por minuto na janela, fração do tempo com fala (sobreposições contadas uma vez), palavras por
+  minuto de fala e as pausas entre trechos de fala (quantas passam de 0,3 s e de 1 s). Conferências feitas em 21/12/2026
+  (ainda não incluídas na calibração oficial): palavras em [0,2) e [1,3) numa janela de 4 s cobrem 75% do tempo; sem
+  fala, a taxa de fala volta vazia. Limites: o silêncio antes da primeira palavra e depois da última **não** conta como
+  pausa; palavras que só se encostam são juntadas num mesmo trecho.
+- `cps(texto, duração)`: caracteres por segundo de uma legenda. Conta letras, espaços e pontuação, remove as quebras de
+  linha (sem contá-las) e supõe texto sem marcação (sem tags de itálico, por exemplo). Exemplo: "abc" em 1 s = 3 car./s.
+  Essa é uma convenção local: o guia PT-BR da Netflix não diz se espaço conta; ajuste se o destino contar diferente.
+
+Outros cuidados: quando a hora exata de um corte ou de uma palavra é incerta, refaça a contagem "corte dentro de palavra"
+deslocando os limites pelo erro medido do alinhamento e veja se o resultado muda. Não use o índice Flesch calculado sobre
+transcrição automática como medida de compreensão da fala. Registre como a pontuação e as sílabas foram contadas.
+
+Fontes: [guia PT-BR da Netflix](https://partnerhelp.netflixstudios.com/hc/en-us/articles/215600497-Portuguese-Brazil-Timed-Text-Style-Guide)
+(**conferido** em 21/12/2026: 17/13 e 20/17 car./s, 42 car./linha, até 2 linhas; não diz se espaço conta);
+[tempos por palavra no faster-whisper](https://github.com/SYSTRAN/faster-whisper) e
+[W3C, legendas](https://www.w3.org/WAI/media/av/captions/): **não conferidos** nesta verificação. As alternativas da
+tabela e os controles são **propostos** em 21/12/2026.
+
 ---
 
 # Estudo integral E · Verificação e identidade
 
-_Estudo novo da edição 1.1 (21/12/2026). Status: **aguardando aprovação do usuário**. Critério de qualidade: `estudos/padrao-de-estudo.md`. Evidências: `estudos/evidencias/`._
+_Estudo novo da edição 1.1 (21/12/2026). Status: **aguardando aprovação do usuário**. Revisado pelo GPT e conferido em 21/12/2026 (`estudos/revisoes/`). Casos reais ficam em `estudos/casos/`. [Padrão v2.0](estudos/padrao-de-estudo.md) · [Evidências](estudos/evidencias/)._
 
-**Edição 0.1 (proposta) · 21/12/2026 · Como saber se uma análise ou uma produção está certa, e como uma série mantém a mesma cara ao longo do tempo**
+**Edição 0.2 (proposta) · 21/12/2026 · Como saber se uma análise ou uma produção está certa, e como uma série mantém a mesma cara ao longo do tempo**
 
-> **Estado:** PROPOSTA. O teste no caso real (anexo `casos/what-if/estudo-E.md`) e a seção 8 (protocolo de avaliação) estão **aguardando aprovação do usuário**.
+> **Estado:** PROPOSTA, aguardando aprovação do usuário. A edição 0.2 incorpora a revisão externa do GPT de 21/12/2026, conferida item a item
+> (registro em `revisoes/2026-12-21-gpt/`). O teste no caso real (anexo `casos/what-if/estudo-E.md`) e a seção 8 (protocolo de avaliação) também estão **aguardando aprovação do usuário**.
 > Este estudo complementa a *Bíblia de produção audiovisual 1.0* e não a substitui. Ele aprofunda três pontos que a Bíblia já cita:
 > a linha "Fundamentar a análise" (observado, medido, inferido, proposto), o fundamento visual 30 ("Consistência temporal e entrega")
 > e o fundamento sonoro 20 ("Finalização e controle de qualidade"). O catálogo de 94 itens (`producao-visual/modelos/checklist.yaml`)
-> deve ser fundido aos estudos, e não virar um documento paralelo: aqui entram só os itens de verificação e identidade.
+> deve ser fundido aos estudos, e não virar um documento paralelo. Os itens de verificação e identidade já estão **ligados** a este estudo
+> na tabela do `anexo-medicao.md` (ligação, não fusão do conteúdo); aqui entram só esses itens.
 
 **Pedido do usuário que orienta este estudo (21/12/2026):**
 > "Você não pode fixar parametros, porque cada tipo de vídeo e público tem suas preferencias. [...] Eu quero que você consiga a maior variedade de parâmetros, porque ao analisar um vídeo referencia voce vai saber o que ele usa. O que é bom em um estilo, não necessariamente é bom em outro."
@@ -1777,11 +2054,11 @@ Para qualquer produção que precise de **uma decisão repetível** sobre "está
 |---|---|---|
 | **Verificação** | "Fizemos certo o que dissemos que faríamos?" Confere contra uma especificação | O vídeo tem −14 LUFS como pede `identidade.yaml` |
 | **Validação** | "A especificação é a certa?" Confere contra quem decide ou contra o público | O usuário acha que −14 LUFS e o desenho estão "na cara" do original |
-| **Fidelidade** | Quanto o resultado reproduz **estes** pixels ou **esta** onda sonora | SSIM entre a edição e o quadro original |
+| **Fidelidade** | Quanto o resultado reproduz **estes** pixels ou **esta** onda sonora — ou outro atributo combinado antes de comparar (por exemplo, o tempo exato dos cortes ou a forma de uma silhueta) | SSIM entre a edição e o quadro original (com as imagens alinhadas; o SSIM só mede parte da estrutura) |
 | **Qualidade** | Ausência de defeitos percebidos (ruído, borrão, cintilação, distorção) | VMAF de uma exportação comprimida |
 | **Estilo** | O conjunto de escolhas que se repete com conteúdos diferentes (linha, sombra, proporção, paleta, ritmo) | Dois planos diferentes do mesmo vídeo têm o mesmo estilo e pixels diferentes |
 | **Identidade** | Estilo + voz + estrutura + regras que fazem uma série ser reconhecida ao longo do tempo | O padrão em `padrao/identidade.yaml` |
-| **Deriva** | Mudança lenta que nenhuma conferência isolada vê | Cortes ficando 5% mais longos a cada episódio |
+| **Deriva** | Mudança lenta, ao longo de uma série, que nenhuma conferência isolada vê; compara-se com a referência ou com a faixa de variação que a série permite de propósito | Cortes ficando 5% mais longos a cada episódio. Antes de chamar de erro, ver se o formato mudou de propósito |
 | **Medida válida** | Medida que concorda com quem decide, **em casos que ela não viu**, e pelo motivo certo | Ainda não temos nenhuma para estilo (ver anexo de caso) |
 
 **A confusão mais comum:** fidelidade, qualidade e estilo são perguntas diferentes. Uma métrica de fidelidade (SSIM) não responde a uma pergunta de estilo. O teste em caso real (anexo `casos/what-if/estudo-E.md`) mostra isso com números.
@@ -1814,13 +2091,14 @@ Avaliação humana é a referência contra a qual as métricas são calibradas. 
 | Nº | Recurso | O que garante | Como usar | Limite |
 |---|---|---|---|---|
 | H13 | **Teste cego** | Nome de arquivo, versão e autor não influenciam | Renomear com código aleatório; sortear lado e ordem | O avaliador às vezes reconhece a imagem pelo conteúdo |
-| H14 | **Referência escondida e âncoras** (inspirado em BS.1534) | Detecta avaliador distraído e fixa as pontas da escala | Misturar o original (deve ganhar) e um anti-exemplo conhecido (deve perder) | Se o original também perde, o avaliador está cansado **ou** a pergunta está mal feita |
-| H15 | **Repetição escondida** (teste-reteste) | Mede a coerência da própria pessoa | Repetir 10–15% dos pares sem avisar | Com uma pessoa só, é a única medida de confiabilidade possível |
+| H14 | **Referência escondida e âncoras** (inspirado em BS.1534) | Mostra se a rodada é confiável: o avaliador reconhece a cópia exata e o defeito conhecido? Também fixa as pontas da escala | Misturar, sem aviso, o original (espera-se que fique entre os mais parecidos) e um anti-exemplo conhecido (espera-se que fique entre os menos parecidos) | Se o original perde, a causa pode ser cansaço, pergunta mal feita, empate, interpretação diferente da pergunta ou tela ruim: investigar antes de descartar. O original e o anti-exemplo **não entram** na nota de acerto das ferramentas; servem só de controle |
+| H15 | **Repetição escondida** (teste-reteste) | Mede a coerência da própria pessoa: ela dá a mesma resposta ao ver o mesmo item de novo? | Repetir parte dos itens sem avisar, em outra ordem; ponto de partida **proposto, a validar**: 10–15% dos pares. Anotar quantas repetições houve de fato | Com uma pessoa só, é a única medida de confiabilidade possível. Ela pode lembrar da resposta anterior, aprender com a prática ou estar cansada. Não mede se outras pessoas concordam (isso é H16) |
 | H16 | **Concordância entre avaliadores** | Se "estilo" é compartilhado ou pessoal | **Cohen κ** (2 avaliadores, categorias); **Fleiss κ** (vários avaliadores, categorias); **α de Krippendorff** (qualquer número, dados faltantes, escalas nominal a razão); **ICC** (notas contínuas); **τ de Kendall / ρ de Spearman** (ordens) | κ depende da proporção de cada categoria (o "paradoxo do kappa"); faixas como "0,61–0,80 = substancial" (Landis & Koch 1977) são convenção, não lei — *não conferido* |
 
 ### C. Tamanho de amostra (orientações, não leis)
-- BT.500 e P.910 trazem números mínimos de observadores para testes formais (da ordem de 15 em BT.500 — *não conferido nesta sessão*). Para um único decisor, o que importa é **quantos itens** e **quantas rodadas** ele avalia, não quantas pessoas.
-- Com **2 itens**, qualquer métrica que os ordene concorda com o usuário por acaso em 50% dos casos. Para separar "acerto" de "sorte" em comparações pareadas, são necessárias dezenas de pares (com 30 pares, acertar 21 ou mais tem probabilidade < 3% por acaso — **medido**: cauda binomial, p = 0,5).
+- BT.500 e P.910 trazem números mínimos de observadores para testes formais (da ordem de 15 em BT.500 — *não conferido nesta sessão*). Antes de usar um desses números, conferir a versão e o método exatos da norma. Para um único decisor, o que importa é **quantos itens** e **quantas rodadas** ele avalia, não quantas pessoas; e o resultado descreve **a preferência dele**, não o gosto de um público.
+- Com **2 itens**, qualquer métrica que os ordene concorda com o usuário por acaso em 50% dos casos. Para separar "acerto" de "sorte" em comparações pareadas, são necessárias dezenas de pares. Exemplo **medido** (cauda binomial, p = 0,5): em 30 pares independentes, acertar 21 ou mais por puro acaso tem probabilidade 0,0214 (cerca de 2%), se a pergunta for só "acerta mais que o acaso?" e tiver sido escolhida antes de ver os dados. Se a pergunta for "acerta diferente do acaso, para mais ou para menos?", a probabilidade dobra (0,0428). Conferido com `scipy.stats.binomtest(21, 30, 0.5)` em 21/12/2026.
+- **Cuidado com pares que não são independentes:** a conta acima vale para pares independentes. Pares tirados da mesma ordenação não são. Ordenar 5 versões de um plano gera 10 pares, mas é **uma** resposta, não dez provas separadas. Contar planos, não pares (ver 8.4).
 - **Rodadas separadas** (treino × teste) valem mais que muitos itens da mesma rodada: itens da mesma rodada compartilham o mesmo erro.
 
 ---
@@ -1834,7 +2112,7 @@ Para cada métrica: **o que mede**, **com o que se correlaciona**, **onde falha*
 | Nº | Métrica | Tipo | Mede | Correlaciona com | Falha conhecida (com exemplo) | Quando usar | Quando não usar |
 |---|---|---|---|---|---|---|---|
 | M01 | **PSNR** | ref. completa | Erro médio quadrático, em dB | Qualidade de codec em um mesmo conteúdo | Um deslocamento de 1 px derruba o valor sem mudar nada para o olho; borrão e ruído com o mesmo PSNR parecem muito diferentes | Regressão técnica (o render mudou?) | Qualquer pergunta de estilo |
-| M02 | **SSIM** (Wang et al. 2004) | ref. completa | Semelhança local de luminância, contraste e estrutura (janela 11×11 gaussiana, σ 1,5) | Percepção de degradação **do mesmo conteúdo** melhor que PSNR | Sensível a deslocamento, rotação e troca de textura; dá nota baixa a dois quadros do **mesmo estilo** com conteúdo diferente (medido num caso real: 0,56–0,60; anexo `casos/what-if/estudo-E.md`) | Edição localizada, compressão, "mexeu onde não devia?" | Comparar estilos; comparar recriação autoral com original |
+| M02 | **SSIM** (Wang et al. 2004) | ref. completa | Semelhança local de luminância, contraste e estrutura (no artigo original, janela gaussiana 11×11 com σ 1,5; outras bibliotecas podem usar outra janela por padrão — conferir a usada) | Percepção de degradação **do mesmo conteúdo** melhor que PSNR | Sensível a deslocamento, rotação e troca de textura; dá nota baixa a dois quadros do **mesmo estilo** com conteúdo diferente (medido num caso real: 0,56–0,60; anexo `casos/what-if/estudo-E.md`) | Edição localizada, compressão, "mexeu onde não devia?" | Comparar estilos; comparar recriação autoral com original |
 | M03 | **MS-SSIM** | ref. completa | SSIM em várias escalas | Melhor que SSIM em resoluções e distâncias de exibição variadas | Mesmas limitações de conteúdo | Exportações em telas diferentes | Estilo |
 | M04 | **VMAF** (Netflix) | ref. completa, vídeo | Fusão aprendida de medidas elementares, treinada em notas humanas de streaming | Qualidade de compressão/escalonamento em streaming | Fora do domínio de treino perde validade; operações de realce (nitidez, contraste) inflam a nota — por isso existe o modo "NEG" (repositório Netflix/vmaf); modelos diferentes para TV, celular e 4K (*detalhes não conferidos*) | Controle de qualidade de exportação | Animação estilizada x outro estilo; vídeo gerado sem original |
 | M05 | **LPIPS** (Zhang et al. 2018) | ref. completa, aprendida | Distância entre ativações de rede profunda | Julgamentos humanos de semelhança perceptual de recortes, bem melhor que PSNR/SSIM no conjunto dos autores | Ainda mede "estes pixels": troca de pose ou de enquadramento afasta muito; depende da rede escolhida (AlexNet, VGG) | Comparar variantes do **mesmo** plano com a mesma composição | Imagens de composição diferente |
@@ -1938,14 +2216,15 @@ Identidade é o que permite reconhecer a série sem ver o logo. Ela vive em trê
 - **CUSUM (soma acumulada dos desvios):** segundo o NIST, mais eficiente que Shewhart para desvios pequenos da média (2σ ou menos). Bom para "a narração está ficando mais rápida".
 - **EWMA (média móvel com peso exponencial):** meio-termo; suaviza ruído (*não conferido*).
 - **Regras de sequência** (ex.: vários pontos seguidos do mesmo lado da média — regras da Western Electric, *não conferido*).
-- **Tendência por correlação de postos** (o que o `revisar_deriva.py` faz: Spearman |ρ| ≥ 0,8 e diferença acumulada > 10%). Funciona com poucas entregas, mas os números de corte são **propostos**, não validados.
+- **Tendência por correlação de postos** (o que o `revisar_deriva.py` faz). Ele avisa quando duas coisas acontecem juntas: a medida anda quase sempre no mesmo sentido ao longo das entregas (correlação de Spearman, |ρ| ≥ 0,8) **e** a diferença entre a primeira e a última entrega passa de 10% do valor da primeira (no loudness, passa de 1 LU). Funciona com poucas entregas, mas os números de corte são **propostos, não validados**. Dois limites do código: (1) se o valor da primeira entrega for zero, a variação percentual vira 0 e o aviso nunca dispara — nesse caso, comparar nas unidades da própria medida; (2) como só olha as pontas, não vê uma medida que muda e volta ao ponto de partida — olhar a série inteira.
 - **Limite comum a todas:** só vigiam o que é medido. Deriva de desenho (o rosto ficando mais "anime") não aparece em loudness nem em brilho médio. Para isso: **revisão periódica humana** lado a lado com as referências-ouro (I18), a cada N episódios.
 
 ---
 
 ## 7. Teste em caso real
 O método deste estudo é testado em vídeos reais, cada um num anexo de caso em `casos/<video>/estudo-E.md`.
-Casos feitos: What If, 1º minuto (`casos/what-if/estudo-E.md`).
+Casos feitos: What If, 1º minuto (`casos/what-if/estudo-E.md`; medições em `evidencias/E/`). O caso tem só 2 veredictos do usuário
+sobre imagens paradas: serve de exemplo do método, não para generalizar.
 
 ## 8. Protocolo de avaliação humana para calibrar as ferramentas — **aguardando aprovação do usuário**
 
@@ -1954,7 +2233,7 @@ Desenhado para **um decisor** (o usuário), pouco tempo por sessão e as ferrame
 ### 8.1 Material de cada rodada
 Para cada plano testado (começar com 6–10 planos):
 - **K variantes** do personagem ou da região (3 a 5), **todas alterando a mesma área** do quadro (controla C07);
-- **referência escondida:** o quadro original, sem aviso (deve ganhar quase sempre);
+- **referência escondida:** o quadro original, sem aviso (deve ficar entre os mais parecidos; é controle da rodada e fica fora da nota das ferramentas);
 - **âncora baixa:** uma imagem com defeito conhecido de estilo (ex.: anti-exemplo v1 recortado na mesma área);
 - **âncora média:** uma imagem que o usuário já julgou "próxima" (hoje: o juiz v4), para fixar o meio da escala.
 
@@ -1966,13 +2245,14 @@ Para cada plano testado (começar com 6–10 planos):
 Tempo estimado: 10–15 min por rodada de 8 planos (**proposto**, não medido).
 
 ### 8.3 Controles de qualidade da avaliação
-- Se a referência escondida não ficar entre as duas primeiras em ≥ 90% dos planos, revisar a pergunta ou o cansaço antes de usar a rodada (**proposto**).
+- Se a referência escondida não ficar entre as duas primeiras em ≥ 90% dos planos, revisar a pergunta ou o cansaço antes de usar a rodada (**proposto, a validar**). Anotar como contagem, não só porcentagem, e contar os empates: com 8 planos, 7 de 8 = 87,5%, então "≥ 90%" exige 8 de 8. Investigar o motivo de cada falha antes de descartar a rodada.
 - Se a âncora baixa não ficar entre as duas últimas, o mesmo.
-- Coerência teste-reteste: τ de Kendall entre as duas ordenações do mesmo plano.
+- Coerência teste-reteste: comparar as duas ordenações do mesmo plano com o **τ-b de Kendall** (medida de concordância entre duas ordens, de −1 a 1, na variante "b", que lida com empates). Informar quantas ordenações repetidas foram usadas. Se todas as posições empatarem, o valor fica indefinido: anotar assim.
 
 ### 8.4 Como as ferramentas são calibradas contra a avaliação
 - Para cada ferramenta (sonda `estilo.py`, LPIPS/DISTS na região, medidas da `ficha_visual.py`, Gram): calcular a **concordância em pares** com as ordenações do usuário e o τ de Kendall, **só em rodadas que não entraram em nenhum treino**.
-- A ferramenta só passa de "indício" para "triagem" se acertar bem acima do acaso em pelo menos **duas rodadas novas** e de **planos diferentes**; o valor de corte é decisão do usuário (sugestão a discutir: ≥ 80% de pares, com ≥ 30 pares por rodada).
+- A ferramenta só passa de "indício" para "triagem" se acertar bem acima do acaso em pelo menos **duas rodadas novas** e de **planos diferentes**. O corte é decisão do usuário e deve ser escolhido **antes** de ver os resultados. Ponto de partida **proposto, a validar**: ≥ 80% dos pares, com ≥ 30 pares por rodada — mas contando também os **planos**, porque pares do mesmo plano não são provas independentes (5 versões geram 10 pares por plano; 8 planos dão 80 pares, mas continuam sendo 8 planos).
+- Relatar o acerto de cada plano, a média entre os planos, quantos planos ficaram sem resposta clara, e cada rodada separadamente. Métodos que reamostram planos inteiros para medir a incerteza ("bootstrap por grupo") só fazem sentido com muitos planos; com poucos, dizer que a incerteza é grande.
 - Nunca vira "aprovação". A aprovação final continua humana no `portao.py`.
 - Tudo registrado: `evidencias/E/avaliacoes/rodada_NN.csv` (plano, código, posição, motivo, data) e resultado por ferramenta.
 
@@ -2170,11 +2450,13 @@ Decisor: [nome/papel] · aprovação registrada em: [arquivo]
 5. **Gabarito humano de cortes** de um trecho real para medir precisão e revocação do `extrair.py` em vídeo real (C11).
 6. **Model sheets reais** dos personagens próprios, já que a decisão de 21/12 é não gerar personagens como imagem: a identidade de personagem passa a depender de I01–I03 e I11.
 7. **Conferir as fontes "não conferido"** (Montgomery, κ/α, CIEDE2000, normalização das plataformas).
-8. **Fundir** os itens de verificação do catálogo de 94 itens a este estudo, sem documento paralelo.
+8. **Fundir** os itens de verificação do catálogo de 94 itens a este estudo, sem documento paralelo. A ligação já existe no `anexo-medicao.md`; falta trazer o conteúdo. Ao alterar o catálogo, conferir essas ligações.
 
 ---
 
-## 16. Autoavaliação contra o padrão de estudo (`padrao-de-estudo.md`)
+## 16. Autoavaliação histórica — padrão de sete itens (`padrao-de-estudo-v1.md`)
+
+> Esta autoavaliação usa o padrão antigo de sete itens. O padrão novo (`padrao-de-estudo.md`, critério v2.0) ainda é **proposta**; a avaliação por ele está pendente.
 
 | # | Item | Situação | Observação |
 |---|---|---|---|
@@ -2186,13 +2468,31 @@ Decisor: [nome/papel] · aprovação registrada em: [arquivo]
 | 6 | Teste num caso real | **parcial** | Feito com evidência rotulada e refazível (7.2), mas com só 2 veredictos e imagens paradas, sem intervalos de tempo; marcado "aguardando aprovação do usuário" |
 | 7 | Fecho prático | **cumprido** | Seções 11, 14 e 15 |
 
+## 17. Como testar a avaliação antes de liberar uma entrega — **proposta, aguardando aprovação do usuário**
+
+Origem: revisão externa do GPT (21/12/2026), conferida e reescrita. É uma adaptação para este projeto; **não** segue à risca as normas formais de teste de áudio ou vídeo e não afirma estar de acordo com elas.
+
+| Pergunta | Quando serve e para quem | O que separar ou guardar | Como testar | Como conferir |
+|---|---|---|---|---|
+| A edição mexeu só onde devia? | Edições localizadas (trocar um personagem, apagar um objeto); quem faz composição | Deixar as duas imagens com o mesmo tamanho, a mesma cor e a mesma transparência (canal alfa). Dividir o quadro em três áreas: a intocada, a faixa de transição e a editada | Rodar a conferência numa cópia intacta (deve dar zero mudança) e numa alteração conhecida feita de propósito fora da máscara (deve ser apanhada) | Informar, por área, quanto mudou e qual foi a maior diferença. Um SSIM do quadro inteiro pode esconder um defeito pequeno e localizado |
+| O estilo continua reconhecível? | Séries com personagens; direção de arte | Comparar vistas e tamanhos equivalentes, incluindo planos que a ferramenta nunca viu | Fazer variantes que mudam uma coisa só (só a linha, só a cor, só a silhueta). Esconder os nomes dos arquivos e sortear a ordem | Dar o resultado por atributo (linha, cor, silhueta). Deixar o original e o anti-exemplo fora da nota da ferramenta (ver H14) |
+| As pessoas concordam? | Equipe que classifica em categorias (ex.: "no estilo" / "fora") | Guardar a resposta de cada pessoa e a tabela de contagens | Duas pessoas classificam os mesmos itens sem conversar | Informar a porcentagem de acordo simples, quantos itens caíram em cada categoria e o κ de Cohen (H16) quando der para calcular. Para ordenações, usar o τ-b de Kendall |
+| O resultado vale para outros episódios ou obras? | Quem quer usar a ferramenta além do caso testado | Agrupar os itens pela origem (episódio, obra) antes de ajustar qualquer coisa | Separar grupos inteiros para o teste, sem deixar no treino versões "irmãs" do mesmo plano | Dar o resultado de cada grupo e as falhas. A preferência de uma pessoa não vira gosto universal |
+
+**Exemplo de contagem:** cinco versões de um plano geram dez comparações em pares. Oito planos geram 80 pares, mas continuam sendo **oito** planos (ver seção 3.C).
+
+**Ao usar SSIM, anotar:** qual programa calculou, em que tamanho de imagem, faixa de valores, como as imagens foram alinhadas, a janela, os canais de cor e a máscara. O `comparar.py` deste projeto usa o filtro SSIM do FFmpeg em tons de cinza, com as imagens redimensionadas para 360×640. Os números de outra biblioteca não valem aqui sem um teste mostrando que dão o mesmo resultado.
+
+**O portão (`portao.py`):** só libera com as regras numéricas aprovadas e com a declaração humana explícita (cada item da conferência marcado `true`, nome e data). O resultado de estilo é só informativo. O arquivo de aprovação não prova **quem** o preencheu. Quando a entrega mudar, refazer a conferência, de preferência numa pasta nova para cada versão.
+
+Fontes: [SciPy binomtest](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.binomtest.html) (aberta e conferida em 21/12/2026, inclusive o cálculo). [SciPy kendalltau](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.kendalltau.html), [scikit-learn cohen_kappa_score](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html) e [scikit-image metrics](https://scikit-image.org/docs/stable/api/skimage.metrics.html): citadas pela revisão do GPT; *não conferido* por mim.
+
 ---
 
 # Estudo integral F · Limites das ferramentas de IA
 
-_Estudo novo da edição 1.1 (21/12/2026). Status: **aguardando aprovação do usuário**. Critério de qualidade: `estudos/padrao-de-estudo.md`. Evidências: `estudos/evidencias/`._
-# Estudo F · Limites das ferramentas de IA na produção de vídeo
-**Versão 0.1 (proposta) · 21/12/2026 · complementa a Bíblia de produção audiovisual 1.0 sem repeti-la**
+_Estudo novo da edição 1.1 (21/12/2026). Status: **aguardando aprovação do usuário**. Revisado pelo GPT e conferido em 21/12/2026 (`estudos/revisoes/`). Casos reais ficam em `estudos/casos/`. [Padrão v2.0](estudos/padrao-de-estudo.md) · [Evidências](estudos/evidencias/)._
+**Versão 0.2 (proposta) · 21/12/2026 · complementa a Bíblia de produção audiovisual 1.0 sem repeti-la**
 
 Use este estudo antes de escolher uma ferramenta de IA para uma etapa do vídeo, quando um resultado gerado
 "sai errado", e quando uma ferramenta de análise (OCR, transcrição, detecção de corte, modelo de visão)
@@ -2202,11 +2502,16 @@ de ferramenta consegue, onde costuma falhar, como reconhecer a falha, como conto
 **Rótulos de evidência** (os mesmos da Bíblia): **observado** (visível ou audível no material), **medido**
 (calculado, com o método indicado), **inferido** (hipótese explicada), **indeterminado** (faltam dados),
 **proposto** (decisão ou recomendação ainda não testada). Afirmações sobre ferramentas trazem a **data em que
-foram conferidas**; as que vieram de memória estão marcadas **"não conferido"**.
+foram conferidas**; as que vieram de memória estão marcadas **"não conferido"** (ou "de memória, não conferido").
+A revisão do GPT propôs um esquema mais detalhado (origem, situação e decisão, em `padrao-de-estudo.md`, critério v2.0);
+ele ainda é **proposta** e não substitui estes rótulos até o usuário aprovar.
 
 > **Aviso de validade.** Modelos de IA mudam de versão, de nome e de limite em semanas. Durante este próprio
-> estudo, a página da Google sobre o Veo 3.1 informava que a versão de pré-visualização foi desligada em
-> 22/10/2026 (conferido em 21/12/2026). Todo parâmetro abaixo é um retrato datado. Antes de usar, confira na
+> estudo, a página da Google sobre vídeo na API Gemini informava que a pré-visualização do Veo 3.1 foi desligada em
+> **22/10/2026**, com orientação de migrar para o Gemini Omni Flash ou para as versões GA da plataforma empresarial
+> (conferido em 21/12/2026 em [aistudio.google.com/docs/video](https://aistudio.google.com/docs/video); o endereço antigo
+> `ai.google.dev/gemini-api/docs/video` agora redireciona para lá). **Todo parâmetro abaixo é um retrato datado.** Antes de usar,
+> confira de novo o modelo, a versão, onde ele é usado (aplicativo de chat ou API) e as permissões da conta na
 > documentação oficial (ver §14, "Como reconferir").
 
 ---
@@ -2320,13 +2625,13 @@ não regras: confira no seu caso.
 **Parâmetros que existem (faixa conhecida em 21/12/2026):**
 | Parâmetro | Faixa | Fonte e estado |
 |---|---|---|
-| Tamanho e proporção | OpenAI: recomendados 1024×1024, 1536×1024, 1024×1536; modelos mais novos aceitam tamanho livre com lados múltiplos de 16, proporção entre 1:3 e 3:1, lado até 3840 px; acima de 2560×1440 é "experimental" na 2.5 | documentação OpenAI, conferido 21/12/2026 |
-| Qualidade | OpenAI: low, medium, high, auto; nos modelos mais novos também xhigh e max | idem |
+| Tamanho e proporção | API da OpenAI: 1024×1024, 1536×1024 e 1024×1536 são os tamanhos comuns. Tamanho livre só nas variantes Sunburst e Flare: largura e altura múltiplas de 16, proporção entre 1:3 e 3:1, nenhum lado acima de 3840 px **e** total de pixels entre 655.360 e 8.294.400 (o 4K, 3840×2160). Ex.: 3840×3840 respeita o lado, mas passa do total; 1536×864 (exemplo da própria página) cabe. Na 2.5, acima de 2560×1440 é "experimental" | guia de imagens da OpenAI, conferido 21/12/2026 |
+| Qualidade da imagem | OpenAI: low, medium, high e auto; Sunburst e Flare da 2.5 e da 2.6 aceitam também xhigh e max (padrão: auto); modelos anteriores vão só até high. Não confundir com o "esforço de raciocínio" do assistente, que é outro controle | idem |
 | Fundo transparente | transparent / opaque / auto (exige PNG ou WebP) | idem |
-| Formato de saída | PNG, JPEG, WebP (com compressão 0–100), SVG e GIF em modelos com acesso | idem |
+| Formato de saída | OpenAI: PNG (padrão), JPEG e WebP; em JPEG e WebP a compressão vai de 0 a 100. **GIF** animado: documentado para os modelos 2.6, em geração e em edição, sem streaming, sem imagens parciais e sem ajuste de compressão. **SVG**: só com modelo compatível **e** acesso liberado para o projeto, uma imagem por pedido (n = 1), sem streaming nem compressão; para editar, a entrada tem de ser imagem comum (raster), não SVG | guia de imagens da OpenAI, conferido 21/12/2026 |
 | Imagens de entrada | várias (exemplo oficial com 4); na edição a primeira é a editada e as outras são referências | idem |
 | Semente (seed) | exposta em modelos abertos (Stable Diffusion, FLUX local) e em alguns serviços; **não exposta** no ChatGPT | registro.csv do projeto (observado); demais serviços: não conferido |
-| Prompt negativo, peso da referência, escala de orientação (CFG) | existem em modelos abertos e em alguns serviços; ausentes no ChatGPT | não conferido por serviço |
+| Prompt negativo, peso da referência, escala de orientação (CFG) | existem em modelos abertos (no Diffusers: `negative_prompt`, `guidance_scale`) e em alguns serviços; **ausentes no ChatGPT** (observado no projeto). Registrar só os controles que a versão usada mostra; se a interface não mostra, o valor usado por dentro é **indeterminado** | Diffusers conferido 21/12/2026; demais serviços não conferido |
 | Controle por estrutura (contorno, profundidade, pose: ControlNet, T2I-Adapter) | modelos abertos e alguns serviços | Zhang et al., 2023 (ControlNet), não conferido nesta sessão |
 | Nomes dos modelos | a página da OpenAI cita "gpt-image-2.5" e "gpt-image-2.6" (variantes "sunburst" e "flare") e gpt-image-2 | conferido 21/12/2026; muda com frequência |
 
@@ -2352,13 +2657,13 @@ marcas recorrentes "may occasionally struggle"; "composition control" em layouts
 |---|---|---|
 | Edição por seleção na interface (pincel) | ChatGPT: o usuário pinta a área e descreve a mudança | observado no projeto (v4) |
 | Máscara por API | OpenAI: a máscara "é guia"; "masking is entirely prompt-based"; com várias imagens a máscara vale para a primeira | documentação OpenAI, conferido 21/12/2026 |
-| Inpainting com máscara exata | modelos abertos (difusão com máscara rígida) preservam os pixels de fora por construção | não conferido nesta sessão |
+| Inpainting (repintar só a área da máscara) em modelos abertos | A máscara sozinha **não** garante que o resto fique igual: segundo o Diffusers, os modelos treinados para inpainting fazem transições mais naturais, mas por isso têm mais chance de mudar a área de fora. Para forçar o resto igual, colar de volta o original fora da máscara (`apply_overlay()`), aceitando uma costura menos natural. Conferir de novo depois de exportar | documentação Diffusers (inpainting), conferido 21/12/2026 |
 | Outpainting (ampliar o quadro) | maioria dos serviços | não conferido |
-| Força da edição / quanto preservar | alguns serviços expõem; ChatGPT não | não conferido |
+| Força da edição / quanto preservar | alguns serviços expõem (no Diffusers, `strength`: mais alto = mais diferente do original); **ChatGPT não**. Anotar se existe em cada modo e versão: o que vale numa interface não vale na outra | Diffusers conferido 21/12/2026; serviços não conferido |
 
 | Falha típica | Limite | Contorno | Como conferir |
 |---|---|---|---|
-| A área fora da seleção mudou de cor ou de nitidez | L08 | colar de volta, por código, os pixels originais de fora da máscara (com borda suavizada) | diferença fora da máscara contra linha de base (anexo de caso, §9.3) |
+| A área fora da seleção mudou de cor ou de nitidez | L08 | colar de volta, por código, os pixels originais de fora da máscara (com borda suavizada — escolher onde suavizar: só por dentro da máscara deixa a área protegida intacta, mas a costura pode aparecer; dos dois lados da linha a transição fica natural, mas a área protegida muda um pouco. **Inferido**, a testar caso a caso) | diferença fora da máscara contra linha de base (anexo de caso, §9.3) |
 | Resolução de saída diferente da entrada | L16 | redimensionar de volta e conferir proporção | leitura do tamanho do arquivo |
 | O sujeito editado copia a referência anexada (estilo, anatomia) | L04 | anexar só referências no estilo desejado; um sujeito por edição; dizer o papel de cada anexo | gerar com e sem o anexo |
 | O sujeito editado fica parecido demais com o original | L04, L14 | mudar silhueta e proporção, não só cor e cabelo | sobrepor contornos do original e do editado |
@@ -2610,7 +2915,7 @@ marcas recorrentes "may occasionally struggle"; "composition control" em layouts
 
 ## 9. Teste em caso real
 O método deste estudo é testado em vídeos reais, cada um num anexo de caso em `casos/<video>/estudo-F.md`.
-Casos feitos: What If, 1º minuto (`casos/what-if/estudo-F.md`).
+Casos feitos: What If, 1º minuto (`casos/what-if/estudo-F.md`). As imagens v1, v2 e v4 estão no repositório; as da v5 não estão (o anexo registra isso). As rodadas ainda não foram refeitas por outra pessoa.
 
 ## 10. Do problema visível à correção
 
@@ -2750,7 +3055,9 @@ e imagens, `padrao/prompts/registro.csv`, `imagens-geradas/avaliacao-v1.md` e `a
 
 ---
 
-## 15. Autoavaliação contra o padrão de estudo (`padrao-de-estudo.md`)
+## 15. Autoavaliação histórica — padrão de sete itens (`padrao-de-estudo-v1.md`)
+
+> Esta autoavaliação usa o padrão antigo de sete itens. O padrão novo (`padrao-de-estudo.md`, critério v2.0) ainda é **proposta**; a avaliação por ele está pendente.
 
 | # | Item | Estado | Onde / o que falta |
 |---|---|---|---|
@@ -2762,6 +3069,23 @@ e imagens, `padrao/prompts/registro.csv`, `imagens-geradas/avaliacao-v1.md` e `a
 | 6 | Teste num caso real | parcial | anexo de caso: 15 casos classificados e 1 medida nova reproduzível; v5 sem imagens no repositório; v4.1 não testada; **aguardando aprovação do usuário** |
 | 7 | Fecho prático | cumprido | §10 (problema → correção → conferir), §12 checklist, §13 lacunas |
 
+## 16. Ensaio por versão e interface — **proposta, aguardando aprovação do usuário**
+
+Origem: revisão externa do GPT (21/12/2026), conferida e reescrita. Serve para testar uma ferramenta de IA antes de confiar nela num fluxo.
+
+**O que anotar em cada teste:** data; serviço; se foi pelo aplicativo (ex.: ChatGPT) ou pela API (acesso por programa); o nome exato do modelo; o modo; o formato; os parâmetros disponíveis; o custo observado; as entradas; a saída bruta; e o resultado depois do tratamento. Separar quatro coisas que costumam ser confundidas: o que a **documentação** diz, o que a **interface mostra**, o que o serviço **aceitou** no pedido e o que **saiu de fato**. Uma opção da API pode não existir no chat. O que não foi testado fica como "não confirmado". Guardar também as saídas rejeitadas.
+
+| Operação | Quando serve e para quem | O que guardar antes | Como fazer | Como conferir |
+|---|---|---|---|---|
+| Edição de um detalhe | Manter o mesmo personagem numa série | O original, a máscara em preto e branco, a faixa de transição e o perfil de cor | Gerar a variante; colar de volta o original na área protegida (incluindo a transparência); suavizar só onde for permitido | Comparar os pixels protegidos num formato sem perda (PNG) e anotar a maior diferença e quantos pixels mudaram. Em JPEG, comparar também com o original apenas recomprimido, sem edição, porque o JPEG muda pixels sozinho |
+| Referência de identidade (manter o mesmo personagem) | Vários planos, para um público que reconhece o elenco | Escolher vistas e traços que não podem mudar (ex.: formato do rosto, cor do cabelo) | Fixar as entradas e mudar uma coisa por vez (só a pose, ou só a luz). Guardar também as falhas | Testar um perfil e uma parte encoberta que a ferramenta não viu. Conferir os traços do personagem separado do acabamento |
+| Geração de vídeo | Prévia ou plano com movimento | Marcar o início, o momento de contato e o fim da ação | Gerar uma ação completa de cada vez e guardar a versão e todas as tentativas | Olhar os quadros do meio, o som e a continuidade com os planos vizinhos. Contar quantas tentativas serviram sobre o total |
+| Troca de versão do modelo | Fluxos que se repetem | Guardar um conjunto fixo de exemplos, controles e critérios de avaliação | Rodar o mesmo conjunto nas duas versões, se ainda houver as duas | Separar custo por saída aprovada, tempo e tipos de falha. Se a versão antiga saiu do ar, comparar com as saídas guardadas |
+
+**Conta de controle (medido):** 3840×3840 respeita o limite de lado (3840), mas tem 14.745.600 pixels, acima do máximo de 8.294.400. 1536×864 cumpre todas as regras numéricas citadas na §5. Isso não prova que uma conta específica aceite o pedido.
+
+Fontes oficiais abertas e conferidas em 21/12/2026: [OpenAI, geração, edição e máscara](https://developers.openai.com/api/docs/guides/image-generation/), [Diffusers, inpainting](https://huggingface.co/docs/diffusers/en/using-diffusers/inpaint) e [Google, vídeo na API Gemini](https://aistudio.google.com/docs/video) (o endereço antigo `ai.google.dev/gemini-api/docs/video` redireciona para lá). A página do Google identifica o `gemini-omni-1.2-flash`, que gera vídeos de 3 a 15 s com áudio nativo a partir de texto e imagens de referência. Não presumir que esteja disponível em toda conta. Nenhuma chamada paga foi feita.
+
 ---
 
 # Anexo · Como medir cada fundamento
@@ -2772,165 +3096,169 @@ Legenda: 🤖 automático · 🤖+👁 automático + conferência · 👁 manual
 
 ## Estudo A · Direção visual
 
-| fundamento | itens de medição | como extrair | ferramenta |
-|---|---|---|---|
-| A01 | CTX.12 Intenção em uma frase | 👁 manual | — |
-| A02 | CON.06 Ponto de vista e narrador | 👁 manual | — |
-| A03 | CON.04 Gancho (0-3 s) | 👁 manual | — |
-| A03 | CON.05 Curva de tensão | 👁 manual | — |
-| A03 | ENC.10 Anatomia do gancho | 👁 manual | — |
-| A04 | CON.07 Pessoas e papéis | 👁 manual | — |
-| A04 | VIS.05 Movimento no quadro | 👁 manual | — |
-| A05 | CON.07 Pessoas e papéis | 👁 manual | — |
-| A05 | VIS.15 Pessoas em cena | 👁 manual | — |
-| A06 | MON.10 A-roll x B-roll | 👁 manual | — |
-| A07 | VIS.03 Composição | 👁 manual | quadros-chave |
-| A08 | VIS.03 Composição | 👁 manual | quadros-chave |
-| A09 | VIS.01 Tamanho dos planos | 👁 manual | quadros-chave |
-| A10 | VIS.02 Ângulo de câmera | 👁 manual | quadros-chave |
-| A11 | VIS.06 Lente e profundidade de campo | 👁 manual | quadros-chave |
-| A13 | VIS.06 Lente e profundidade de campo | 👁 manual | quadros-chave |
-| A13 | VIS.07 Foco | 👁 manual | — |
-| A14 | VIS.04 Movimento de câmera | 🤖+👁 automático + conferência | fluxo óptico por plano + olho |
-| A14 | ENC.08 Movimento x ritmo | 👁 manual | — |
-| A15 | MON.06 Continuidade | 👁 manual | — |
-| A16 | VIS.08 Iluminação | 👁 manual | quadros-chave |
-| A17 | VIS.08 Iluminação | 👁 manual | quadros-chave |
-| A17 | VIS.09 Exposição e contraste | 🤖 automático | OpenCV |
-| A18 | VIS.10 Paleta de cores | 🤖 automático | k-means sobre os quadros-chave |
-| A18 | VIS.11 Tratamento de cor | 🤖+👁 automático + conferência | saturação/matiz medidos + olho |
-| A18 | ENC.06 Cor e luz x narrativa | 👁 manual | — |
-| A19 | CON.16 Subtexto | 👁 manual | — |
-| A19 | VIS.14 Direção de arte | 👁 manual | — |
-| A20 | VIS.15 Pessoas em cena | 👁 manual | — |
-| A21 | VIS.12 Textura da imagem | 👁 manual | — |
-| A22 | VIS.05 Movimento no quadro | 👁 manual | — |
-| A23 | ENC.08 Movimento x ritmo | 👁 manual | — |
-| A24 | CTX.06 Taxa de quadros | 🤖 automático | ffprobe |
-| A24 | VIS.13 Velocidade | 👁 manual | — |
-| A24 | MON.09 Congelamentos | 🤖+👁 automático + conferência | ffmpeg freezedetect |
-| A25 | MON.01 Lista de cortes | 🤖+👁 automático + conferência | detecção de cena ffmpeg (conferir na folha de contato: falsos e perdidos) |
-| A25 | MON.02 Estatística dos planos | 🤖+👁 automático + conferência | derivado de MON.01 |
-| A25 | MON.03 Curva de ritmo | 🤖+👁 automático + conferência | gráfico da linha do tempo |
-| A25 | MON.04 Tipos de corte | 👁 manual | — |
-| A25 | MON.08 Planos repetidos | 🤖+👁 automático + conferência | hash perceptual dos quadros-chave |
-| A25 | MON.11 Primeiro corte | 🤖+👁 automático + conferência | derivado de MON.01 |
-| A25 | ENC.02 Corte x fala | 🤖+👁 automático + conferência | cálculo automático |
-| A25 | ENC.05 Energia sonora x ritmo de corte | 🤖+👁 automático + conferência | correlação automática |
-| A26 | MON.05 Transições | 🤖+👁 automático + conferência | blackdetect acha fades para preto; o resto é olho |
-| A26 | MON.06 Continuidade | 👁 manual | — |
-| A26 | MON.07 Organização do tempo | 👁 manual | — |
-| A26 | MON.12 Fechamento da edição | 👁 manual | — |
-| A27 | VIS.19 Efeitos visuais | 👁 manual | — |
-| A28 | VIS.11 Tratamento de cor | 🤖+👁 automático + conferência | saturação/matiz medidos + olho |
-| A28 | VIS.12 Textura da imagem | 👁 manual | — |
-| A29 | CTX.11 Zonas seguras da plataforma | 👁 manual | — |
-| A29 | CON.12 Texto na tela (conteúdo) | 🤖+👁 automático + conferência | OCR tesseract nos quadros-chave (conferir) |
-| A29 | VIS.16 Tipografia e texto animado | 🤖+👁 automático + conferência | OCR mostra onde há texto; estilo é manual |
-| A29 | VIS.17 Legendas | 👁 manual | — |
-| A29 | VIS.18 Grafismos | 👁 manual | — |
-| A29 | ENC.01 Corte x batida | 🤖+👁 automático + conferência | cálculo automático |
-| A29 | ENC.03 Texto x fala | 👁 manual | — |
-| A29 | ENC.04 Efeito sonoro x evento visual | 👁 manual | — |
-| A29 | ENC.09 Imagem x fala | 👁 manual | — |
-| A30 | CTX.04 Duração total | 🤖 automático | ffprobe |
-| A30 | CTX.05 Resolução e proporção | 🤖 automático | ffprobe |
-| A30 | CTX.06 Taxa de quadros | 🤖 automático | ffprobe |
-| A30 | CTX.07 Codec, bitrate e container | 🤖 automático | ffprobe |
-| A30 | CTX.09 Metadados e faixas extras | 🤖 automático | ffprobe |
-| A30 | CTX.10 Área útil da imagem | 🤖 automático | ffmpeg cropdetect |
+| fundamento | itens de medição | como extrair | ferramenta | critério e limites |
+|---|---|---|---|---|
+| A01 | CTX.12 Intenção em uma frase | 👁 manual | — | Resultado da 1ª passada: o que o vídeo faz com quem assiste. |
+| A02 | CON.06 Ponto de vista e narrador | 👁 manual | — | 1ª ou 3ª pessoa, voz off, fala para a câmera, entrevista, diálogo, sem fala. |
+| A03 | CON.04 Gancho (0-3 s) | 👁 manual | — | O que promete, que pergunta abre, que tensão cria. Por que alguém não arrasta. |
+| A03 | CON.05 Curva de tensão | 👁 manual | — | Onde sobe, onde descansa, onde resolve. Loops abertos e quando fecham. |
+| A03 | ENC.10 Anatomia do gancho | 👁 manual | — | O que som, imagem, texto e fala fazem juntos nos primeiros 3 s. |
+| A04 | CON.07 Pessoas e papéis | 👁 manual | — | Quem aparece e que função tem (especialista, cliente, personagem, figurante). |
+| A04 | VIS.05 Movimento no quadro | 👁 manual | — | Como o sujeito e os objetos se movem; direção do movimento entre planos. |
+| A05 | CON.07 Pessoas e papéis | 👁 manual | — | Quem aparece e que função tem (especialista, cliente, personagem, figurante). |
+| A05 | VIS.15 Pessoas em cena | 👁 manual | — | Expressão, gestos, olhar para a câmera, postura, atuação natural ou encenada. |
+| A06 | MON.10 A-roll x B-roll | 👁 manual | — | Proporção entre a imagem principal (quem fala) e as imagens de cobertura. |
+| A07 | VIS.03 Composição | 👁 manual | quadros-chave | Terços, centro, simetria, linhas, espaço negativo, onde o sujeito fica no quadro vertical, profundidade. |
+| A08 | VIS.03 Composição | 👁 manual | quadros-chave | Terços, centro, simetria, linhas, espaço negativo, onde o sujeito fica no quadro vertical, profundidade. |
+| A09 | VIS.01 Tamanho dos planos | 👁 manual | quadros-chave | Por plano: grande geral, geral, médio, americano, close, primeiríssimo, detalhe. |
+| A10 | VIS.02 Ângulo de câmera | 👁 manual | quadros-chave | Altura do olho, plongée, contra-plongée, zenital, holandês, POV. |
+| A11 | VIS.06 Lente e profundidade de campo | 👁 manual | quadros-chave | Grande-angular/tele, distorção, fundo desfocado, bokeh. |
+| A12 | VIS.04 Movimento de câmera | 🤖+👁 automático + conferência | fluxo óptico por plano + olho | Comparar quanto o fundo e o primeiro plano se deslocam (paralaxe) e o que passa a esconder o quê. A paralaxe também pode ser construída (multiplano, 3D; ver VIS.19). Fixa, pan, tilt, travelling, dolly, handheld, gimbal, drone, zoom; quanto se mexe. |
+| A13 | VIS.06 Lente e profundidade de campo | 👁 manual | quadros-chave | Grande-angular/tele, distorção, fundo desfocado, bokeh. |
+| A13 | VIS.07 Foco | 👁 manual | — | Troca de foco (rack focus), foco perdido proposital, desfoque de transição. |
+| A14 | VIS.04 Movimento de câmera | 🤖+👁 automático + conferência | fluxo óptico por plano + olho | Comparar quanto o fundo e o primeiro plano se deslocam (paralaxe) e o que passa a esconder o quê. A paralaxe também pode ser construída (multiplano, 3D; ver VIS.19). Fixa, pan, tilt, travelling, dolly, handheld, gimbal, drone, zoom; quanto se mexe. |
+| A14 | ENC.08 Movimento x ritmo | 👁 manual | — | Movimentos de câmera ou do sujeito acompanham o andamento? |
+| A15 | MON.06 Continuidade | 👁 manual | — | Eixo, direção de olhar e de movimento, raccord de luz e objetos; quebras propositais. |
+| A16 | VIS.08 Iluminação | 👁 manual | quadros-chave | Clave alta/baixa, direção e dureza da luz, contraluz, luzes práticas no cenário, luz natural. |
+| A17 | VIS.08 Iluminação | 👁 manual | quadros-chave | Clave alta/baixa, direção e dureza da luz, contraluz, luzes práticas no cenário, luz natural. |
+| A17 | VIS.09 Brilho digital e contraste aparente (indício de exposição) | 🤖+👁 automático + conferência | OpenCV | Média e espalhamento dos valores de cinza da cópia, por plano e ao longo do vídeo. Não é a exposição da câmera: a gradação e a conversão de cor mudam esses números. Confirmar o contraste olhando regiões do quadro. |
+| A18 | VIS.10 Paleta de cores | 🤖+👁 automático + conferência | k-means sobre os quadros-chave | Cores dominantes por plano e do vídeo inteiro, calculadas em quadros amostrados. Conferir se algum momento importante ficou fora da amostra e se a cor dominante é de uma área relevante. |
+| A18 | VIS.11 Tratamento de cor | 🤖+👁 automático + conferência | saturação/matiz medidos + olho | Quente/frio, saturação, look (filme, teal & orange, dessaturado), consistência entre planos. |
+| A18 | ENC.06 Cor e luz x narrativa | 👁 manual | — | A cor ou a luz muda nas viradas da história? |
+| A19 | CON.16 Subtexto | 👁 manual | — | O que é mostrado e não dito; valores, status, identidade transmitidos. |
+| A19 | VIS.14 Direção de arte | 👁 manual | — | Locação/cenário, objetos, figurino, maquiagem, cores dos objetos em cena. |
+| A20 | VIS.15 Pessoas em cena | 👁 manual | — | Expressão, gestos, olhar para a câmera, postura, atuação natural ou encenada. |
+| A21 | VIS.12 Textura da imagem | 👁 manual | — | Grão, nitidez, ruído, compressão; cara de celular, câmera ou cinema. |
+| A22 | VIS.05 Movimento no quadro | 👁 manual | — | Como o sujeito e os objetos se movem; direção do movimento entre planos. |
+| A23 | ENC.08 Movimento x ritmo | 👁 manual | — | Movimentos de câmera ou do sujeito acompanham o andamento? |
+| A24 | CTX.06 Taxa de quadros | 🤖 automático | ffprobe | Taxa nominal e taxa média lidas pelo ffprobe (números determinísticos). Interpretação: se as duas diferem, o vídeo pode ter taxa variável (VFR, comum em celular); nesse caso conferir os carimbos de tempo de cada quadro (PTS) antes de usar o FPS em outros cálculos. |
+| A24 | VIS.13 Velocidade | 👁 manual | — | Câmera lenta, acelerado, timelapse, speed ramp, reverso. |
+| A24 | MON.09 Congelamentos | 🤖+👁 automático + conferência | ffmpeg freezedetect | Freeze frame, imagem estática, foto. |
+| A25 | MON.01 Lista de cortes | 🤖+👁 automático + conferência | detecção de cena ffmpeg (conferir na folha de contato: falsos e perdidos) | Tempo de cada corte. |
+| A25 | MON.02 Estatística dos planos | 🤖+👁 automático + conferência | derivado de MON.01 | Número de planos; duração média, mediana, mínima e máxima. |
+| A25 | MON.03 Curva de ritmo | 🤖+👁 automático + conferência | gráfico da linha do tempo | Duração dos planos ao longo do tempo: onde acelera e onde respira. |
+| A25 | MON.04 Tipos de corte | 👁 manual | — | Seco, jump cut, match cut, corte na ação, J-cut/L-cut, inserto, contraplano. |
+| A25 | MON.08 Planos repetidos | 🤖+👁 automático + conferência | hash perceptual dos quadros-chave | Reaproveitamento do mesmo plano ou de planos quase iguais. |
+| A25 | MON.11 Primeiro corte | 🤖+👁 automático + conferência | derivado de MON.01 | Quanto tempo até o primeiro corte. |
+| A25 | ENC.02 Corte x fala | 🤖+👁 automático + conferência | cálculo automático | Corta no fim da frase, na pausa, no meio da palavra? Isso descreve a fala; jump cut é outra coisa (salto dentro do mesmo plano ou sujeito; classificar em MON.04). |
+| A25 | ENC.05 Energia sonora x ritmo de corte | 🤖+👁 automático + conferência | correlação automática | Nos trechos mais intensos os planos ficam mais curtos? |
+| A26 | MON.05 Transições | 🤖+👁 automático + conferência | blackdetect acha fades para preto; o resto é olho | Fusão, fade para preto/branco, whip pan, zoom, wipe, máscara, glitch. |
+| A26 | MON.06 Continuidade | 👁 manual | — | Eixo, direção de olhar e de movimento, raccord de luz e objetos; quebras propositais. |
+| A26 | MON.07 Organização do tempo | 👁 manual | — | Linear, flashback, montagem paralela, sequência de montagem (montage), tempo real. |
+| A26 | MON.12 Fechamento da edição | 👁 manual | — | Corte seco, fade, tela final, loop. |
+| A27 | VIS.19 Efeitos visuais | 👁 manual | — | Zoom digital (punch-in), tremor, glitch, chroma key, máscaras, tracking, composições, partículas. |
+| A28 | VIS.11 Tratamento de cor | 🤖+👁 automático + conferência | saturação/matiz medidos + olho | Quente/frio, saturação, look (filme, teal & orange, dessaturado), consistência entre planos. |
+| A28 | VIS.12 Textura da imagem | 👁 manual | — | Grão, nitidez, ruído, compressão; cara de celular, câmera ou cinema. |
+| A29 | CTX.11 Zonas seguras da plataforma | 👁 manual | — | Onde a interface (botões, legenda do post) cobre a imagem e se o vídeo respeita isso. |
+| A29 | CON.12 Texto na tela (conteúdo) | 🤖+👁 automático + conferência | OCR tesseract nos quadros-chave (conferir) | Tudo o que está escrito; se repete a fala, resume ou acrescenta. |
+| A29 | VIS.16 Tipografia e texto animado | 🤖+👁 automático + conferência | OCR mostra onde há texto; estilo é manual | Fonte, peso, tamanho, cor, contorno/sombra, caixa de fundo, posição, animação de entrada/saída. |
+| A29 | VIS.17 Legendas | 👁 manual | — | Estilo (frase, palavra a palavra, karaokê), destaque de palavra, posição. |
+| A29 | VIS.18 Grafismos | 👁 manual | — | Ícones, setas, emojis, stickers, molduras, barras de progresso, telas de interface. |
+| A29 | ENC.01 Corte x batida | 🤖+👁 automático + conferência | cálculo automático | Quantos cortes caem na batida, comparado ao acaso. |
+| A29 | ENC.03 Texto x fala | 👁 manual | — | O texto aparece junto com a palavra? Antes? Repete ou complementa? |
+| A29 | ENC.04 Efeito sonoro x evento visual | 👁 manual | — | Whoosh na transição, pop no texto, impacto no corte. Marcar também som que chega antes da imagem, som que continua depois do corte e fusões (B16; pontes J-cut/L-cut também em MON.04). |
+| A29 | ENC.09 Imagem x fala | 👁 manual | — | A imagem é redundante (mostra o que é dito), complementar ou contraditória? |
+| A30 | CTX.04 Duração total | 🤖 automático | ffprobe | Em segundos. |
+| A30 | CTX.05 Resolução e proporção | 🤖 automático | ffprobe | Largura, altura e razão das dimensões codificadas. Verificar separadamente a proporção exibida. |
+| A30 | CTX.06 Taxa de quadros | 🤖 automático | ffprobe | Taxa nominal e taxa média lidas pelo ffprobe (números determinísticos). Interpretação: se as duas diferem, o vídeo pode ter taxa variável (VFR, comum em celular); nesse caso conferir os carimbos de tempo de cada quadro (PTS) antes de usar o FPS em outros cálculos. |
+| A30 | CTX.07 Codec, bitrate e container | 🤖 automático | ffprobe | Descreve a cópia atual. Não prova qualidade nem quantas vezes o vídeo foi recodificado (os metadados não guardam esse histórico). Artefatos visíveis, como blocos e faixas de cor, são só indício de recompressão; avaliar em VIS.12. |
+| A30 | CTX.09 Metadados e faixas extras | 🤖 automático | ffprobe | Legendas embutidas, capítulos, software/aparelho de origem, data de criação. |
+| A30 | CTX.10 Área útil da imagem | 🤖+👁 automático + conferência | ffmpeg cropdetect | Tarjas pretas (letterbox/pillarbox) e a área realmente usada. O cropdetect trata como preto tudo abaixo de um limiar, então uma cena escura pode parecer tarja: confirmar em vários planos. |
 ## Estudo B · Direção de áudio
 
-| fundamento | itens de medição | como extrair | ferramenta |
-|---|---|---|---|
-| B01 | AUD.17 Clima sonoro x emoção | 👁 manual | — |
-| B02 | AUD.03 Voz: ritmo e entonação | 🤖+👁 automático + conferência | transcrição + detecção de silêncio |
-| B02 | AUD.04 Voz: captação e tratamento | 👁 manual | — |
-| B02 | ENC.02 Corte x fala | 🤖+👁 automático + conferência | cálculo automático |
-| B03 | CON.10 Densidade de fala | 🤖+👁 automático + conferência | a partir da transcrição |
-| B03 | AUD.02 Voz: quem e como soa | 👁 manual | — |
-| B03 | AUD.03 Voz: ritmo e entonação | 🤖+👁 automático + conferência | transcrição + detecção de silêncio |
-| B04 | AUD.11 Ambiente e foley | 👁 manual | — |
-| B05 | AUD.11 Ambiente e foley | 👁 manual | — |
-| B06 | AUD.11 Ambiente e foley | 👁 manual | — |
-| B07 | AUD.10 Efeitos sonoros | 🤖+👁 automático + conferência | onsets librosa como candidatos + ouvido |
-| B07 | ENC.04 Efeito sonoro x evento visual | 👁 manual | — |
-| B08 | AUD.01 Inventário de fontes sonoras | 👁 manual | — |
-| B09 | AUD.05 Música: identidade | 👁 manual | — |
-| B09 | AUD.06 Música: BPM e batidas | 🤖+👁 automático + conferência | librosa beat_track (conferir; erra o dobro/metade) |
-| B09 | AUD.07 Música: estrutura e energia | 🤖+👁 automático + conferência | curva RMS + ouvido |
-| B09 | AUD.08 Música: tonalidade | 🤖+👁 automático + conferência | librosa chroma + perfil Krumhansl (estimativa) |
-| B09 | AUD.09 Música: origem e licença | 👁 manual | — |
-| B09 | AUD.17 Clima sonoro x emoção | 👁 manual | — |
-| B09 | ENC.01 Corte x batida | 🤖+👁 automático + conferência | cálculo automático |
-| B09 | ENC.07 Música x estrutura | 👁 manual | — |
-| B10 | ENC.07 Música x estrutura | 👁 manual | — |
-| B11 | AUD.07 Música: estrutura e energia | 🤖+👁 automático + conferência | curva RMS + ouvido |
-| B11 | AUD.13 Loudness | 🤖 automático | ffmpeg ebur128 |
-| B11 | ENC.05 Energia sonora x ritmo de corte | 🤖+👁 automático + conferência | correlação automática |
-| B12 | AUD.12 Silêncios | 🤖 automático | ffmpeg silencedetect |
-| B12 | ENC.11 Silêncio x imagem | 👁 manual | — |
-| B13 | CTX.08 Formato do áudio | 🤖 automático | ffprobe |
-| B13 | AUD.15 Espacialização | 🤖 automático | correlação entre canais |
-| B15 | AUD.04 Voz: captação e tratamento | 👁 manual | — |
-| B17 | AUD.16 Espectro | 🤖+👁 automático + conferência | espectrograma + ouvido |
-| B19 | AUD.01 Inventário de fontes sonoras | 👁 manual | — |
-| B19 | AUD.14 Mixagem voz x música | 🤖+👁 automático + conferência | curva RMS + ouvido |
-| B20 | CTX.04 Duração total | 🤖 automático | ffprobe |
-| B20 | CTX.08 Formato do áudio | 🤖 automático | ffprobe |
-| B20 | AUD.13 Loudness | 🤖 automático | ffmpeg ebur128 |
+| fundamento | itens de medição | como extrair | ferramenta | critério e limites |
+|---|---|---|---|---|
+| B01 | AUD.17 Clima sonoro x emoção | 👁 manual | — | Como o som sustenta (ou contradiz) a emoção pretendida. |
+| B02 | AUD.03 Voz: ritmo e entonação | 🤖+👁 automático + conferência | transcrição + detecção de silêncio | Velocidade, pausas, ênfases, subidas e descidas de tom. |
+| B02 | AUD.04 Voz: captação e tratamento | 👁 manual | — | Lapela, microfone de estúdio, câmera, eco de sala; compressão, EQ, de-esser, reverb. |
+| B02 | ENC.02 Corte x fala | 🤖+👁 automático + conferência | cálculo automático | Corta no fim da frase, na pausa, no meio da palavra? Isso descreve a fala; jump cut é outra coisa (salto dentro do mesmo plano ou sujeito; classificar em MON.04). |
+| B03 | CON.10 Densidade de fala | 🤖+👁 automático + conferência | a partir da transcrição | Palavras por minuto e % do tempo com fala. |
+| B03 | AUD.02 Voz: quem e como soa | 👁 manual | — | Timbre, grave/agudo, idade aparente, sotaque, energia; voz real, dublada ou sintética. |
+| B03 | AUD.03 Voz: ritmo e entonação | 🤖+👁 automático + conferência | transcrição + detecção de silêncio | Velocidade, pausas, ênfases, subidas e descidas de tom. |
+| B04 | AUD.11 Ambiente e foley | 👁 manual | — | Som de fundo, room tone, ruídos de ação (passos, objetos). |
+| B05 | AUD.11 Ambiente e foley | 👁 manual | — | Som de fundo, room tone, ruídos de ação (passos, objetos). |
+| B06 | AUD.11 Ambiente e foley | 👁 manual | — | Som de fundo, room tone, ruídos de ação (passos, objetos). |
+| B07 | AUD.10 Efeitos sonoros | 🤖+👁 automático + conferência | onsets librosa como candidatos + ouvido | Lista com tempo: whoosh, riser, impacto, pop, clique, notificação, risada... |
+| B07 | ENC.04 Efeito sonoro x evento visual | 👁 manual | — | Whoosh na transição, pop no texto, impacto no corte. Marcar também som que chega antes da imagem, som que continua depois do corte e fusões (B16; pontes J-cut/L-cut também em MON.04). |
+| B08 | AUD.01 Inventário de fontes sonoras | 👁 manual | — | Voz, música, efeitos, ambiente, foley, silêncio; quando cada um entra e sai. |
+| B09 | AUD.05 Música: identidade | 👁 manual | — | Gênero, instrumentos, clima; nome da faixa se for conhecida (Shazam). |
+| B09 | AUD.06 Música: BPM e batidas | 🤖+👁 automático + conferência | librosa beat_track (conferir; erra o dobro/metade) | Andamento e posição das batidas. |
+| B09 | AUD.07 Música: estrutura e energia | 🤖+👁 automático + conferência | curva RMS + ouvido | Intro, crescimento, drop, refrão, quebra; curva de energia. |
+| B09 | AUD.08 Música: tonalidade | 🤖+👁 automático + conferência | librosa chroma + perfil Krumhansl (estimativa) | Tom e modo (maior/menor). |
+| B09 | AUD.09 Música: origem e licença | 👁 manual | — | Biblioteca, áudio em alta da plataforma, trilha original, licenciada. |
+| B09 | AUD.17 Clima sonoro x emoção | 👁 manual | — | Como o som sustenta (ou contradiz) a emoção pretendida. |
+| B09 | ENC.01 Corte x batida | 🤖+👁 automático + conferência | cálculo automático | Quantos cortes caem na batida, comparado ao acaso. |
+| B09 | ENC.07 Música x estrutura | 👁 manual | — | Drop, entrada ou corte da música coincidem com as viradas? |
+| B10 | ENC.07 Música x estrutura | 👁 manual | — | Drop, entrada ou corte da música coincidem com as viradas? |
+| B11 | AUD.07 Música: estrutura e energia | 🤖+👁 automático + conferência | curva RMS + ouvido | Intro, crescimento, drop, refrão, quebra; curva de energia. |
+| B11 | AUD.13 Loudness | 🤖 automático | ffmpeg ebur128 | Volume integrado (LUFS) e pico real (dBTP): medidas determinísticas da ITU-R BS.1770 usadas pela EBU R 128. LRA (Loudness Range, em LU) mede quanto o volume percebido varia; não é faixa dinâmica (EBU Tech 3342). Só registrar LRA em peças de 1 min ou mais: a R 128-2023 (nota 2) não o recomenda abaixo de 1 min e a R 128 s1 diz que não se aplica a anúncios e promos. Anotar a faixa de áudio medida. A interpretação (para que destino, se a variação é estilo) fica para a pessoa; máximos momentâneo (M) e de curto prazo (S) ajudam nessa leitura. |
+| B11 | ENC.05 Energia sonora x ritmo de corte | 🤖+👁 automático + conferência | correlação automática | Nos trechos mais intensos os planos ficam mais curtos? |
+| B12 | AUD.12 Silêncios | 🤖+👁 automático + conferência | ffmpeg silencedetect | Onde o som some e por quanto tempo. Este projeto usa trechos abaixo de −40 dB por pelo menos 0,5 s (escolha do projeto, não norma; os padrões do próprio FFmpeg são cerca de −60 dB e 2 s). Ouvir antes de concluir se é pausa dramática, respiro ou só música baixa. |
+| B12 | ENC.11 Silêncio x imagem | 👁 manual | — | O que a imagem faz quando o som some (pausa dramática, respiro). |
+| B13 | CTX.08 Formato do áudio | 🤖 automático | ffprobe | Quantidade de canais da faixa lida, taxa de amostragem, codec. |
+| B13 | AUD.15 Espacialização | 🤖+👁 automático + conferência | correlação entre canais | Mono/estéreo, abertura, panorâmica; perspectiva de escuta (perto ou longe, atrás de parede). A correlação entre os canais da cópia baixada é só indício: um mono copiado em dois canais parece estéreo, e a cópia pode ser uma redução de um original 5.1. Confirmar o layout original quando houver acesso. |
+| B14 | AUD.15 Espacialização | 🤖+👁 automático + conferência | correlação entre canais | Mono/estéreo, abertura, panorâmica; perspectiva de escuta (perto ou longe, atrás de parede). A correlação entre os canais da cópia baixada é só indício: um mono copiado em dois canais parece estéreo, e a cópia pode ser uma redução de um original 5.1. Confirmar o layout original quando houver acesso. |
+| B15 | AUD.04 Voz: captação e tratamento | 👁 manual | — | Lapela, microfone de estúdio, câmera, eco de sala; compressão, EQ, de-esser, reverb. |
+| B16 | ENC.04 Efeito sonoro x evento visual | 👁 manual | — | Whoosh na transição, pop no texto, impacto no corte. Marcar também som que chega antes da imagem, som que continua depois do corte e fusões (B16; pontes J-cut/L-cut também em MON.04). |
+| B17 | AUD.16 Espectro | 🤖+👁 automático + conferência | espectrograma + ouvido | Graves, médios, agudos; som cheio, fino, abafado, brilhante. |
+| B18 | AUD.14 Mixagem voz x música | 🤖+👁 automático + conferência | curva RMS + ouvido | Quem domina; se a música abaixa quando a voz entra (ducking). Anotar a curva de volume e quanto tempo a música leva para voltar. A automação (B18) também pode mexer em posição, filtros e reverberação. |
+| B19 | AUD.01 Inventário de fontes sonoras | 👁 manual | — | Voz, música, efeitos, ambiente, foley, silêncio; quando cada um entra e sai. |
+| B19 | AUD.14 Mixagem voz x música | 🤖+👁 automático + conferência | curva RMS + ouvido | Quem domina; se a música abaixa quando a voz entra (ducking). Anotar a curva de volume e quanto tempo a música leva para voltar. A automação (B18) também pode mexer em posição, filtros e reverberação. |
+| B20 | CTX.04 Duração total | 🤖 automático | ffprobe | Em segundos. |
+| B20 | CTX.08 Formato do áudio | 🤖 automático | ffprobe | Quantidade de canais da faixa lida, taxa de amostragem, codec. |
+| B20 | AUD.13 Loudness | 🤖 automático | ffmpeg ebur128 | Volume integrado (LUFS) e pico real (dBTP): medidas determinísticas da ITU-R BS.1770 usadas pela EBU R 128. LRA (Loudness Range, em LU) mede quanto o volume percebido varia; não é faixa dinâmica (EBU Tech 3342). Só registrar LRA em peças de 1 min ou mais: a R 128-2023 (nota 2) não o recomenda abaixo de 1 min e a R 128 s1 diz que não se aplica a anúncios e promos. Anotar a faixa de áudio medida. A interpretação (para que destino, se a variação é estilo) fica para a pessoa; máximos momentâneo (M) e de curto prazo (S) ajudam nessa leitura. |
 ## Novos estudos
 
-| fundamento | itens de medição | como extrair | ferramenta |
-|---|---|---|---|
-| Estudo C · Produção de personagens e cenários | VIS.12 Textura da imagem | 👁 manual | — |
-| Estudo C · Produção de personagens e cenários | VIS.19 Efeitos visuais | 👁 manual | — |
-| Estudo C · Produção de personagens e cenários | MON.13 Ferramenta e estilo provável | 👁 manual | — |
-| Estudo D · Roteiro e texto | CON.01 Transcrição com tempos | 🤖+👁 automático + conferência | faster-whisper (conferir nomes, gírias e termos técnicos) |
-| Estudo D · Roteiro e texto | CON.02 Mensagem central | 👁 manual | — |
-| Estudo D · Roteiro e texto | CON.03 Estrutura em blocos | 👁 manual | — |
-| Estudo D · Roteiro e texto | CON.04 Gancho (0-3 s) | 👁 manual | — |
-| Estudo D · Roteiro e texto | CON.05 Curva de tensão | 👁 manual | — |
-| Estudo D · Roteiro e texto | CON.06 Ponto de vista e narrador | 👁 manual | — |
-| Estudo D · Roteiro e texto | CON.08 Argumentos e provas | 👁 manual | — |
-| Estudo D · Roteiro e texto | CON.09 Linguagem e tom | 👁 manual | — |
-| Estudo D · Roteiro e texto | CON.10 Densidade de fala | 🤖+👁 automático + conferência | a partir da transcrição |
-| Estudo D · Roteiro e texto | CON.11 Chamada para ação | 👁 manual | — |
-| Estudo D · Roteiro e texto | CON.12 Texto na tela (conteúdo) | 🤖+👁 automático + conferência | OCR tesseract nos quadros-chave (conferir) |
-| Estudo D · Roteiro e texto | CON.13 Referências e intertexto | 👁 manual | — |
-| Estudo D · Roteiro e texto | CON.14 Surpresa e humor | 👁 manual | — |
-| Estudo D · Roteiro e texto | CON.15 Final e loop | 👁 manual | — |
-| Estudo D · Roteiro e texto | CON.16 Subtexto | 👁 manual | — |
-| Estudo D · Roteiro e texto | VIS.17 Legendas | 👁 manual | — |
-| Estudo D · Roteiro e texto | MON.07 Organização do tempo | 👁 manual | — |
-| Estudo D · Roteiro e texto | MON.11 Primeiro corte | 🤖+👁 automático + conferência | derivado de MON.01 |
-| Estudo D · Roteiro e texto | ENC.03 Texto x fala | 👁 manual | — |
-| Estudo D · Roteiro e texto | ENC.09 Imagem x fala | 👁 manual | — |
-| Estudo D · Roteiro e texto | ENC.10 Anatomia do gancho | 👁 manual | — |
-| Estudo E · Verificação e identidade | VIS.20 Marca | 👁 manual | — |
-| Estudo E · Verificação e identidade | ENC.12 Assinatura | 👁 manual | — |
-| Estudo E · Verificação e identidade | VER.01 Conferência das detecções | 👁 manual | — |
-| Estudo E · Verificação e identidade | VER.02 Segunda passada com a ficha | 👁 manual | — |
-| Estudo E · Verificação e identidade | VER.03 Teste de reconstrução | 👁 manual | — |
-| Estudo F · Limites das ferramentas de IA | AUD.09 Música: origem e licença | 👁 manual | — |
+| fundamento | itens de medição | como extrair | ferramenta | critério e limites |
+|---|---|---|---|---|
+| Estudo C · Produção de personagens e cenários | VIS.12 Textura da imagem | 👁 manual | — | Grão, nitidez, ruído, compressão; cara de celular, câmera ou cinema. |
+| Estudo C · Produção de personagens e cenários | VIS.19 Efeitos visuais | 👁 manual | — | Zoom digital (punch-in), tremor, glitch, chroma key, máscaras, tracking, composições, partículas. |
+| Estudo C · Produção de personagens e cenários | MON.13 Ferramenta e estilo provável | 👁 manual | — | Template de app, editor profissional, motion design; o que denuncia isso. |
+| Estudo D · Roteiro e texto | CON.01 Transcrição com tempos | 🤖+👁 automático + conferência | faster-whisper (conferir nomes, gírias e termos técnicos) | Tudo o que é falado, com início/fim de cada frase e palavra. |
+| Estudo D · Roteiro e texto | CON.02 Mensagem central | 👁 manual | — | A tese ou ideia que sobra se tudo o mais for removido. |
+| Estudo D · Roteiro e texto | CON.03 Estrutura em blocos | 👁 manual | — | Blocos com tempo de início/fim e função: gancho, contexto, desenvolvimento, virada, clímax, fechamento, CTA. |
+| Estudo D · Roteiro e texto | CON.04 Gancho (0-3 s) | 👁 manual | — | O que promete, que pergunta abre, que tensão cria. Por que alguém não arrasta. |
+| Estudo D · Roteiro e texto | CON.05 Curva de tensão | 👁 manual | — | Onde sobe, onde descansa, onde resolve. Loops abertos e quando fecham. |
+| Estudo D · Roteiro e texto | CON.06 Ponto de vista e narrador | 👁 manual | — | 1ª ou 3ª pessoa, voz off, fala para a câmera, entrevista, diálogo, sem fala. |
+| Estudo D · Roteiro e texto | CON.08 Argumentos e provas | 👁 manual | — | Fatos, dados, demonstrações, depoimentos, antes/depois; em que ordem aparecem. |
+| Estudo D · Roteiro e texto | CON.09 Linguagem e tom | 👁 manual | — | Formal/informal, vocabulário, bordões, perguntas retóricas, repetições, gatilhos. |
+| Estudo D · Roteiro e texto | CON.10 Densidade de fala | 🤖+👁 automático + conferência | a partir da transcrição | Palavras por minuto e % do tempo com fala. |
+| Estudo D · Roteiro e texto | CON.11 Chamada para ação | 👁 manual | — | Qual é, em que momento, por qual canal (fala, texto, gesto). |
+| Estudo D · Roteiro e texto | CON.12 Texto na tela (conteúdo) | 🤖+👁 automático + conferência | OCR tesseract nos quadros-chave (conferir) | Tudo o que está escrito; se repete a fala, resume ou acrescenta. |
+| Estudo D · Roteiro e texto | CON.13 Referências e intertexto | 👁 manual | — | Memes, trends, citações, paródias, referências culturais. |
+| Estudo D · Roteiro e texto | CON.14 Surpresa e humor | 👁 manual | — | Reviravoltas, quebra de expectativa, piadas, onde ficam. |
+| Estudo D · Roteiro e texto | CON.15 Final e loop | 👁 manual | — | Como termina; se o fim emenda no começo para gerar replay. |
+| Estudo D · Roteiro e texto | CON.16 Subtexto | 👁 manual | — | O que é mostrado e não dito; valores, status, identidade transmitidos. |
+| Estudo D · Roteiro e texto | VIS.17 Legendas | 👁 manual | — | Estilo (frase, palavra a palavra, karaokê), destaque de palavra, posição. |
+| Estudo D · Roteiro e texto | MON.07 Organização do tempo | 👁 manual | — | Linear, flashback, montagem paralela, sequência de montagem (montage), tempo real. |
+| Estudo D · Roteiro e texto | MON.11 Primeiro corte | 🤖+👁 automático + conferência | derivado de MON.01 | Quanto tempo até o primeiro corte. |
+| Estudo D · Roteiro e texto | ENC.03 Texto x fala | 👁 manual | — | O texto aparece junto com a palavra? Antes? Repete ou complementa? |
+| Estudo D · Roteiro e texto | ENC.09 Imagem x fala | 👁 manual | — | A imagem é redundante (mostra o que é dito), complementar ou contraditória? |
+| Estudo D · Roteiro e texto | ENC.10 Anatomia do gancho | 👁 manual | — | O que som, imagem, texto e fala fazem juntos nos primeiros 3 s. |
+| Estudo E · Verificação e identidade | VIS.20 Marca | 👁 manual | — | Logo, cores de marca, assinatura visual recorrente. |
+| Estudo E · Verificação e identidade | ENC.12 Assinatura | 👁 manual | — | Os poucos elementos que carregam o efeito do vídeo; prioridade da recriação. Exemplo, não regra: a versão 1 deste checklist sugeria 3 a 5 (heurística do projeto, sem fonte). |
+| Estudo E · Verificação e identidade | VER.01 Conferência das detecções | 👁 manual | — | Cortes, batidas e OCR conferidos na folha de contato e no ouvido; erros anotados. |
+| Estudo E · Verificação e identidade | VER.02 Segunda passada com a ficha | 👁 manual | — | Rever o vídeo inteiro lendo a ficha; anotar o que faltou ou está errado. |
+| Estudo E · Verificação e identidade | VER.03 Teste de reconstrução | 👁 manual | — | Só com a ficha, dá para descrever o vídeo plano a plano sem assistir? Se não, falta informação. |
+| Estudo F · Limites das ferramentas de IA | AUD.09 Música: origem e licença | 👁 manual | — | Biblioteca, áudio em alta da plataforma, trilha original, licenciada. |
 ## Seções gerais da Bíblia
 
-| fundamento | itens de medição | como extrair | ferramenta |
-|---|---|---|---|
-| checklists A §7 e B §7 | VER.02 Segunda passada com a ficha | 👁 manual | — |
-| vocabulário de 18 efeitos | AUD.10 Efeitos sonoros | 🤖+👁 automático + conferência | onsets librosa como candidatos + ouvido |
-| §2 curva de cada cena | CON.03 Estrutura em blocos | 👁 manual | — |
-| §2 formato e plataforma | CTX.11 Zonas seguras da plataforma | 👁 manual | — |
-| §2 gênero e tom | CTX.02 Gênero e objetivo | 👁 manual | — |
-| §2 objetivo | CTX.02 Gênero e objetivo | 👁 manual | — |
-| §2 objetivo | CTX.12 Intenção em uma frase | 👁 manual | — |
-| §2 objetivo e intenção emocional | CTX.13 Emoção dominante | 👁 manual | — |
-| §2 público | CTX.03 Público presumido | 👁 manual | — |
-| §2 referências | CTX.01 Origem | 👁 manual | — |
-| §3 montagem | MON.04 Tipos de corte | 👁 manual | — |
-| §3 montagem | MON.05 Transições | 🤖+👁 automático + conferência | blackdetect acha fades para preto; o resto é olho |
-| §4 ducking | AUD.14 Mixagem voz x música | 🤖+👁 automático + conferência | curva RMS + ouvido |
-| §4 processos | AUD.04 Voz: captação e tratamento | 👁 manual | — |
-| §5 acervo | CTX.01 Origem | 👁 manual | — |
+| fundamento | itens de medição | como extrair | ferramenta | critério e limites |
+|---|---|---|---|---|
+| checklists A §7 e B §7 | VER.02 Segunda passada com a ficha | 👁 manual | — | Rever o vídeo inteiro lendo a ficha; anotar o que faltou ou está errado. |
+| vocabulário de 18 efeitos | AUD.10 Efeitos sonoros | 🤖+👁 automático + conferência | onsets librosa como candidatos + ouvido | Lista com tempo: whoosh, riser, impacto, pop, clique, notificação, risada... |
+| §2 curva de cada cena | CON.03 Estrutura em blocos | 👁 manual | — | Blocos com tempo de início/fim e função: gancho, contexto, desenvolvimento, virada, clímax, fechamento, CTA. |
+| §2 formato e plataforma | CTX.11 Zonas seguras da plataforma | 👁 manual | — | Onde a interface (botões, legenda do post) cobre a imagem e se o vídeo respeita isso. |
+| §2 gênero e tom | CTX.02 Gênero e objetivo | 👁 manual | — | Anúncio, tutorial, videoclipe, vlog, documentário, trend... O que o vídeo quer que o público faça ou sinta. |
+| §2 objetivo | CTX.02 Gênero e objetivo | 👁 manual | — | Anúncio, tutorial, videoclipe, vlog, documentário, trend... O que o vídeo quer que o público faça ou sinta. |
+| §2 objetivo | CTX.12 Intenção em uma frase | 👁 manual | — | Resultado da 1ª passada: o que o vídeo faz com quem assiste. |
+| §2 objetivo e intenção emocional | CTX.13 Emoção dominante | 👁 manual | — | O que se sente ao fim (curiosidade, riso, desejo, urgência, calma...). |
+| §2 público | CTX.03 Público presumido | 👁 manual | — | Para quem foi feito (idade, nicho, nível de conhecimento). |
+| §2 referências | CTX.01 Origem | 👁 manual | — | Link, autor/canal, data de publicação, plataforma. |
+| §3 montagem | MON.04 Tipos de corte | 👁 manual | — | Seco, jump cut, match cut, corte na ação, J-cut/L-cut, inserto, contraplano. |
+| §3 montagem | MON.05 Transições | 🤖+👁 automático + conferência | blackdetect acha fades para preto; o resto é olho | Fusão, fade para preto/branco, whip pan, zoom, wipe, máscara, glitch. |
+| §4 ducking | AUD.14 Mixagem voz x música | 🤖+👁 automático + conferência | curva RMS + ouvido | Quem domina; se a música abaixa quando a voz entra (ducking). Anotar a curva de volume e quanto tempo a música leva para voltar. A automação (B18) também pode mexer em posição, filtros e reverberação. |
+| §4 processos | AUD.04 Voz: captação e tratamento | 👁 manual | — | Lapela, microfone de estúdio, câmera, eco de sala; compressão, EQ, de-esser, reverb. |
+| §5 acervo | CTX.01 Origem | 👁 manual | — | Link, autor/canal, data de publicação, plataforma. |
 
 Itens sem ferramenta são de olho e ouvido. Ferramentas: `ferramentas/README.md`. Limites de cada medição: Estudo E.

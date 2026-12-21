@@ -11,7 +11,7 @@ pip install -r ferramentas/requirements.txt
 
 ## Usar
 ```bash
-# 1. calibrar (sempre que mudar o ambiente ou o código): tem que dar 39/39
+# 1. calibrar (sempre que mudar o ambiente ou o código): tem que dar 39/39 (conferido de novo em 21/12/2026 com o código revisado)
 python3 ferramentas/teste_calibracao.py
 
 # 2. extrair um vídeo (o vídeo em si fica fora do git)
@@ -19,7 +19,7 @@ python3 ferramentas/extrair.py video.mp4 producao-visual/desmontagem/<nome-do-vi
 
 # 3. preencher producao-visual/desmontagem/<nome-do-video>/ficha.yaml
 
-# 4. verificar a ficha: só aprova com 100% resolvido, evidência e conferência
+# 4. verificar a ficha: conferência estrutural de preenchimento e referências. A validade requer revisão de conteúdo
 python3 ferramentas/verificar_ficha.py producao-visual/desmontagem/<nome-do-video>/ficha.yaml --salvar
 
 # 5. comparar a recriação com o original (aceita vídeos ou pastas já extraídas)
@@ -53,3 +53,14 @@ Opções do extrator:
 | `teste_verificar_imagem.py` | calibração do `verificar_imagem.py` com alterações conhecidas de um quadro original (5/5) |
 | `teste_calibracao.py` | vídeo sintético com gabarito, erros plantados na ficha, variante com diferenças conhecidas, padrões de teste |
 | `calibracao-resultado.md` | último resultado da calibração |
+
+## Mudanças da revisão de 21/12/2026 (GPT, conferida) — PROPOSTA
+
+A partir da raiz, execute `python ferramentas/testar_revisao.py` para os controles locais de Python, YAML e FFmpeg. Requer NumPy e PyYAML, FFmpeg/FFprobe com ebur128 e FFV1. Não executa a calibração completa nem baixa modelos. A calibração completa (39/39 e 5/5) continua sendo feita por `checar_integridade.py --completo`. As versões de requirements.txt foram preservadas como registro do ambiente de origem, sem confirmação integral de instalação.
+
+- **Ferramentas novas, ainda não calibradas pela regra 3 do projeto:** `auditar_midia.py` e `ritmo_texto.py`.
+- `python ferramentas/auditar_midia.py VIDEO --audio 0 > auditoria.json` usa a primeira faixa de áudio. Sem --audio lista fluxos e tempos. Pode gerar relatório grande.
+- `ritmo_texto.py` é uma biblioteca local. A ficha usa a união dos intervalos de palavras disponíveis. A ferramenta não identifica falantes.
+- `comparar.py` deixa LRA fora da pontuação por padrão. Se a aplicação justificar, use um YAML com `avaliar_lra: true` no argumento --tolerancias. A nota cobre apenas medidas disponíveis. Não compare notas com conjuntos ou pesos diferentes.
+- Para portao.py, usar nova pasta por versão e fornecer padrao/identidade.yaml do projeto.  Um diagnóstico de estilo indisponível deve constar como tal.
+- `checar_integridade.py` roda no repositório completo; `testar_revisao.py` roda também num pacote só com os arquivos base.

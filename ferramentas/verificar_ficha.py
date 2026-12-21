@@ -81,6 +81,8 @@ def verificar(caminho):
     itens = {i["id"]: i for i in ficha.get("itens", [])}
     erros, avisos = [], []
 
+    if len(itens) != len(ficha.get("itens", [])):
+        erros.append("ID duplicado na ficha")
     if ficha.get("modelo_versao") != modelo["versao"]:
         avisos.append(f"ficha feita com o modelo v{ficha.get('modelo_versao')}, modelo atual é v{modelo['versao']}")
     for i in mod:
@@ -100,7 +102,7 @@ def verificar(caminho):
             erros.append(f"{i}: status inválido '{st}'")
             continue
         if st == "feito":
-            if not str(it.get("valor") or "").strip():
+            if it.get("valor") is None or not str(it["valor"]).strip():
                 erros.append(f"{i}: marcado feito sem 'valor'")
             ev = it.get("evidencia") or ""
             if not str(ev).strip():
@@ -110,7 +112,7 @@ def verificar(caminho):
                 erros += [f"{i}: {e}" for e in errs]
                 if n == 0 and not errs:
                     erros.append(f"{i}: evidência sem tempo nem arquivo verificável ('{str(ev)[:50]}')")
-            if m.get("como") == "semi" and it.get("origem") != "automático" and not str(it.get("conferencia") or "").strip():
+            if m.get("como") == "semi" and (not isinstance(it.get("conferencia"), str) or not it["conferencia"].strip()):
                 erros.append(f"{i}: item semiautomático feito sem 'conferencia'")
             for d in m.get("depende_de", []):
                 if not resolvido(d):
@@ -143,7 +145,7 @@ def relatorio(caminho, modelo, cam, erros, avisos):
     pend = tot - res
     ok = not erros and pend == 0
     L = [f"# Verificação da ficha — {Path(caminho).parent.name}", "",
-         f"**Resultado: {'APROVADA ✅' if ok else 'INCOMPLETA ❌'}** — {res}/{tot} itens resolvidos "
+         f"**Resultado: {'COMPLETA NA VERIFICAÇÃO ESTRUTURAL ✅' if ok else 'INCOMPLETA ❌'}** — {res}/{tot} itens resolvidos "
          f"({100 * res / tot:.0f}%), {pend} pendente(s), {len(erros)} erro(s).", "",
          "| camada | itens | feito | não se aplica | pendente |", "|---|---|---|---|---|"]
     for k, c in cam.items():
@@ -159,6 +161,8 @@ def catalogo(destino):
     modelo = yaml.safe_load(MODELO.read_text(encoding="utf-8"))
     rot = {"auto": "🤖 auto", "semi": "🤖+👁 semi", "manual": "👁 manual"}
     L = ["# Catálogo de itens da desmontagem", "",
+         "_Este catálogo é a lista de MEDIÇÃO da Bíblia de produção audiovisual: cada item aponta para o fundamento que "
+         "mede (coluna Bíblia). Não é um documento paralelo; o critério de análise está na Bíblia._", "",
          "_Gerado de `producao-visual/modelos/checklist.yaml` por `ferramentas/verificar_ficha.py --catalogo`. "
          "Não edite à mão: edite o YAML e gere de novo._", "",
          "Legenda: **🤖 auto** = o script mede e preenche · **🤖+👁 semi** = o script dá os dados, uma pessoa confere "

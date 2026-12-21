@@ -1,6 +1,6 @@
-<!-- Estudo C da série de estudos por divisão da skill. Criado em 21/12/2026. PROPOSTA: aguardando aprovação do usuário. -->
+<!-- Estudo C da série de estudos por divisão da skill. Criado em 21/12/2026; revisado em 21/12/2026 (revisão do GPT verificada por Claude). PROPOSTA: aguardando aprovação do usuário. -->
 # Estudo C · Produção de personagens e cenários: construir, articular, animar e compor
-**Versão 0.1 (proposta) · 21/12/2026 · complementa a Bíblia de produção audiovisual 1.0 sem repeti-la**
+**Versão 0.2 (proposta) · 21/12/2026 · aguardando aprovação do usuário · complementa a Bíblia de produção audiovisual (1.0; a 1.1 também aguarda aprovação) sem repeti-la**
 
 Use este estudo para três tarefas: descobrir **como** os personagens e os cenários de uma referência foram
 construídos e animados; escolher um caminho de produção para recriar ou criar um vídeo; e revisar se o
@@ -12,10 +12,15 @@ O que é bom num estilo não é necessariamente bom em outro.
 **construídos uma vez e animados** (regra do usuário, 21/12/2026; a origem da regra está no anexo de caso). Este estudo ensina como se constrói, articula (rig), anima e compõe um
 personagem e um cenário, em todos os estilos.
 
-**Rótulos de evidência** (os mesmos da Bíblia): **observado** (visível no material), **medido** (calculado, com
-o método indicado), **inferido** (hipótese explicada), **indeterminado** (faltam dados), **proposto** (decisão
-ainda não testada). Afirmações sobre livros e ferramentas trazem a situação da fonte: **conferido em
-21/12/2026** ou **não conferido** (veio de memória e não foi aberto nesta sessão). Lista completa na §13.
+**Rótulos de evidência** (os mesmos da Bíblia, usados em todo este estudo): **observado** (visível no material),
+**medido** (calculado, com o método indicado), **inferido** (hipótese explicada), **indeterminado** (faltam dados),
+**proposto** (decisão ainda não testada). Afirmações sobre livros e ferramentas trazem a situação da fonte:
+**conferido em 21/12/2026** (aberto na sessão) ou **não conferido** (veio de memória e não foi aberto). Lista de fontes na §13.
+
+*Proposta em avaliação (não aprovada):* um esquema mais detalhado, que separa a **origem** da informação (observada,
+medida, documentada, declarada, inferida ou simulada), a sua **situação** (confirmada, parcial, não confirmada,
+indeterminada ou contraditória) e a **decisão** tomada com ela (reproduzir, aproximar, adaptar ou propor). Enquanto o
+usuário não aprovar, valem os rótulos acima.
 
 **Jargão traduzido na primeira vez em que aparece.** Rig = esqueleto de controle que move as partes de um
 personagem. Cel shading ou toon shading = sombreamento em faixas chapadas, imitando desenho. Composição
@@ -137,7 +142,7 @@ e a decisão de criação.
 
 ---
 
-## 5. Taxonomia completa de opções
+## 5. Opções de produção documentadas nesta edição
 
 Cada tabela lista opções lado a lado, sem "ideal". Colunas: **como reconhecer** (sinais visíveis), **efeito**,
 **funciona em**, **atrapalha em**. Quando útil, também custo e se dá para fazer por código aqui.
@@ -149,7 +154,7 @@ Cada tabela lista opções lado a lado, sem "ideal". Colunas: **como reconhecer*
 | **2D recortado com rig** (partes separadas movidas por ossos ou pivôs) | partes rígidas giram em torno de pivôs; juntas com sobreposição visível; troca súbita de desenho (mão, boca, cabeça) em ângulos-chave; linha com espessura constante; volume não muda ao girar | produção rápida, consistência total, visual "de papel" | séries de TV, explicativos, YouTube, jogos, motion graphics | giros em perspectiva, ação física intensa, estilos orgânicos | médio no rig, baixo por plano |
 | **2D recortado com malha deformável** (pele de triângulos dobrada por ossos e pesos) | partes dobram suavemente; o desenho "estica" como borracha; textura e linha esticam junto | movimento mais orgânico sem redesenhar | personagens de jogo, VTubers (Live2D), explicativos com respiração | giros grandes (o desenho estica e denuncia); linhas esticadas ficam com espessura irregular | médio a alto no rig |
 | **Motion comic** (ilustrações de quadrinho com poucos movimentos) | imagens paradas, câmera passeando, partes isoladas (olhos, boca) mexendo pouco; paralaxe entre camadas pintadas | leitura de quadrinho, foco na narração | adaptações de HQ, documentário ilustrado, orçamentos baixíssimos | ação contínua, atuação | baixo |
-| **3D com cel shading** (modelo 3D renderizado com sombra em faixas e contorno) | volume perfeito em qualquer ângulo; sombra que desliza suavemente sobre o rosto quando a cabeça gira; contorno de espessura uniforme ou ligada à distância; objetos giram com perspectiva exata | consistência total entre ângulos; visual de desenho com câmera 3D | séries e jogos com muitos ângulos e câmera livre (Guilty Gear Xrd, Spider-Verse), YouTube de estúdio | sem ajuste manual de normais e cadência, parece "3D barato"; expressões caricatas difíceis | alto para construir, médio por plano |
+| **3D com cel shading** (modelo 3D renderizado com sombra em faixas e contorno) | volume aparentemente estável em diferentes vistas, sujeito a deformação de rig e ajustes artísticos; sombra que desliza suavemente sobre o rosto quando a cabeça gira; contorno de espessura uniforme ou ligada à distância; objetos giram com perspectiva exata | consistência total entre ângulos; visual de desenho com câmera 3D | séries e jogos com muitos ângulos e câmera livre (Guilty Gear Xrd, Spider-Verse), YouTube de estúdio | sem ajuste manual de normais e cadência, parece "3D barato"; expressões caricatas difíceis | alto para construir, médio por plano |
 | **3D com texturas pintadas à mão** (luz e sombra pintadas na textura) | pinceladas visíveis que acompanham o modelo; sombra que não muda com a luz da cena | aparência de pintura com câmera 3D | Arcane (Fortiche), jogos estilizados | iluminação dinâmica (a sombra pintada contradiz a luz) | alto |
 | **3D realista ou semi-realista** | sombras suaves, oclusão ambiente, materiais físicos, borrão de movimento | presença física | publicidade, filme de estúdio, divulgação científica | integração com linguagem de desenho | alto |
 | **Híbrido: personagem 2D sobre cenário 3D** | personagem com contorno e sombra em faixas; cenário sem contorno, com luz suave, névoa e desfoque | destaque forte do personagem; profundidade do cenário | séries de TV modernas, YouTube de estúdio, Klaus (cenários pintados com luz volumétrica) | quando contato, luz e névoa não concordam (personagem "colado") | médio a alto |
@@ -183,7 +188,7 @@ Cada tabela lista opções lado a lado, sem "ideal". Colunas: **como reconhecer*
 | Contorno externo grosso e linhas internas finas | silhueta forte, detalhes delicados | leitura de silhueta + detalhe | personagens em telas pequenas | — |
 | Linhas internas como textura (rugas, dobras pintadas no modelo) | linhas finas que deslizam junto com a superfície 3D | detalhe de desenho em 3D | 3D cel shading (Guilty Gear Xrd usa linhas na textura, não conferido nos detalhes) | câmera muito próxima (a linha pixeliza) |
 | Casco invertido (inverted hull: cópia do modelo, inflada, com faces de trás pretas) | contorno que fica mais grosso em partes próximas da câmera; falhas em cantos vivos; espessura controlável por vértice | contorno 3D barato, em tempo real | jogos, séries 3D cel shading | interseções (a linha some onde objetos se cruzam) |
-| Contorno por pós-processamento (detecção de bordas de profundidade e normais na imagem) | espessura em pixels constante, independente da distância; linhas em interseções | contorno uniforme e completo | render de vídeo, estilos gráficos | objetos distantes ficam "pretos" de tanta linha; serrilhado |
+| Contorno por pós-processamento (detecção de bordas de profundidade e normais na imagem) | pode manter espessura em pixels se o filtro operar em espaço de tela com raio fixo; linhas em interseções | contorno uniforme e completo | render de vídeo, estilos gráficos | objetos distantes ficam "pretos" de tanta linha; serrilhado |
 | Linhas geradas por análise da geometria (Freestyle, Line Art do Blender, Sketch and Toon do Cinema 4D) | linhas vetoriais com estilo (pincel, afinamento nas pontas), tipos separados: contorno, vinco, borda de material, interseção | traço "desenhado" controlável por tipo de aresta | render de série e filme, ilustração técnica | tempo de render; ajuste fino por plano |
 | Linha que "ferve" (boil: pequena variação em cada desenho) | contorno tremendo levemente mesmo em pausa | vida, artesanal | quadro a quadro, estilos rabiscados, efeitos de giz | corporativo e infantil muito limpo |
 
@@ -330,17 +335,17 @@ Fonte: Thomas e Johnston, *The Illusion of Life* (1981); lista conferida em font
 | Os 12 princípios | base universal da animação | foram formulados para o estilo Disney; anime, animação limitada e motion design quebram vários de propósito | tratados como parâmetros com intensidade, não regras |
 | Sincronia labial detalhada | mais bocas = mais crível | bocas demais em cadência alta parecem "mastigar"; anime usa 3 | escolher pelo plano (close ou distante) e pela cadência do corpo |
 | Linhas em cenários | unificam o mundo | poluem e competem com o personagem | escolha de hierarquia |
-| IA para personagens | acelera | não mantém identidade nem construção; falhou no caso real | uso só em partes sem continuidade (Estudo F) |
+| IA para personagens | acelera estudos de variação (poses, roupas, expressões) | perde identidade e construção entre gerações: no caso What If, a recriação com IA mudou o personagem de um plano para outro (anexo de caso; Estudo F, limite L02). Um caso não prova que toda ferramenta falhe sempre | uso só em partes sem continuidade (Estudo F); para personagem recorrente, testar antes por ângulo e por cena, comparando todas as aparições lado a lado |
 
 **O que a imagem pronta não revela.** O programa usado; se um personagem é 3D com cel shading ou 2D muito bem
 desenhado, em muitos planos isolados; a taxa de quadros da animação antes da conversão para a entrega; se uma
 sombra foi pintada ou calculada; se houve IA em alguma etapa. Esses itens só se tornam **inferidos** com
 vários indícios convergentes; nunca **observados**.
 
-**Limites dos métodos deste estudo.** O resíduo com compensação de movimento (§7.1) separa pose nova de pose
+**Limites dos métodos deste estudo.** O resíduo com compensação de movimento (§7.1) ajuda a distinguir pose nova de pose
 repetida, mas perde precisão em séries curtas (menos de ~20 pares), em objetos pequenos e quando partes do
 cenário entram na região medida. O teste de paralaxe só vale com pontos rastreáveis no fundo; superfícies
-lisas (céu, grama desfocada) dão poucos pontos. A largura de linha medida tem precisão de ±1 pixel.
+lisas (céu, grama desfocada) dão poucos pontos. A precisão da largura de linha medida (±1 pixel no anexo de caso) é uma **estimativa não calibrada**: depende da escala, da suavização das bordas (antisserrilhamento) e do limiar escolhido. Para calibrar, meça traços sintéticos de largura conhecida (§15).
 
 ---
 
@@ -384,8 +389,11 @@ quadro de evidência, confiança e o que distinguiria a hipótese concorrente.
 **Cadência de cada personagem (resíduo com compensação de movimento).** Para cada personagem: uma caixa inicial; a cada
 par de quadros, localiza-se a caixa no quadro seguinte (correlação de modelo), estima-se uma transformação afim (ECC do
 OpenCV) usando só os pixels de contorno (pixels escuros < 80, dilatados 5x5), desfaz-se essa transformação e mede-se a
-diferença residual média nesses pixels. Pose repetida, apenas deslocada pela câmera: resíduo baixo; pose nova: resíduo
-alto. A **razão de periodicidade** r2 (ou r3) é a média da fase mais alta dividida pela média das outras fases, para
+diferença residual média nesses pixels. **Princípio:** se a pose se repete e só foi deslocada pela câmera, o resíduo
+fica baixo; se a pose é nova, o resíduo sobe. **Limites:** um resíduo alto também pode vir de mudança de luz, textura,
+compressão do vídeo ou erro no alinhamento; um resíduo baixo pode esconder um movimento pequeno. Por isso o resultado é
+indício, a ser conferido quadro a quadro.
+A **razão de periodicidade** r2 (ou r3) é a média da fase mais alta dividida pela média das outras fases, para
 período 2 (ou 3).
 Calibração (medido, em clipes sintéticos feitos de quadros reais, zoom 0,3% e 0,8 px por quadro, H.264 9 Mbit/s):
 
@@ -396,23 +404,43 @@ Calibração (medido, em clipes sintéticos feitos de quadros reais, zoom 0,3% e
 | em dois | **2,28–3,36** | 1,11–1,13 |
 | em três | 1,02–1,04 | **2,53–3,93** |
 
-Limiar proposto: r ≥ 1,8 indica degraus daquele período; r ≤ 1,2, ausência de degraus regulares. Pose fixa e "em uns"
+Limiar exploratório desta calibração local (clipes sintéticos do anexo de caso), sem validação externa: r ≥ 1,8 indica degraus daquele período; r ≤ 1,2, ausência de degraus regulares. Pose fixa e "em uns"
 têm a mesma razão: distinguem-se pelo nível do resíduo (controle pose fixa: 4–14) e pela conferência visual.
 
 **Paralaxe do cenário (resíduo de homografia por faixa).** Pontos de canto rastreados quadro a quadro (Lucas-Kanade com
-verificação de ida e volta < 0,3 px), nas áreas sem personagem. Ajusta-se uma homografia, que explica qualquer movimento
-de uma imagem **plana**. Resíduo baixo em toda a imagem = fundo plano (foto com zoom); resíduo que cresce numa faixa de
-profundidade = paralaxe real (cena 3D ou multiplano). Controle sintético (quadro parado, zoom 0,4%, 1 px por quadro):
+verificação de ida e volta < 0,3 px neste ensaio), nas áreas sem personagem. Ajusta-se uma **homografia** (a transformação
+que leva uma imagem plana para outra). Separe alguns pontos que **não** entram no ajuste (pontos de conferência) e veja se
+a homografia também os explica; isso evita que o ajuste "decore" os próprios pontos.
+**O que um resíduo baixo em toda a imagem significa.** A homografia explica exatamente três situações: (a) o fundo é
+**plano** (uma foto ou pintura movida); (b) a câmera só **gira** em torno do próprio centro óptico, sem se deslocar, mesmo
+diante de uma cena 3D com várias profundidades; (c) a câmera só faz **zoom** (muda a distância focal), também sem se
+deslocar. Logo, resíduo baixo = fundo plano **ou** câmera parada no lugar que gira ou faz zoom. Só quando a câmera **se
+desloca** (translação) a profundidade aparece: resíduo que cresce numa faixa de profundidade indica paralaxe real (cena 3D
+ou multiplano). Fonte: tutorial de homografia do OpenCV, conferido em 21/12/2026 pelo código-fonte oficial
+(`opencv/doc/tutorials/features2d/homography/homography.markdown`: "a rotating camera around its axis of projection" e
+"The homography transformation applies only for planar structure. But in the case of a rotating camera […] an arbitrary
+world can be considered"; o zoom entra porque a homografia de rotação inclui a matriz da câmera, H = K₂·R·K₁⁻¹).
+Antes de concluir, descarte outras causas de resíduo: distorção da lente, objetos que se movem sozinhos (folhas, água,
+multidão) e deformações aplicadas na pós-produção. O ajuste mostra a geometria do movimento; não identifica sozinho a
+técnica de produção. Controle sintético local (quadro parado, zoom 0,4%, 1 px por quadro):
 92,5% dos pontos na homografia, resíduo mediano 0,44 px, percentil 90 = 0,90 px (medido). Poucos pontos (borrão, céu,
 grama desfocada) tornam o método indeterminado.
 
 **Testes para distinguir 3D com cel shading de 2D (quadro a quadro ou recortado).**
-1. Sobrepor o mesmo personagem em ângulos diferentes e medir razões de proporção: um modelo 3D mantém as razões em
-   perspectiva; desenhos variam.
+1. **Proporções entre vistas.** Atenção: num modelo 3D as razões de proporção **não** ficam iguais em ângulos diferentes,
+   porque a perspectiva muda as medidas na tela (o que está perto cresce mais; o que gira encurta). Exemplo calculado na
+   §15: a razão entre dois objetos rígidos passa de 2 para 2,25 só porque a câmera avançou. O que um modelo 3D mantém é a
+   **coerência**: existe uma única câmera (posição, direção e lente) que explica todas as medidas daquela vista. Teste:
+   marque 5 a 6 pontos do corpo (topo da cabeça, queixo, ombros, cintura, pés) em duas vistas e procure uma **câmera
+   candidata** (uma câmera hipotética que, aplicada ao mesmo boneco, produziria aqueles pontos). Se uma câmera explica
+   todos os pontos, isso favorece 3D; se nenhuma explica, favorece desenho. Ressalvas: desenho feito com guias de
+   construção pode ser coerente; um rig 3D pode deformar o boneco de propósito.
 2. Procurar artefatos típicos de 3D: mão atravessando o corpo, contorno que falha em interseções, sombra com "dentes".
-3. Procurar giros lentos de cabeça: o 2D tende a trocar de desenho em ângulos-chave; o 3D gira continuamente.
-4. Fronteira de sombra que desliza a cada quadro acompanhando a forma, em uns: indica sombra calculada por luz (3D).
-5. Procurar créditos e vagas de emprego do estúdio (programas exigidos) — fonte externa.
+3. **Giros lentos de cabeça ou corpo.** Indício (não prova): o 2D recortado tende a **trocar de desenho** em ângulos-chave
+   (um "estalo" de uma vista para outra); o 3D tende a girar de forma contínua. Exceções: desenhos interpolados ou muito
+   bem animados podem girar de forma contínua, e um plano 3D pode segurar uma pose fixa.
+4. Sombra contínua pode ser calculada, desenhada ou composta. Compare as hipóteses com giros, oclusões e alterações independentes de luz.
+5. Créditos ajudam a identificar equipes. Uma vaga indica ferramentas de interesse do estúdio. Para atribuir a técnica ao plano, procure um arquivo de produção ou demonstração identificada.
 Aplicação e resultados num caso real: `casos/what-if/estudo-C.md`.
 
 ## 8. Do problema visível à correção
@@ -436,7 +464,7 @@ Aplicação e resultados num caso real: `casos/what-if/estudo-C.md`.
 
 ## 9. Teste em caso real
 O método deste estudo é testado em vídeos reais, cada um num anexo de caso em `casos/<video>/estudo-C.md`.
-Casos feitos: What If, 1º minuto (`casos/what-if/estudo-C.md`).
+Casos feitos: What If, 1º minuto (`casos/what-if/estudo-C.md`), com evidências em `evidencias/C/` (13 imagens anotadas). O vídeo (`min1.mp4`) fica fora do git por regra do projeto; para repetir as medições é preciso baixá-lo de novo.
 
 ## 10. Modelo de entrega para outra IA
 
@@ -546,7 +574,9 @@ resultado de busca nesta sessão. "Não conferido" = veio de memória.
 
 ---
 
-## 14. Autoavaliação contra o padrão de estudo (`padrao-de-estudo.md`)
+## 14. Autoavaliação histórica — padrão de sete itens (`padrao-de-estudo-v1.md`)
+
+> Avaliação pelo padrão v2.0 pendente (o padrão v2.0 também é proposta, aguardando aprovação do usuário).
 
 | # | Item | Situação | Observação |
 |---|---|---|---|
@@ -557,3 +587,49 @@ resultado de busca nesta sessão. "Não conferido" = veio de memória.
 | 5 | Método passo a passo | cumprido | §7 |
 | 6 | Teste num caso real | cumprido, aguardando aprovação | anexo de caso, com calibração, intervalos, rótulos e evidências em `evidencias/C/` |
 | 7 | Fecho prático | cumprido | §8 (problema → correção → conferência), §11 (checklist), §12 (lacunas) |
+
+## 15. Ensaio de personagem e cenário por camada (proposto)
+
+**Marcar referências.** Defina a área que será medida e marque pontos de referência no personagem (nariz, queixo,
+ombros, pés) e no cenário (cantos de prédios, postes). Registre, para cada quadro, as posições relativas desses pontos,
+o tamanho da caixa que envolve o personagem e de que lado ele é visto.
+
+**Medir a largura do traço.** Meça a linha atravessando-a em ângulo reto (perfil perpendicular), na resolução original
+do vídeo, e anote o limiar de escuro usado. Antes de confiar no número, meça do mesmo jeito traços sintéticos de largura
+**conhecida** (por exemplo 1, 2, 4 e 8 px), com várias inclinações e contrastes, e anote quanto a medição erra em cada
+caso (erro médio e dispersão). Só assim o "±1 px" do anexo de caso deixa de ser estimativa. Cuidado com a máscara de
+pixels escuros (< 80): ela pode incluir cabelo e sombra escura e deixar de fora linhas claras. Olhe a máscara antes de
+comparar.
+
+**Tendências de uso das técnicas (não regras).** Cada técnica aparece com mais frequência em certos contextos, mas todas
+têm exceções conhecidas; o público e o gênero não determinam a técnica.
+
+| Opção | Onde costuma aparecer (tendência) | Exceções e outros usos | Como extrair | Como reproduzir | Como verificar |
+|---|---|---|---|---|---|
+| Recorte e substituição | séries com muitas poses recorrentes e prazo curto (TV, explicativos, YouTube) | também em séries adultas e em motion design; não é exclusivo de público infantil | registrar pivôs, sobreposições (o que passa na frente do quê) e troca de boca por vista | um artista separa as partes; quem anima testa poses extremas e intermediárias | conferir articulações, silhueta e leitura no tamanho final de exibição |
+| Cel shading em rig 3D | ação com câmera livre e muitos ângulos | também em cenas calmas, publicidade e videoclipes | rastrear os pontos marcados e a fronteira da sombra em diferentes profundidades | modelar um volume simples, ajustar as normais (direção da superfície) e os degraus da luz | comparar o giro com câmera parada e com câmera em movimento, separadamente |
+| Multiplano | ilustração com profundidade aparente | também em documentário, abertura de série e animação de recortes | medir quanto cada faixa da imagem se desloca em relação às outras | separar planos e pintar as áreas que ficavam escondidas atrás deles | conferir bordas, buracos e velocidades de cada plano durante o movimento |
+| Desenho livre (quadro a quadro) | deformação expressiva, frequente em comédia | também em drama, ação, anime e animação autoral | localizar pose de partida, extremo e retorno | desenhar as poses e escolher quantos quadros cada uma dura, por camada | conferir a leitura em movimento, sem tratar como erro a deformação intencional |
+
+**Cuidados com as razões de periodicidade r2 e r3.** Agrupe os pares de quadros consecutivos pela posição dentro do
+período (em r2: pares de índice par contra ímpar; em r3: resto da divisão por 3). Não junte pares que atravessem um corte,
+uma lacuna ou uma mudança de taxa de quadros. A razão fica **inconclusiva** quando o denominador é zero ou próximo do
+**piso de ruído** — o resíduo que aparece mesmo sem nenhuma mudança de pose, só por compressão e ruído do vídeo (no
+controle "pose fixa" do anexo de caso, resíduo 4 a 14). Mostre o número de pares em cada fase, o resíduo absoluto (não só
+a razão) e se o resultado muda quando se começa a contar um quadro depois. Use controles conhecidos: pose fixa, pose
+nova a cada quadro, cada pose durando dois quadros e cada pose durando três. Inclua um trecho de controle com cadência
+mista. Não deduza a cadência da obra inteira pela boca de um único personagem.
+
+**Controle geométrico calculado (perspectiva muda razões).** Na projeção de câmera simples, a posição na tela é
+x = f·X/Z (f = distância focal em pixels, X = posição lateral, Z = distância). Com f = 1000 px e dois segmentos rígidos de
+1 unidade de largura, paralelos ao sensor, a Z = 5 e Z = 10, as larguras na tela são 200 e 100 px (razão 2). Se a câmera
+avança 1 unidade (Z = 4 e Z = 9), as larguras passam a 250 e cerca de 111,1 px (razão 2,25). A geometria não mudou e a
+razão mudou: por isso "razão de proporção igual entre vistas" não serve como teste de 3D (ver §7.1, teste 1). O tamanho
+físico real só pode ser recuperado se houver uma referência de tamanho conhecido na cena.
+
+Fontes: tutorial de homografia do OpenCV, **conferido** em 21/12/2026 pelo código-fonte oficial
+(`https://github.com/opencv/opencv/blob/4.x/doc/tutorials/features2d/homography/homography.markdown`; a página
+[docs.opencv.org](https://docs.opencv.org/4.x/d9/dab/tutorial_homography.html) estava bloqueada na conferência).
+[OpenCV, modelo de câmera (calib3d)](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html): **não conferido** nesta
+verificação (página bloqueada); a fórmula x = f·X/Z foi conferida por cálculo. As tendências da tabela e os ensaios por
+camada são **propostos** (não medidos).

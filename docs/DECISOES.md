@@ -180,3 +180,15 @@
 - Prompt para revisar a base pelo GPT (21/12/2026):
   > "Agora eu quero que voce desenvolva um prompt para ajudar a conferir e revisar essas informações através do gpt. Eu preciso que esse prompt peça para apontar possiveis erros e falhas em metodos ou informações. para completar o que faltar e coloque o objetivo desses arquivos"
   Feito: `producao-visual/referencias/prompt-revisao-base-gpt.md`.
+- Revisão da base pelo GPT recebida (21/12/2026): 9 pacotes (v2.1 a v2.9), com os arquivos reescritos e relatórios por etapa.
+  Conferida por 4 revisores independentes + revisão de código + testes (testes do GPT 7/7; calibrações 39/39 e 5/5).
+  Decisão de aplicação (minha, conforme o combinado no prompt: "eu confiro cada apontamento... aplico só os aceitos"):
+  aceitar o núcleo técnico; rejeitar apontamentos de "arquivo ausente" (os arquivos existem; o GPT não os recebeu), trocas
+  de estado para concluído/aprovado, o rebaixamento do caso Ultimato e da data do Veo; repor informação apagada; reescrever
+  em linguagem comum; acrescentar lacunas de cobertura. Tudo continua PROPOSTA até o usuário aprovar.
+  Registros: `producao-visual/referencias/estudos/revisoes/2026-12-21-gpt/`.
+- Pedido de material (21/12/2026):
+  > "Termine suas tarfas primeiro, depois me mande a lista de cortes conferidos ou os anexos dos estudos C a F"
+- Revisão do GPT aplicada (21/12/2026): estudos, padrão (v2.0 como proposta; v1 segue em vigor), Bíblia, checklist (94 itens;
+  7 auto, 28 semi, 59 manual), métodos, lacunas da base (novo), ferramentas (portão, comparar, extrair, verificar_ficha;
+  novas auditar_midia e ritmo_texto). **Tudo PROPOSTA, aguardando aprovação do usuário.**

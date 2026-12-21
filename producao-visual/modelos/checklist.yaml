@@ -5,12 +5,16 @@
 # PROPOSTA (21/12/2026), ainda não aprovada pelo usuário.
 #
 # como:
-#   auto   = medição determinística; o script preenche e marca como feito.
+#   auto   = medição determinística; o script preenche e marca como feito. O número é auto; o que ele
+#            significa (estilo, erro, intenção) continua sendo interpretação humana, descrita no detalhe.
 #   semi   = o script gera dados/evidência, mas uma pessoa precisa conferir e interpretar.
 #   manual = só olho e ouvido; o script não ajuda (ou ajuda pouco).
 # depende_de: itens que precisam estar resolvidos antes (correlações).
 
-versao: 1
+# versao 2 (PROPOSTA de 21/12/2026, revisão GPT + verificação Claude, aguardando aprovação do usuário):
+#   CTX.10, AUD.12, AUD.15, VIS.09 e VIS.10 passaram de auto para semi; CTX.06 e AUD.13 continuam auto.
+#   Fichas feitas com a versao 1 continuam válidas, mas esses cinco itens precisam de conferência anotada.
+versao: 2
 
 camadas:
   CTX: "0. Contexto e dados técnicos"
@@ -27,12 +31,12 @@ itens:
   - {id: CTX.02, item: "Gênero e objetivo", biblia: "§2 gênero e tom; §2 objetivo", detalhe: "Anúncio, tutorial, videoclipe, vlog, documentário, trend... O que o vídeo quer que o público faça ou sinta.", como: manual}
   - {id: CTX.03, item: "Público presumido", biblia: "§2 público", detalhe: "Para quem foi feito (idade, nicho, nível de conhecimento).", como: manual}
   - {id: CTX.04, item: "Duração total", biblia: "A30; B20", detalhe: "Em segundos.", como: auto, ferramenta: ffprobe}
-  - {id: CTX.05, item: "Resolução e proporção", biblia: "A30", detalhe: "Largura x altura e proporção (9:16, 16:9, 1:1, 4:5).", como: auto, ferramenta: ffprobe}
-  - {id: CTX.06, item: "Taxa de quadros", biblia: "A24; A30", detalhe: "fps; se é variável (VFR, típico de celular).", como: auto, ferramenta: ffprobe}
-  - {id: CTX.07, item: "Codec, bitrate e container", biblia: "A30", detalhe: "Indica qualidade e quantas vezes foi recomprimido.", como: auto, ferramenta: ffprobe}
-  - {id: CTX.08, item: "Formato do áudio", biblia: "B13; B20", detalhe: "Canais (mono/estéreo), taxa de amostragem, codec.", como: auto, ferramenta: ffprobe}
+  - {id: CTX.05, item: "Resolução e proporção", biblia: "A30", detalhe: "Largura, altura e razão das dimensões codificadas. Verificar separadamente a proporção exibida.", como: auto, ferramenta: ffprobe}
+  - {id: CTX.06, item: "Taxa de quadros", biblia: "A24; A30", detalhe: "Taxa nominal e taxa média lidas pelo ffprobe (números determinísticos). Interpretação: se as duas diferem, o vídeo pode ter taxa variável (VFR, comum em celular); nesse caso conferir os carimbos de tempo de cada quadro (PTS) antes de usar o FPS em outros cálculos.", como: auto, ferramenta: ffprobe}
+  - {id: CTX.07, item: "Codec, bitrate e container", biblia: "A30", detalhe: "Descreve a cópia atual. Não prova qualidade nem quantas vezes o vídeo foi recodificado (os metadados não guardam esse histórico). Artefatos visíveis, como blocos e faixas de cor, são só indício de recompressão; avaliar em VIS.12.", como: auto, ferramenta: ffprobe}
+  - {id: CTX.08, item: "Formato do áudio", biblia: "B13; B20", detalhe: "Quantidade de canais da faixa lida, taxa de amostragem, codec.", como: auto, ferramenta: ffprobe}
   - {id: CTX.09, item: "Metadados e faixas extras", biblia: "A30", detalhe: "Legendas embutidas, capítulos, software/aparelho de origem, data de criação.", como: auto, ferramenta: ffprobe}
-  - {id: CTX.10, item: "Área útil da imagem", biblia: "A30", detalhe: "Tarjas pretas (letterbox/pillarbox) e a área realmente usada.", como: auto, ferramenta: "ffmpeg cropdetect"}
+  - {id: CTX.10, item: "Área útil da imagem", biblia: "A30", detalhe: "Tarjas pretas (letterbox/pillarbox) e a área realmente usada. O cropdetect trata como preto tudo abaixo de um limiar, então uma cena escura pode parecer tarja: confirmar em vários planos.", como: semi, ferramenta: "ffmpeg cropdetect"}
   - {id: CTX.11, item: "Zonas seguras da plataforma", biblia: "§2 formato e plataforma; A29", detalhe: "Onde a interface (botões, legenda do post) cobre a imagem e se o vídeo respeita isso.", como: manual}
   - {id: CTX.12, item: "Intenção em uma frase", biblia: "A01; §2 objetivo", detalhe: "Resultado da 1ª passada: o que o vídeo faz com quem assiste.", como: manual}
   - {id: CTX.13, item: "Emoção dominante", biblia: "§2 objetivo e intenção emocional", detalhe: "O que se sente ao fim (curiosidade, riso, desejo, urgência, calma...).", como: manual}
@@ -67,10 +71,10 @@ itens:
   - {id: AUD.09, item: "Música: origem e licença", biblia: "B09; F", detalhe: "Biblioteca, áudio em alta da plataforma, trilha original, licenciada.", como: manual}
   - {id: AUD.10, item: "Efeitos sonoros", biblia: "B07; vocabulário de 18 efeitos", detalhe: "Lista com tempo: whoosh, riser, impacto, pop, clique, notificação, risada...", como: semi, ferramenta: "onsets librosa como candidatos + ouvido"}
   - {id: AUD.11, item: "Ambiente e foley", biblia: "B04; B05; B06", detalhe: "Som de fundo, room tone, ruídos de ação (passos, objetos).", como: manual}
-  - {id: AUD.12, item: "Silêncios", biblia: "B12", detalhe: "Onde o som some e por quanto tempo.", como: auto, ferramenta: "ffmpeg silencedetect"}
-  - {id: AUD.13, item: "Loudness", biblia: "B20; B11", detalhe: "Volume integrado (LUFS), faixa dinâmica (LRA), pico real (dBTP).", como: auto, ferramenta: "ffmpeg ebur128"}
-  - {id: AUD.14, item: "Mixagem voz x música", biblia: "B19; §4 ducking", detalhe: "Quem domina; se a música abaixa quando a voz entra (ducking).", como: semi, ferramenta: "curva RMS + ouvido"}
-  - {id: AUD.15, item: "Espacialização", biblia: "B13", detalhe: "Mono/estéreo real, abertura, panorâmica.", como: auto, ferramenta: "correlação entre canais"}
+  - {id: AUD.12, item: "Silêncios", biblia: "B12", detalhe: "Onde o som some e por quanto tempo. Este projeto usa trechos abaixo de −40 dB por pelo menos 0,5 s (escolha do projeto, não norma; os padrões do próprio FFmpeg são cerca de −60 dB e 2 s). Ouvir antes de concluir se é pausa dramática, respiro ou só música baixa.", como: semi, ferramenta: "ffmpeg silencedetect"}
+  - {id: AUD.13, item: "Loudness", biblia: "B20; B11", detalhe: "Volume integrado (LUFS) e pico real (dBTP): medidas determinísticas da ITU-R BS.1770 usadas pela EBU R 128. LRA (Loudness Range, em LU) mede quanto o volume percebido varia; não é faixa dinâmica (EBU Tech 3342). Só registrar LRA em peças de 1 min ou mais: a R 128-2023 (nota 2) não o recomenda abaixo de 1 min e a R 128 s1 diz que não se aplica a anúncios e promos. Anotar a faixa de áudio medida. A interpretação (para que destino, se a variação é estilo) fica para a pessoa; máximos momentâneo (M) e de curto prazo (S) ajudam nessa leitura.", como: auto, ferramenta: "ffmpeg ebur128"}
+  - {id: AUD.14, item: "Mixagem voz x música", biblia: "B19; B18; §4 ducking", detalhe: "Quem domina; se a música abaixa quando a voz entra (ducking). Anotar a curva de volume e quanto tempo a música leva para voltar. A automação (B18) também pode mexer em posição, filtros e reverberação.", como: semi, ferramenta: "curva RMS + ouvido"}
+  - {id: AUD.15, item: "Espacialização", biblia: "B13; B14", detalhe: "Mono/estéreo, abertura, panorâmica; perspectiva de escuta (perto ou longe, atrás de parede). A correlação entre os canais da cópia baixada é só indício: um mono copiado em dois canais parece estéreo, e a cópia pode ser uma redução de um original 5.1. Confirmar o layout original quando houver acesso.", como: semi, ferramenta: "correlação entre canais"}
   - {id: AUD.16, item: "Espectro", biblia: "B17", detalhe: "Graves, médios, agudos; som cheio, fino, abafado, brilhante.", como: semi, ferramenta: "espectrograma + ouvido"}
   - {id: AUD.17, item: "Clima sonoro x emoção", biblia: "B01; B09", detalhe: "Como o som sustenta (ou contradiz) a emoção pretendida.", como: manual}
 
@@ -78,13 +82,13 @@ itens:
   - {id: VIS.01, item: "Tamanho dos planos", biblia: "A09", detalhe: "Por plano: grande geral, geral, médio, americano, close, primeiríssimo, detalhe.", como: manual, ferramenta: "quadros-chave"}
   - {id: VIS.02, item: "Ângulo de câmera", biblia: "A10", detalhe: "Altura do olho, plongée, contra-plongée, zenital, holandês, POV.", como: manual, ferramenta: "quadros-chave"}
   - {id: VIS.03, item: "Composição", biblia: "A08; A07", detalhe: "Terços, centro, simetria, linhas, espaço negativo, onde o sujeito fica no quadro vertical, profundidade.", como: manual, ferramenta: "quadros-chave"}
-  - {id: VIS.04, item: "Movimento de câmera", biblia: "A14", detalhe: "Fixa, pan, tilt, travelling, dolly, handheld, gimbal, drone, zoom; quanto se mexe.", como: semi, ferramenta: "fluxo óptico por plano + olho"}
+  - {id: VIS.04, item: "Movimento de câmera", biblia: "A14; A12", detalhe: "Comparar quanto o fundo e o primeiro plano se deslocam (paralaxe) e o que passa a esconder o quê. A paralaxe também pode ser construída (multiplano, 3D; ver VIS.19). Fixa, pan, tilt, travelling, dolly, handheld, gimbal, drone, zoom; quanto se mexe.", como: semi, ferramenta: "fluxo óptico por plano + olho"}
   - {id: VIS.05, item: "Movimento no quadro", biblia: "A04; A22", detalhe: "Como o sujeito e os objetos se movem; direção do movimento entre planos.", como: manual}
   - {id: VIS.06, item: "Lente e profundidade de campo", biblia: "A11; A13", detalhe: "Grande-angular/tele, distorção, fundo desfocado, bokeh.", como: manual, ferramenta: "quadros-chave"}
   - {id: VIS.07, item: "Foco", biblia: "A13", detalhe: "Troca de foco (rack focus), foco perdido proposital, desfoque de transição.", como: manual}
   - {id: VIS.08, item: "Iluminação", biblia: "A16; A17", detalhe: "Clave alta/baixa, direção e dureza da luz, contraluz, luzes práticas no cenário, luz natural.", como: manual, ferramenta: "quadros-chave"}
-  - {id: VIS.09, item: "Exposição e contraste", biblia: "A17", detalhe: "Brilho médio e contraste por plano e ao longo do vídeo.", como: auto, ferramenta: "OpenCV"}
-  - {id: VIS.10, item: "Paleta de cores", biblia: "A18", detalhe: "Cores dominantes por plano e do vídeo inteiro.", como: auto, ferramenta: "k-means sobre os quadros-chave"}
+  - {id: VIS.09, item: "Brilho digital e contraste aparente (indício de exposição)", biblia: "A17", detalhe: "Média e espalhamento dos valores de cinza da cópia, por plano e ao longo do vídeo. Não é a exposição da câmera: a gradação e a conversão de cor mudam esses números. Confirmar o contraste olhando regiões do quadro.", como: semi, ferramenta: "OpenCV"}
+  - {id: VIS.10, item: "Paleta de cores", biblia: "A18", detalhe: "Cores dominantes por plano e do vídeo inteiro, calculadas em quadros amostrados. Conferir se algum momento importante ficou fora da amostra e se a cor dominante é de uma área relevante.", como: semi, ferramenta: "k-means sobre os quadros-chave"}
   - {id: VIS.11, item: "Tratamento de cor", biblia: "A28; A18", detalhe: "Quente/frio, saturação, look (filme, teal & orange, dessaturado), consistência entre planos.", como: semi, ferramenta: "saturação/matiz medidos + olho"}
   - {id: VIS.12, item: "Textura da imagem", biblia: "A21; A28; C", detalhe: "Grão, nitidez, ruído, compressão; cara de celular, câmera ou cinema.", como: manual}
   - {id: VIS.13, item: "Velocidade", biblia: "A24", detalhe: "Câmera lenta, acelerado, timelapse, speed ramp, reverso.", como: manual}
@@ -113,9 +117,9 @@ itens:
 
   # ---------------- 5. ENCAIXE (CORRELAÇÕES) ----------------
   - {id: ENC.01, item: "Corte x batida", biblia: "A29; B09", detalhe: "Quantos cortes caem na batida, comparado ao acaso.", como: semi, ferramenta: "cálculo automático", depende_de: [MON.01, AUD.06]}
-  - {id: ENC.02, item: "Corte x fala", biblia: "A25; B02", detalhe: "Corta no fim da frase, na pausa, no meio da palavra (jump cut)?", como: semi, ferramenta: "cálculo automático", depende_de: [MON.01, CON.01, AUD.12]}
+  - {id: ENC.02, item: "Corte x fala", biblia: "A25; B02", detalhe: "Corta no fim da frase, na pausa, no meio da palavra? Isso descreve a fala; jump cut é outra coisa (salto dentro do mesmo plano ou sujeito; classificar em MON.04).", como: semi, ferramenta: "cálculo automático", depende_de: [MON.01, CON.01, AUD.12]}
   - {id: ENC.03, item: "Texto x fala", biblia: "A29; D", detalhe: "O texto aparece junto com a palavra? Antes? Repete ou complementa?", como: manual, depende_de: [VIS.16, CON.01, CON.12]}
-  - {id: ENC.04, item: "Efeito sonoro x evento visual", biblia: "B07; A29", detalhe: "Whoosh na transição, pop no texto, impacto no corte.", como: manual, depende_de: [AUD.10, MON.05, VIS.18]}
+  - {id: ENC.04, item: "Efeito sonoro x evento visual", biblia: "B07; B16; A29", detalhe: "Whoosh na transição, pop no texto, impacto no corte. Marcar também som que chega antes da imagem, som que continua depois do corte e fusões (B16; pontes J-cut/L-cut também em MON.04).", como: manual, depende_de: [AUD.10, MON.05, VIS.18]}
   - {id: ENC.05, item: "Energia sonora x ritmo de corte", biblia: "B11; A25", detalhe: "Nos trechos mais intensos os planos ficam mais curtos?", como: semi, ferramenta: "correlação automática", depende_de: [AUD.07, MON.03]}
   - {id: ENC.06, item: "Cor e luz x narrativa", biblia: "A18", detalhe: "A cor ou a luz muda nas viradas da história?", como: manual, depende_de: [VIS.10, VIS.11, CON.03]}
   - {id: ENC.07, item: "Música x estrutura", biblia: "B09; B10", detalhe: "Drop, entrada ou corte da música coincidem com as viradas?", como: manual, depende_de: [AUD.07, CON.03]}
@@ -123,7 +127,7 @@ itens:
   - {id: ENC.09, item: "Imagem x fala", biblia: "A29; D", detalhe: "A imagem é redundante (mostra o que é dito), complementar ou contraditória?", como: manual, depende_de: [CON.01, VIS.01]}
   - {id: ENC.10, item: "Anatomia do gancho", biblia: "D; A03", detalhe: "O que som, imagem, texto e fala fazem juntos nos primeiros 3 s.", como: manual, depende_de: [CON.04, AUD.01, VIS.16]}
   - {id: ENC.11, item: "Silêncio x imagem", biblia: "B12", detalhe: "O que a imagem faz quando o som some (pausa dramática, respiro).", como: manual, depende_de: [AUD.12]}
-  - {id: ENC.12, item: "Assinatura", biblia: "E", detalhe: "Os 3 a 5 elementos que carregam o efeito do vídeo; prioridade da recriação.", como: manual, depende_de: [CTX.12, CON.03, AUD.01, VIS.01, MON.03]}
+  - {id: ENC.12, item: "Assinatura", biblia: "E", detalhe: "Os poucos elementos que carregam o efeito do vídeo; prioridade da recriação. Exemplo, não regra: a versão 1 deste checklist sugeria 3 a 5 (heurística do projeto, sem fonte).", como: manual, depende_de: [CTX.12, CON.03, AUD.01, VIS.01, MON.03]}
 
   # ---------------- 6. VERIFICAÇÃO ----------------
   - {id: VER.01, item: "Conferência das detecções", biblia: "E", detalhe: "Cortes, batidas e OCR conferidos na folha de contato e no ouvido; erros anotados.", como: manual, depende_de: [MON.01, AUD.06, CON.12]}

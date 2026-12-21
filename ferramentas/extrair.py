@@ -35,7 +35,7 @@ from pathlib import Path
 
 import numpy as np
 
-VERSAO = "1.0"
+VERSAO = "1.1"
 RAIZ = Path(__file__).resolve().parent.parent
 MODELO = RAIZ / "producao-visual" / "modelos" / "checklist.yaml"
 
@@ -375,13 +375,13 @@ def correlacoes(cortes, planos, audio, curvas, transc, duracao, fps):
         dist = np.array([np.min(np.abs(beats - t)) for t in cortes])
         na_batida = float((dist <= tol).mean())
         rng = np.random.default_rng(0)
-        aleat = rng.uniform(beats[0], beats[-1], 5000)
+        aleat = rng.uniform(0.0, duracao, 5000)
         base = float((np.array([np.min(np.abs(beats - t)) for t in aleat]) <= tol).mean())
         c["corte_x_batida"] = {
-            "tolerancia_s": round(tol, 3), "cortes_na_batida_pct": round(100 * na_batida, 1),
+            "controle": "5000 instantes uniformes na duração total, semente 0; comparação descritiva", "tolerancia_s": round(tol, 3), "cortes_na_batida_pct": round(100 * na_batida, 1),
             "esperado_pelo_acaso_pct": round(100 * base, 1),
             "vezes_acima_do_acaso": round(na_batida / base, 2) if base else None,
-            "leitura": ("cortes seguem a batida" if base and na_batida >= 0.5 and na_batida >= 2 * base
+            "leitura": ("coincidência elevada neste controle uniforme, conferir por bloco" if base and na_batida >= 0.5 and na_batida >= 2 * base
                         else "sem relação clara com a batida")}
     if len(cortes):
         sil = audio["silencios"] if audio else []
@@ -397,7 +397,7 @@ def correlacoes(cortes, planos, audio, curvas, transc, duracao, fps):
             elif palavras:
                 classe.append("fora da fala")
             else:
-                classe.append("com som, sem transcrição")
+                classe.append("sem faixa de áudio" if audio is None else "sem palavra localizada")
         cont = {k: classe.count(k) for k in sorted(set(classe))}
         c["corte_x_fala"] = {"contagem": cont, "por_corte": [{"t": round(t, 3), "onde": k} for t, k in zip(cortes, classe)]}
         if audio and audio["onsets"]:
@@ -413,13 +413,13 @@ def correlacoes(cortes, planos, audio, curvas, transc, duracao, fps):
             en.append(float(curvas["rms_db"][m].mean()) if m.any() else np.nan)
         dur = np.array([p["duracao"] for p in planos])
         ok = ~np.isnan(en)
-        if ok.sum() >= 5:
+        if ok.sum() >= 5 and np.ptp(np.array(en)[ok]) > 0 and np.ptp(dur[ok]) > 0:
             rho, pv = spearmanr(np.array(en)[ok], dur[ok])
             c["energia_x_duracao_do_plano"] = {
                 "spearman_rho": round(float(rho), 2), "p_valor": round(float(pv), 3),
                 "leitura": ("som mais intenso, planos mais curtos" if rho < -0.3 and pv < 0.05 else
                             "som mais intenso, planos mais longos" if rho > 0.3 and pv < 0.05 else
-                            "sem relação significativa")}
+                            "sem sinal pelo critério exploratório")}
     return c
 
 
@@ -564,12 +564,19 @@ def montar_ficha(saida, video, tec, planos, cortes, audio, transc, vis, corr, se
         dados["AUD.14"] = "curva RMS em linha-do-tempo.png; comparar trechos com e sem fala"
         dados["AUD.16"] = f"energia: {audio['espectro_energia']}; centroide {audio['centroide_espectral_hz']} Hz; ver espectrograma.png"
     if transc:
-        n = sum(len(s["palavras"]) for s in transc["segmentos"])
-        fala = sum(s["fim"] - s["inicio"] for s in transc["segmentos"])
-        dados["CON.01"] = f"{len(transc['segmentos'])} frases, {n} palavras, idioma {transc['idioma']} (prob. {transc['prob_idioma']}) — transcricao.srt; conferir nomes e termos"
-        dados["CON.10"] = (f"{n / (dur / 60):.0f} palavras/min no vídeo todo; {n / (fala / 60):.0f} palavras/min durante a fala; "
-                           f"fala ocupa {100 * fala / dur:.0f}% do tempo") if fala else "sem fala detectada"
-        dados["AUD.03"] = "pausas = silêncios + intervalos entre frases na transcricao.json"
+        from ritmo_texto import medir
+        palavras = [w for seg in transc["segmentos"] for w in seg["palavras"]]
+        validas = [(w["i"], w["f"]) for w in palavras if w["f"] > w["i"]]
+        dados["CON.01"] = f"{len(transc['segmentos'])} segmentos, {len(palavras)} palavras, idioma {transc['idioma']} (prob. {transc['prob_idioma']}) — transcricao.srt; conferir nomes e termos"
+        if validas and dur > 0:
+            ritmo = medir(0, dur, validas)
+            ativo = ritmo["ppm_ativo"]
+            dados["CON.10"] = (f"{ritmo['ppm']:.1f} ppm na janela, {ativo:.1f} ppm na união de palavras, "
+                               f"cobertura {100*ritmo['fracao']:.1f}%, {len(palavras)-len(validas)} intervalos inválidos excluídos."
+                               if ativo is not None else "sem palavras alinhadas na janela")
+        else:
+            dados["CON.10"] = "sem intervalos válidos para estimar taxa"
+        dados["AUD.03"] = "conferir pausas na escuta. Intervalos de palavras e trechos de baixa amplitude são indícios distintos."
     if "corte_x_batida" in corr:
         k = corr["corte_x_batida"]
         dados["ENC.01"] = f"{k['cortes_na_batida_pct']}% dos cortes na batida (acaso: {k['esperado_pelo_acaso_pct']}%) → {k['leitura']}"
@@ -585,6 +592,9 @@ def montar_ficha(saida, video, tec, planos, cortes, audio, transc, vis, corr, se
     for it in modelo["itens"]:
         i = it["id"]
         e = {"id": i, "item": it["item"], "como": it["como"]}
+        if i in feito and it["como"] != "auto":
+            valor, evidencia = feito.pop(i)
+            dados[i] = str(valor) + " | consultar " + evidencia
         if i in feito:
             e.update(status="feito", valor=feito[i][0], evidencia=feito[i][1], origem="automático")
         else:

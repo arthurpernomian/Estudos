@@ -25,16 +25,18 @@ for arq, titulo in PARTES:
     corpo = (E / arq).read_text(encoding="utf-8").strip()
     if titulo:
         cab, _, resto = corpo.partition("\n")
-        txt.append(f"\n---\n\n# {titulo}\n\n_Estudo novo da edição 1.1 (21/12/2026). Status: **aguardando aprovação do usuário**. "
-                   f"Critério de qualidade: `estudos/padrao-de-estudo.md`. Evidências: `estudos/evidencias/`._\n" + resto)
+        if cab.startswith("<!--") and resto.startswith("# "):
+            _, _, resto = resto.partition("\n")
+        txt.append(f"\n---\n\n# {titulo}\n\n_Estudo novo da edição 1.1 (21/12/2026). Status: **aguardando aprovação do usuário**. Revisado pelo GPT e conferido em 21/12/2026 (`estudos/revisoes/`). Casos reais ficam em `estudos/casos/`. "
+                   f"[Padrão v2.0](estudos/padrao-de-estudo.md) · [Evidências](estudos/evidencias/)._\n" + resto)
     elif arq == "anexo-medicao.md":
         txt.append("\n---\n\n" + corpo)
     else:
         txt.append(corpo)
-indice = ("\n\n> **Edição 1.1 — o que mudou:** 4 itens de checklist revisados para não tratar escolha de estilo como regra "
-          "(ver `estudos/revisao-biblia-1.0.md`); novos Estudos C (produção de personagens e cenários), D (roteiro e texto), "
+indice = ("\n\n> **Edição 1.1 — o que mudou:** Estudos A e B atualizados, com revisão de movimento, cor, acessibilidade e mixagem "
+          "(revisão de 21/12/2026 em `estudos/revisoes/`); novos Estudos C (produção de personagens e cenários), D (roteiro e texto), "
           "E (verificação e identidade) e F (limites das ferramentas de IA); anexo \"Como medir cada fundamento\", que incorpora "
-          "o catálogo de 94 itens. Estudos A e B são do autor original. Regra da edição: nenhum parâmetro é \"o ideal\"; cada "
+          "o catálogo de 94 itens. Os estudos A e B partem do texto do autor. Regra da edição: nenhum parâmetro é \"o ideal\"; cada "
           "opção vale para um estilo e um público.\n")
 partes = txt[0].split("\n", 3)
 out = "\n".join(partes[:3]) + indice + "\n" + (partes[3] if len(partes) > 3 else "") + "\n".join(txt[1:]) + "\n"

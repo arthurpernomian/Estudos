@@ -79,7 +79,7 @@ por segundo na maior parte dos personagens).
 | A fronteira de sombra do rosto desliza um pouco a cada quadro, acompanhando nariz, sobrancelha e bochecha | plano 2, 2,47–2,70 s (`C03`) | observado; cadência em uns medida | 3D com cel shading (sombra calculada por luz); em 2D exigiria redesenhar a sombra 30 vezes por segundo |
 | Caminhada de frente para a câmera, em uns, com encurtamento das pernas e as linhas internas do joelho deslizando com a superfície | plano 40 (`C04`, `C11`) | observado e medido | 3D; difícil em rig recortado |
 | Nenhuma troca súbita de parte (estalo de substituição) nem junta circular de pivô nos planos examinados | planos 2, 3, 7, 40, 47 | observado (amostra) | contra 2D recortado |
-| Linha de contorno: mediana ~2 px com o personagem a ~364 px de altura (51,13 s) e ~4 px a ~900 px (53,53 s) | planos 39–40 (`C08`) | medido, precisão ±1 px | linha cresce **menos** que o tamanho (2,5x de tamanho, ~2x de linha): compatível com contorno 3D com espessura limitada ou pós-processo ajustado à distância; **não decide** |
+| Linha de contorno: mediana ~2 px com o personagem a ~364 px de altura (51,13 s) e ~4 px a ~900 px (53,53 s) | planos 39–40 (`C08`) | medido; precisão estimada ±1 px, **não calibrada** (sem teste com traços de largura conhecida; ver Estudo C §15) | linha cresce **menos** que o tamanho (2,5x de tamanho, ~2x de linha): compatível com contorno 3D com espessura limitada ou pós-processo ajustado à distância; **não decide** |
 | Personagens distantes recebem névoa (pixel mais escuro da linha 38 e percentil 2 = 91 a distância, contra 0 e 15 de perto) e entram e saem de foco numa troca de foco | plano 39, 49,80–51,63 s (`C06`, `C08`) | medido e observado | personagens posicionados em profundidade na cena 3D (modelo 3D ou cartão 2D em 3D) |
 | Grama na frente dos pés e manchas de sombra de contato sob cada pé | plano 39 (`C09`) | observado | integração em profundidade |
 | Multidão grande e variada com o mesmo acabamento | planos 12–14, 39 | observado | 3D com instâncias (ou cartões) |
@@ -100,8 +100,12 @@ faixas), provavelmente 3D com cel shading". A decisão do usuário ("construir u
 duas hipóteses.
 
 **O que distinguiria as hipóteses restantes (proposto).**
-1. Sobrepor o mesmo personagem (o forte aparece nos planos 2, 3, 7, 8, 40) em ângulos diferentes e medir
-   razões de proporção: um modelo 3D mantém as razões exatas em perspectiva; desenhos variam.
+1. Marcar os mesmos pontos do corpo (topo da cabeça, queixo, ombros, cintura, pés) no mesmo personagem (o forte
+   aparece nos planos 2, 3, 7, 8, 40) em ângulos diferentes e procurar uma única câmera que explique todos os pontos
+   de cada vista. *Corrigido em 21/12/2026:* a versão anterior dizia que "um modelo 3D mantém as razões exatas em
+   perspectiva", o que está errado: a perspectiva muda as razões medidas na tela (exemplo calculado no Estudo C §15,
+   razão de 2 para 2,25 só com a câmera avançando). O que o 3D mantém é a coerência com uma câmera; desenhos com guias
+   também podem ser coerentes.
 2. Procurar artefatos típicos de 3D: mão atravessando corpo, contorno que falha em interseções, sombra com
    "dentes" na fronteira.
 3. Assistir aos 14 minutos completos procurando giros lentos de cabeça (o 2D tende a trocar de desenho em
@@ -111,8 +115,10 @@ duas hipóteses.
 ### 9.4 Cenário
 **Método da paralaxe.** Pontos de canto rastreados quadro a quadro (Lucas-Kanade com verificação de ida e volta
 < 0,3 px), do primeiro ao último quadro do intervalo, nas áreas sem personagem. Ajusta-se uma homografia (a
-transformação que explica qualquer movimento de uma imagem **plana**). Resíduo baixo em toda a imagem = fundo
-plano (foto com zoom). Resíduo que cresce numa faixa de profundidade = paralaxe real (cena 3D ou multiplano).
+transformação que leva uma imagem plana para outra). Resíduo baixo em toda a imagem = fundo plano **ou** câmera
+que só gira ou faz zoom sem se deslocar (corrigido em 21/12/2026; ver Estudo C §7.1 e o tutorial de homografia do
+OpenCV). Resíduo que cresce numa faixa de profundidade = paralaxe real (cena 3D ou multiplano com câmera se deslocando).
+As leituras de paralaxe abaixo continuam válidas; o plano 36 ("não decide") fica ainda mais aberto.
 **Controle sintético:** um quadro parado com zoom de 0,4% e deslocamento de 1 px por quadro: 92,5% dos pontos
 na homografia, resíduo mediano 0,44 px, percentil 90 = 0,90 px (medido).
 

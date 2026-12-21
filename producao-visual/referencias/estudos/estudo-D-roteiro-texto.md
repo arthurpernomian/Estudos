@@ -1,6 +1,6 @@
 # Estudo integral D · Roteiro, texto e narração
 
-**Proposta de 21/12/2026 · Aguardando aprovação do usuário.** Complementa a *Bíblia de produção audiovisual 1.0*
+**Proposta de 21/12/2026 (versão revisada no mesmo dia) · Aguardando aprovação do usuário.** Complementa a *Bíblia de produção audiovisual 1.0*
 (`producao-visual/referencias/biblia-producao-audiovisual-1.0.md`), que cobre imagem (Estudo A) e som (Estudo B)
 mas não cobre o que se diz, em que ordem e com que palavras. Este estudo não substitui nada da Bíblia: ele se liga a
 ela nos pontos de contato (Bíblia, fundamentos visuais 01–03 e 29; fundamentos de áudio 02, 03 e 12).
@@ -10,9 +10,15 @@ ela nos pontos de contato (Bíblia, fundamentos visuais 01–03 e 29; fundamento
 estilo, não necessariamente é bom em outro." Números (palavras por minuto, caracteres por segundo, tamanho de frase)
 aparecem como **faixas observadas ou recomendadas por uma fonte para um contexto**, nunca como regra universal.
 
-**Rótulos de evidência** (os mesmos da Bíblia): **observado** (lido/ouvido na referência), **medido** (calculado,
-com método), **inferido** (hipótese explicada), **indeterminado** (falta dado), **proposto** (decisão criativa).
-Nas fontes: **conferido** (aberto nesta sessão, 21/12/2026) e **não conferido** (vem de memória ou de fonte secundária).
+**Rótulos de evidência** (os mesmos da Bíblia, usados em todo este estudo): **observado** (lido/ouvido na referência),
+**medido** (calculado, com método), **inferido** (hipótese explicada), **indeterminado** (falta dado), **proposto**
+(decisão criativa). Nas fontes: **conferido** (aberto na sessão, com data) e **não conferido** (vem de memória ou de fonte
+secundária).
+
+*Proposta em avaliação (não aprovada):* um esquema mais detalhado, que separa a **origem** da informação (observada,
+medida, documentada, declarada, inferida ou simulada), a sua **situação** (confirmada, parcial, não confirmada,
+indeterminada ou contraditória) e a **decisão** tomada com ela (reproduzir, aproximar, adaptar ou propor). Enquanto o
+usuário não aprovar, valem os rótulos acima.
 
 ---
 
@@ -64,14 +70,24 @@ reais ficam nos anexos de caso (`casos/`); os parâmetros em português são cit
    Liste os **laços abertos** (4.6): onde abre, onde fecha (ou se fica aberto), e o intervalo entre os dois.
 6. **Meça o ritmo verbal** (4.7): palavras totais, palavras por minuto (sobre a janela e sobre o tempo com fala),
    frases (média, mediana, mínimo, máximo, quantas com ≤ 4 palavras), pausas > 0,3 s e > 1 s, números por minuto.
-   Script reprodutível: `producao-visual/referencias/estudos/evidencias/D/analise_texto.py`.
+   Script reprodutível: `producao-visual/referencias/estudos/evidencias/D/analise_texto.py` (com os resultados em
+   `evidencias/D/metricas_min1.json` e `metricas_video_inteiro.json`). Complemento: `ferramentas/ritmo_texto.py` (§13),
+   que une falas sobrepostas e calcula caracteres por segundo; é ferramenta nova, **ainda não calibrada** (regra 3 do
+   projeto) e não substitui o script.
 7. **Meça o nível de linguagem** (4.8): índice de legibilidade **da língua do texto** (Flesch inglês para inglês; Flesch
    adaptado por Martins et al. para português). Trate o índice como sinal, não como veredito (ver seção 5).
 8. **Inventarie retórica, humor e números** (4.9, 4.10): cada número com unidade, cada comparação, cada lista de três,
    cada contraste, cada retomada (callback).
 9. **Cruze texto e corte** (4.17): com os tempos dos planos (ex.: `planos.csv`), meça quantos cortes caem dentro de
-   palavras ou em pausas, e se o corte vem antes, junto ou depois do início da frase. Compare com uma **linha de base
-   aleatória** (cortes sorteados) para não confundir padrão com acaso.
+   palavras ou em pausas, e se o corte vem antes, junto ou depois do início da frase. Compare com uma **linha de base**
+   (o que se esperaria por acaso) para não confundir padrão com coincidência. Há duas formas, e vale registrar as duas:
+   (a) **cortes sorteados** ao acaso na janela (forma usada no anexo de caso; simples, mas ignora que os cortes têm um
+   ritmo próprio); (b) **deslocamento circular dentro do bloco**: mantém todos os cortes do bloco com as mesmas
+   distâncias entre si e desloca o conjunto inteiro por um atraso sorteado; o que passa do fim do bloco volta pelo
+   começo. Exemplo: cortes em 2, 5 e 6 s num bloco de 10 s, deslocados 7 s, viram 9, 2 e 3 s. Assim o acaso preserva o
+   ritmo de corte e só muda o alinhamento com a fala. Registre a semente do sorteio e o número de repetições; não use
+   como corte as emendas que só existem porque os blocos foram colados na análise. Mesmo um alinhamento acima do acaso
+   não prova que o editor cortou pensando na frase (correlação, não causa).
 10. **Texto na tela e legendas** (4.13, 4.14): o que aparece escrito, quanto tempo fica, se repete ou complementa a fala;
     calcule caracteres por segundo quando houver legenda.
 11. **Arco emocional e final** (4.11, 4.12): desenhe o sobe-e-desce da sorte do protagonista ou da tensão do argumento;
@@ -275,11 +291,11 @@ plataformas não publicam esses limites).
 |---|---|---|
 | Palavras por minuto (janela) | palavras ÷ duração da janela × 60 | Conversa telefônica em inglês (corpus Switchboard): ~196 ppm em média, variando por método e falante (Yuan, Liberman & Cieri 2006) — **conferido via resumo da busca**. Narração de audiolivro em inglês: ~150–160 ppm — **não conferido**. Valores medidos em casos: ver `casos/`. |
 | Palavras por minuto (só fala) | palavras ÷ tempo com fala × 60 | Depende de como se mede a pausa: o mesmo corpus dá números diferentes com e sem pausas (Yuan et al.). |
-| Sílabas por segundo | sílabas ÷ tempo com fala | Mais comparável entre línguas que palavras por minuto (português tem palavras mais longas que inglês: o mesmo texto dá menos ppm). Faixas por língua: **não conferido**. |
-| Fração do tempo com fala | soma da fala ÷ janela | Narração densa: próxima de 1; documentário observacional: baixa. |
+| Sílabas por segundo | sílabas ÷ segundos com fala | Mais comparável entre línguas que palavras por minuto, porque o tamanho médio das palavras muda de língua para língua (o português tem palavras mais longas que o inglês: o mesmo conteúdo dá menos ppm). Mesmo assim, as línguas não ficam equivalentes: a taxa de sílabas também varia por língua (faixas por língua: **não conferido**). Declarar como as sílabas foram contadas, o idioma e as reduções da fala ("pra", "tá"); conferir ouvindo. |
+| Fração do tempo com fala | tempo em que alguém está falando ÷ duração da janela (quando duas pessoas falam ao mesmo tempo, esse trecho conta uma vez só: "união dos intervalos") | Narração densa: próxima de 1; documentário observacional: baixa. Com um só narrador, união e soma dão o mesmo; com diálogo sobreposto, a soma passaria do real. Registrar também por falante. |
 | Tamanho de frase (palavras) | média, mediana, mínimo, máximo | Textos acadêmicos têm frases muito mais longas; textos infantis, mais curtas (tendência geral; faixas **não conferidas**). |
 | Frases-soco (≤ 4 palavras) | contagem e posição | Costumam fechar ou abrir blocos (ver casos). |
-| Pausas | intervalos entre palavras > 0,3 s e > 1 s | Contar e localizar; comparar com a estrutura dos blocos. |
+| Pausas | intervalos entre palavras > 0,3 s e > 1 s | Limiares exploratórios. As contagens são aninhadas: uma pausa de 1,2 s entra nas duas, então não some as colunas. Contar e localizar; comparar com a estrutura dos blocos. |
 | Densidade de números | números e quantificadores por minuto | Alta em explicativos baseados em dados; baixa em narrativa emocional (tendência). |
 
 **Regra de uso:** derive as faixas do projeto **das referências escolhidas pelo usuário**, medidas com o mesmo método.
@@ -292,7 +308,7 @@ Uma faixa só vale para comparar textos na mesma língua, com a mesma forma de m
 | Vocabulário cotidiano | Palavras frequentes, curtas, concretas | Acessível, rápido | Público amplo, infantil, vídeos curtos | Público especialista (soa raso) |
 | Jargão com tradução imediata | Termo técnico + explicação na mesma frase | Ensina sem perder | Divulgação científica | Repetir tradução de termo já conhecido |
 | Jargão sem tradução | Termos técnicos soltos | Sinaliza pertença ao grupo | Nichos especialistas | Público geral |
-| Registro infantil | Repetição, onomatopeias, frases curtas, perguntas | Participação | Pré-escolar | A partir de ~8–10 anos pode soar infantilizado (**inferido**) |
+| Registro infantil | Repetição, onomatopeias, frases curtas, perguntas | Participação | Pré-escolar | Pode soar infantilizado para crianças mais velhas (hipótese: a partir de ~8–10 anos, **inferido, não conferido**). Testar compreensão e aceitação com o público; não usar a idade como corte fixo. |
 | Gíria e meme | Expressões do momento | Proximidade, atualidade | Redes, público jovem | Envelhece rápido; tradução difícil |
 | **Flesch Reading Ease (inglês)** | 206,835 − 1,015 × (palavras/frase) − 84,6 × (sílabas/palavra) | Quanto maior, mais fácil | Comparar textos em inglês | Não mede coerência nem conhecimento prévio |
 | **Flesch–Kincaid (série escolar, inglês)** | 0,39 × (palavras/frase) + 11,8 × (sílabas/palavra) − 15,59 | Série escolar dos EUA | Comparar textos em inglês | Não transferível para o português |
@@ -397,15 +413,20 @@ Para vídeo: **não há estudo equivalente conferido** — use as formas como vo
 | Netflix, guia de português do Brasil — legenda para surdos (SDH) | adulto 20 car./s; infantil 17 car./s | idem | **conferido** |
 | BBC / Ofcom | ~160–180 palavras/min (citado como alvo ou como teto, conforme a fonte) | — | **não conferido na fonte primária** (só em fontes secundárias; o site da BBC não abriu nesta sessão) |
 
-Leitura: a mesma plataforma usa velocidades diferentes por **idioma, tipo de legenda e idade do público**. Narração
-acima de ~200 palavras/min não cabe inteira em legenda a 17 car./s: a legenda precisa **condensar** (inferido; exemplo
-medido no anexo de caso).
+Leitura: a mesma plataforma usa velocidades diferentes por **idioma, tipo de legenda e idade do público**. Se a narração cabe ou não na legenda depende de quantos caracteres cada palavra tem, não só das palavras por minuto.
+A conta é: caracteres por segundo = (palavras por minuto ÷ 60) × caracteres por palavra (contando o espaço).
+Exemplo: 210 palavras/min = 3,5 palavras/s; com palavras de 4 caracteres em média, dá 14 car./s (cabe em 17); com 6,
+dá 21 car./s (não cabe). No caso What If (anexo `casos/what-if/estudo-D.md`), a narração tem 212 palavras/min na fala
+e cerca de 5,1 caracteres por palavra com o espaço (medido aproximado na transcrição automática do vídeo, não conferida
+palavra a palavra), o que dá cerca de 18 car./s: acima dos 17 da legenda de tradução, então ali a legenda precisaria
+**condensar** (inferido). Calcule em cada legenda (evento) antes de condensar. O guia PT-BR da Netflix **não diz** se
+espaços e pontuação contam como caracteres (conferido em 21/12/2026); confirme a regra de contagem no guia do destino.
 
 ### 4.15 Localização e dublagem
 
 | Restrição / opção | O que observar | Onde pesa mais |
 |---|---|---|
-| Expansão de texto | Português costuma ocupar mais sílabas que o inglês para o mesmo conteúdo (proporção **não conferida**) | Narração cronometrada; legendas |
+| Expansão de texto | O português costuma ocupar mais sílabas que o inglês para o mesmo conteúdo (hipótese; proporção **não conferida**). A expansão real depende da tradução e da interpretação: cronometre as duas versões do mesmo trecho | Narração cronometrada; legendas |
 | Sincronia labial (dublagem) | Abertura de boca em vogais e bilabiais (p, b, m) em close; duração da fala na tela (isocronia) | Personagens em close; animação tem mais margem |
 | Voz em off (voice-over) | Sem boca na tela: só a duração precisa caber | Documentário, "e se" com narrador sem rosto |
 | Unidades e números | libras → quilos; milhas → km; quando a régua muda, a frase muda ("um carro de família" pesa diferente) | Ciência, esportes |
@@ -456,7 +477,7 @@ olhar 7%, plano 2D 5%, espaço 3D 4%). Use como lembrete de prioridade, não com
 | Conflito é obrigatório? | Tradição ocidental (três atos, McKee): sem conflito não há história | Kishōtenketsu, fatia de vida, poético: contraste e recontextualização bastam | Registrar qual a referência usa |
 | Suspense × surpresa | Hitchcock: informe o público sempre que possível (suspense > surpresa) | Thriller e comédia vivem de surpresa bem plantada; Bordwell observa que a parábola deixa ambíguo o desfecho | Ambas são opções; ver 4.5 |
 | "Mostre, não diga" | Regra clássica de ficção | Narração expositiva (Nichols, modo expositivo) diz por definição, e funciona | Depende do modo e do público |
-| Velocidade da fala | Mais rápido = mais energia e retenção (prática de redes) | Mais lento = compreensão, público infantil, segunda língua | Medir a referência; testar com o público |
+| Velocidade da fala | Ritmo acelerado pode sugerir energia. Retenção exige dados de audiência | Pausas podem favorecer compreensão, público infantil, segunda língua | Medir a referência; testar com o público |
 | Índices de legibilidade | Úteis para comparar | NILC-Metrix: medem superfície, não devem ser usados como guia prescritivo | Usar só para comparar versões do mesmo texto |
 | Legendas: palavras por min. × caracteres por seg. | BBC/Ofcom em palavras por minuto | Netflix em caracteres por segundo | Usar a unidade da plataforma de destino |
 | Arcos emocionais "de sucesso" | Reagan et al.: alguns arcos têm mais downloads | Os próprios autores: download é indicador grosseiro; corpus é ficção literária em inglês, não vídeo | Vocabulário, não meta |
@@ -500,7 +521,7 @@ olhar 7%, plano 2D 5%, espaço 3D 4%). Use como lembrete de prioridade, não com
 
 ## 7. Teste em caso real
 O método deste estudo é testado em vídeos reais, cada um num anexo de caso em `casos/<video>/estudo-D.md`.
-Casos feitos: What If, 1º minuto (`casos/what-if/estudo-D.md`).
+Casos feitos: What If, 1º minuto (`casos/what-if/estudo-D.md`), com script e resultados em `evidencias/D/` (`analise_texto.py`, `metricas_min1.json`, `metricas_video_inteiro.json`, transcrição automática). O vídeo fica fora do git por regra do projeto; para repetir as medições é preciso baixá-lo de novo.
 
 ## 8. Modelo de entrega para outra IA
 
@@ -554,13 +575,13 @@ outra língua, som desligado).
    até lá, alinhamentos abaixo de ~0,2 s ficam indeterminados.
 2. **Conferir fontes primárias** marcadas "não conferido": BBC Subtitle Guidelines (site bloqueado nesta sessão),
    faixas do Flesch para português, Murch, McKee, Snyder, Vogler, Mayer, Barthes, Loewenstein.
-3. **Medir mais referências** (ao menos 3 de gêneros diferentes) com `analise_texto.py` para ter faixas reais em vez de
+3. **Medir mais referências** (ao menos 3 de gêneros diferentes) com `evidencias/D/analise_texto.py` (e `ferramentas/ritmo_texto.py` como complemento, depois de calibrado) e conferência linguística para obter faixas por contexto em vez de
    uma única medição.
 4. **Faixas em português**: medir narrações brasileiras de referência (ppm, sílabas/s, frases) — hoje só há o inglês.
 5. **Ler o texto na tela** com conferência humana (o OCR falhou nos quadros ilustrados — `camadas-de-analise.md`).
 6. **Dados de retenção**: se o usuário tiver acesso a painéis, cruzar ganchos e laços com quedas de audiência.
-7. **Integrar à Bíblia**: decidir com o usuário se este estudo vira "Estudo integral D" dentro da Bíblia e se
-   `padrao/texto-e-tom.md` (estilo de uma referência) passa a citar estas opções.
+7. **Integrar à Bíblia**: decidir com o usuário se este estudo vira "Estudo integral D" dentro da Bíblia (a 1.1 também
+   aguarda aprovação) e se `padrao/texto-e-tom.md` (estilo de uma referência) passa a citar estas opções.
 
 ---
 
@@ -601,7 +622,9 @@ Data de acesso de todas as fontes conferidas: **21/12/2026**.
 
 ---
 
-## 12. Autoavaliação contra o padrão de estudo (`padrao-de-estudo.md`)
+## 12. Autoavaliação histórica — padrão de sete itens (`padrao-de-estudo-v1.md`)
+
+> Avaliação pelo padrão v2.0 pendente (o padrão v2.0 também é proposta, aguardando aprovação do usuário).
 
 | # | Item do padrão | Situação | Onde / o que falta |
 |---|---|---|---|
@@ -613,3 +636,49 @@ Data de acesso de todas as fontes conferidas: **21/12/2026**.
 | 6 | Teste em caso real | cumprido, aguardando aprovação | Seção 7: 1º minuto com planos conferidos + vídeo inteiro por transcrição automática; rótulos e tempos; ressalva: erro de tempo por palavra não calibrado |
 | 7 | Fecho prático | cumprido | Seção 6 (problema → correção → conferir), seção 9 (checklist), seção 10 (lacunas) |
 
+
+## 13. Do texto ao tempo verificável (proposto)
+
+**Preparar a transcrição.** Declare o idioma, quantos falantes há e qual unidade será contada (palavras, sílabas ou
+caracteres). Revise à mão nomes, numerais, palavras compostas e hesitações ("é…", "hã"), porque a transcrição automática
+erra justamente aí. Guarde separados o **texto escrito** e o **que foi de fato falado**: o numeral "2026" é um item
+escrito, mas falado vira "dois mil e vinte e seis" (seis palavras) ou, em inglês, "twenty twenty-six" (duas ou três,
+conforme a grafia). Conte o que foi falado para medir ritmo, e o escrito para medir legenda.
+
+**Contar numa janela de tempo.** Numa janela que começa em *a* e termina antes de *b*, conte as palavras que **começam**
+dentro dela (uma palavra que começou antes de *a* não entra, mesmo que termine dentro). Para o tempo com fala, corte
+primeiro cada intervalo de palavra nos limites da janela e só depois junte os que se sobrepõem. A duração das palavras
+alinhadas é uma aproximação do tempo em que há voz: respirações e sons prolongados precisam ser conferidos ouvindo. Se
+não há fala nenhuma na janela, a taxa "palavras por minuto de fala" não existe (não é zero).
+
+**Alternativas de texto e como verificá-las.** As colunas de público são tendências, não regras.
+
+| Alternativa | Onde costuma funcionar (tendência) | Como extrair | Como reproduzir | Como verificar |
+|---|---|---|---|---|
+| Narração expositiva | público que precisa entender dados (divulgação, explicativos) | identificar frase, dado, unidade e a primeira imagem que mostra o dado | o roteiro distribui a informação; a edição ajusta as pausas ao gráfico | pedir a alguém que explique o dado sem pistas |
+| Diálogo sobreposto | comédia ou conflito, quando a disputa pela fala faz parte da cena | anotar os intervalos de cada falante e o tempo total com fala (sobreposição conta uma vez) | gravar cada voz em pista separada e marcar qual fala conduz | comparar o que se ouve, a transcrição e a legenda de cada falante |
+| Narrativa sem fala | ensaio visual, gag física, contemplação | marcar mudanças de situação, ritmo e o que o público precisa deduzir | montar pela ação, pelo som ou por contraste | pedir a alguém que reconte a ordem dos fatos ou a leitura pretendida, sem exigir um gancho |
+| Legenda traduzida ou para surdos (SDH) | outros idiomas e necessidades de acesso | calcular caracteres por segundo em cada legenda, marcar quebras de linha, sons e falantes | ajustar duração, divisão ou texto mantendo o sentido | rever em velocidade normal e sem som; usar o guia certo para cada modalidade (Netflix PT-BR: tradução 17 car./s adulto e 13 infantil; SDH 20 adulto e 17 infantil) |
+
+**Ferramenta complementar `ferramentas/ritmo_texto.py` — AINDA NÃO CALIBRADA.** Pela regra 3 do projeto, não deve ser
+usada como medida até passar por `ferramentas/teste_calibracao.py` com respostas conhecidas. Ela **complementa** o script
+do caso (`evidencias/D/analise_texto.py`) e não o substitui. Funções:
+- `medir(inicio, fim, intervalos)`: recebe um par (início, fim) em segundos para cada palavra revisada e devolve número
+  de palavras, palavras por minuto na janela, fração do tempo com fala (sobreposições contadas uma vez), palavras por
+  minuto de fala e as pausas entre trechos de fala (quantas passam de 0,3 s e de 1 s). Conferências feitas em 21/12/2026
+  (ainda não incluídas na calibração oficial): palavras em [0,2) e [1,3) numa janela de 4 s cobrem 75% do tempo; sem
+  fala, a taxa de fala volta vazia. Limites: o silêncio antes da primeira palavra e depois da última **não** conta como
+  pausa; palavras que só se encostam são juntadas num mesmo trecho.
+- `cps(texto, duração)`: caracteres por segundo de uma legenda. Conta letras, espaços e pontuação, remove as quebras de
+  linha (sem contá-las) e supõe texto sem marcação (sem tags de itálico, por exemplo). Exemplo: "abc" em 1 s = 3 car./s.
+  Essa é uma convenção local: o guia PT-BR da Netflix não diz se espaço conta; ajuste se o destino contar diferente.
+
+Outros cuidados: quando a hora exata de um corte ou de uma palavra é incerta, refaça a contagem "corte dentro de palavra"
+deslocando os limites pelo erro medido do alinhamento e veja se o resultado muda. Não use o índice Flesch calculado sobre
+transcrição automática como medida de compreensão da fala. Registre como a pontuação e as sílabas foram contadas.
+
+Fontes: [guia PT-BR da Netflix](https://partnerhelp.netflixstudios.com/hc/en-us/articles/215600497-Portuguese-Brazil-Timed-Text-Style-Guide)
+(**conferido** em 21/12/2026: 17/13 e 20/17 car./s, 42 car./linha, até 2 linhas; não diz se espaço conta);
+[tempos por palavra no faster-whisper](https://github.com/SYSTRAN/faster-whisper) e
+[W3C, legendas](https://www.w3.org/WAI/media/av/captions/): **não conferidos** nesta verificação. As alternativas da
+tabela e os controles são **propostos** em 21/12/2026.

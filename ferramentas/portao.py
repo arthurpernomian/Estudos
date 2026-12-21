@@ -4,7 +4,7 @@
 Uso:
     python3 ferramentas/portao.py VIDEO_OU_PASTA_EXTRAIDA PASTA_DE_SAIDA [--idioma en]
 
-Passa só se as TRÊS condições forem verdadeiras:
+Duas exigências (1 e 3) e um diagnóstico opcional (2):
   1. regras numéricas do padrão (verificar_identidade.py) aprovadas: código 0. Padrão sem regras = reprovado;
   2. estilo (estilo.py) calculado nos quadros-chave: é só informativo (ordena e aponta os piores planos),
      porque a medida ainda não é confiável como aprovação (ver a docstring do estilo.py);
@@ -25,6 +25,21 @@ AQUI = Path(__file__).resolve().parent
 PADRAO = AQUI.parent / "padrao"
 
 
+def pendencias(apr, obrigatorios):
+    if not isinstance(apr,dict): return ["aprovação inválida"]
+    if not isinstance(obrigatorios,list) or not all(isinstance(k,str) and k.strip() for k in obrigatorios):
+        return ["lista de conferência inválida"]
+    faltam=[]
+    if apr.get("aprovado") is not True: faltam.append("aprovado: true")
+    if not isinstance(apr.get("nome"),str) or not apr["nome"].strip(): faltam.append("nome")
+    try: dt.date.fromisoformat(str(apr.get("data")))
+    except ValueError: faltam.append("data AAAA-MM-DD")
+    conf=apr.get("conferencia_manual",{})
+    if not isinstance(conf,dict): return faltam+["conferência inválida"]
+    faltam.extend(k for k in obrigatorios if conf.get(k) is not True)
+    return faltam
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("video"); ap.add_argument("saida"); ap.add_argument("--idioma")
@@ -43,9 +58,9 @@ def main():
     pasta = Path(a.video) if Path(a.video).is_dir() else saida / "identidade" / "extracao"
     modelo = PADRAO / "estilo-modelo.npz"
     if modelo.exists() and (pasta / "quadros").exists():
-        subprocess.run([sys.executable, str(AQUI / "estilo.py"), "pontuar", "--modelo", str(modelo), str(pasta / "quadros"),
+        diagnostico = subprocess.run([sys.executable, str(AQUI / "estilo.py"), "pontuar", "--modelo", str(modelo), str(pasta / "quadros"),
                         "--saida", str(saida / "estilo.md")], capture_output=True, text=True)
-        res.append(("2. estilo (informativo)", True, f"notas por plano em {saida}/estilo.md (ordena; não aprova)"))
+        res.append(("2. estilo (informativo)", True, f"notas por plano em {saida}/estilo.md (ordena; não aprova)" if diagnostico.returncode==0 and (saida/"estilo.md").is_file() else "falha no diagnóstico de estilo, sem nota válida"))
     else:
         res.append(("2. estilo (informativo)", True, "modelo de estilo ou quadros ausentes: não calculado"))
 
@@ -54,16 +69,14 @@ def main():
         modelo_apr = {"aprovado": False, "nome": "", "data": "", "comentario": "",
                       "conferencia_manual": {item: False for item in P.get("conferencia_manual") or []}}
         apr_p.write_text("# Preencha depois de assistir ao vídeo lado a lado com a referência-ouro.\n"
+                         "# aprovado e cada item da conferência: true (sem aspas). nome: quem aprovou.\n"
+                         "# data no formato AAAA-MM-DD, por exemplo 2026-12-21 (outro formato é recusado).\n"
                          + yaml.safe_dump(modelo_apr, allow_unicode=True, sort_keys=False), encoding="utf-8")
         res.append(("3. aprovação humana", False, f"modelo criado em {apr_p}: preencher e rodar de novo"))
     else:
         apr = yaml.safe_load(apr_p.read_text(encoding="utf-8")) or {}
-        faltam = [k for k, v in (apr.get("conferencia_manual") or {}).items() if not v]
-        ok = bool(apr.get("aprovado")) and bool(str(apr.get("nome", "")).strip()) and bool(str(apr.get("data", "")).strip()) and not faltam
-        res.append(("3. aprovação humana", ok, "aprovado por " + str(apr.get("nome")) if ok else
-                    "falta: " + ", ".join((["aprovado: true"] if not apr.get("aprovado") else []) +
-                                          (["nome"] if not str(apr.get("nome", "")).strip() else []) +
-                                          (["data"] if not str(apr.get("data", "")).strip() else []) + faltam)))
+        faltam = pendencias(apr, P.get("conferencia_manual", []))
+        res.append(("3. aprovação humana", not faltam, "falta: " + ", ".join(faltam) if faltam else "aprovado por " + apr["nome"]))
 
     passou = all(ok for _, ok, _ in res)
     L = [f"# Portão de entrega — {Path(a.video).name}", "", f"Padrão v{P.get('versao')} · **{'LIBERADO ✅' if passou else 'BLOQUEADO ❌'}**", "",

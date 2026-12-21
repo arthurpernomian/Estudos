@@ -37,10 +37,11 @@ TOL = {
     "cortes_pareados_pct": 90,    # % mínima de cortes do original reencontrados
     "duracao_plano_rel": 0.15,    # erro médio relativo na duração dos planos pareados
     "bpm_rel": 0.04,              # diferença relativa de BPM (aceita dobro/metade como aviso)
-    "loudness_lu": 1.0,           # EBU R128: ±1 LU é a tolerância usual de entrega
+    "loudness_lu": 1.0,           # limiar local de comparação, não tolerância universal da EBU
     "lra_lu": 3.0,
+    "avaliar_lra": False,
     "energia_corr_min": 0.7,      # correlação mínima entre as curvas de energia sonora
-    "delta_e": 10.0,              # CIEDE2000 da cor dominante; ~2 já é perceptível lado a lado, 10 = "mesma família"
+    "delta_e": 10.0,              # CIEDE2000 da cor dominante, limiar local a validar
     "brilho": 15.0,               # diferença média de brilho (0-255)
     "saturacao": 20.0,
     "ssim_min": 0.70,             # semelhança estrutural mínima entre quadros-chave pareados
@@ -145,12 +146,32 @@ def carregar(pasta):
             "audio": j("audio.json"), "transc": j("transcricao.json"), "corr": j("correlacoes.json")}
 
 
+def _dimensoes(caminho):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                        "-of", "csv=p=0", str(caminho)], capture_output=True, text=True)
+    try:
+        w, h = (int(x) for x in r.stdout.strip().split(",")[:2]); return w, h
+    except ValueError:
+        return None
+
+
 def ssim_imagens(a, b):
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(a), "-i", str(b), "-lavfi",
-                        "[0]scale=360:640,format=gray[x];[1]scale=360:640,format=gray[y];[x][y]ssim",
+    """SSIM em tons de cinza, sem esticar para 9:16 (achado da revisão de 21/12). Se as resoluções diferirem mas a
+    proporção for a mesma (ex.: original 1920x1080, recriação 960x540), a recriação é redimensionada para o tamanho do
+    original. Proporções diferentes: devolve None (as imagens precisam ser alinhadas antes)."""
+    da, db = _dimensoes(a), _dimensoes(b)
+    if not da or not db:
+        return None
+    if da != db:
+        if abs(da[0] / da[1] - db[0] / db[1]) > 0.01:
+            return None
+        filtro = f"[0]format=gray[x];[1]scale={da[0]}:{da[1]}:flags=bicubic,format=gray[y];[x][y]ssim"
+    else:
+        filtro = "[0]format=gray[x];[1]format=gray[y];[x][y]ssim"
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(a), "-i", str(b), "-lavfi", filtro,
                         "-f", "null", "-"], capture_output=True, text=True)
-    m = re.search(r"All:([\d.]+)", r.stderr)
-    return float(m.group(1)) if m else None
+    m = re.search(r"All:([-0-9.]+)", r.stderr)
+    return float(m.group(1)) if r.returncode == 0 and m else None
 
 
 def sim_texto(a, b):
@@ -189,11 +210,13 @@ def comparar(O, R, tol):
     pct = 100 * len(pares) / len(co) if co else 100.0
     add("ritmo", "nº de planos", len(O["planos"]), len(R["planos"]), len(R["planos"]) - len(O["planos"]), "0",
         len(O["planos"]) == len(R["planos"]), abs(len(O["planos"]) - len(R["planos"])) <= 1, peso=2)
-    add("ritmo", f"cortes reencontrados (até {tol['corte_s']} s)", f"{len(co)} cortes", f"{len(pares)} pareados",
-        f"{pct:.0f}%", f"≥{tol['cortes_pareados_pct']}%", pct >= tol["cortes_pareados_pct"],
-        pct >= tol["cortes_pareados_pct"] / 2, peso=2)
+    if co:
+        add("ritmo", f"cortes reencontrados (até {tol['corte_s']} s)", f"{len(co)} cortes", f"{len(pares)} pareados",
+            f"{pct:.0f}%", f"≥{tol['cortes_pareados_pct']}%", pct >= tol["cortes_pareados_pct"],
+            pct >= tol["cortes_pareados_pct"] / 2, peso=2)
     if pares:
         off = [r - o for o, r in pares]
+        add("ritmo", "erro absoluto médio dos cortes (s)", "-", "-", round(float(np.mean(np.abs(off))), 4), f"≤{tol['corte_s'] / 2}", bool(np.mean(np.abs(off)) <= tol["corte_s"] / 2), True, peso=0)
         add("ritmo", "atraso médio dos cortes pareados (s)", "-", "-", round(float(np.mean(off)), 3),
             f"±{tol['corte_s'] / 2}", abs(np.mean(off)) <= tol["corte_s"] / 2, abs(np.mean(off)) <= tol["corte_s"])
     if faltando:
@@ -230,8 +253,8 @@ def comparar(O, R, tol):
             add("som", "loudness integrado (LUFS)", lo, lr, round(lr - lo, 1), f"±{tol['loudness_lu']} LU",
                 abs(lr - lo) <= tol["loudness_lu"], abs(lr - lo) <= 2 * tol["loudness_lu"])
         lo, lr = Ao["loudness"]["lra_lu"], Ar["loudness"]["lra_lu"]
-        if lo is not None and lr is not None:
-            add("som", "faixa dinâmica LRA (LU)", lo, lr, round(lr - lo, 1), f"±{tol['lra_lu']} LU",
+        if tol.get("avaliar_lra") is True and lo is not None and lr is not None:
+            add("som", "Loudness Range (LU)", lo, lr, round(lr - lo, 1), f"±{tol['lra_lu']} LU",
                 abs(lr - lo) <= tol["lra_lu"], abs(lr - lo) <= 2 * tol["lra_lu"], peso=0.5)
         ko, kr = Ao.get("curva_energia_10hz"), Ar.get("curva_energia_10hz")
         if ko and kr:
@@ -406,6 +429,8 @@ def main():
     md = [f"# Comparação — {Path(a.original).name} × {Path(a.recriacao).name}", "",
           f"**Aderência: {nota}/100** (média ponderada: ✅ vale 1, ⚠️ vale 0,5, ❌ vale 0) — "
           f"{n['✅']} ✅ · {n['⚠️']} ⚠️ · {n['❌']} ❌", ""]
+    validos = sum(x.get("ssim") is not None for x in det)
+    md += [f"SSIM disponível em {validos}/{len(det)} pares por tempo. Quadro ausente, dimensões incompatíveis ou falha do filtro deixam o par sem medida. Conferir alinhamento e conteúdo. Nota parcial com pesos locais, sem aprovação automática. LRA habilitado no perfil: {tol.get('avaliar_lra') is True}.", ""]
     if piores:
         md += ["## O que mais afasta a recriação do original", ""]
         md += [f"{i}. {l['status']} **{l['dimensao']} — {l['medida']}**: original {l['original']}, recriação "

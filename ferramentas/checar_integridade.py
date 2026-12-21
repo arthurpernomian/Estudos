@@ -14,7 +14,8 @@ Checks (exit code 0 only if nothing fails; warnings do not block):
   5. Standard: the version in identidade.yaml appears in the CHANGELOG.
   6. State: PROXIMA_SESSAO.md changed in the last 5 commits (warning if it is stale).
   7. Environment: installed tools (warning, with how to reinstall).
-  8. --completo: calibrations of the extractor/comparator/identity (39/39) and of the image checker (5/5).
+  8. --completo: calibrations of the extractor/comparator/identity (39/39), of the image checker (5/5) and the
+     known-answer controls of the 21/12 review, including auditar_midia.py and ritmo_texto.py (7/7).
 """
 import argparse
 import shutil
@@ -96,6 +97,10 @@ def main():
         chk("8a. calibration of extractor/comparator/identity", r1.returncode == 0, linha[-1] if linha else r1.stderr[-200:])
         r2 = sh([sys.executable, "ferramentas/teste_verificar_imagem.py"], timeout=600)
         chk("8b. image checker calibration", r2.returncode == 0, (r2.stdout.strip().splitlines() or [""])[-1])
+        # 8c (21/12/2026): controles de resposta conhecida da revisão do GPT, incluindo as ferramentas novas
+        # auditar_midia.py e ritmo_texto.py (regra 3: nenhum método vale sem calibração)
+        r3 = sh([sys.executable, "ferramentas/testar_revisao.py"], timeout=600)
+        chk("8c. review controls (new tools)", r3.returncode == 0, (r3.stdout.strip().splitlines() or [r3.stderr.strip()[-200:]])[-1])
 
     falhas = [n for n, ok, _, av in res if not ok and not av]
     for n, ok, d, av in res:
