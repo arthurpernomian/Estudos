@@ -13,7 +13,7 @@ Estado: PROPOSTA (21/12/2026), construída depois de o usuário reprovar a 1ª t
 0. **Personagens NÃO são gerados como imagem** (decisão do usuário, 21/12/2026). No original eles são animados, não
    imagens soltas. Imagem gerada só para cenário e referência. Personagem = modelo desenhado ou montado uma vez
    (boneco 2D articulado ou 3D com sombreamento de desenho) e animado. Base de critérios:
-   `producao-visual/referencias/biblia-producao-audiovisual-1.0.md` (estudo do usuário).
+   `producao-visual/referencias/biblia-producao-audiovisual-1.1.md` (estudos A e B do usuário + C, D, E, F + anexo de medição; edite as partes em `producao-visual/referencias/estudos/` e rode `montar_biblia.py`).
 1. **Quem aprova é o usuário.** Nenhuma métrica substitui o olho dele. Métrica que discorda dele está errada:
    registre como limite e não a use como aprovação.
 2. **Toda ferramenta é calibrada antes de valer:**
@@ -62,7 +62,7 @@ Estado: PROPOSTA (21/12/2026), construída depois de o usuário reprovar a 1ª t
   original recolorido. Serve no modo estudo; no autoral, o desenho tem que se afastar.
 
 ## Camadas (medido no original)
-Personagens = 2D com contorno e nítidos (4–5x mais contorno, 4–58x mais nitidez que o fundo); cenário = 3D sem contorno,
+Personagens = aparência 2D com contorno e nítidos (provavelmente 3D com cel shading, Estudo C) (4–5x mais contorno, 4–58x mais nitidez que o fundo); cenário = 3D sem contorno,
 com névoa e desfoque. Produzir em camadas: (1) placa de fundo sem personagens; (2) personagem a partir de um modelo de
 personagem único, na pose do plano; (3) composição por código, ajustando o contraste de nitidez e contorno, a névoa e o
 brilho de borda medidos no original. A composição só junta e integra as camadas: não anima recortes.

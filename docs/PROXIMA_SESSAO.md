@@ -20,6 +20,11 @@ _Última atualização: 21/12/2026_
   `producao-visual/referencias/recriacao-limites-e-linguagens.md` (proposta).
 
 ## Onde parou
+- **21/12 (mais recente): Bíblia 1.1 montada** (`producao-visual/referencias/biblia-producao-audiovisual-1.1.md`, gerada por
+  `producao-visual/referencias/estudos/montar_biblia.py` a partir das partes em `estudos/`). Estudos C, D, E e F aguardam aprovação.
+  Pendências que eles abriram: aprovar os testes (§9 de C, §7 de D, §7-8 de E, §9 de F); protocolo de avaliação cega proposto em E;
+  testes que decidem 3D × 2D em C §9.3; corrigir `padrao/texto-e-tom.md` (D §7.8) se aprovado; retreinar estilo.py sem as
+  imagens de teste (E); faltam referências-ouro de outros vídeos do mesmo estilo.
 - **21/12 (último):** etapa 0 da v4 avaliada (juiz próximo; atletas fora → anti-exemplo v4; MARU no estilo, mas parecido
   demais com o mascote). Prompts v4.1 (um personagem por edição). Medido: personagem 2D com contorno sobre fundo 3D sem
   contorno → proposta v5 em camadas, aguardando o usuário.

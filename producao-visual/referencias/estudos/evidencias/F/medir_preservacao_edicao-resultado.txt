@@ -1,0 +1,6 @@
+gerada | tamanho gerada | tamanho original | dif. média (0-255) | p95 | fração de pixels com dif.>30 | RGB médio orig → gerada
+juiz_ref_v4.png | (1672, 941) | (1280, 720) | 3.8 | 10.0 | 0.007 | [150.6 136.5 104.7] → [151.6 134.9 103.6]
+maru_ref_v4.png | (1672, 941) | (1280, 720) | 8.1 | 19.0 | 0.014 | [119.9 149.9 132.8] → [127.1 159.5 135.9]
+elenco_ref_v4.png | (1672, 941) | (1280, 720) | 4.6 | 7.0 | 0.016 | [174.3 177.3 182.4] → [171.3 173.6 183.6]
+plano_47.jpg linha de base (ampliar+JPEG85+reduzir): media 0.9 p95 3.0
+plano_04.jpg linha de base (ampliar+JPEG85+reduzir): media 0.9 p95 3.0

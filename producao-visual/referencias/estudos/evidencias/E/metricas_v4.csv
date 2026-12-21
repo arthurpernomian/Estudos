@@ -1,0 +1,16 @@
+caso,regiao,ssim,psnr_db,dE2000_medio,clip_cos
+juiz_v4 x plano_47 (usuário: próximo),quadro,0.9641,26.55,2.79,0.9190
+juiz_v4 x plano_47 (usuário: próximo),juiz (caixa oficial),0.9282,22.14,3.83,0.8993
+juiz_v4 x plano_47 (usuário: próximo),juiz só cabeça (estimada),0.6699,13.74,10.62,0.8090
+elenco_v4 x plano_40 (usuário: fora),quadro,0.7948,15.39,9.55,0.8270
+elenco_v4 x plano_40 (usuário: fora),4 atletas (união das caixas),0.6258,12.70,15.64,0.7840
+elenco_v4 x plano_40 (usuário: fora),alta,0.4513,12.36,19.25,0.7696
+elenco_v4 x plano_40 (usuário: fora),bruto,0.5387,13.62,17.25,0.8237
+elenco_v4 x plano_40 (usuário: fora),colosso,0.4168,9.50,28.16,0.8349
+elenco_v4 x plano_40 (usuário: fora),veloz,0.6302,15.58,10.21,0.8604
+âncora: plano_47 x plano_47 JPEG q35,quadro,0.9783,36.21,1.61,0.9456
+âncora: plano_47 x plano_47 JPEG q35,juiz (caixa oficial),0.9693,34.18,1.83,0.9332
+âncora: plano_40 x plano_40 JPEG q35,quadro,0.9734,35.81,1.70,0.9583
+âncora: plano_40 x plano_40 JPEG q35,4 atletas (união das caixas),0.9602,33.74,2.01,0.9442
+"âncora: plano_46 x plano_47 (vizinho, mesmo estilo)",quadro,0.5598,11.11,25.77,0.6574
+"âncora: plano_39 x plano_40 (vizinho, mesmo estilo)",quadro,0.6003,12.99,18.55,0.7209

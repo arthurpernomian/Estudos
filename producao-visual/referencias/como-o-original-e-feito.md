@@ -24,7 +24,7 @@ saber pelo vídeo quais programas usaram, nem se usaram IA em alguma etapa.
 | 47 | 11,4% × 2,4% | 1167 × 20 |
 | 4 | 12,6% × 8,5% | 382 × 89 |
 
-Os personagens são **desenhos 2D com contorno**, nítidos. O cenário é um **render 3D sem contorno**, com névoa e desfoque
+Os personagens têm **aparência de desenho 2D com contorno**, nítidos. **Atualização (Estudo C, 21/12/2026, inferido, confiança média):** provavelmente são **modelos 3D com sombreamento de desenho (cel shading)** e não desenhos 2D. Os indícios: giro de corpo inteiro com volumes corretos (plano 3), sombra do rosto que desliza a cada quadro (plano 2) e caminhada de frente em uns, com encurtamento (plano 40). Testes que decidiriam: §9.3 do Estudo C. O cenário é um **render 3D sem contorno**, com névoa e desfoque
 de profundidade. As duas camadas são juntadas na composição. Gerar a cena inteira numa imagem só mistura os dois
 jeitos de desenhar; por isso os personagens "escorregam" para o estilo do modelo.
 

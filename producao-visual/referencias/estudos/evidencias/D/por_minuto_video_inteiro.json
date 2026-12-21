@@ -1,0 +1,137 @@
+[
+ {
+  "minuto": 0,
+  "palavras": 158,
+  "you_your": 9,
+  "numeros": 18,
+  "mediana_frase": 9.0,
+  "frases_ate_4": 7,
+  "frases": 20
+ },
+ {
+  "minuto": 1,
+  "palavras": 196,
+  "you_your": 14,
+  "numeros": 10,
+  "mediana_frase": 7,
+  "frases_ate_4": 5,
+  "frases": 21
+ },
+ {
+  "minuto": 2,
+  "palavras": 192,
+  "you_your": 13,
+  "numeros": 12,
+  "mediana_frase": 6.0,
+  "frases_ate_4": 6,
+  "frases": 24
+ },
+ {
+  "minuto": 3,
+  "palavras": 177,
+  "you_your": 16,
+  "numeros": 9,
+  "mediana_frase": 7,
+  "frases_ate_4": 5,
+  "frases": 21
+ },
+ {
+  "minuto": 4,
+  "palavras": 200,
+  "you_your": 4,
+  "numeros": 5,
+  "mediana_frase": 6,
+  "frases_ate_4": 5,
+  "frases": 25
+ },
+ {
+  "minuto": 5,
+  "palavras": 165,
+  "you_your": 1,
+  "numeros": 7,
+  "mediana_frase": 8.0,
+  "frases_ate_4": 3,
+  "frases": 18
+ },
+ {
+  "minuto": 6,
+  "palavras": 164,
+  "you_your": 13,
+  "numeros": 2,
+  "mediana_frase": 8.5,
+  "frases_ate_4": 4,
+  "frases": 18
+ },
+ {
+  "minuto": 7,
+  "palavras": 178,
+  "you_your": 12,
+  "numeros": 6,
+  "mediana_frase": 6,
+  "frases_ate_4": 6,
+  "frases": 25
+ },
+ {
+  "minuto": 8,
+  "palavras": 189,
+  "you_your": 14,
+  "numeros": 16,
+  "mediana_frase": 7,
+  "frases_ate_4": 4,
+  "frases": 21
+ },
+ {
+  "minuto": 9,
+  "palavras": 177,
+  "you_your": 5,
+  "numeros": 15,
+  "mediana_frase": 8.0,
+  "frases_ate_4": 5,
+  "frases": 22
+ },
+ {
+  "minuto": 10,
+  "palavras": 167,
+  "you_your": 9,
+  "numeros": 14,
+  "mediana_frase": 7.5,
+  "frases_ate_4": 2,
+  "frases": 18
+ },
+ {
+  "minuto": 11,
+  "palavras": 153,
+  "you_your": 10,
+  "numeros": 13,
+  "mediana_frase": 9,
+  "frases_ate_4": 2,
+  "frases": 17
+ },
+ {
+  "minuto": 12,
+  "palavras": 173,
+  "you_your": 14,
+  "numeros": 6,
+  "mediana_frase": 10.0,
+  "frases_ate_4": 1,
+  "frases": 16
+ },
+ {
+  "minuto": 13,
+  "palavras": 139,
+  "you_your": 5,
+  "numeros": 10,
+  "mediana_frase": 7,
+  "frases_ate_4": 4,
+  "frases": 15
+ },
+ {
+  "minuto": 14,
+  "palavras": 107,
+  "you_your": 7,
+  "numeros": 5,
+  "mediana_frase": 6,
+  "frases_ate_4": 4,
+  "frases": 13
+ }
+]

@@ -1,0 +1,293 @@
+# Transcricao automatica (faster-whisper small, CPU, int8, en), 21/12/2026. NAO conferida palavra a palavra.
+    0.0  400 pounds of steel, the strongest man at the Best Sports Academy on Earth, and your neck.
+    9.9  The band on your wrist weighs a thousand pounds. The heaviest barbell a human
+   14.4  being has ever lifted off the ground weighed barely more.
+   19.8  You have worn four of them for ten years.
+   24.3  This is for my master.
+   26.4  Three weeks earlier, the same stadium is laughing at you.
+   30.0  The hundred meters. The slowest of the others runs it in 11 seconds.
+   34.4  You need 41. You are also carrying 4,000 pounds, about the weight of a family car.
+   39.7  Nobody here knows that. Pull ups? Zero. The bar bends before your arms do.
+   44.6  412 students. And for the third year running, you are number 412.
+   49.9  Four men win everything here, and all four are walking over to you.
+   53.8  The sprinter leaves his blocks 11 hundredths of a second after the gun.
+   57.1  Under 10, the rulebook calls it a false start. It says no human can react that fast.
+   62.1  The thrower lands a javelin past the last line anyone ever painted.
+   65.8  Nobody has ever seen the tall one let go, and the giant has his name on every line of the
+   70.7  goldboard. Last three years running. Why did they ever let you in? Finals are in three weeks.
+   77.3  Take your bracelets and don't be here.
+   79.8  You say nothing. You pick up your bag and walk to the gate, and the giant decides to
+   83.8  help you through it. He shoves. His own shoes slide backwards.
+   87.3  A push is only as strong as your grip on the ground, and grip is weight.
+   91.4  He weighs 330 pounds. He is shoving more than 4,000.
+   96.1  Someone this week will never be my equal.
+  101.4  It sounds like a hammer on an anvil, and the anvil is not the one who screams.
+  106.1  You walk out through the gate. Nobody is laughing now, and every phone in the place
+  110.0  caught it. You don't go home. You climb a thousand steps,
+  113.8  as you have every evening for 10 years to the smallest, oldest man you know.
+  118.2  He took you in at 10, and gave you a mat by the stove and four iron bands.
+  122.3  Every evening since, he has flicked a plum stone at your head.
+  125.4  At 10, you can't lift your face off the ground. It bounces off your skull,
+  129.0  and the puppy gets it. At 13, on your knees. At 17, standing, and it rings off your wrist.
+  134.5  Tonight, you catch it between two fingers without looking, and drop it in the jar with the rest.
+  138.5  The corner of his mouth moves, the most praise you have had in 10 years.
+  143.0  Master, I failed every test again. I can walk in these. I can run in these. Why can't I take them off?
+  151.1  Then let us see if you are ready. Hit the stone.
+  154.6  The stone is as big as his house. You set your feet, pull back a fist with a
+  159.0  thousand pounds of iron hanging on it, and put 10 years into one blow.
+  165.5  The stone is not noticed. Your knuckles have.
+  168.0  Not ready.
+  169.6  Two words. The same two for 10 years, and he has never once told you what ready means.
+  175.7  Last in every test. Laughed out of a stadium. And now, not ready.
+  180.6  Something in you snaps before the clasp does.
+  185.8  Then you hit the same stone with an arm that has just lost a thousand pounds.
+  193.1  While it is away, athletes once wore a vest of one tenth of their body weight.
+  197.5  All day for three weeks. They jumped four inches higher.
+  201.1  You have carried 25 times your weight for 10 years.
+  206.0  Your hand is shaking. The dog will not come near you.
+  209.7  Put it back on.
+  211.3  You climb down into the hole, drag the band out with both arms, and close it on your wrist.
+  216.2  You saw that. You saw what I can do.
+  218.9  I saw what you can do without it. Not ready.
+  222.0  10 years of not ready. Don't wait for me tomorrow.
+  225.5  He has a plum stone ready behind his thumb. He doesn't flick it.
+  228.6  You are already on the steps, and neither of you says another word.
+  232.9  You pass within three steps of four men standing in the bamboo, and you never see them.
+  237.6  They followed you up from the gate to finish it somewhere without phones.
+  241.2  The cloud hid the stone from them. The shaking, they took for thunder.
+  244.6  All they have seen is you leaving and what you left behind.
+  247.7  One tiny old man and a half blind dog.
+  250.4  So that's who he runs to.
+  252.1  They came for you. They have found something smaller.
+  255.5  They come back after midnight.
+  257.2  The giant tapes his wrists on the way up, the way he does before a big lift.
+  261.0  Relax. It's only to scare him.
+  264.0  The plan is a burning wood pile and a lot of shouting.
+  267.5  The wind has another plan.
+  269.4  It carries the fire into the plum tree and from the plum tree to the roof.
+  273.8  Down in the town, you can't sleep.
+  275.9  There is one orange light on the mountain, his lantern, so he can't sleep either.
+  279.7  Good.
+  281.7  The old man walks out of his burning house like a man going to see who rang the bell.
+  285.7  He looks up at his roof. He is annoyed.
+  288.4  The giant grabs him by the wrist to drag him out into the yard.
+  291.7  The wrist does not come.
+  295.7  He flicks him on the forehead with one finger, like a plum stone.
+  299.2  The tall one locks on from behind.
+  301.0  The grip nobody has ever seen let go.
+  303.4  The old man carries him to the well like a backpack,
+  305.8  fills a bucket for his roof and shrugs him off into the bamboo.
+  308.5  Is this what they teach down there now?
+  312.0  Two on the ground, two backing away.
+  314.3  He has one and the dog is still inside.
+  317.8  On its mat by the stove, old, half blind, turning the wrong way in the smoke.
+  322.4  He walks back into his house.
+  327.6  He comes out with his eyes shut and both arms full of dog.
+  331.5  The strongest hands on that mountain are busy.
+  334.5  The sprinter has the pistol out.
+  335.9  He has just watched one small old man throw away the two strongest people he knows.
+  341.0  And that old man is walking straight at it.
+  343.0  A roof beam cracks.
+  344.4  It sounds exactly like a starting gun.
+  346.3  And all his life that sound has meant one thing.
+  353.4  1100ths of a second.
+  357.2  You climb before sunrise, before the academy opens,
+  360.6  with a bag of his pickled plums and an apology you practiced all night.
+  364.0  The smell of smoke reaches you before the last step.
+  370.2  The dog he went back for has not left him.
+  373.0  I'm sorry, master. I'm sorry.
+  378.7  The last thing you ever said to him was, don't wait for me.
+  383.7  You straighten his robe because there is nothing else left to do for him.
+  387.2  Something is tucked into his sash.
+  391.4  Gold tape.
+  392.5  Yesterday, it was wrapped around the fist that broke itself on your jaw.
+  395.8  Four men were on your mountain last night.
+  397.8  And the orange light you watched from your window was never his lantern.
+  402.0  The academy opens in an hour.
+  404.2  Your hand is already on the clasp.
+  406.1  One click and nobody down there could stop you.
+  408.7  It opens a hair and past your own wrist, you see the great stone,
+  412.1  back in its hollow, without a mark on it.
+  416.9  I saw what you can do with it.
+  419.1  That was the whole fight.
+  421.1  Those were his last words to you.
+  422.9  When I'm ready.
+  427.8  You bury him under the plum tree.
+  429.9  You don't go down to the academy.
+  431.3  You go to the stone with every band on.
+  433.4  A thousand blows by noon.
+  435.0  By dusk, your fists are twice their size.
+  437.3  Every blow lands slower than the one before,
+  439.6  and the stone has not lost a grain.
+  441.6  Any other hands would have broken on the first morning.
+  444.0  Bone is alive.
+  445.3  It grows where it is loaded.
+  446.5  In a professional pitcher,
+  448.0  the bone of the throwing arm is nearly twice as strong as the other.
+  451.1  Yours have been loaded for 10 years.
+  453.3  Tonight, that buys you one thing.
+  455.2  You get to fail again tomorrow.
+  459.2  Subscribe.
+  460.5  It weighs nothing.
+  463.8  11 days later, your locker is empty,
+  466.3  and somebody has crossed out your name.
+  468.6  No old man, no backbone.
+  471.0  He's gone for good.
+  472.6  That is how they tell it to each other.
+  474.3  The old man was the only one who believed in you.
+  476.4  So without him, you gave up.
+  478.3  The sprinter laughs the loudest.
+  480.1  Then he shuts his own locker,
+  481.5  fast on something wrapped in a towel.
+  483.7  Nine days.
+  485.0  Then that old thing comes down too.
+  487.6  With five days left, your arm stops answering.
+  490.5  You go down on your face, pinned under your own wrists,
+  493.3  exactly where you lay at ten.
+  495.2  The dog used to fetch the stones you missed.
+  497.4  It brings you one now.
+  499.7  Two fingers still work.
+  501.1  You set one behind your thumb the way he did and flick.
+  505.4  A thousand punches a day never marked it.
+  508.0  A finger snap takes seven thousandths of a second,
+  510.5  and only because the thumb holds the finger back first,
+  513.2  then let's go.
+  514.2  For ten years, he was the thumb.
+  517.1  So you stop fighting the bands and start throwing them.
+  519.7  Three days left, the stone rings.
+  521.9  Two, it cracks.
+  523.4  One, the crack runs top to bottom.
+  526.4  The last dawn, the same stone,
+  528.9  the same place you stood three weeks ago,
+  531.2  and every band on.
+  532.2  You pull the fist back, and this time you don't fight the iron.
+  535.9  A bare fist weighs about a pound.
+  537.6  This one has a thousand behind it.
+  539.5  You hold it there.
+  545.1  Three weeks ago, you needed one band off to move that stone.
+  548.2  This morning, you broke it with all four on.
+  550.7  That is what the ten years were for.
+  552.7  I'm ready.
+  556.2  Finals day.
+  557.1  The Academy's 50th, and 30,000 people
+  559.8  have come to see what a body can do.
+  562.2  The tall one hangs by one hand for 11 minutes.
+  565.6  The thrower clears the field.
+  567.2  The sprinter beats the smoke out of the gun.
+  569.3  The oldest event comes last.
+  571.1  The pole, a harness, a railway track,
+  573.4  and as many freight wagons as you can drag over the line.
+  576.2  The giant drags three, his own record.
+  578.4  A fourth, and the train does not move.
+  580.6  On the wall above his gold plate hangs a bronze one.
+  583.3  Five wagons.
+  584.4  Nobody has come near it in 50 years.
+  586.8  First place for the third year running.
+  590.2  You walk out of the shadow of the last wagon
+  592.5  with all four bands on.
+  594.1  Somebody laughs.
+  595.1  You pick up the harness and leave all 12 wagons coupled.
+  598.0  A pole is won by the feet.
+  599.9  It is the gate again.
+  601.0  Grip is weight, and the heaviest man on this field
+  603.4  is not the giant.
+  611.5  12, four times his record,
+  613.8  and the same bands that made you last.
+  615.8  The old record, five wagons,
+  617.9  was set by the founder of this academy.
+  620.4  50 years ago, your master pulled five wagons
+  623.0  in these same four bands and built this place.
+  625.7  He kept one right to choose one student himself.
+  628.7  In 50 years, he chose once.
+  631.9  You never look at the board.
+  633.3  You drop a strip of gold tape at the giant's feet.
+  636.6  Security to the podium, please.
+  639.0  Two guards.
+  639.9  One of them reaches for your shoulder.
+  641.7  You turn your head and look at him,
+  643.1  and the fingers of one hand close.
+  645.2  That is all you do.
+  649.2  Neither of them decided to move.
+  651.0  A human brain reads danger in a face
+  652.9  in 74 thousandths of a second
+  654.8  before the part that sees has caught up.
+  656.9  Their bodies left without them.
+  658.5  You did not come here for a record.
+  661.3  All this for the old man?
+  663.7  He came out of the smoke blind,
+  665.6  hugging a dog.
+  667.0  Then our sprinter heard a beam crack.
+  669.9  The sprinter stops breathing.
+  671.7  Now you know whose hand it was.
+  673.3  The giant takes the bar he pressed this morning.
+  675.2  400 pounds in both fists like a bat.
+  678.6  30,000 people watch him swing it at your neck.
+  685.8  You let it land.
+  687.3  Four men, four bands, and you have not opened one.
+  690.8  You lift the bar off your shoulder
+  692.3  and pinch it between a thumb and two fingers.
+  695.2  Barbell steel takes about 50 tons to cut.
+  698.1  You leave it a point and turn it over once in your hand,
+  700.6  like a javelin.
+  707.3  30,000 people understand it in the same second.
+  710.7  The stands begin to empty.
+  712.3  Three men left and you are still wearing all four.
+  716.3  The tall one takes you from behind
+  718.1  and the grip nobody has seen let go closes around your neck.
+  722.0  That neck stopped 400 pounds of steel.
+  724.8  A choke does not have to break it.
+  726.6  Locked in, it puts a trained fighter out in nine seconds.
+  729.9  Your arms come up to reach him
+  731.2  and a thousand pounds on each wrist makes them slow.
+  734.0  The edges of the stadium go dark
+  736.0  so you stop reaching and bow.
+  738.2  Two tons bow with you.
+  742.2  You hold your left wrist out above him and open the clasp.
+  750.0  For the first time, somebody sees him let go.
+  753.9  Your left arm has not been this light since you were 10
+  756.6  and your eyes go back to the sprinter.
+  758.8  He runs off the podium down the field
+  761.3  for the doors of the academy
+  762.7  faster than he ever ran for a medal.
+  765.2  The thrower steps into your way
+  766.5  with the one thing he does better than anyone alive.
+  769.5  You open the second band
+  770.5  without taking your eyes off the runner.
+  775.1  This is for my master.
+  777.6  The third band comes off your ankle.
+  779.6  You take the thrower by his throwing arm.
+  784.9  The world record for a javelin is 98 meters.
+  788.2  He is about to beat it himself.
+  790.5  One band left.
+  791.3  The fastest men alive hit the ground
+  793.3  with five times their own weight.
+  795.1  For 10 years, every step you took pushed off under two tons.
+  809.3  A band drop from shoulder height takes half a second to land.
+  812.6  In that half second, you cross the stadium,
+  814.9  pass the man you threw,
+  816.1  and pass the fastest start on earth.
+  818.1  That is nearly 500 miles an hour.
+  823.1  That is what you were carrying.
+  825.5  The fastest man alive cannot run.
+  827.8  One leg drags.
+  829.1  He crawls into the broken corridor on his elbows
+  831.4  across a photograph of a small young man
+  833.8  in four iron bands to his own locker.
+  836.4  The towel, the same pistol in the same hand.
+  839.5  You don't run.
+  840.5  You walk.
+  841.3  He fires until it clicks.
+  847.3  A pistol bullet leaves the barrel at 1200 feet a second
+  850.8  ahead of its own sound.
+  852.2  You catch four of them the way you caught a plum stone
+  854.3  every evening for 10 years between your fingers without looking.
+  858.1  On the mountain, it took one.
+  859.8  He could have caught it the same way
+  861.0  if his arms had not been full.
+  863.5  Please, mercy.
+  865.4  It was an accident.
+  866.6  The beam cracked and my finger, I never meant...
+  869.7  You let the bullets fall one at a time.
+  872.2  There is nothing left on you to take off.
+  874.2  He would have forgiven you.
+  877.2  He isn't here.

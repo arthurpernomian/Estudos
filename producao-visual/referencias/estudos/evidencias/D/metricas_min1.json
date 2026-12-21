@@ -1,0 +1,373 @@
+{
+ "janela_s": 60.0,
+ "palavras": 157,
+ "frases": 17,
+ "palavras_por_frase": {
+  "media": 9.18,
+  "mediana": 10,
+  "min": 3,
+  "max": 17,
+  "lista": [
+   17,
+   9,
+   15,
+   9,
+   5,
+   10,
+   3,
+   10,
+   3,
+   13,
+   4,
+   3,
+   7,
+   12,
+   13,
+   13,
+   10
+  ]
+ },
+ "frases_ate_4_palavras": 4,
+ "wpm_total": 157.0,
+ "wpm_durante_segmentos": 211.7,
+ "wpm_articulacao_palavras": 225.0,
+ "fracao_tempo_com_fala_seg": 0.742,
+ "pausas_entre_palavras": {
+  "n_maior_0_3s": 18,
+  "n_maior_1s": 3,
+  "maior": 3.9
+ },
+ "silabas_aprox": 219,
+ "silabas_por_palavra": 1.395,
+ "silabas_por_seg_fala": 4.92,
+ "flesch_reading_ease_en": 79.5,
+ "flesch_kincaid_grade_en": 4.5,
+ "flesch_pt_martins_se_aplicado": 121.5,
+ "numeros_e_quantificadores": [
+  "400",
+  "thousand",
+  "four",
+  "10",
+  "Three",
+  "hundred",
+  "11",
+  "41",
+  "4,000",
+  "zero",
+  "412",
+  "third",
+  "412",
+  "Four",
+  "four",
+  "11",
+  "second",
+  "10"
+ ],
+ "pronomes": {
+  "you": 6,
+  "your": 3,
+  "i": 0,
+  "my": 1,
+  "we": 0,
+  "he": 0,
+  "his": 1,
+  "they": 0
+ },
+ "alinhamento_cortes": {
+  "n_cortes": 47,
+  "cortes_dentro_de_palavra": 15,
+  "cortes_em_pausa_ou_entre_palavras": 32,
+  "fracao_cortes_a_0_5s_de_inicio_de_frase": 0.34,
+  "base_aleatoria_mesma_medida": 0.27,
+  "fracao_cortes_a_0_1s_de_fronteira_de_palavra": 0.383,
+  "base_aleatoria_fronteira": 0.545,
+  "fracao_cortes_dentro_de_palavra": 0.319,
+  "base_aleatoria_dentro_de_palavra": 0.7,
+  "frases_com_corte_a_0_5s_do_inicio": 14,
+  "n_inicios_frase": 17,
+  "detalhe": [
+   {
+    "corte": 2.067,
+    "dist_inicio_frase": 2.07,
+    "dist_fronteira": 0.07,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 3.067,
+    "dist_inicio_frase": 3.07,
+    "dist_fronteira": 0.05,
+    "dentro_de_palavra": true
+   },
+   {
+    "corte": 5.333,
+    "dist_inicio_frase": 4.87,
+    "dist_fronteira": 0.11,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 6.4,
+    "dist_inicio_frase": 3.8,
+    "dist_fronteira": 0.1,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 6.467,
+    "dist_inicio_frase": 3.73,
+    "dist_fronteira": 0.17,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 6.5,
+    "dist_inicio_frase": 3.7,
+    "dist_fronteira": 0.2,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 8.733,
+    "dist_inicio_frase": 1.47,
+    "dist_fronteira": 1.47,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 9.433,
+    "dist_inicio_frase": 0.77,
+    "dist_fronteira": 0.77,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 10.267,
+    "dist_inicio_frase": 0.07,
+    "dist_fronteira": 0.07,
+    "dentro_de_palavra": true
+   },
+   {
+    "corte": 12.9,
+    "dist_inicio_frase": 0.22,
+    "dist_fronteira": 0.22,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 17.867,
+    "dist_inicio_frase": 2.45,
+    "dist_fronteira": 0.69,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 17.933,
+    "dist_inicio_frase": 2.39,
+    "dist_fronteira": 0.75,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 18.033,
+    "dist_inicio_frase": 2.29,
+    "dist_fronteira": 0.85,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 19.467,
+    "dist_inicio_frase": 0.85,
+    "dist_fronteira": 0.85,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 20.1,
+    "dist_inicio_frase": 0.22,
+    "dist_fronteira": 0.22,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 20.6,
+    "dist_inicio_frase": 0.28,
+    "dist_fronteira": 0.04,
+    "dentro_de_palavra": true
+   },
+   {
+    "corte": 21.033,
+    "dist_inicio_frase": 0.71,
+    "dist_fronteira": 0.17,
+    "dentro_de_palavra": true
+   },
+   {
+    "corte": 21.567,
+    "dist_inicio_frase": 1.25,
+    "dist_fronteira": 0.07,
+    "dentro_de_palavra": true
+   },
+   {
+    "corte": 22.6,
+    "dist_inicio_frase": 1.76,
+    "dist_fronteira": 0.18,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 23.0,
+    "dist_inicio_frase": 1.36,
+    "dist_fronteira": 0.58,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 23.067,
+    "dist_inicio_frase": 1.29,
+    "dist_fronteira": 0.65,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 23.1,
+    "dist_inicio_frase": 1.26,
+    "dist_fronteira": 0.68,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 24.6,
+    "dist_inicio_frase": 0.24,
+    "dist_fronteira": 0.24,
+    "dentro_de_palavra": true
+   },
+   {
+    "corte": 26.167,
+    "dist_inicio_frase": 0.31,
+    "dist_fronteira": 0.15,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 26.933,
+    "dist_inicio_frase": 0.45,
+    "dist_fronteira": 0.09,
+    "dentro_de_palavra": true
+   },
+   {
+    "corte": 30.1,
+    "dist_inicio_frase": 0.16,
+    "dist_fronteira": 0.16,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 34.1,
+    "dist_inicio_frase": 0.26,
+    "dist_fronteira": 0.22,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 35.4,
+    "dist_inicio_frase": 0.32,
+    "dist_fronteira": 0.26,
+    "dentro_de_palavra": true
+   },
+   {
+    "corte": 39.9,
+    "dist_inicio_frase": 0.06,
+    "dist_fronteira": 0.06,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 40.8,
+    "dist_inicio_frase": 0.14,
+    "dist_fronteira": 0.12,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 41.533,
+    "dist_inicio_frase": 0.59,
+    "dist_fronteira": 0.05,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 42.2,
+    "dist_inicio_frase": 0.2,
+    "dist_fronteira": 0.2,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 43.067,
+    "dist_inicio_frase": 0.67,
+    "dist_fronteira": 0.03,
+    "dentro_de_palavra": true
+   },
+   {
+    "corte": 43.667,
+    "dist_inicio_frase": 1.07,
+    "dist_fronteira": 0.09,
+    "dentro_de_palavra": true
+   },
+   {
+    "corte": 44.233,
+    "dist_inicio_frase": 0.51,
+    "dist_fronteira": 0.13,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 45.8,
+    "dist_inicio_frase": 1.06,
+    "dist_fronteira": 0.1,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 47.4,
+    "dist_inicio_frase": 2.46,
+    "dist_fronteira": 0.1,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 49.767,
+    "dist_inicio_frase": 0.09,
+    "dist_fronteira": 0.09,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 51.667,
+    "dist_inicio_frase": 1.81,
+    "dist_fronteira": 0.07,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 53.6,
+    "dist_inicio_frase": 0.2,
+    "dist_fronteira": 0.08,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 54.367,
+    "dist_inicio_frase": 0.57,
+    "dist_fronteira": 0.11,
+    "dentro_de_palavra": true
+   },
+   {
+    "corte": 54.633,
+    "dist_inicio_frase": 0.83,
+    "dist_fronteira": 0.03,
+    "dentro_de_palavra": true
+   },
+   {
+    "corte": 54.667,
+    "dist_inicio_frase": 0.87,
+    "dist_fronteira": 0.07,
+    "dentro_de_palavra": true
+   },
+   {
+    "corte": 54.967,
+    "dist_inicio_frase": 1.17,
+    "dist_fronteira": 0.13,
+    "dentro_de_palavra": true
+   },
+   {
+    "corte": 56.433,
+    "dist_inicio_frase": 0.89,
+    "dist_fronteira": 0.03,
+    "dentro_de_palavra": true
+   },
+   {
+    "corte": 57.133,
+    "dist_inicio_frase": 0.19,
+    "dist_fronteira": 0.05,
+    "dentro_de_palavra": false
+   },
+   {
+    "corte": 59.633,
+    "dist_inicio_frase": 2.31,
+    "dist_fronteira": 0.11,
+    "dentro_de_palavra": false
+   }
+  ]
+ }
+}

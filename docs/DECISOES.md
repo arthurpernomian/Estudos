@@ -86,3 +86,9 @@
   > "Corrija a biblia que eu te mandei se ela estiver incorreta."
 - Padrão de qualidade de estudo (7 itens) em `producao-visual/referencias/estudos/padrao-de-estudo.md`:
   > "O que seria um estudo com profundidade? O que ele deveria ter para ser profissional e abordar o tema por completo? Use isso para fazer os seus estudos"
+- Entregues (21/12/2026, **aguardando aprovação do usuário**): Bíblia 1.1 em `producao-visual/referencias/biblia-producao-audiovisual-1.1.md`
+  (a 1.0 intacta ao lado), com 4 correções revisadas na base e os Estudos C (produção de personagens e cenários),
+  D (roteiro e texto), E (verificação e identidade) e F (limites das ferramentas de IA), cada um com teste no vídeo What If,
+  mais o anexo de medição (o catálogo fundido). Achados que mudam decisões anteriores: personagens provavelmente 3D com
+  cel shading (C); métricas contra o original medem preservação, não estilo (E); a edição com seleção do ChatGPT altera
+  pixels fora da seleção (F); o guia de tom deve aceitar 3ª pessoa e passado em trechos (D, proposta).
