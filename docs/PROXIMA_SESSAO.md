@@ -73,6 +73,12 @@ _Última atualização: 21/12/2026_
    extrair as medidas e propor os valores; ele aprova; os vídeos viram referências-ouro.
 6. Criar templates (Remotion/FFmpeg) que leiam o `identidade.yaml`, depois que houver identidade definida.
 
+## Sessões e ambientes (para abrir sessões novas)
+- **Nuvem:** ambiente env_01TkWh7Qi2ngH7DankB94gru (o desta sessão); repositório arthurpernomian/Estudos.
+- **Local:** computador PICHAUP-GJ8S4KT, ambiente env_01SHR3tWLjDdruVmXZB3Sdx8 (pasta "Recriando-videos"). O app do Claude
+  precisa estar aberto no computador. Acesso liberado pelo usuário em 21/12/2026.
+- **1ª sessão local:** session_013mA3F66EDJ6orKA356tEMh, coleta do ambiente (só leitura); o resultado volta por mensagem.
+
 ## Ambiente (container novo precisa reinstalar)
 Cheque tudo com: `python3 ferramentas/checar_integridade.py` (rápido) ou `--completo` (inclui calibrações).
 Fatos verificados: sem GPU, 4 CPUs, 15 GB RAM, Node 22 presente, Blender ausente,
