@@ -26,13 +26,14 @@ Cada uma faz o que o seu ambiente faz melhor, e as duas trabalham como um só pr
    - **PICHAUP-GJ8S4KT:** Windows 11 Pro 64 bits (build 26300), Intel Core i5-12400F (6 núcleos), 31,8 GB de RAM;
    - **placa de vídeo NVIDIA GeForce RTX 5060 Ti com 16 GB** (driver 610.88);
    - **disco C:** 622 GB livres; **G:** é o Google Drive montado;
-   - **programas:** Blender 5.3.1, git 2.56, Python 3.12, ffmpeg 9.1. Não instalados: After Effects, Premiere, Photoshop,
-     DaVinci, Toon Boom, Moho, Spine, Live2D, Krita, OpenToonz, OBS, CapCut.
+   - **programas:** Blender 5.3.1 (com MPFB 2.0.18), git 2.56, Python 3.12, ffmpeg 9.1, Node.js LTS 26.15.1, Krita 5.3.5,
+     OpenToonz 1.8.0, OBS Studio 33.0.3, CapCut 10.0.0.4298. Não instalados: After Effects, Premiere, Photoshop, DaVinci,
+     Toon Boom, Moho, Spine, Live2D.
 2. Com base nisso, **defina a divisão de tarefas por TIPO de tarefa** (não por plano nem por arquivo) e me mostre antes de começar. Ponto de partida a ajustar:
 
 | tipo de tarefa | sessão | por quê |
 |---|---|---|
-| Programas com janela: hoje só o Blender (os outros não estão instalados); ajustes que dependem de mexer na tela | LOCAL | só existem no meu computador |
+| Programas com janela: Blender, Krita, OpenToonz, OBS Studio e CapCut; ajustes que dependem de mexer na tela | LOCAL | só existem no meu computador |
 | Contas e logins (Mixamo, Adobe, Drive), downloads que exigem login | LOCAL | o login é meu |
 | Render 3D final e testes de visual no Blender (EEVEE com a placa de vídeo) | **LOCAL** (RTX 5060 Ti) | a placa de vídeo acelera muito; a nuvem não tem placa de vídeo. A nuvem escreve os scripts, a local renderiza |
 | Escutar e assistir: avaliação de som e de imagem, aprovação | LOCAL (comigo) | a aprovação é minha; a IA não escuta o áudio |

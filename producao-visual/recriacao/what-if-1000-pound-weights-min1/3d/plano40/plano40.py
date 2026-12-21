@@ -384,20 +384,26 @@ for e in ELENCO:
     corpo, rig = montar(e); s = animar(rig, e, 0); elenco.append((e, corpo, rig))
     print(f"PERSONAGEM {e['nome']}: altura {corpo.dimensions.z:.2f} m, escala da captura {s:.4f}")
 
+def curvas(obj):
+    """Curvas de animação do objeto. 5.x: Action.fcurves saiu; elas ficam no channelbag do slot (achado no 5.3.1, 21/12/2026)."""
+    ad = obj.animation_data; ac = ad.action
+    if hasattr(ac, "fcurves"): return ac.fcurves
+    return ac.layers[0].strips[0].channelbag(ad.action_slot).fcurves
+
 # ---------------------------------------------------------------- câmera: lente 50, na altura do peito, recuando devagar
 bpy.ops.object.camera_add(location=(0, -CAM_DIST, CAM_ALTURA), rotation=(math.radians(90), 0, 0)); cam = bpy.context.object
 sc.camera = cam; cam.data.lens = LENTE; cam.data.sensor_width = 36
 cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = F_STOP
-andado = sum(-r.animation_data.action.fcurves.find("location", index=1).evaluate(N_QUADROS) for _, _, r in elenco) / len(elenco)
+andado = sum(-curvas(r).find("location", index=1).evaluate(N_QUADROS) for _, _, r in elenco) / len(elenco)
 CAM_RECUO = andado - CAM_DIST * (1 - 1 / CRESCIMENTO)
 print(f"CAMERA: atletas andam {andado:.2f} m; câmera recua {CAM_RECUO:.2f} m (negativo = avança)")
 for f in (1, N_QUADROS):
     t = (f - 1) / (N_QUADROS - 1)
     cam.location.y = -CAM_DIST - CAM_RECUO * t; cam.keyframe_insert("location", frame=f)
-    ys = [r.animation_data.action.fcurves.find("location", index=1).evaluate(f) for _, _, r in elenco]
+    ys = [curvas(r).find("location", index=1).evaluate(f) for _, _, r in elenco]
     cam.data.dof.focus_distance = sum(ys) / len(ys) - cam.location.y
     cam.data.dof.keyframe_insert("focus_distance", frame=f)
-for fc in cam.animation_data.action.fcurves:
+for fc in curvas(cam):
     for k in fc.keyframe_points: k.interpolation = "LINEAR"
 
 # ---------------------------------------------------------------- contorno só nos personagens
