@@ -20,10 +20,18 @@ _Última atualização: 21/12/2026_
   `producao-visual/referencias/recriacao-limites-e-linguagens.md` (proposta).
 
 ## Onde parou
-- Tudo acima está como PROPOSTA; o usuário ainda não aprovou nada.
-- Nenhum vídeo real analisado ainda.
+- Propostas anteriores (método, catálogo, regras do CLAUDE.md, padrão) seguem SEM aprovação.
+- **1º vídeo real:** "What If You Wore 1,000-Pound Weights for 10 Years?" (Drive do usuário, 14:52).
+  - 1º minuto extraído: `producao-visual/desmontagem/what-if-1000-pound-weights-min1/` (ficha com itens manuais pendentes).
+  - Recriação: `producao-visual/recriacao/what-if-1000-pound-weights-min1/`. `prompts.md` tem 3 folhas de referência
+    e 37 prompts para o ChatGPT, com quadros de referência. O usuário decidiu gerar no ChatGPT, **sem gastar créditos** dos serviços.
+  - Personagens próprios: MARU (protagonista), BRUTO, VELOZ, ALTA, COLOSSO, JUIZ (descritos em `gerar_prompts.py`).
+  - Aguardando o usuário gerar as imagens em `imagens-geradas/`.
+- Para baixar o original de novo: o arquivo do Drive tem id 1SEp0hQ2-MhhGTeh6045wIMSpGHTgZBsJ e baixa direto por
+  `https://drive.usercontent.google.com/download?id=<id>&export=download&confirm=t` (testado em 21/12/2026).
 
 ## Próximos passos
+0. Quando as imagens chegarem: montar o vídeo no tempo de `montagem.csv`, criar narração e trilha próprias, rodar `comparar.py`.
 1. Usuário aprovar ou ajustar: método, catálogo, regra de fontes.
 2. Primeiro vídeo real: extrair, preencher a ficha e verificar.
 3. Fazer o gabarito humano desse vídeo (cortes marcados à mão) para calibrar em vídeo real.

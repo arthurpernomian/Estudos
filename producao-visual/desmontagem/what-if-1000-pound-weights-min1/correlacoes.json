@@ -1,0 +1,179 @@
+{
+ "corte_x_batida": {
+  "tolerancia_s": 0.08,
+  "cortes_na_batida_pct": 28.9,
+  "esperado_pelo_acaso_pct": 31.3,
+  "vezes_acima_do_acaso": 0.92,
+  "leitura": "sem relação clara com a batida"
+ },
+ "corte_x_fala": {
+  "contagem": {
+   "entre palavras": 6,
+   "fora da fala": 23,
+   "no meio de uma palavra": 9
+  },
+  "por_corte": [
+   {
+    "t": 2.067,
+    "onde": "entre palavras"
+   },
+   {
+    "t": 3.067,
+    "onde": "no meio de uma palavra"
+   },
+   {
+    "t": 5.333,
+    "onde": "fora da fala"
+   },
+   {
+    "t": 6.4,
+    "onde": "fora da fala"
+   },
+   {
+    "t": 6.467,
+    "onde": "fora da fala"
+   },
+   {
+    "t": 6.5,
+    "onde": "fora da fala"
+   },
+   {
+    "t": 8.733,
+    "onde": "fora da fala"
+   },
+   {
+    "t": 9.433,
+    "onde": "fora da fala"
+   },
+   {
+    "t": 10.267,
+    "onde": "no meio de uma palavra"
+   },
+   {
+    "t": 12.9,
+    "onde": "fora da fala"
+   },
+   {
+    "t": 17.867,
+    "onde": "fora da fala"
+   },
+   {
+    "t": 19.467,
+    "onde": "fora da fala"
+   },
+   {
+    "t": 20.1,
+    "onde": "fora da fala"
+   },
+   {
+    "t": 22.6,
+    "onde": "fora da fala"
+   },
+   {
+    "t": 23.0,
+    "onde": "fora da fala"
+   },
+   {
+    "t": 23.067,
+    "onde": "fora da fala"
+   },
+   {
+    "t": 23.1,
+    "onde": "fora da fala"
+   },
+   {
+    "t": 24.6,
+    "onde": "no meio de uma palavra"
+   },
+   {
+    "t": 26.167,
+    "onde": "fora da fala"
+   },
+   {
+    "t": 34.1,
+    "onde": "fora da fala"
+   },
+   {
+    "t": 35.4,
+    "onde": "no meio de uma palavra"
+   },
+   {
+    "t": 39.9,
+    "onde": "entre palavras"
+   },
+   {
+    "t": 40.8,
+    "onde": "fora da fala"
+   },
+   {
+    "t": 41.533,
+    "onde": "entre palavras"
+   },
+   {
+    "t": 42.2,
+    "onde": "fora da fala"
+   },
+   {
+    "t": 43.067,
+    "onde": "no meio de uma palavra"
+   },
+   {
+    "t": 44.233,
+    "onde": "fora da fala"
+   },
+   {
+    "t": 45.8,
+    "onde": "fora da fala"
+   },
+   {
+    "t": 47.4,
+    "onde": "fora da fala"
+   },
+   {
+    "t": 49.767,
+    "onde": "fora da fala"
+   },
+   {
+    "t": 53.6,
+    "onde": "entre palavras"
+   },
+   {
+    "t": 54.367,
+    "onde": "no meio de uma palavra"
+   },
+   {
+    "t": 54.633,
+    "onde": "no meio de uma palavra"
+   },
+   {
+    "t": 54.667,
+    "onde": "no meio de uma palavra"
+   },
+   {
+    "t": 54.967,
+    "onde": "no meio de uma palavra"
+   },
+   {
+    "t": 56.433,
+    "onde": "entre palavras"
+   },
+   {
+    "t": 57.133,
+    "onde": "entre palavras"
+   },
+   {
+    "t": 59.633,
+    "onde": "fora da fala"
+   }
+  ]
+ },
+ "corte_x_ataque_sonoro": {
+  "cortes_com_ataque_ate_100ms_pct": 26.3,
+  "obs": "indício de efeito sonoro ou batida marcando o corte; confirmar no ouvido"
+ },
+ "energia_x_duracao_do_plano": {
+  "spearman_rho": 0.07,
+  "p_valor": 0.654,
+  "leitura": "sem relação significativa"
+ }
+}

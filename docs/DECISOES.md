@@ -17,3 +17,11 @@
   (atendido: `ferramentas/comparar.py`, `ferramentas/verificar_identidade.py`, pasta `padrao/` com
   `identidade.yaml` VAZIO e recomendações em `padrao/README.md`; regra proposta no `CLAUDE.md`, **não aprovada**):
   > "Construa o comparador. Fora isso, eu preciso desenvolver um padrão para que mesmo mudando de sessão e passando tempo a produção não saia do padrão e continue com a mesma identidade. Além de bibliotecas visuais o que você recomenda"
+- Pedido de recriar 1 minuto de um vídeo do Drive do usuário (baixado, 1º minuto desmontado em
+  `producao-visual/desmontagem/what-if-1000-pound-weights-min1/`):
+  > "Recrie 1 minutos desse video do drive: What If You Wore 1,000-Pound Weights for 10 Years?"
+- **Não gastar créditos** dos serviços de geração conectados (ElevenLabs, OpenArt, ImagineArt). As palavras exatas
+  dessa mensagem não ficaram registradas. Resumo: as imagens serão geradas pelo próprio usuário no ChatGPT.
+- Gerar as imagens no ChatGPT com prompts detalhados e imagens de referência (feito em
+  `producao-visual/recriacao/what-if-1000-pound-weights-min1/prompts.md`, **proposta**):
+  > "Quero gerar com o chat gpt essas imagens. Crie os prompts de forma detalhada e separando cada ponto para extrair o melhor resultado possivel. coloque imagens referencias tambem"

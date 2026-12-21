@@ -1,0 +1,738 @@
+# Ficha de desmontagem. Preencha status (pendente | feito | nao_se_aplica), valor e evidencia.
+# evidencia = tempos (m:ss ou m:ss-m:ss) e/ou arquivos desta pasta.
+# Itens 'semi' marcados como feito exigem 'conferencia' (o que foi conferido e os erros achados).
+# 'nao_se_aplica' exige 'justificativa'. Verifique com: python3 ferramentas/verificar_ficha.py <esta ficha>
+video: min1.mp4
+duracao_s: 60.0
+gerado_em: '2026-12-21T03:09:22'
+extrator_versao: '1.0'
+modelo_versao: 1
+arquivos_extracao:
+  metadados.json: 209862c02929b8f8b14984e6ca4fb04baa6f0154cf4c0f3d80ab91c5eea71062
+  planos.csv: e5c8cf4867df8ad9a901aecbd72552222fb31381029955e93ccb0c9d8119024b
+  folha-de-contato.jpg: 069184dbc6e85c8d7fb5e0cbd701418287a5c7156376175f340084804110d233
+  linha-do-tempo.png: cfe2e86ef177d86d5a9894edfe3d932e581caeaacec2a17ccd2a551e4c416413
+  visual.json: bb3e0dfa1a4f5420f90a946b63b26e472e20324934863fc157b101d20059e3d1
+  correlacoes.json: b5abe9d41865cd26888114dcc8427f45576a23c178a0109c0d05400b579c9d4d
+  quadros/plano_001.jpg: 2132726366afb1ec96a478246ba68d648c7cbcd12f41e5b6e4b1ce78480f2b8b
+  quadros/plano_002.jpg: 511403c8015a7df02522c75450c474f58803338fc18570126e22139a90c8dbe5
+  quadros/plano_003.jpg: 0dd1693d21c31914132a6379328ff331e8acb1cbb1ea9528c7466d183ff8241c
+  quadros/plano_004.jpg: 4d0062a1351843876c957c1cd3aa7e186c41b53d1e0463fcdf5e8c91dd6dbe37
+  quadros/plano_005.jpg: a243dc193fb5ad65402d1518b80d255cd369118903b880129b667955bb839cc7
+  quadros/plano_006.jpg: 2107fba05f889517b1101d371ab6b374b0bbe12ddad04dab7c99331773714904
+  quadros/plano_007.jpg: 30b14073865c4648007abf621bdba7c77bc687dd6c15d179782ed5f6c930c0ec
+  quadros/plano_008.jpg: 08e903ab3beadb04040855b2f8693c7559a1bc6669a43d6b1941fe310c007c04
+  quadros/plano_009.jpg: d188ad368618273ee81ac30e6616e2c04faad69f99c653943a428432d56d9e23
+  quadros/plano_010.jpg: 27e3f1c676c040cdda37d86af3f47dd842f7e3d3c862a396b4c603e5d69e4386
+  quadros/plano_011.jpg: 0e113eac561a9f9fa0cd98c29e0c1df214e9563d957670b7e3db54113a5667d4
+  quadros/plano_012.jpg: b330fce8fea6dcc22cca84645d512a89edac49a8e73ba89fd8ddd90eaa35e7da
+  quadros/plano_013.jpg: 060b6f84f604a10fbed89b71760912ba6ab2b4090b6a8d1b969f03855191228f
+  quadros/plano_014.jpg: 51697baa6d182c55fda671e765f67ecc8b7682da04b142238f58a282e78ddb66
+  quadros/plano_015.jpg: 2d29b68dab4723a58020ce0ac66796d32745e16cf311291a51e0c87bfccbc8f7
+  quadros/plano_016.jpg: f51fe49453bfbebec296acfb0f72d0d042abaafb73d737a2b3d93ea2e32034bb
+  quadros/plano_017.jpg: 258a568069d71804f50258b38902317a222d49420f377e3dbde350ef58b3edaf
+  quadros/plano_018.jpg: 676b76b571c69ddfd1bcb98f5b567604627240fe97a8df036e47bcb98b5bf032
+  quadros/plano_019.jpg: 8d11598f3a1e356aa8369fc197ddd5f28e14fd393b0773533e8d9b207a895554
+  quadros/plano_020.jpg: 67d4381349bed1d644a082c33d3fc0f36837978d16e50912f41a5af80976ef2f
+  quadros/plano_021.jpg: 381f2b4754203d42f30ed8b42ddfe46a4aa4083084625a09fbd6914af8fe420c
+  quadros/plano_022.jpg: 7875d08b48b37dd313a46aac62a963e8c8d39d8693555138ff9a6f66e0fa610e
+  quadros/plano_023.jpg: 759fd8acdf4ca70be1cdb823c57152b5096106420871727e206df313ec557104
+  quadros/plano_024.jpg: e9893c73bafbb8a37c2969f610729eeebdc5f949512e3ec2e54d639525b64213
+  quadros/plano_025.jpg: 0115bb0db404f9da25c9bd1cec447d895662808c70048bb5ff11875930d4010c
+  quadros/plano_026.jpg: ededaf80340c6e7abeee76d4820e9c5072b61cb1cb9909bca352764aa6326c9b
+  quadros/plano_027.jpg: b2c7ca381961d4319e10489c166fe53babaebd0e6576222d0d64d8d72ca5d929
+  quadros/plano_028.jpg: b1307b5c5d1253b008395399d881758d8ee9c3ad554bd843a39e8ee5d3d90d3f
+  quadros/plano_029.jpg: a52fa2373998a367ba4a7f574ceecb2d739c2ace5daab7b67101648ee01a3fdb
+  quadros/plano_030.jpg: 13528496f1f3e8198164e354c41be5320ba83003488bf19ddce1dc632fcb2a6f
+  quadros/plano_031.jpg: 4858a6ebf76f0afa33bffa143bc4ec2cee06a8cd76f77fc9d10550487e47c0dc
+  quadros/plano_032.jpg: 23d0bb221a7efdb285cb93f5492d6395444ed185bf04b5261ff41bb5152a80d7
+  quadros/plano_033.jpg: e76ae095c2d9e647afb98fb77f45f21eee7c43835ca2dc9acbfb8bd142bb72a0
+  quadros/plano_034.jpg: 4771b685ebe8fa1a1f26eab16875c78c14bd5ecbde3dee507cb920a0ee59fc51
+  quadros/plano_035.jpg: ad78b8f9659e82859a7666daedf419c08335309b7c7f28ed3ff5449f2a3a09e1
+  quadros/plano_036.jpg: 9107469ea4620d8de6044f6f0233582ff8c7b91bc71d548d0ab4c700bd2af0d7
+  quadros/plano_037.jpg: 2e1d3361be64455362243b4931ca39773e3c4023a4b8ba548a26a1e61612bc71
+  quadros/plano_038.jpg: 81db1b007758ecfe3198d4e97aeb30be04e26e0cc1081b0ec4b9ecf40aed3559
+  quadros/plano_039.jpg: a0c42ec3d8bb54aac9d1cff63c9397d90174398fdc79248626eba12334081faf
+  audio.json: c4a0330b5f24abc244ad70d4e67673674aa74882160bc63e456a9d79e4d7f347
+  forma-de-onda.png: 78ee23e7529fe463d7866a102c25e877aa430dbb903785df1874924d1283a002
+  espectrograma.png: 204ebf2208e6998077bb11589c69078f860da8be6bf7bd19d3db4c95756147f3
+  transcricao.json: 3050c11dd3260845f6222f1d9e6c9c8a23aa29dd2bddec27d82f0b0740ec2095
+  transcricao.srt: 40b1e0b247eba69085c96eb79aa5a9d267c3e883f83e132e34dbcf54536305eb
+itens:
+- id: CTX.01
+  item: Origem
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: CTX.02
+  item: Gênero e objetivo
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: CTX.03
+  item: Público presumido
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: CTX.04
+  item: Duração total
+  como: auto
+  status: feito
+  valor: 60.00 s (1:00.00)
+  evidencia: metadados.json
+  origem: automático
+- id: CTX.05
+  item: Resolução e proporção
+  como: auto
+  status: feito
+  valor: 1920x1080 (16:9)
+  evidencia: metadados.json
+  origem: automático
+- id: CTX.06
+  item: Taxa de quadros
+  como: auto
+  status: feito
+  valor: 30.0 fps
+  evidencia: metadados.json
+  origem: automático
+- id: CTX.07
+  item: Codec, bitrate e container
+  como: auto
+  status: feito
+  valor: mov,mp4,m4a,3gp,3g2,mj2, vídeo h264 High 9281 kbps, total 9485 kbps
+  evidencia: metadados.json
+  origem: automático
+- id: CTX.08
+  item: Formato do áudio
+  como: auto
+  status: feito
+  valor: aac, 2 canal(is), 44100 Hz
+  evidencia: metadados.json
+  origem: automático
+- id: CTX.09
+  item: Metadados e faixas extras
+  como: auto
+  status: feito
+  valor: 'legendas embutidas: 0; capítulos: 0; tags: major_brand=isom, minor_version=512, compatible_brands=isomiso2avc1mp41, encoder=Lavc60.31.102 libx264, language=und, handler_name=ISO Media file produced
+    by Google Inc.'
+  evidencia: metadados.json
+  origem: automático
+- id: CTX.10
+  item: Área útil da imagem
+  como: auto
+  status: feito
+  valor: área útil 1920x1080 de 1920x1080 — sem tarjas
+  evidencia: metadados.json
+  origem: automático
+- id: CTX.11
+  item: Zonas seguras da plataforma
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: CTX.12
+  item: Intenção em uma frase
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: CTX.13
+  item: Emoção dominante
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: CON.01
+  item: Transcrição com tempos
+  como: semi
+  status: pendente
+  valor: ''
+  evidencia: ''
+  dados_auto: 17 frases, 157 palavras, idioma en (prob. 1) — transcricao.srt; conferir nomes e termos
+  conferencia: ''
+- id: CON.02
+  item: Mensagem central
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: CON.03
+  item: Estrutura em blocos
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: CON.04
+  item: Gancho (0-3 s)
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: CON.05
+  item: Curva de tensão
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: CON.06
+  item: Ponto de vista e narrador
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: CON.07
+  item: Pessoas e papéis
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: CON.08
+  item: Argumentos e provas
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: CON.09
+  item: Linguagem e tom
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: CON.10
+  item: Densidade de fala
+  como: semi
+  status: pendente
+  valor: ''
+  evidencia: ''
+  dados_auto: 157 palavras/min no vídeo todo; 212 palavras/min durante a fala; fala ocupa 74% do tempo
+  conferencia: ''
+- id: CON.11
+  item: Chamada para ação
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: CON.12
+  item: Texto na tela (conteúdo)
+  como: semi
+  status: pendente
+  valor: ''
+  evidencia: ''
+  dados_auto: 'OCR achou texto em 35 de 39 planos: #1: ENS WS SJ SS AN RE SS ISSN WW] fa | #2: 7S (AQE | #3: Tá, ave PA ii SS pai, cay JS | #4: JH 17 Pe we Es Ea ma oo aa Ema mem mo the itt wh rr cy vil,  |
+    #6: (mai Dy Re sy wr rr pias eas LA x3, os SPs sa aS Nae pato tm | #7: at ie Ny rs aa ay Seis ae ye maio Fa dia is aa Bn De, Pade e | #8: Srt ÁS aS oii ae om ay im Ed mm mes! mms | #9: WI promo LJ |
+    #10: YN | #11: da as fll fh | #12: ed Nek Ag ma aga uk ER *hs oe NEN Lo ae em TO “Op oe yh gu F | #13: Vo'
+  conferencia: ''
+- id: CON.13
+  item: Referências e intertexto
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: CON.14
+  item: Surpresa e humor
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: CON.15
+  item: Final e loop
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: CON.16
+  item: Subtexto
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: AUD.01
+  item: Inventário de fontes sonoras
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: AUD.02
+  item: 'Voz: quem e como soa'
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: AUD.03
+  item: 'Voz: ritmo e entonação'
+  como: semi
+  status: pendente
+  valor: ''
+  evidencia: ''
+  dados_auto: pausas = silêncios + intervalos entre frases na transcricao.json
+  conferencia: ''
+- id: AUD.04
+  item: 'Voz: captação e tratamento'
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: AUD.05
+  item: 'Música: identidade'
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: AUD.06
+  item: 'Música: BPM e batidas'
+  como: semi
+  status: pendente
+  valor: ''
+  evidencia: ''
+  dados_auto: '117.5 BPM estimado, 117 batidas (conferir: pode ser o dobro ou a metade)'
+  conferencia: ''
+- id: AUD.07
+  item: 'Música: estrutura e energia'
+  como: semi
+  status: pendente
+  valor: ''
+  evidencia: ''
+  dados_auto: curva de energia em linha-do-tempo.png
+  conferencia: ''
+- id: AUD.08
+  item: 'Música: tonalidade'
+  como: semi
+  status: pendente
+  valor: ''
+  evidencia: ''
+  dados_auto: Lá# menor (confiança 0.46; alternativa Lá# maior)
+  conferencia: ''
+- id: AUD.09
+  item: 'Música: origem e licença'
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: AUD.10
+  item: Efeitos sonoros
+  como: semi
+  status: pendente
+  valor: ''
+  evidencia: ''
+  dados_auto: 127 ataques sonoros candidatos em audio.json (onsets)
+  conferencia: ''
+- id: AUD.11
+  item: Ambiente e foley
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: AUD.12
+  item: Silêncios
+  como: auto
+  status: feito
+  valor: 0 silêncio(s) abaixo de -40 dB por ≥0,5 s, total 0.0 s
+  evidencia: audio.json
+  origem: automático
+- id: AUD.13
+  item: Loudness
+  como: auto
+  status: feito
+  valor: -14.5 LUFS integrado, LRA 3.3 LU, pico real -1.8 dBTP
+  evidencia: audio.json
+  origem: automático
+- id: AUD.14
+  item: Mixagem voz x música
+  como: semi
+  status: pendente
+  valor: ''
+  evidencia: ''
+  dados_auto: curva RMS em linha-do-tempo.png; comparar trechos com e sem fala
+  conferencia: ''
+- id: AUD.15
+  item: Espacialização
+  como: auto
+  status: feito
+  valor: estéreo (correlação L/R 0.928, lado/meio -14.3 dB)
+  evidencia: audio.json
+  origem: automático
+- id: AUD.16
+  item: Espectro
+  como: semi
+  status: pendente
+  valor: ''
+  evidencia: ''
+  dados_auto: 'energia: {''graves_20_250hz'': 0.323, ''medios_250_4khz'': 0.574, ''agudos_4k_11khz'': 0.102}; centroide 2605 Hz; ver espectrograma.png'
+  conferencia: ''
+- id: AUD.17
+  item: Clima sonoro x emoção
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: VIS.01
+  item: Tamanho dos planos
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: VIS.02
+  item: Ângulo de câmera
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: VIS.03
+  item: Composição
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: VIS.04
+  item: Movimento de câmera
+  como: semi
+  status: pendente
+  valor: ''
+  evidencia: ''
+  dados_auto: 'movimento médio por plano de 0.32 a 4.49 px/amostra; mais parado: #5, mais agitado: #1 — tipo de movimento é manual'
+  conferencia: ''
+- id: VIS.05
+  item: Movimento no quadro
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: VIS.06
+  item: Lente e profundidade de campo
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: VIS.07
+  item: Foco
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: VIS.08
+  item: Iluminação
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: VIS.09
+  item: Exposição e contraste
+  como: auto
+  status: feito
+  valor: brilho médio 132/255 (planos de 66 a 200); contraste médio 46
+  evidencia: planos.csv; linha-do-tempo.png
+  origem: automático
+- id: VIS.10
+  item: Paleta de cores
+  como: auto
+  status: feito
+  valor: 'paleta geral: #a9a9b3 (22%), #363847 (20%), #e8dbcf (17%), #888d53 (17%), #54729c (14%), #863e38 (11%)'
+  evidencia: planos.csv; folha-de-contato.jpg
+  origem: automático
+- id: VIS.11
+  item: Tratamento de cor
+  como: semi
+  status: pendente
+  valor: ''
+  evidencia: ''
+  dados_auto: saturação média 87/255; matiz dominante por plano em planos.csv
+  conferencia: ''
+- id: VIS.12
+  item: Textura da imagem
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: VIS.13
+  item: Velocidade
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: VIS.14
+  item: Direção de arte
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: VIS.15
+  item: Pessoas em cena
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: VIS.16
+  item: Tipografia e texto animado
+  como: semi
+  status: pendente
+  valor: ''
+  evidencia: ''
+  dados_auto: 'planos com texto: #1, #2, #3, #4, #6, #7, #8, #9, #10, #11, #12, #13, #14, #15, #16, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38, #39'
+  conferencia: ''
+- id: VIS.17
+  item: Legendas
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: VIS.18
+  item: Grafismos
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: VIS.19
+  item: Efeitos visuais
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: VIS.20
+  item: Marca
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: MON.01
+  item: Lista de cortes
+  como: semi
+  status: pendente
+  valor: ''
+  evidencia: ''
+  dados_auto: '38 corte(s) detectado(s): 0:02.07, 0:03.07, 0:05.33, 0:06.40, 0:06.47, 0:06.50, 0:08.73, 0:09.43, 0:10.27, 0:12.90, 0:17.87, 0:19.47, 0:20.10, 0:22.60, 0:23.00, 0:23.07, 0:23.10, 0:24.60,
+    0:26.17, 0:34.10, 0:35.40, 0:39.90, 0:40.80, 0:41.53, 0:42.20, 0:43.07, 0:44.23, 0:45.80, 0:47.40, 0:49.77, 0:53.60, 0:54.37, 0:54.63, 0:54.67, 0:54.97, 0:56.43, 0:57.13, 0:59.63 — ver planos.csv e
+    folha-de-contato.jpg. CONFERIR 15 candidato(s) fraco(s) (podem ser cortes entre planos parecidos): 0:06.53 (luma 0.163, cor 0.0), 0:17.93 (luma 0.266, cor 0.379), 0:18.03 (luma 0.163, cor 0.0), 0:20.60
+    (luma 0.191, cor 0.0), 0:20.63 (luma 0.205, cor 0.0), 0:21.03 (luma 0.232, cor 0.0), 0:21.57 (luma 0.232, cor 0.0), 0:26.93 (luma 0.222, cor 0.263), 0:30.10 (luma 0.262, cor 0.39), 0:43.47 (luma 0.167,
+    cor 0.0), 0:43.67 (luma 0.263, cor 0.331), 0:49.03 (luma 0.207, cor 0.0), 0:51.67 (luma 0.269, cor 0.324), 0:54.70 (luma 0.258, cor 0.277), 0:54.73 (luma 0.178, cor 0.0)'
+  conferencia: ''
+- id: MON.02
+  item: Estatística dos planos
+  como: semi
+  status: pendente
+  valor: ''
+  evidencia: ''
+  dados_auto: 39 planos; média 1.54 s, mediana 1.07 s, mín 0.03 s, máx 7.93 s
+  conferencia: ''
+- id: MON.03
+  item: Curva de ritmo
+  como: semi
+  status: pendente
+  valor: ''
+  evidencia: ''
+  dados_auto: ver linha-do-tempo.png (linha 'duração plano')
+  conferencia: ''
+- id: MON.04
+  item: Tipos de corte
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: MON.05
+  item: Transições
+  como: semi
+  status: pendente
+  valor: ''
+  evidencia: ''
+  dados_auto: 'nenhuma tela preta detectada (outras transições: conferir no olho)'
+  conferencia: ''
+- id: MON.06
+  item: Continuidade
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: MON.07
+  item: Organização do tempo
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: MON.08
+  item: Planos repetidos
+  como: semi
+  status: pendente
+  valor: ''
+  evidencia: ''
+  dados_auto: nenhum plano repetido detectado
+  conferencia: ''
+- id: MON.09
+  item: Congelamentos
+  como: semi
+  status: pendente
+  valor: ''
+  evidencia: ''
+  dados_auto: nenhum congelamento ≥0,5 s
+  conferencia: ''
+- id: MON.10
+  item: A-roll x B-roll
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: MON.11
+  item: Primeiro corte
+  como: semi
+  status: pendente
+  valor: ''
+  evidencia: ''
+  dados_auto: primeiro corte em 0:02.07
+  conferencia: ''
+- id: MON.12
+  item: Fechamento da edição
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: MON.13
+  item: Ferramenta e estilo provável
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: ENC.01
+  item: Corte x batida
+  como: semi
+  status: pendente
+  valor: ''
+  evidencia: ''
+  dados_auto: '28.9% dos cortes na batida (acaso: 31.3%) → sem relação clara com a batida'
+  conferencia: ''
+  depende_de:
+  - MON.01
+  - AUD.06
+- id: ENC.02
+  item: Corte x fala
+  como: semi
+  status: pendente
+  valor: ''
+  evidencia: ''
+  dados_auto: 'entre palavras: 6; fora da fala: 23; no meio de uma palavra: 9'
+  conferencia: ''
+  depende_de:
+  - MON.01
+  - CON.01
+  - AUD.12
+- id: ENC.03
+  item: Texto x fala
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+  depende_de:
+  - VIS.16
+  - CON.01
+  - CON.12
+- id: ENC.04
+  item: Efeito sonoro x evento visual
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+  dados_auto: 26.3% dos cortes têm ataque sonoro até 100 ms
+  depende_de:
+  - AUD.10
+  - MON.05
+  - VIS.18
+- id: ENC.05
+  item: Energia sonora x ritmo de corte
+  como: semi
+  status: pendente
+  valor: ''
+  evidencia: ''
+  dados_auto: Spearman 0.07 (p=0.654) → sem relação significativa
+  conferencia: ''
+  depende_de:
+  - AUD.07
+  - MON.03
+- id: ENC.06
+  item: Cor e luz x narrativa
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+  depende_de:
+  - VIS.10
+  - VIS.11
+  - CON.03
+- id: ENC.07
+  item: Música x estrutura
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+  depende_de:
+  - AUD.07
+  - CON.03
+- id: ENC.08
+  item: Movimento x ritmo
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+  depende_de:
+  - VIS.04
+  - AUD.06
+- id: ENC.09
+  item: Imagem x fala
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+  depende_de:
+  - CON.01
+  - VIS.01
+- id: ENC.10
+  item: Anatomia do gancho
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+  depende_de:
+  - CON.04
+  - AUD.01
+  - VIS.16
+- id: ENC.11
+  item: Silêncio x imagem
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+  depende_de:
+  - AUD.12
+- id: ENC.12
+  item: Assinatura
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+  depende_de:
+  - CTX.12
+  - CON.03
+  - AUD.01
+  - VIS.01
+  - MON.03
+- id: VER.01
+  item: Conferência das detecções
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+  depende_de:
+  - MON.01
+  - AUD.06
+  - CON.12
+- id: VER.02
+  item: Segunda passada com a ficha
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
+- id: VER.03
+  item: Teste de reconstrução
+  como: manual
+  status: pendente
+  valor: ''
+  evidencia: ''
