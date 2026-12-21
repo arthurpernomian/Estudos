@@ -169,3 +169,5 @@
   > "Fazer o piloto"
   Piloto: BRUTO no Character Creator 5 + 1 caminhada feita à mão (ActorCore), no plano 40, comparado com o original e revisado.
   Se não ficar perto do original, para. Compra e login: usuário. CC5: sessão local. Ficha, cena e revisão: nuvem.
+- Voltar aos estudos e receber os arquivos do projeto (21/12/2026):
+  > "vamos voltar para os estudos. mande todos os nossos arquivos desenvolvidos no projeto aqui em baixo."
