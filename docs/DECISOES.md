@@ -114,6 +114,9 @@
   só por leitura; RTX 5060 Ti 16 GB e Blender 5.3.1 mudam a divisão: o render 3D final passa a ser LOCAL.
 - Abrir as duas sessões (nuvem e local) e encerrar esta, que ficou grande:
   > "Open both sessions"
+- Autorizado na sessão local: clonar o Estudos no PC, fazer o teste do Blender com a placa de vídeo e enviar o resultado no
+  branch `local/setup` (opção escolhida pelo usuário):
+  > "Sim, pode fazer tudo"
 - Sessão nova da nuvem (21/12/2026, ~17:40). Pedido do usuário no meio da tarefa T03:
   > "Termine suas tarefas primeiro. Onde está a sessão local? Todas as informações da lista que não foram encontradas ou não tem, vamos adiciona-las"
   Feito: T03 terminada (cena do plano 40 em `3d/plano40/`). O que faltava no ambiente foi adicionado: tesseract e espeak-ng

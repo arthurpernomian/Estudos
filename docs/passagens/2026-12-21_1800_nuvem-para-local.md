@@ -26,3 +26,12 @@ Ainda é PROPOSTA: personagens provisórios (corpo-base do MPFB, sem rosto, cabe
 - Line Art no 5.x: a espessura (`radius`) é em metros; com valor alto a tela fica preta.
 
 **Responder com:** `docs/passagens/AAAA-MM-DD_HHMM_local-para-nuvem.md` + commit no branch `local/...` + push.
+
+## Resposta à passagem local 14:56 (lida às 18:05)
+- `teste_toon.py` com o desvio por versão rodado de novo no **4.5.18**: imagem idêntica a `3d/teste_toon.png`
+  (diferença média 0,0; 0 pixels acima de 10). O caminho do 4.5 continua bom.
+- `plano40.py` não usa o compositor (névoa no material), então a mudança do compositor no 5.x não o atinge.
+  O motor já é escolhido pelo nome que existir.
+- **Contorno mais claro no PC:** no plano 40, medir no render do PC o ponto mais escuro da linha e a espessura
+  (Estudo C: ~4 px com o personagem a ~900 px de altura) e registrar na passagem. Não ajustar sem registrar.
+- Use `--python-exit-code 1` em todas as rodadas (achado da local).

@@ -1,8 +1,10 @@
 # Teste: o Blender renderiza aqui (sem GPU) com sombreamento de desenho + contorno + névoa + desfoque?
-import bpy, math, sys
+import bpy, math, sys, time
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
-sc.render.engine = "BLENDER_EEVEE_NEXT"
+V5 = bpy.app.version >= (5, 0, 0)
+# o EEVEE se chama BLENDER_EEVEE_NEXT no 4.5 e BLENDER_EEVEE no 5.x (testado no 5.3.1 em 21/12/2026)
+sc.render.engine = "BLENDER_EEVEE" if V5 else "BLENDER_EEVEE_NEXT"
 sc.render.resolution_x, sc.render.resolution_y = 960, 540
 sc.render.filepath = sys.argv[-1]
 
@@ -45,10 +47,17 @@ w.node_tree.nodes["Background"].inputs[0].default_value = (0.55, 0.65, 0.8, 1)
 # névoa pela distância (passo "mist" + composição); volume no mundo escurece tudo até o infinito (testado)
 vl = sc.view_layers[0]; vl.use_pass_mist = True
 w.mist_settings.start = 4; w.mist_settings.depth = 40; w.mist_settings.falloff = "LINEAR"
-sc.use_nodes = True; ct = sc.node_tree; ct.nodes.clear()
-rl = ct.nodes.new("CompositorNodeRLayers"); mix = ct.nodes.new("CompositorNodeMixRGB"); comp = ct.nodes.new("CompositorNodeComposite")
+# 5.x: scene.node_tree saiu; a composição é um grupo de nós, com nós de Shader (Mix/Math) e saída de grupo
+if V5:
+    ct = bpy.data.node_groups.new("composicao", "CompositorNodeTree"); sc.compositing_node_group = ct
+    ct.interface.new_socket(name="Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+    N_MIX, N_MATH, N_SAIDA = "ShaderNodeMixRGB", "ShaderNodeMath", "NodeGroupOutput"
+else:
+    sc.use_nodes = True; ct = sc.node_tree; ct.nodes.clear()
+    N_MIX, N_MATH, N_SAIDA = "CompositorNodeMixRGB", "CompositorNodeMath", "CompositorNodeComposite"
+rl = ct.nodes.new("CompositorNodeRLayers"); mix = ct.nodes.new(N_MIX); comp = ct.nodes.new(N_SAIDA)
 mix.inputs[2].default_value = (0.85, 0.82, 0.78, 1)   # cor da névoa
-mul = ct.nodes.new("CompositorNodeMath"); mul.operation = "MULTIPLY"; mul.inputs[1].default_value = 0.6
+mul = ct.nodes.new(N_MATH); mul.operation = "MULTIPLY"; mul.inputs[1].default_value = 0.6
 ct.links.new(rl.outputs["Mist"], mul.inputs[0]); ct.links.new(mul.outputs[0], mix.inputs[0])
 ct.links.new(rl.outputs["Image"], mix.inputs[1]); ct.links.new(mix.outputs[0], comp.inputs[0])
 # contorno: Line Art (Grease Pencil) na cena toda
@@ -64,5 +73,12 @@ try:
     print("LINEART ok")
 except Exception as e:
     print("LINEART falhou:", e)
+t0 = time.time()
 bpy.ops.render.render(write_still=True)
+print(f"TEMPO do render: {time.time() - t0:.2f} s")
+try:
+    import gpu
+    print("GPU:", gpu.platform.backend_type_get(), "|", gpu.platform.vendor_get(), "|", gpu.platform.renderer_get())
+except Exception as e:
+    print("GPU: não consegui ler:", e)
 print("RENDER ok", sc.render.filepath)
