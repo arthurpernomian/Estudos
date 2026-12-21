@@ -218,3 +218,5 @@
   estilo "O do vídeo What If". Blender mais recente conferido: 5.3.1 (download.blender.org, 21/12/2026).
   Feito: repositório novo `arthurpernomian/what-if-producao-3d` (privado) com a estrutura da skill, kit calibrado (39/39),
   referência e ficha com caminhos e teto. Blender 5.3.1 instalado na nuvem. Aguardando as escolhas do usuário na ficha.
+- Projeto what-if-producao-3d: pedido "Lembre de usar a sessão local também" e pergunta sobre o Higgsfield (21/12/2026).
+  Feito no repositório novo: `docs/pesquisa-higgsfield.md` (fontes abertas) e `docs/QUADRO.md`; sessão local acionada (P01, P02).
