@@ -20,6 +20,9 @@ _Última atualização: 21/12/2026 18:00 (sessão da nuvem session_013mA3F74U4j2
   `producao-visual/referencias/recriacao-limites-e-linguagens.md` (proposta).
 
 ## Onde parou
+- **21/12 ~20:15 — versão 2 do plano 40 REPROVADA pelo usuário** ("eu quero uma produção estilo empresa gigante de cinema").
+  Trabalho de personagem PARADO. Diagnóstico e caminhos: `producao-visual/referencias/diagnostico-qualidade-estudio-21-12.md`.
+  Aguardando a escolha do usuário (T11). Revisor: Claude separado calibrado (`ferramentas/revisor/calibracao.md`); GPT sem crédito.
 - **21/12 18:00 — T03 feita (nuvem).** Cena do plano 40: `producao-visual/recriacao/what-if-1000-pound-weights-min1/3d/plano40/`
   (`plano40.py` + `README.md` com limites). Testada no 4.5 a 25% e 50%; caminhada e câmera funcionam; personagens provisórios.
   Passagem para a local: `docs/passagens/2026-12-21_1800_nuvem-para-local.md`. Próximo: local faz T01, T02, T04; nuvem faz T05.

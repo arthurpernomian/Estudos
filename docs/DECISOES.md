@@ -154,3 +154,8 @@
 - Créditos da OpenAI: o usuário não conseguiu adicionar. Revisor substituto, por enquanto:
   > "não consegui colocar créditos lá. Use outro claude para isso por enquanto."
   Feito: §10 do `metodo-revisor-gpt.md` (revisor Claude separado: mesmo briefing, calibração e ciclo; limites próprios).
+- Avaliação da versão 2 (21/12/2026, ~20:10). **Reprovada.** Palavras do usuário:
+  > "pelas imagens que eu estou vendo, o resultado está pessimo. Você está me fazendo de otário. Não está me entregando e está fingindo profundidade nas buscas. Para de me entregar serviço porco. Porque não está obedecendo. eu quero uma produção estilo empresa gigante de cinema"
+  Consequência: paro de entregar remendos no caminho atual. Diagnóstico do que este caminho consegue e não consegue, e do que
+  seria preciso para nível de estúdio grande, em `producao-visual/referencias/diagnostico-qualidade-estudio-21-12.md`.
+  O usuário decide o caminho antes de qualquer trabalho novo de personagem.
