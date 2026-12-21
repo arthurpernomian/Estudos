@@ -228,3 +228,5 @@
   Feito: CLI 1.2.5 instalada (só no contêiner da nuvem; numa sessão nova precisa instalar de novo) e 9 skills em
   `.agents/skills/` (com atalhos em `.claude/skills/higgsfield-*`). O login depende de o usuário abrir o link.
   Gerar no Higgsfield gasta créditos: antes de cada geração, mostrar o custo e pedir o ok.
+  Login concluído em 21/12/2026: plano Plus, 1010 créditos, área de trabalho "Private" selecionada. O login vale só
+  nesta máquina da nuvem.
