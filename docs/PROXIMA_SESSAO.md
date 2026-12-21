@@ -65,6 +65,23 @@ _Última atualização: 21/12/2026_
 - Para baixar o original de novo: o arquivo do Drive tem id 1SEp0hQ2-MhhGTeh6045wIMSpGHTgZBsJ e baixa direto por
   `https://drive.usercontent.google.com/download?id=<id>&export=download&confirm=t` (testado em 21/12/2026).
 
+## Em construção: ainda NÃO são regra (só viram regra com aprovação do usuário)
+Pergunta do usuário (21/12/2026): "tudo que definimos e estamos montando aqui não será perdido ao abrir uma nova sessão da nuvem? porque ainda tem coisas que ainda não definimos como regra e estamos montando"
+
+| o quê | onde está | situação |
+|---|---|---|
+| Estudos D (roteiro), E (verificação), F (limites de IA) | `producao-visual/referencias/estudos/` e Bíblia 1.1 | aguardando revisão e aprovação |
+| Estudo C (personagens e cenários) | idem | revisado; usuário aprovou caminho 3D, cenário 3D e integração; cadência sem número fixo |
+| Protocolo de avaliação cega (ordenar variantes, âncoras, repetição) | Estudo E §8 | proposta |
+| Correção do guia de tom (aceitar 3ª pessoa e passado em trechos) | Estudo D §7.8 → `padrao/texto-e-tom.md` | proposta; o guia ainda não foi alterado |
+| Padrão de identidade 0.1.0 (valores medidos) | `padrao/identidade.yaml`, `texto-e-tom.md`, `receitas/`, `som/efeitos.md` | proposta; efeitos precisam de escuta |
+| Referência-ouro 1 (What If) e anti-exemplos | `padrao/referencias-ouro/`, `padrao/anti-exemplos/` | proposta; faltam 1-2 vídeos do mesmo estilo |
+| Regras de fontes, portão de entrega e padrão no `CLAUDE.md` | `CLAUDE.md` | marcadas como PROPOSTA |
+| Método de 3 mensagens e prompts v4/v4.1/v5 | `producao-visual/recriacao/.../` | histórico; personagens NÃO são mais gerados como imagem |
+| Ferramentas por tarefa | `producao-visual/referencias/ferramentas-por-tarefa.md` | proposta |
+| Divisão nuvem × local | `docs/prompt-duas-sessoes.md`, `docs/QUADRO.md` | em uso a partir de 21/12/2026 |
+| Estudo amador × profissional (Marvel) | `docs/DECISOES.md` | na fila; o usuário precisa fornecer os vídeos |
+
 ## Próximos passos
 0. Quando as imagens chegarem: montar o vídeo no tempo de `montagem.csv`, criar narração e trilha próprias, rodar `comparar.py`.
 1. Usuário aprovar ou ajustar: método, catálogo, regra de fontes.
