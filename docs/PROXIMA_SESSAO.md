@@ -1,6 +1,6 @@
 # Próxima sessão — estado atual
 
-_Última atualização: 21/12/2026_
+_Última atualização: 21/12/2026 18:00 (sessão da nuvem session_013mA3F74U4j2e32Pb5pvPy6)_
 
 ## Feito
 - Estrutura do repositório, `CLAUDE.md`, registro de decisões.
@@ -20,6 +20,10 @@ _Última atualização: 21/12/2026_
   `producao-visual/referencias/recriacao-limites-e-linguagens.md` (proposta).
 
 ## Onde parou
+- **21/12 18:00 — T03 feita (nuvem).** Cena do plano 40: `producao-visual/recriacao/what-if-1000-pound-weights-min1/3d/plano40/`
+  (`plano40.py` + `README.md` com limites). Testada no 4.5 a 25% e 50%; caminhada e câmera funcionam; personagens provisórios.
+  Passagem para a local: `docs/passagens/2026-12-21_1800_nuvem-para-local.md`. Próximo: local faz T01, T02, T04; nuvem faz T05.
+  Pendente do usuário: T07 (quem faz os personagens definitivos) e confirmar qual "lista" ele quis completar.
 - **21/12 17:20 — troca de sessão pedida pelo usuário ("Open both sessions").** Esta sessão (session_013mA3F3ruTnoAawUuJ2QEde)
   ficou grande e foi encerrada. Abertas: uma sessão NOVA da nuvem (continua T03 e T05) e uma LOCAL no PC (T01 e T02).
   Quadro: `docs/QUADRO.md`. Primeira passagem: `docs/passagens/2026-12-21_1720_nuvem-para-local.md`.
@@ -110,9 +114,18 @@ Cheque tudo com: `python3 ferramentas/checar_integridade.py` (rápido) ou `--com
 Fatos verificados: sem GPU, 4 CPUs, 15 GB RAM, Node 22 presente, Blender ausente,
 YouTube bloqueia download (pede login) → o usuário envia o arquivo.
 ```
-apt-get install -y tesseract-ocr tesseract-ocr-por espeak-ng
+apt-get update && apt-get install -y tesseract-ocr tesseract-ocr-por espeak-ng xvfb libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6
 pip install -r ferramentas/requirements.txt
+# Blender 4.5 (só para testar cenas 3D)
+cd /opt && curl -sSLO https://download.blender.org/release/Blender4.5/blender-4.5.18-linux-x64.tar.xz && tar xf blender-4.5.18-linux-x64.tar.xz && ln -sf /opt/blender-4.5.18-linux-x64/blender /usr/local/bin/blender
+# recursos do plano 40 (fora do git): MPFB 2.0.18 e a caminhada CMU 08_01
+mkdir -p /opt/assets3d && cd /opt/assets3d
+curl -sSL -o mpfb.zip "https://extensions.blender.org/download/sha256:c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad/add-on-mpfb-v2.0.18.zip"
+blender -b --command extension install-file -r user_default -e mpfb.zip
+curl -sSL -o 08_01.bvh https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/008/08_01.bvh
 ```
+Achado de 21/12: sem `apt-get update` o apt não acha tesseract nem espeak-ng, e a checagem completa falha.
+Rede: github.com (páginas) dá 403 aqui; raw.githubusercontent.com e extensions.blender.org funcionam; mocap.cs.cmu.edu não responde.
 O modelo do Whisper (small) é baixado do Hugging Face no primeiro uso.
 
 ## Pendências

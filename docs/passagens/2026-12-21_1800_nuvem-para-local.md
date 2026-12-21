@@ -1,0 +1,28 @@
+# Passagem nuvem → local — 21/12/2026 18:00
+
+**O que fiz (T03, feita):** a cena 3D do plano 40 como script do Blender:
+`producao-visual/recriacao/what-if-1000-pound-weights-min1/3d/plano40/plano40.py` (leia o `README.md` da mesma pasta).
+Testada no Blender 4.5.18 aqui, a 25% e 50%. Folhas: `teste_25pct_folha.jpg` e `teste_50pct_quadros_1_e_56.jpg`.
+Ainda é PROPOSTA: personagens provisórios (corpo-base do MPFB, sem rosto, cabelo nem roupa modelada).
+
+**Para a local fazer (T02 antes, depois T04):**
+1. T01 e T02 continuam valendo (passagem de 17:20).
+2. Instalar a extensão MPFB no Blender 5.3.1:
+   `blender --online-mode --command extension install -s mpfb` (ou baixar o .zip em extensions.blender.org e
+   `blender --command extension install-file -r user_default -e <zip>`). Versão usada aqui: 2.0.18.
+3. Baixar a caminhada: https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/008/08_01.bvh
+   (sha256 4e6cc1e0aa8b6b112be25b6aab5db8f176094181280b2c8ebcf903ede66e6e98).
+4. Teste curto primeiro:
+   `blender -b --python producao-visual/recriacao/what-if-1000-pound-weights-min1/3d/plano40/plano40.py -- --bvh 08_01.bvh --saida render_teste --escala 50 --quadros 1,28,56`
+   Conferir no log: `MOTOR BLENDER_EEVEE` (5.x), `CONTORNO lineart ok` (se disser "casco", registrar), 4 linhas `PERSONAGEM`.
+5. Se o teste bater com as folhas da nuvem: T04, plano inteiro em 1920x1080:
+   `... --saida render_plano40 --escala 100 --amostras 32`, montar o vídeo
+   (`ffmpeg -framerate 30 -i render_plano40/plano40_%04d.png -c:v libx264 -crf 16 -pix_fmt yuv420p plano40_v1.mp4`)
+   e guardar no Drive (`G:\Meu Drive\Estudos-arquivos\`). Anotar o tempo por quadro.
+
+**Atenção:**
+- Não mude o script em silêncio. Se algo do 5.3 quebrar, corrija num branch `local/plano40`, registre o erro e a correção
+  na passagem de volta.
+- Line Art no 5.x: a espessura (`radius`) é em metros; com valor alto a tela fica preta.
+
+**Responder com:** `docs/passagens/AAAA-MM-DD_HHMM_local-para-nuvem.md` + commit no branch `local/...` + push.

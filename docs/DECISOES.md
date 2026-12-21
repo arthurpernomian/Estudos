@@ -114,3 +114,11 @@
   só por leitura; RTX 5060 Ti 16 GB e Blender 5.3.1 mudam a divisão: o render 3D final passa a ser LOCAL.
 - Abrir as duas sessões (nuvem e local) e encerrar esta, que ficou grande:
   > "Open both sessions"
+- Sessão nova da nuvem (21/12/2026, ~17:40). Pedido do usuário no meio da tarefa T03:
+  > "Termine suas tarefas primeiro. Onde está a sessão local? Todas as informações da lista que não foram encontradas ou não tem, vamos adiciona-las"
+  Feito: T03 terminada (cena do plano 40 em `3d/plano40/`). O que faltava no ambiente foi adicionado: tesseract e espeak-ng
+  (a instalação só funciona depois de `apt-get update`), extensão MPFB 2.0.18 e a caminhada CMU 08_01.bvh (fontes, versões e
+  hashes no README do plano 40 e na seção "Ambiente" de `docs/PROXIMA_SESSAO.md`). Leitura de "lista": entendi como a lista do
+  ambiente e dos recursos do plano 40; **a confirmar com o usuário** se era outra lista.
+  Sessão local (session_013mA3F66EDJ6orKA356tEMh): parada desde 17:14 esperando aprovação de um envio de mensagem no app.
+  O usuário autorizou (cartão no app, 21/12/2026) esta sessão da nuvem a mandar mensagens para as sessões do computador dele.
