@@ -147,3 +147,7 @@
   > "Eu acho que você está passando pano para suas decisões e não está me entregando o que estou pedindo. preciso que você revise as informções para garantir que elas estão sendo executadas direito. o jeito de caminhar dos personagens não está acelerado e não está natural. as roupas estão parecendo tinta no corpo. cabelos simples que parecem um bloco único. Quero conectar você em outra IA para ela ir corrigindo os seus erros enquanto você faz"
   Regra que tiro disso: cada versão é conferida contra o ORIGINAL (medida + lado a lado), não contra a versão anterior;
   "melhorou" não é entrega. Uma segunda IA revisa os erros durante o trabalho.
+- Revisor externo: escolhido o GPT da OpenAI ("GPT da OpenAI (Recommended)"). Antes de usar, um método profissional:
+  > "Antes eu preciso que você crie um método para deixarmos ele o mais profissional possivel. eu preciso que ele saiba tudo, porque só assim ele vai conseguir apontar o defeito e saber como corrigir. Além disso, preciso que você aapresente os limites dele e como podemos contornar. Você vai ensinar o gpt e ele vai te ensinar. o que ele apresentar de maneira insatisfatatoria voce vai precisar corrigir"
+  Feito: `producao-visual/referencias/metodo-revisor-gpt.md` (proposta, aguarda aprovação), briefing em
+  `ferramentas/revisor/briefing-plano40.md`, ferramenta `ferramentas/revisor_gpt.py`, calibração registrada.

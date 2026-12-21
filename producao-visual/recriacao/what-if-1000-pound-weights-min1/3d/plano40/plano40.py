@@ -31,12 +31,13 @@ ap.add_argument("--escala", type=int, default=100)
 ap.add_argument("--quadros", default="")
 ap.add_argument("--amostras", type=int, default=16)
 ap.add_argument("--blend", default="")
+ap.add_argument("--retrato", default="", help="nome do personagem: câmera de perto no rosto (conferência)")
 ap.add_argument("--contorno", default="lineart", choices=["lineart", "casco", "nenhum"])
 A = ap.parse_args(argv)
 
 QPS = 30
 N_QUADROS = 56            # 51,70–53,57 s = 56 quadros (planos.csv)
-CAM_DIST = 6.5            # m; estimado: personagem de ~1,8 m ocupa ~68% da altura com lente de 50 mm (referencia_plano40.png)
+CAM_DIST = 8.0            # m; 1ª estimativa (6,5) deixava os atletas grandes demais: no original ocupam ~2/3 da altura (lado a lado, 21/12)
 CAM_ALTURA = 1.15         # m; o centro do quadro cai a ~1,1 m nos corpos da referência
 CRESCIMENTO = 1.2         # quanto os atletas crescem na tela do 1º ao último quadro (estimado em C04; conferir com o usuário).
                           # A câmera recua o necessário para isso: recuo = caminhada média - aproximação. 1,0 = câmera acompanha
@@ -226,7 +227,8 @@ bvh = [fk_bvh(juntas, q) for q in quadros_bvh]
 # uma direção entre juntas no mesmo ponto vira vetor nulo e dobra o osso. Por isso Spine1->Neck1 e Hand->HandIndex1.
 MAPA = {
     "spine_01": ("LowerBack", "Spine"), "spine_02": ("Spine", "Spine1"), "spine_03": ("Spine1", "Neck1"),
-    "neck_01": ("Neck1", "Head"), "head": ("Head", "@Head"),
+    # pescoço e cabeça ficam na pose de repouso: copiados da captura, as cabeças olhavam para o chão (olhos quase
+    # fechados no retrato de 21/12); no original os atletas olham para a frente.
 }
 for lado, L_ in (("l", "Left"), ("r", "Right")):
     MAPA.update({
@@ -265,25 +267,33 @@ bpy.context.view_layer.active_layer_collection = bpy.context.view_layer.layer_co
 # designs próprios do projeto (gerar_prompts.py). x = posição lateral tirada das caixas do v5/plano40 (caixas.json).
 # Figurino modelado por código (3d/personagens.py; decisão do usuário "Modelar por codigo", 21/12/2026). PROPOSTA.
 ELENCO = [
-    dict(nome="ALTA", abrir=0.22, x=-1.40, fase=0, macro=dict(gender=0.0, height=0.8, weight=0.25, muscle=0.45, proportions=0.9,
+    dict(nome="ALTA", abrir=0.22, abrir_pernas=0.04, x=-1.40, fase=0, macro=dict(gender=0.0, height=0.8, weight=0.25, muscle=0.45, proportions=0.9,
          race=dict(african=1.0, asian=0.0, caucasian=0.0)), pele="#6b4128",
          fig=dict(blusa="#1f8a8a", faixa="#e8822e", short="#1f8a8a", short_comp=0.35, tenis="#f0f0f0",
-                  cabelo="#1b1b1f", estilo="coque")),
-    dict(nome="BRUTO", abrir=0.3, x=-0.47, fase=28, macro=dict(gender=1.0, height=0.55, weight=0.85, muscle=1.0, proportions=0.6,
+                  cabelo="#1b1b1f", estilo="coque", debrum_blusa="#e8822e", debrum_short="#e8822e", folga=0.014)),
+    dict(nome="BRUTO", abrir=0.3, abrir_pernas=0.1, x=-0.47, fase=70, macro=dict(gender=1.0, height=0.55, weight=0.85, muscle=1.0, proportions=0.6,
          race=dict(african=0.0, asian=0.0, caucasian=1.0)), pele="#c48a5c",
          fig=dict(blusa="#5f7a3a", short="#5f7a3a", short_comp=0.4, cinto="#6b4226", tenis="#f0f0f0",
-                  barba="#1b1b1f")),
-    dict(nome="COLOSSO", abrir=0.28, x=0.47, fase=12, macro=dict(gender=1.0, height=0.75, weight=1.0, muscle=0.9, proportions=0.5,
+                  barba="#1b1b1f", debrum_blusa="#e9e4d4", debrum_short="#e9e4d4", boca=0.035, folga=0.02)),
+    dict(nome="COLOSSO", abrir=0.28, abrir_pernas=0.09, x=0.47, fase=140, macro=dict(gender=1.0, height=0.75, weight=1.0, muscle=0.9, proportions=0.5,
          race=dict(african=0.6, asian=0.0, caucasian=0.4)), pele="#a8714a",
-         fig=dict(blusa="#5a616c", calca="#2e3440", tenis="#2e3440", cabelo="#1b1b1f", estilo="topete_reto")),
-    dict(nome="VELOZ", abrir=0.24, x=1.62, fase=44, macro=dict(gender=1.0, height=0.55, weight=0.35, muscle=0.7, proportions=0.7,
+         fig=dict(blusa="#5a616c", calca="#2e3440", tenis="#2e3440", cabelo="#1b1b1f", estilo="topete_reto",
+                  debrum_blusa="#7a818c", folga=0.022)),
+    dict(nome="VELOZ", abrir=0.24, abrir_pernas=0.05, x=1.62, fase=200, macro=dict(gender=1.0, height=0.55, weight=0.35, muscle=0.7, proportions=0.7,
          race=dict(african=0.0, asian=0.0, caucasian=1.0)), pele="#e0b48f",
-         fig=dict(blusa="#6b3fa0", manga=True, gola="#ffffff", calca="#2b2b33", tenis="#6b3fa0",
-                  cabelo="#ece6c8", sobrancelha="#b8ad8a")),
+         fig=dict(blusa="#6b3fa0", manga=True, calca="#2b2b33", tenis="#6b3fa0", debrum_blusa="#ffffff",
+                  cabelo="#ece6c8", sobrancelha="#b8ad8a", folga=0.016)),
 ]
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import personagens
+def _mat_linha_fina():
+    m = bpy.data.materials.new("linha_fina"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+    em = nt.nodes.new("ShaderNodeEmission"); em.inputs[0].default_value = (*COR_LINHA, 1)
+    out = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(em.outputs[0], out.inputs[0])
+    m.use_backface_culling = True
+    return m
+MAT_LINHA_FINA = _mat_linha_fina()   # contorno fino dos detalhes (casco invertido)
 
 def montar(e):
     md = TargetService.get_default_macro_info_dict(); md.update(e["macro"])
@@ -299,7 +309,8 @@ def montar(e):
         per.objects.link(o)
     bpy.context.view_layer.objects.active = corpo
     for p in corpo.data.polygons: p.use_smooth = True
-    pecas = personagens.vestir(corpo, rig, per, lambda n, h: toon(n, srgb(h)), srgb, e["pele"], e["fig"])
+    pecas = personagens.vestir(corpo, rig, per, lambda n, h: toon(n, srgb(h)), srgb, e["pele"], e["fig"],
+                              material_linha=MAT_LINHA_FINA)
     print(f"FIGURINO {e['nome']}: {len(pecas)} peças: " + ", ".join(p.name.split("_", 1)[1] for p in pecas))
     return corpo, rig
 
@@ -336,6 +347,12 @@ def animar(rig, e, cam_y):
             elif b.name in MAPA:
                 d = R_ALINHA @ direcao(q, MAPA[b.name])
                 if d.length < 0.5: raise ValueError(f"direção nula na captura para {b.name}")
+                if b.name.startswith(("thigh", "calf")):
+                    # base dos pés: no original os pés ficam na largura do quadril e nunca cruzam (medido em 21/12);
+                    # a captura é de um ator estreito e, nos corpos largos, os pés cruzavam a linha do meio
+                    lado = 1 if b.name.endswith("_l") else -1
+                    if d.x * lado < e.get("abrir_pernas", 0.0):
+                        d.x = lado * e.get("abrir_pernas", 0.0); d.normalize()
                 if b.name.startswith(("upperarm", "lowerarm")):
                     # o ator da captura é mais estreito que os atletas: sem isto a mão entra na barriga (teste de 21/12).
                     # Garante um mínimo de abertura do braço para fora (x positivo no lado esquerdo).
@@ -390,19 +407,22 @@ for fc in curvas(cam):
     for k in fc.keyframe_points: k.interpolation = "LINEAR"
 
 # ---------------------------------------------------------------- contorno só nos personagens
+LINHA_GROSSA = 0.0096   # m: silhueta e roupa (~4 px com o personagem a ~900 px; Estudo C)
+
 def contorno_lineart():
+    """Linha grossa: Line Art na cena toda, com o cenário excluído (cenário sem contorno) e os detalhes só tapando."""
+    cen.lineart_usage = "EXCLUDE"
     bpy.context.view_layer.active_layer_collection = bpy.context.view_layer.layer_collection
-    bpy.ops.object.grease_pencil_add(type="LINEART_COLLECTION" if False else "LINEART_SCENE")
+    bpy.ops.object.grease_pencil_add(type="LINEART_SCENE")
     gp = bpy.context.object; gp.name = "contorno"
     ok = False
     for mod in gp.modifiers:
         if "LINEART" in mod.type:
-            mod.source_type = "COLLECTION"; mod.source_collection = per
             try:
                 mod.use_intersection = False   # sem linhas onde roupa e pele se cruzam (manchas no teste de 21/12)
             except AttributeError:
                 pass
-            mod.radius = 0.012 * 0.8   # METROS (achado em 21/12: com 3 a tela fica preta); ~3-4 px a 1080p a 6 m
+            mod.radius = LINHA_GROSSA   # METROS (achado em 21/12: com 3 a tela fica preta)
             ok = True
     for mat in gp.data.materials:
         if mat and mat.grease_pencil: mat.grease_pencil.color = (*COR_LINHA, 1)
@@ -427,6 +447,16 @@ if A.contorno == "lineart":
         print("CONTORNO lineart falhou:", ex, "-> casco invertido"); contorno_casco()
 elif A.contorno == "casco":
     contorno_casco(); print("CONTORNO casco")
+
+# ---------------------------------------------------------------- retrato (conferência de rosto e cabelo)
+if A.retrato:
+    alvo = next(r for e, c, r in elenco if e["nome"] == A.retrato)
+    f0 = ([int(x) for x in A.quadros.split(",") if x.strip()] or [1])[0]
+    sc.frame_set(f0)
+    cab = alvo.matrix_world @ alvo.pose.bones["head"].head
+    cam.animation_data_clear(); cam.data.animation_data_clear()
+    cam.location = cab + Vector((0, -1.1, 0.08)); cam.rotation_euler = (math.radians(90), 0, 0)
+    cam.data.dof.use_dof = False; cam.data.lens = 50
 
 # ---------------------------------------------------------------- salvar e renderizar
 if A.blend:

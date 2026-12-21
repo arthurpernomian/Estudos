@@ -13,7 +13,7 @@ para a câmera no estádio. Referência: `../../v5/plano40/referencia_plano40.pn
 | céu | degradê: amarelo no horizonte, cinza-azulado no alto | referência |
 | corpos | MPFB 2.0.18 (corpo-base + esqueleto "game_engine"), macros por personagem | designs de `gerar_prompts.py` |
 | figurino, cabelo, rosto | modelados por código em `../personagens.py`: cada peça é uma malha própria (blusa, short, calça, tênis, cinto, faixa, gola, cabelo, coque, barba, sobrancelhas, olhos), tirada de uma região do corpo e afastada da pele; herda o esqueleto | decisão do usuário "Modelar por codigo" (21/12) |
-| caminhada | CMU sujeito 08, tomada 01 (BVH, 120 qps), lida pelo próprio script; 1 pose por quadro (em uns) | Estudo C §9.2 (plano 40 medido em uns) |
+| caminhada | CMU sujeito 08, **tomada 04** (BVH, 120 qps): ~90 passos/min, 1,1 m/s, base 13 cm; escolhida por medida entre 41 caminhadas da CMU para chegar perto do original (~92 passos/min, base larga); 1 pose por quadro | medição de 21/12 (abaixo); Estudo C §9.2 |
 | redirecionamento | cada osso aponta na direção do osso da captura; a bacia copia o giro; um pé sempre no chão | — |
 | câmera | lente 50 mm, 1,15 m de altura, 6,5 m dos atletas, recua para os atletas crescerem ×1,2 na tela | estimado da referência e de C04 |
 | foco | f/1,4 com foco nos atletas (fundo desfocado) | nitidez medida 1379 × 242 |
@@ -60,3 +60,21 @@ Requisitos: extensão MPFB (extensions.blender.org, `mpfb`, versão usada 2.0.18
 `08_01.bvh` (github.com/una-dinosauria/cmu-mocap, `data/008/08_01.bvh`, sha256 4e6cc1e0…e6e98).
 Licença da captura: o READMEFIRST da conversão diz que CMU e B. Hahne liberam o uso (lido em 21/12/2026).
 Licença do MPFB e dos recursos do MakeHuman: CC0 segundo o projeto — **não conferido** nesta sessão.
+
+## Versão 2 (21/12, ~20:00) — depois da reprovação do usuário
+Pedido: "o jeito de caminhar dos personagens não está acelerado e não está natural. as roupas estão parecendo tinta no corpo.
+cabelos simples que parecem um bloco único" (+ cabelos, rostos, detalhes, aproximar da referência).
+
+| problema | causa achada | correção |
+|---|---|---|
+| andar rápido | a 08_01 anda a 1,7 m/s; o original dá ~92 passos/min (pé no ar nos quadros 4–12, 24–31, 43–50) | troca para 08_04 (medida: ~90 passos/min, 1,1 m/s) |
+| pés cruzando | ator da captura estreito; corpos largos | `abrir_pernas` por personagem (base na largura do quadril) |
+| cabeça olhando o chão | pescoço/cabeça copiados da captura | pescoço e cabeça na pose de repouso |
+| roupa como tinta | tecido a 4–7 mm da pele, seguindo cada músculo | `folga` 14–22 mm, `alisar` 12 passadas, boca da perna larga, friso (debrum) nas bordas |
+| cabelo em bloco | casca única | mechas modeladas (cones curvos), por estilo: curto para trás, reto aparado, coque com mechas enroladas; barba em mechas com trança |
+| olhos e detalhes borrados | linha grossa (9,6 mm) também nos detalhes | detalhes só tapam a linha grossa e ganham contorno fino próprio (2,2 mm) |
+| olhos pequenos e fechados | olho realista do MPFB | olhos de desenho por código: branco, íris, pupila, brilho, pálpebra marcada |
+
+Ainda falta (visto nos retratos): sobrancelha da ALTA com triângulo; lábios grandes e escuros na ALTA; dobras de roupa
+desenhadas; giz nas mãos do BRUTO; listras da jaqueta do VELOZ. **Revisão pelo GPT ainda não feita** (conta sem créditos).
+Retrato para conferência: `--retrato NOME`. Enquadramento corrigido: câmera a 8 m (era 6,5). Imagens: `v2_lado_a_lado_quadro30.jpg`, `v2_retratos.jpg`, `medida_passos_original.jpg`.
