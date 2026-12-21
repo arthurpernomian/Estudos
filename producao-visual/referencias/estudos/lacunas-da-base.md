@@ -1,6 +1,6 @@
 # Lacunas da base de conhecimento
 
-_PROPOSTA de 21/12/2026, aguardando aprovação do usuário. Origem: revisão do GPT (etapa 9, "Dez lacunas
+_De 21/12/2026, aprovado pelo usuário em 21/12/2026. Origem: revisão do GPT (etapa 9, "Dez lacunas
 prioritárias") e a verificação independente feita em seguida, que separou as lacunas em dois tipos._
 
 **Para que serve.** A base existe para entender, desmontar, replicar e verificar **qualquer** produção

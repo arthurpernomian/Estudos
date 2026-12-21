@@ -1,6 +1,6 @@
-<!-- Estudo C da série de estudos por divisão da skill. Criado em 21/12/2026; revisado em 21/12/2026 (revisão do GPT verificada por Claude). PROPOSTA: aguardando aprovação do usuário. -->
+<!-- Estudo C da série de estudos por divisão da skill. Criado em 21/12/2026; revisado em 21/12/2026 (revisão do GPT verificada por Claude). Aprovado pelo usuário em 21/12/2026. -->
 # Estudo C · Produção de personagens e cenários: construir, articular, animar e compor
-**Versão 0.2 (proposta) · 21/12/2026 · aguardando aprovação do usuário · complementa a Bíblia de produção audiovisual (1.0; a 1.1 também aguarda aprovação) sem repeti-la**
+**Versão 0.2 · 21/12/2026 · aprovado pelo usuário em 21/12/2026 · complementa a Bíblia de produção audiovisual sem repeti-la**
 
 Use este estudo para três tarefas: descobrir **como** os personagens e os cenários de uma referência foram
 construídos e animados; escolher um caminho de produção para recriar ou criar um vídeo; e revisar se o
@@ -17,7 +17,7 @@ personagem e um cenário, em todos os estilos.
 **proposto** (decisão ainda não testada). Afirmações sobre livros e ferramentas trazem a situação da fonte:
 **conferido em 21/12/2026** (aberto na sessão) ou **não conferido** (veio de memória e não foi aberto). Lista de fontes na §13.
 
-*Proposta em avaliação (não aprovada):* um esquema mais detalhado, que separa a **origem** da informação (observada,
+*Esquema do padrão v2.0 (aprovado em 21/12/2026):* um esquema mais detalhado, que separa a **origem** da informação (observada,
 medida, documentada, declarada, inferida ou simulada), a sua **situação** (confirmada, parcial, não confirmada,
 indeterminada ou contraditória) e a **decisão** tomada com ela (reproduzir, aproximar, adaptar ou propor). Enquanto o
 usuário não aprovar, valem os rótulos acima.
@@ -576,7 +576,7 @@ resultado de busca nesta sessão. "Não conferido" = veio de memória.
 
 ## 14. Autoavaliação histórica — padrão de sete itens (`padrao-de-estudo-v1.md`)
 
-> Avaliação pelo padrão v2.0 pendente (o padrão v2.0 também é proposta, aguardando aprovação do usuário).
+> Avaliação pelo padrão v2.0 pendente (padrão aprovado em 21/12/2026; esta autoavaliação ainda usa o de sete itens).
 
 | # | Item | Situação | Observação |
 |---|---|---|---|

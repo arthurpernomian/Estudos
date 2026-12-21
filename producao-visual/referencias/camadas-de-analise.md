@@ -1,6 +1,6 @@
 # Camadas de análise: o que extrair, como extrair, o que cruzar e como verificar
 
-_PROPOSTA de 21/12/2026, ainda não aprovada pelo usuário. Responde ao pedido:_
+_De 21/12/2026, aprovado pelo usuário em 21/12/2026. Responde ao pedido:_
 > "Em cada uma dessas camadas, busque todas as informações disponiveis que tem em cada uma delas. Além do que você citou, o que mais teria dentro dessas categorias? Veja também como conseguir extrair essas informacoes da producao audiovisual. Tem informacoes que são correlacionadas e precisam ser analisadas juntas? Como você conseguiria garantir que as informações foram extraidas com exito? precisa de uma verificação que garanta o check-list delas."
 
 Arquivos relacionados:
@@ -145,7 +145,7 @@ _Conferido em 21/12/2026 (verificação das etapas 7–9): EBU R 128-2023 (https
 
 _As referências vêm do meu conhecimento. Os links das normas e da documentação são os endereços oficiais conhecidos e não foram abertos nesta sessão. Pela regra proposta no `CLAUDE.md`, devem ser conferidos quando um item depender deles._
 
-## Como aplicar o modelo 2 (PROPOSTA de 21/12/2026, aguardando aprovação do usuário)
+## Como aplicar o modelo 2 (aprovado pelo usuário em 21/12/2026)
 
 **O que mudou.** Na versão 2 do checklist, cinco itens deixaram de ser automáticos e passaram a semiautomáticos: CTX.10 (área útil), AUD.12 (silêncios), AUD.15 (espacialização), VIS.09 (brilho e contraste) e VIS.10 (paleta). CTX.06 (taxa de quadros) e AUD.13 (loudness) continuam automáticos, porque o número é determinístico; o texto do item explica como interpretá-lo. Contagem final: 7 automáticos, 28 semiautomáticos, 59 manuais.
 

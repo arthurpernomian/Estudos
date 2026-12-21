@@ -1,6 +1,6 @@
 # Estudo integral D · Roteiro, texto e narração
 
-**Proposta de 21/12/2026 (versão revisada no mesmo dia) · Aguardando aprovação do usuário.** Complementa a *Bíblia de produção audiovisual 1.0*
+**Versão de 21/12/2026 (revisada no mesmo dia) · Aprovado pelo usuário em 21/12/2026.** Complementa a *Bíblia de produção audiovisual 1.0*
 (`producao-visual/referencias/biblia-producao-audiovisual-1.0.md`), que cobre imagem (Estudo A) e som (Estudo B)
 mas não cobre o que se diz, em que ordem e com que palavras. Este estudo não substitui nada da Bíblia: ele se liga a
 ela nos pontos de contato (Bíblia, fundamentos visuais 01–03 e 29; fundamentos de áudio 02, 03 e 12).
@@ -15,7 +15,7 @@ aparecem como **faixas observadas ou recomendadas por uma fonte para um contexto
 (decisão criativa). Nas fontes: **conferido** (aberto na sessão, com data) e **não conferido** (vem de memória ou de fonte
 secundária).
 
-*Proposta em avaliação (não aprovada):* um esquema mais detalhado, que separa a **origem** da informação (observada,
+*Esquema do padrão v2.0 (aprovado em 21/12/2026):* um esquema mais detalhado, que separa a **origem** da informação (observada,
 medida, documentada, declarada, inferida ou simulada), a sua **situação** (confirmada, parcial, não confirmada,
 indeterminada ou contraditória) e a **decisão** tomada com ela (reproduzir, aproximar, adaptar ou propor). Enquanto o
 usuário não aprovar, valem os rótulos acima.
@@ -624,7 +624,7 @@ Data de acesso de todas as fontes conferidas: **21/12/2026**.
 
 ## 12. Autoavaliação histórica — padrão de sete itens (`padrao-de-estudo-v1.md`)
 
-> Avaliação pelo padrão v2.0 pendente (o padrão v2.0 também é proposta, aguardando aprovação do usuário).
+> Avaliação pelo padrão v2.0 pendente (padrão aprovado em 21/12/2026; esta autoavaliação ainda usa o de sete itens).
 
 | # | Item do padrão | Situação | Onde / o que falta |
 |---|---|---|---|

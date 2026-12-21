@@ -1,6 +1,6 @@
 # Ferramentas de desmontagem
 
-PROPOSTA de 21/12/2026. A explicação completa do método está em
+De 21/12/2026, aprovado pelo usuário em 21/12/2026. A explicação completa do método está em
 [`producao-visual/referencias/camadas-de-analise.md`](../producao-visual/referencias/camadas-de-analise.md).
 
 ## Instalar
@@ -54,7 +54,7 @@ Opções do extrator:
 | `teste_calibracao.py` | vídeo sintético com gabarito, erros plantados na ficha, variante com diferenças conhecidas, padrões de teste |
 | `calibracao-resultado.md` | último resultado da calibração |
 
-## Mudanças da revisão de 21/12/2026 (GPT, conferida) — PROPOSTA
+## Mudanças da revisão de 21/12/2026 (GPT, conferida) — aprovado pelo usuário em 21/12/2026
 
 A partir da raiz, execute `python ferramentas/testar_revisao.py` para os controles locais de Python, YAML e FFmpeg. Requer NumPy e PyYAML, FFmpeg/FFprobe com ebur128 e FFV1. Não executa a calibração completa nem baixa modelos. A calibração completa (39/39 e 5/5) continua sendo feita por `checar_integridade.py --completo`. As versões de requirements.txt foram preservadas como registro do ambiente de origem, sem confirmação integral de instalação.
 

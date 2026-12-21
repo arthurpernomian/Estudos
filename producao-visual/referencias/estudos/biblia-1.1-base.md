@@ -1,12 +1,12 @@
 <!-- Edição 1.1 montada por estudos/montar_biblia.py. Estudos A e B: texto do usuário (1.0) com 4 correções revisadas, mais a revisão do GPT de 21/12/2026 conferida pelo revisor Claude (ver estudos/revisoes/2026-12-21-gpt/). Edite as partes em estudos/. -->
 # Bíblia de produção audiovisual
-**Edição 1.1 (revisada em 21/12/2026; ver revisao-biblia-1.0.md) · Direção, imagem e som para qualquer estilo · PROPOSTA, aguardando aprovação do usuário**
+**Edição 1.1 (revisada em 21/12/2026; ver revisao-biblia-1.0.md) · Direção, imagem e som para qualquer estilo · aprovado pelo usuário em 21/12/2026**
 
 Use esta Bíblia para analisar referências, planejar uma gravação ou animação e revisar o vídeo entregue. Comece pelo perfil da obra. Em seguida, use os estudos A (imagem), B (som), C (personagens e cenários), D (roteiro), E (verificação) e F (ferramentas de IA) como repertório de decisões. Os exemplos de Kromo, do herói e dos grandes filmes ilustram escolhas locais.
 
 ### Como usar esta edição
 
-Os Estudos A (imagem) e B (som) partem do texto escrito pelo usuário (edição 1.0, guardada intacta). As correções desta edição, incluindo as da revisão de 21/12/2026, são **propostas aguardando aprovação do usuário**; nada aqui está aprovado até que ele decida e isso fique registrado em `docs/DECISOES.md`. As notas de proposta e os testes antigos registram o histórico dos estudos. Aceitar uma produção exige evidência daquela produção: os exemplos desta Bíblia não substituem as referências que faltam. Os critérios de qualidade dos estudos estão em `estudos/padrao-de-estudo.md` (proposta v2.0; em vigor, a v1) e os testes de caso ficam em `estudos/casos/`.
+Os Estudos A (imagem) e B (som) partem do texto escrito pelo usuário (edição 1.0, guardada intacta). As correções desta edição, incluindo as da revisão de 21/12/2026, foram **aprovadas pelo usuário em 21/12/2026** (registro em `docs/DECISOES.md`). As notas de proposta e os testes antigos registram o histórico dos estudos. Aceitar uma produção exige evidência daquela produção: os exemplos desta Bíblia não substituem as referências que faltam. Os critérios de qualidade dos estudos estão em `estudos/padrao-de-estudo.md` (v2.0, em vigor desde 21/12/2026; a v1 fica como histórico) e os testes de caso ficam em `estudos/casos/`.
 
 ## 1. O que permanece em qualquer produção
 
@@ -603,7 +603,7 @@ Este exemplo é uma proposta de criação. Adapte os tempos à montagem real.
 | 00:15–00:18 | Fecha os punhos | O atrito da roupa marca o gesto. As cordas crescem. |
 | 00:18–00:21 | Amigos surgem | Novos passos chegam pelas laterais. O tema ganha harmonia. |
 | 00:21–00:24 | Grupo se reúne | Metais assumem a melodia e tambores firmam o pulso. |
-| 00:24–00:26 | O portão aparece à direita | Um grave distante cresce enquanto os metais recuam, sugerindo uma ameaça além do portão, ainda fora de quadro. (Na versão 1.0 do usuário a linha dizia "A ameaça aparece"; ajustada em 21/12/2026 porque o roteiro visual, no mesmo intervalo, mostra o portão e nenhuma ameaça. Proposta, aguardando aprovação.) |
+| 00:24–00:26 | O portão aparece à direita | Um grave distante cresce enquanto os metais recuam, sugerindo uma ameaça além do portão, ainda fora de quadro. (Na versão 1.0 do usuário a linha dizia "A ameaça aparece"; ajustada em 21/12/2026 porque o roteiro visual, no mesmo intervalo, mostra o portão e nenhuma ameaça. Aprovado em 21/12/2026.) |
 | 00:26–00:27 | Primeiro passo | A música abre espaço para o contato do pé com o chão. |
 | 00:27–00:30 | Todos avançam | A orquestra cresce no passo coletivo. O pulso mantém a tensão para a cena seguinte. |
 

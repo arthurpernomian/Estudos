@@ -201,3 +201,7 @@
   Em seguida, antes de qualquer arquivo mudar de estado:
   > "Na verdade, quero revisar"
   Estado: a base revisada continua **PROPOSTA**; nada foi marcado como aprovado. Aguardando a revisão do usuário.
+- **Base APROVADA pelo usuário (21/12/2026), sem revisão adicional:**
+  > "deixa quieto, pode aprovar tudo assim mesmo"
+  Vale para o escopo listado na entrada "Aprovação da base" acima (base revisada; padrão de estudo v2.0 passa a valer).
+  Não inclui anexos de caso, padrão de identidade, regras PROPOSTA do CLAUDE.md nem o método do revisor GPT.

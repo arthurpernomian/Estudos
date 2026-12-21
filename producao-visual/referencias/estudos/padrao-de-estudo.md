@@ -1,7 +1,7 @@
-# Padrão de qualidade de um estudo — critério de aceite v2.0 (PROPOSTA)
+# Padrão de qualidade de um estudo — critério de aceite v2.0 (em vigor)
 
-**Edição de 21/12/2026 · Bíblia de Produção Audiovisual 1.1 · Estado: proposta, aguardando aprovação do usuário.**
-Enquanto o usuário não aprovar, a referência em vigor continua sendo a [versão anterior, de 7 itens](padrao-de-estudo-v1.md).
+**Edição de 21/12/2026 · Bíblia de Produção Audiovisual 1.1 · Estado: aprovado pelo usuário em 21/12/2026.**
+Substitui a [versão anterior, de 7 itens](padrao-de-estudo-v1.md), guardada como histórico.
 
 Pedido do usuário que originou este padrão:
 > "O que seria um estudo com profundidade? O que ele deveria ter para ser profissional e abordar o tema por completo? Use isso para fazer os seus estudos"

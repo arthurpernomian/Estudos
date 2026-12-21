@@ -1,6 +1,6 @@
-<!-- Estudo F da série de estudos por divisão da skill. Criado em 21/12/2026. PROPOSTA: aguardando aprovação do usuário. Edição 0.2 incorpora a revisão do GPT de 21/12/2026, conferida item a item (revisoes/2026-12-21-gpt/). -->
+<!-- Estudo F da série de estudos por divisão da skill. Criado em 21/12/2026. Aprovado pelo usuário em 21/12/2026. Edição 0.2 incorpora a revisão do GPT de 21/12/2026, conferida item a item (revisoes/2026-12-21-gpt/). -->
 # Estudo F · Limites das ferramentas de IA na produção de vídeo
-**Versão 0.2 (proposta) · 21/12/2026 · complementa a Bíblia de produção audiovisual 1.0 sem repeti-la**
+**Versão 0.2 · 21/12/2026 · aprovado pelo usuário em 21/12/2026 · complementa a Bíblia de produção audiovisual 1.0 sem repeti-la**
 
 Use este estudo antes de escolher uma ferramenta de IA para uma etapa do vídeo, quando um resultado gerado
 "sai errado", e quando uma ferramenta de análise (OCR, transcrição, detecção de corte, modelo de visão)
@@ -12,7 +12,7 @@ de ferramenta consegue, onde costuma falhar, como reconhecer a falha, como conto
 **proposto** (decisão ou recomendação ainda não testada). Afirmações sobre ferramentas trazem a **data em que
 foram conferidas**; as que vieram de memória estão marcadas **"não conferido"** (ou "de memória, não conferido").
 A revisão do GPT propôs um esquema mais detalhado (origem, situação e decisão, em `padrao-de-estudo.md`, critério v2.0);
-ele ainda é **proposta** e não substitui estes rótulos até o usuário aprovar.
+ele foi aprovado em 21/12/2026; os rótulos acima continuam válidos e passam a ser lidos dentro desse esquema.
 
 > **Aviso de validade.** Modelos de IA mudam de versão, de nome e de limite em semanas. Durante este próprio
 > estudo, a página da Google sobre vídeo na API Gemini informava que a pré-visualização do Veo 3.1 foi desligada em
@@ -565,7 +565,7 @@ e imagens, `padrao/prompts/registro.csv`, `imagens-geradas/avaliacao-v1.md` e `a
 
 ## 15. Autoavaliação histórica — padrão de sete itens (`padrao-de-estudo-v1.md`)
 
-> Esta autoavaliação usa o padrão antigo de sete itens. O padrão novo (`padrao-de-estudo.md`, critério v2.0) ainda é **proposta**; a avaliação por ele está pendente.
+> Esta autoavaliação usa o padrão antigo de sete itens. O padrão novo (`padrao-de-estudo.md`, critério v2.0) foi aprovado em 21/12/2026; a avaliação por ele está pendente.
 
 | # | Item | Estado | Onde / o que falta |
 |---|---|---|---|
@@ -577,7 +577,7 @@ e imagens, `padrao/prompts/registro.csv`, `imagens-geradas/avaliacao-v1.md` e `a
 | 6 | Teste num caso real | parcial | anexo de caso: 15 casos classificados e 1 medida nova reproduzível; v5 sem imagens no repositório; v4.1 não testada; **aguardando aprovação do usuário** |
 | 7 | Fecho prático | cumprido | §10 (problema → correção → conferir), §12 checklist, §13 lacunas |
 
-## 16. Ensaio por versão e interface — **proposta, aguardando aprovação do usuário**
+## 16. Ensaio por versão e interface
 
 Origem: revisão externa do GPT (21/12/2026), conferida e reescrita. Serve para testar uma ferramenta de IA antes de confiar nela num fluxo.
 

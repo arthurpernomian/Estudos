@@ -20,9 +20,9 @@ _Última atualização: 21/12/2026 18:00 (sessão da nuvem session_013mA3F74U4j2
   `producao-visual/referencias/recriacao-limites-e-linguagens.md` (proposta).
 
 ## Onde parou
-- **21/12 ~22:00 — revisão do GPT aplicada à base (PROPOSTA).** Conferida por 4 revisores + código + testes; registros em
+- **21/12 ~22:00 — revisão do GPT aplicada à base; base APROVADA pelo usuário ("pode aprovar tudo assim mesmo").** Conferida por 4 revisores + código + testes; registros em
   `producao-visual/referencias/estudos/revisoes/2026-12-21-gpt/`. Lacunas: `estudos/lacunas-da-base.md`. A checagem
-  completa agora inclui 8c (controles das ferramentas novas). Pendente: aprovação do usuário.
+  completa agora inclui 8c (controles das ferramentas novas). Padrão de estudo v2.0 em vigor. Próximo: escolher o próximo estudo (lacunas de cobertura em `estudos/lacunas-da-base.md`).
 - **21/12 ~20:40 — de volta aos estudos.** Os estudos e a Bíblia são base geral para qualquer produção (decisão do usuário).
   Testes do What If saíram dos estudos para `producao-visual/referencias/estudos/casos/what-if/`; métodos gerais de medição
   voltaram ao Estudo C (§7.1); Bíblia 1.1 remontada. Prompt para o GPT revisar a base: `producao-visual/referencias/prompt-revisao-base-gpt.md`.

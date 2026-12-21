@@ -1,6 +1,6 @@
 # Recriação: limites, linguagens e gargalos
 
-_PROPOSTA de 21/12/2026, ainda não aprovada pelo usuário. Responde à pergunta:_
+_De 21/12/2026, aprovado pelo usuário em 21/12/2026. Responde à pergunta:_
 > "Ao recriar esses elementos existe algum limite. Qual a linguagem de programação obtem o melhor resultado? As kinguagens tem usos específicos? Você tem algum gargalo para conseguir replicar essas informações? Como resolver?"
 
 Os fatos sobre o ambiente foram verificados nesta sessão (21/12/2026). As fontes estão no fim. O que vem de memória está marcado como "não conferido". São um retrato datado: o ambiente muda entre sessões e entre a nuvem e o computador local, então confira programas, recursos e licenças antes de executar.
@@ -99,7 +99,7 @@ Referências (de memória, **não conferidas** nesta sessão, salvo indicação)
 
 ## Interpretação do relatório
 
-_PROPOSTA de 21/12/2026, aguardando aprovação do usuário._
+_Aprovado pelo usuário em 21/12/2026._
 
 **Como o comparador acha o plano correspondente.** Para cada plano do original, ele pega o instante do meio do plano e procura o plano da recriação que está nesse mesmo instante. Isso funciona quando a recriação segue a mesma ordem e duração. Se a recriação tem um plano a mais no começo, tudo depois fica deslocado e o comparador passa a comparar planos errados (ou o mesmo plano duas vezes). Por isso, antes de ler os números, confira se os pares mostram a mesma ação. Se a recriação foi remontada, faça à mão uma lista de marcos ("o soco", "a virada") e compare trecho a trecho.
 

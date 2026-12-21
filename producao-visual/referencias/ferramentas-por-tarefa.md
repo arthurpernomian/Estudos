@@ -54,7 +54,7 @@ _Preços e licenças não foram conferidos nesta sessão; confira no site de cad
 
 ## Escolha por ensaio
 
-_PROPOSTA de 21/12/2026, aguardando aprovação do usuário._
+_Aprovado pelo usuário em 21/12/2026._
 
 Para decidir entre dois caminhos (por exemplo, 3D no Blender contra 2D no Toon Boom), produza **o mesmo plano de teste** nos dois. Anote em cada um:
 

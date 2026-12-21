@@ -1,6 +1,6 @@
 # Método: gerar imagens no estilo de uma referência (ChatGPT e similares)
 
-_PROPOSTA de 21/12/2026. Nasceu do 1º teste real: com prompts de texto e a referência só "anexada", as fichas de
+_De 21/12/2026, aprovado pelo usuário em 21/12/2026. Nasceu do 1º teste real: com prompts de texto e a referência só "anexada", as fichas de
 personagem saíram fora do estilo (chapadas, olhos grandes, proporções infantis) e só o cenário ficou próximo._
 
 ## O que aconteceu na v1 (observado) e as hipóteses para explicar
@@ -63,7 +63,7 @@ taxa de acerto para imagens novas.
 - Fichas de personagem não têm quadro equivalente no original: a medida serve de indício, e o julgamento é de olho.
 - As notas que o ChatGPT dá a si mesmo (mensagem 3) não são confiáveis sozinhas: a medição e o seu olho decidem.
 
-## Matriz de variações controladas (opções, PROPOSTA de 21/12/2026)
+## Matriz de variações controladas (opções)
 
 | Opção | Quando e para quem | O que extrair da referência | Como reproduzir | Como verificar |
 |---|---|---|---|---|

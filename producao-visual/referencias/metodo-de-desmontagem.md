@@ -1,4 +1,4 @@
-# Método de desmontagem — PROPOSTA (ainda não aprovada pelo usuário)
+# Método de desmontagem — aprovado pelo usuário em 21/12/2026
 
 _Criado em 21/12/2026 em resposta à pergunta do usuário:_
 > "Se você fosse recriar alguma produção audiovisual, qual o jeito mais eficiente de olhar a produção? Dividindo em partes ou como um todo? Audio, conteudo, visual?"
@@ -59,7 +59,7 @@ cada mudança e os efeitos que você não esperava.
    mapa de tempos, as decisões, os arquivos, as versões, os erros e o que ficou pendente. Se não houver
    acesso à mídia, entregue um plano com a identificação do que falta.
 
-Métodos de desmontagem por eixo (opções, não regras; PROPOSTA de 21/12/2026):
+Métodos de desmontagem por eixo (opções, não regras):
 
 | Método | Quando funciona e para quem | Extração | Reprodução | Verificação |
 |---|---|---|---|---|

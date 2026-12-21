@@ -1,6 +1,6 @@
 <!-- Edição 1.1 montada por estudos/montar_biblia.py. Estudos A e B: texto do usuário (1.0) com 4 correções revisadas, mais a revisão do GPT de 21/12/2026 conferida pelo revisor Claude (ver estudos/revisoes/2026-12-21-gpt/). Edite as partes em estudos/. -->
 # Bíblia de produção audiovisual
-**Edição 1.1 (revisada em 21/12/2026; ver revisao-biblia-1.0.md) · Direção, imagem e som para qualquer estilo · PROPOSTA, aguardando aprovação do usuário**
+**Edição 1.1 (revisada em 21/12/2026; ver revisao-biblia-1.0.md) · Direção, imagem e som para qualquer estilo · aprovado pelo usuário em 21/12/2026**
 
 > **Edição 1.1 — o que mudou:** Estudos A e B atualizados, com revisão de movimento, cor, acessibilidade e mixagem (revisão de 21/12/2026 em `estudos/revisoes/`); novos Estudos C (produção de personagens e cenários), D (roteiro e texto), E (verificação e identidade) e F (limites das ferramentas de IA); anexo "Como medir cada fundamento", que incorpora o catálogo de 94 itens. Os estudos A e B partem do texto do autor. Regra da edição: nenhum parâmetro é "o ideal"; cada opção vale para um estilo e um público.
 
@@ -9,7 +9,7 @@ Use esta Bíblia para analisar referências, planejar uma gravação ou animaç�
 
 ### Como usar esta edição
 
-Os Estudos A (imagem) e B (som) partem do texto escrito pelo usuário (edição 1.0, guardada intacta). As correções desta edição, incluindo as da revisão de 21/12/2026, são **propostas aguardando aprovação do usuário**; nada aqui está aprovado até que ele decida e isso fique registrado em `docs/DECISOES.md`. As notas de proposta e os testes antigos registram o histórico dos estudos. Aceitar uma produção exige evidência daquela produção: os exemplos desta Bíblia não substituem as referências que faltam. Os critérios de qualidade dos estudos estão em `estudos/padrao-de-estudo.md` (proposta v2.0; em vigor, a v1) e os testes de caso ficam em `estudos/casos/`.
+Os Estudos A (imagem) e B (som) partem do texto escrito pelo usuário (edição 1.0, guardada intacta). As correções desta edição, incluindo as da revisão de 21/12/2026, foram **aprovadas pelo usuário em 21/12/2026** (registro em `docs/DECISOES.md`). As notas de proposta e os testes antigos registram o histórico dos estudos. Aceitar uma produção exige evidência daquela produção: os exemplos desta Bíblia não substituem as referências que faltam. Os critérios de qualidade dos estudos estão em `estudos/padrao-de-estudo.md` (v2.0, em vigor desde 21/12/2026; a v1 fica como histórico) e os testes de caso ficam em `estudos/casos/`.
 
 ## 1. O que permanece em qualquer produção
 
@@ -606,7 +606,7 @@ Este exemplo é uma proposta de criação. Adapte os tempos à montagem real.
 | 00:15–00:18 | Fecha os punhos | O atrito da roupa marca o gesto. As cordas crescem. |
 | 00:18–00:21 | Amigos surgem | Novos passos chegam pelas laterais. O tema ganha harmonia. |
 | 00:21–00:24 | Grupo se reúne | Metais assumem a melodia e tambores firmam o pulso. |
-| 00:24–00:26 | O portão aparece à direita | Um grave distante cresce enquanto os metais recuam, sugerindo uma ameaça além do portão, ainda fora de quadro. (Na versão 1.0 do usuário a linha dizia "A ameaça aparece"; ajustada em 21/12/2026 porque o roteiro visual, no mesmo intervalo, mostra o portão e nenhuma ameaça. Proposta, aguardando aprovação.) |
+| 00:24–00:26 | O portão aparece à direita | Um grave distante cresce enquanto os metais recuam, sugerindo uma ameaça além do portão, ainda fora de quadro. (Na versão 1.0 do usuário a linha dizia "A ameaça aparece"; ajustada em 21/12/2026 porque o roteiro visual, no mesmo intervalo, mostra o portão e nenhuma ameaça. Aprovado em 21/12/2026.) |
 | 00:26–00:27 | Primeiro passo | A música abre espaço para o contato do pé com o chão. |
 | 00:27–00:30 | Todos avançam | A orquestra cresce no passo coletivo. O pulso mantém a tensão para a cena seguinte. |
 
@@ -675,8 +675,8 @@ As fontes abertas nesta revisão sustentam apenas conceitos usados em outras par
 
 # Estudo integral C · Produção de personagens e cenários
 
-_Estudo novo da edição 1.1 (21/12/2026). Status: **aguardando aprovação do usuário**. Revisado pelo GPT e conferido em 21/12/2026 (`estudos/revisoes/`). Casos reais ficam em `estudos/casos/`. [Padrão v2.0](estudos/padrao-de-estudo.md) · [Evidências](estudos/evidencias/)._
-**Versão 0.2 (proposta) · 21/12/2026 · aguardando aprovação do usuário · complementa a Bíblia de produção audiovisual (1.0; a 1.1 também aguarda aprovação) sem repeti-la**
+_Estudo novo da edição 1.1 (21/12/2026). Status: **aprovado pelo usuário em 21/12/2026**. Revisado pelo GPT e conferido em 21/12/2026 (`estudos/revisoes/`). Casos reais ficam em `estudos/casos/`. [Padrão v2.0](estudos/padrao-de-estudo.md) · [Evidências](estudos/evidencias/)._
+**Versão 0.2 · 21/12/2026 · aprovado pelo usuário em 21/12/2026 · complementa a Bíblia de produção audiovisual sem repeti-la**
 
 Use este estudo para três tarefas: descobrir **como** os personagens e os cenários de uma referência foram
 construídos e animados; escolher um caminho de produção para recriar ou criar um vídeo; e revisar se o
@@ -693,7 +693,7 @@ personagem e um cenário, em todos os estilos.
 **proposto** (decisão ainda não testada). Afirmações sobre livros e ferramentas trazem a situação da fonte:
 **conferido em 21/12/2026** (aberto na sessão) ou **não conferido** (veio de memória e não foi aberto). Lista de fontes na §13.
 
-*Proposta em avaliação (não aprovada):* um esquema mais detalhado, que separa a **origem** da informação (observada,
+*Esquema do padrão v2.0 (aprovado em 21/12/2026):* um esquema mais detalhado, que separa a **origem** da informação (observada,
 medida, documentada, declarada, inferida ou simulada), a sua **situação** (confirmada, parcial, não confirmada,
 indeterminada ou contraditória) e a **decisão** tomada com ela (reproduzir, aproximar, adaptar ou propor). Enquanto o
 usuário não aprovar, valem os rótulos acima.
@@ -1252,7 +1252,7 @@ resultado de busca nesta sessão. "Não conferido" = veio de memória.
 
 ## 14. Autoavaliação histórica — padrão de sete itens (`padrao-de-estudo-v1.md`)
 
-> Avaliação pelo padrão v2.0 pendente (o padrão v2.0 também é proposta, aguardando aprovação do usuário).
+> Avaliação pelo padrão v2.0 pendente (padrão aprovado em 21/12/2026; esta autoavaliação ainda usa o de sete itens).
 
 | # | Item | Situação | Observação |
 |---|---|---|---|
@@ -1314,9 +1314,9 @@ camada são **propostos** (não medidos).
 
 # Estudo integral D · Roteiro e texto
 
-_Estudo novo da edição 1.1 (21/12/2026). Status: **aguardando aprovação do usuário**. Revisado pelo GPT e conferido em 21/12/2026 (`estudos/revisoes/`). Casos reais ficam em `estudos/casos/`. [Padrão v2.0](estudos/padrao-de-estudo.md) · [Evidências](estudos/evidencias/)._
+_Estudo novo da edição 1.1 (21/12/2026). Status: **aprovado pelo usuário em 21/12/2026**. Revisado pelo GPT e conferido em 21/12/2026 (`estudos/revisoes/`). Casos reais ficam em `estudos/casos/`. [Padrão v2.0](estudos/padrao-de-estudo.md) · [Evidências](estudos/evidencias/)._
 
-**Proposta de 21/12/2026 (versão revisada no mesmo dia) · Aguardando aprovação do usuário.** Complementa a *Bíblia de produção audiovisual 1.0*
+**Versão de 21/12/2026 (revisada no mesmo dia) · Aprovado pelo usuário em 21/12/2026.** Complementa a *Bíblia de produção audiovisual 1.0*
 (`producao-visual/referencias/biblia-producao-audiovisual-1.0.md`), que cobre imagem (Estudo A) e som (Estudo B)
 mas não cobre o que se diz, em que ordem e com que palavras. Este estudo não substitui nada da Bíblia: ele se liga a
 ela nos pontos de contato (Bíblia, fundamentos visuais 01–03 e 29; fundamentos de áudio 02, 03 e 12).
@@ -1331,7 +1331,7 @@ aparecem como **faixas observadas ou recomendadas por uma fonte para um contexto
 (decisão criativa). Nas fontes: **conferido** (aberto na sessão, com data) e **não conferido** (vem de memória ou de fonte
 secundária).
 
-*Proposta em avaliação (não aprovada):* um esquema mais detalhado, que separa a **origem** da informação (observada,
+*Esquema do padrão v2.0 (aprovado em 21/12/2026):* um esquema mais detalhado, que separa a **origem** da informação (observada,
 medida, documentada, declarada, inferida ou simulada), a sua **situação** (confirmada, parcial, não confirmada,
 indeterminada ou contraditória) e a **decisão** tomada com ela (reproduzir, aproximar, adaptar ou propor). Enquanto o
 usuário não aprovar, valem os rótulos acima.
@@ -1940,7 +1940,7 @@ Data de acesso de todas as fontes conferidas: **21/12/2026**.
 
 ## 12. Autoavaliação histórica — padrão de sete itens (`padrao-de-estudo-v1.md`)
 
-> Avaliação pelo padrão v2.0 pendente (o padrão v2.0 também é proposta, aguardando aprovação do usuário).
+> Avaliação pelo padrão v2.0 pendente (padrão aprovado em 21/12/2026; esta autoavaliação ainda usa o de sete itens).
 
 | # | Item do padrão | Situação | Onde / o que falta |
 |---|---|---|---|
@@ -2003,12 +2003,12 @@ tabela e os controles são **propostos** em 21/12/2026.
 
 # Estudo integral E · Verificação e identidade
 
-_Estudo novo da edição 1.1 (21/12/2026). Status: **aguardando aprovação do usuário**. Revisado pelo GPT e conferido em 21/12/2026 (`estudos/revisoes/`). Casos reais ficam em `estudos/casos/`. [Padrão v2.0](estudos/padrao-de-estudo.md) · [Evidências](estudos/evidencias/)._
+_Estudo novo da edição 1.1 (21/12/2026). Status: **aprovado pelo usuário em 21/12/2026**. Revisado pelo GPT e conferido em 21/12/2026 (`estudos/revisoes/`). Casos reais ficam em `estudos/casos/`. [Padrão v2.0](estudos/padrao-de-estudo.md) · [Evidências](estudos/evidencias/)._
 
-**Edição 0.2 (proposta) · 21/12/2026 · Como saber se uma análise ou uma produção está certa, e como uma série mantém a mesma cara ao longo do tempo**
+**Edição 0.2 · 21/12/2026 · Como saber se uma análise ou uma produção está certa, e como uma série mantém a mesma cara ao longo do tempo**
 
-> **Estado:** PROPOSTA, aguardando aprovação do usuário. A edição 0.2 incorpora a revisão externa do GPT de 21/12/2026, conferida item a item
-> (registro em `revisoes/2026-12-21-gpt/`). O teste no caso real (anexo `casos/what-if/estudo-E.md`) e a seção 8 (protocolo de avaliação) também estão **aguardando aprovação do usuário**.
+> **Estado:** aprovado pelo usuário em 21/12/2026. A edição 0.2 incorpora a revisão externa do GPT de 21/12/2026, conferida item a item
+> (registro em `revisoes/2026-12-21-gpt/`). O teste no caso real (anexo `casos/what-if/estudo-E.md`) é análise de caso e fica fora desta aprovação.
 > Este estudo complementa a *Bíblia de produção audiovisual 1.0* e não a substitui. Ele aprofunda três pontos que a Bíblia já cita:
 > a linha "Fundamentar a análise" (observado, medido, inferido, proposto), o fundamento visual 30 ("Consistência temporal e entrega")
 > e o fundamento sonoro 20 ("Finalização e controle de qualidade"). O catálogo de 94 itens (`producao-visual/modelos/checklist.yaml`)
@@ -2226,7 +2226,7 @@ O método deste estudo é testado em vídeos reais, cada um num anexo de caso em
 Casos feitos: What If, 1º minuto (`casos/what-if/estudo-E.md`; medições em `evidencias/E/`). O caso tem só 2 veredictos do usuário
 sobre imagens paradas: serve de exemplo do método, não para generalizar.
 
-## 8. Protocolo de avaliação humana para calibrar as ferramentas — **aguardando aprovação do usuário**
+## 8. Protocolo de avaliação humana para calibrar as ferramentas
 
 Desenhado para **um decisor** (o usuário), pouco tempo por sessão e as ferramentas atuais. Inspirado em comparação pareada (P.910), referência escondida e âncoras (BS.1534/MUSHRA) e teste-reteste (H15).
 
@@ -2456,7 +2456,7 @@ Decisor: [nome/papel] · aprovação registrada em: [arquivo]
 
 ## 16. Autoavaliação histórica — padrão de sete itens (`padrao-de-estudo-v1.md`)
 
-> Esta autoavaliação usa o padrão antigo de sete itens. O padrão novo (`padrao-de-estudo.md`, critério v2.0) ainda é **proposta**; a avaliação por ele está pendente.
+> Esta autoavaliação usa o padrão antigo de sete itens. O padrão novo (`padrao-de-estudo.md`, critério v2.0) foi aprovado em 21/12/2026; a avaliação por ele está pendente.
 
 | # | Item | Situação | Observação |
 |---|---|---|---|
@@ -2468,7 +2468,7 @@ Decisor: [nome/papel] · aprovação registrada em: [arquivo]
 | 6 | Teste num caso real | **parcial** | Feito com evidência rotulada e refazível (7.2), mas com só 2 veredictos e imagens paradas, sem intervalos de tempo; marcado "aguardando aprovação do usuário" |
 | 7 | Fecho prático | **cumprido** | Seções 11, 14 e 15 |
 
-## 17. Como testar a avaliação antes de liberar uma entrega — **proposta, aguardando aprovação do usuário**
+## 17. Como testar a avaliação antes de liberar uma entrega
 
 Origem: revisão externa do GPT (21/12/2026), conferida e reescrita. É uma adaptação para este projeto; **não** segue à risca as normas formais de teste de áudio ou vídeo e não afirma estar de acordo com elas.
 
@@ -2491,8 +2491,8 @@ Fontes: [SciPy binomtest](https://docs.scipy.org/doc/scipy/reference/generated/s
 
 # Estudo integral F · Limites das ferramentas de IA
 
-_Estudo novo da edição 1.1 (21/12/2026). Status: **aguardando aprovação do usuário**. Revisado pelo GPT e conferido em 21/12/2026 (`estudos/revisoes/`). Casos reais ficam em `estudos/casos/`. [Padrão v2.0](estudos/padrao-de-estudo.md) · [Evidências](estudos/evidencias/)._
-**Versão 0.2 (proposta) · 21/12/2026 · complementa a Bíblia de produção audiovisual 1.0 sem repeti-la**
+_Estudo novo da edição 1.1 (21/12/2026). Status: **aprovado pelo usuário em 21/12/2026**. Revisado pelo GPT e conferido em 21/12/2026 (`estudos/revisoes/`). Casos reais ficam em `estudos/casos/`. [Padrão v2.0](estudos/padrao-de-estudo.md) · [Evidências](estudos/evidencias/)._
+**Versão 0.2 · 21/12/2026 · aprovado pelo usuário em 21/12/2026 · complementa a Bíblia de produção audiovisual 1.0 sem repeti-la**
 
 Use este estudo antes de escolher uma ferramenta de IA para uma etapa do vídeo, quando um resultado gerado
 "sai errado", e quando uma ferramenta de análise (OCR, transcrição, detecção de corte, modelo de visão)
@@ -2504,7 +2504,7 @@ de ferramenta consegue, onde costuma falhar, como reconhecer a falha, como conto
 **proposto** (decisão ou recomendação ainda não testada). Afirmações sobre ferramentas trazem a **data em que
 foram conferidas**; as que vieram de memória estão marcadas **"não conferido"** (ou "de memória, não conferido").
 A revisão do GPT propôs um esquema mais detalhado (origem, situação e decisão, em `padrao-de-estudo.md`, critério v2.0);
-ele ainda é **proposta** e não substitui estes rótulos até o usuário aprovar.
+ele foi aprovado em 21/12/2026; os rótulos acima continuam válidos e passam a ser lidos dentro desse esquema.
 
 > **Aviso de validade.** Modelos de IA mudam de versão, de nome e de limite em semanas. Durante este próprio
 > estudo, a página da Google sobre vídeo na API Gemini informava que a pré-visualização do Veo 3.1 foi desligada em
@@ -3057,7 +3057,7 @@ e imagens, `padrao/prompts/registro.csv`, `imagens-geradas/avaliacao-v1.md` e `a
 
 ## 15. Autoavaliação histórica — padrão de sete itens (`padrao-de-estudo-v1.md`)
 
-> Esta autoavaliação usa o padrão antigo de sete itens. O padrão novo (`padrao-de-estudo.md`, critério v2.0) ainda é **proposta**; a avaliação por ele está pendente.
+> Esta autoavaliação usa o padrão antigo de sete itens. O padrão novo (`padrao-de-estudo.md`, critério v2.0) foi aprovado em 21/12/2026; a avaliação por ele está pendente.
 
 | # | Item | Estado | Onde / o que falta |
 |---|---|---|---|
@@ -3069,7 +3069,7 @@ e imagens, `padrao/prompts/registro.csv`, `imagens-geradas/avaliacao-v1.md` e `a
 | 6 | Teste num caso real | parcial | anexo de caso: 15 casos classificados e 1 medida nova reproduzível; v5 sem imagens no repositório; v4.1 não testada; **aguardando aprovação do usuário** |
 | 7 | Fecho prático | cumprido | §10 (problema → correção → conferir), §12 checklist, §13 lacunas |
 
-## 16. Ensaio por versão e interface — **proposta, aguardando aprovação do usuário**
+## 16. Ensaio por versão e interface
 
 Origem: revisão externa do GPT (21/12/2026), conferida e reescrita. Serve para testar uma ferramenta de IA antes de confiar nela num fluxo.
 

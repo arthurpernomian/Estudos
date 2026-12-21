@@ -1,9 +1,9 @@
 # Estudo E · Verificação e identidade
 
-**Edição 0.2 (proposta) · 21/12/2026 · Como saber se uma análise ou uma produção está certa, e como uma série mantém a mesma cara ao longo do tempo**
+**Edição 0.2 · 21/12/2026 · Como saber se uma análise ou uma produção está certa, e como uma série mantém a mesma cara ao longo do tempo**
 
-> **Estado:** PROPOSTA, aguardando aprovação do usuário. A edição 0.2 incorpora a revisão externa do GPT de 21/12/2026, conferida item a item
-> (registro em `revisoes/2026-12-21-gpt/`). O teste no caso real (anexo `casos/what-if/estudo-E.md`) e a seção 8 (protocolo de avaliação) também estão **aguardando aprovação do usuário**.
+> **Estado:** aprovado pelo usuário em 21/12/2026. A edição 0.2 incorpora a revisão externa do GPT de 21/12/2026, conferida item a item
+> (registro em `revisoes/2026-12-21-gpt/`). O teste no caso real (anexo `casos/what-if/estudo-E.md`) é análise de caso e fica fora desta aprovação.
 > Este estudo complementa a *Bíblia de produção audiovisual 1.0* e não a substitui. Ele aprofunda três pontos que a Bíblia já cita:
 > a linha "Fundamentar a análise" (observado, medido, inferido, proposto), o fundamento visual 30 ("Consistência temporal e entrega")
 > e o fundamento sonoro 20 ("Finalização e controle de qualidade"). O catálogo de 94 itens (`producao-visual/modelos/checklist.yaml`)
@@ -221,7 +221,7 @@ O método deste estudo é testado em vídeos reais, cada um num anexo de caso em
 Casos feitos: What If, 1º minuto (`casos/what-if/estudo-E.md`; medições em `evidencias/E/`). O caso tem só 2 veredictos do usuário
 sobre imagens paradas: serve de exemplo do método, não para generalizar.
 
-## 8. Protocolo de avaliação humana para calibrar as ferramentas — **aguardando aprovação do usuário**
+## 8. Protocolo de avaliação humana para calibrar as ferramentas
 
 Desenhado para **um decisor** (o usuário), pouco tempo por sessão e as ferramentas atuais. Inspirado em comparação pareada (P.910), referência escondida e âncoras (BS.1534/MUSHRA) e teste-reteste (H15).
 
@@ -451,7 +451,7 @@ Decisor: [nome/papel] · aprovação registrada em: [arquivo]
 
 ## 16. Autoavaliação histórica — padrão de sete itens (`padrao-de-estudo-v1.md`)
 
-> Esta autoavaliação usa o padrão antigo de sete itens. O padrão novo (`padrao-de-estudo.md`, critério v2.0) ainda é **proposta**; a avaliação por ele está pendente.
+> Esta autoavaliação usa o padrão antigo de sete itens. O padrão novo (`padrao-de-estudo.md`, critério v2.0) foi aprovado em 21/12/2026; a avaliação por ele está pendente.
 
 | # | Item | Situação | Observação |
 |---|---|---|---|
@@ -463,7 +463,7 @@ Decisor: [nome/papel] · aprovação registrada em: [arquivo]
 | 6 | Teste num caso real | **parcial** | Feito com evidência rotulada e refazível (7.2), mas com só 2 veredictos e imagens paradas, sem intervalos de tempo; marcado "aguardando aprovação do usuário" |
 | 7 | Fecho prático | **cumprido** | Seções 11, 14 e 15 |
 
-## 17. Como testar a avaliação antes de liberar uma entrega — **proposta, aguardando aprovação do usuário**
+## 17. Como testar a avaliação antes de liberar uma entrega
 
 Origem: revisão externa do GPT (21/12/2026), conferida e reescrita. É uma adaptação para este projeto; **não** segue à risca as normas formais de teste de áudio ou vídeo e não afirma estar de acordo com elas.
 

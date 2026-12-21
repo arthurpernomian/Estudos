@@ -27,7 +27,7 @@ for arq, titulo in PARTES:
         cab, _, resto = corpo.partition("\n")
         if cab.startswith("<!--") and resto.startswith("# "):
             _, _, resto = resto.partition("\n")
-        txt.append(f"\n---\n\n# {titulo}\n\n_Estudo novo da edição 1.1 (21/12/2026). Status: **aguardando aprovação do usuário**. Revisado pelo GPT e conferido em 21/12/2026 (`estudos/revisoes/`). Casos reais ficam em `estudos/casos/`. "
+        txt.append(f"\n---\n\n# {titulo}\n\n_Estudo novo da edição 1.1 (21/12/2026). Status: **aprovado pelo usuário em 21/12/2026**. Revisado pelo GPT e conferido em 21/12/2026 (`estudos/revisoes/`). Casos reais ficam em `estudos/casos/`. "
                    f"[Padrão v2.0](estudos/padrao-de-estudo.md) · [Evidências](estudos/evidencias/)._\n" + resto)
     elif arq == "anexo-medicao.md":
         txt.append("\n---\n\n" + corpo)
