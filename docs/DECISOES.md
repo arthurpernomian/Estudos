@@ -171,3 +171,6 @@
   Se não ficar perto do original, para. Compra e login: usuário. CC5: sessão local. Ficha, cena e revisão: nuvem.
 - Voltar aos estudos e receber os arquivos do projeto (21/12/2026):
   > "vamos voltar para os estudos. mande todos os nossos arquivos desenvolvidos no projeto aqui em baixo."
+- Definição do propósito dos estudos (21/12/2026). Palavras do usuário:
+  > "Eu não quero que você me mande os arquivos que você criou das analises dos videos referencia. Eu quero os arquivos base. Os estudos não são para a produção de um único estilo, eles são um arcabouço de informações que vão conter todas as informaçoes para conseguir replicar e entender qualquer produção"
+  Regra: os estudos e a Bíblia são uma base geral, válida para qualquer produção; análises de vídeos de referência ficam à parte.
