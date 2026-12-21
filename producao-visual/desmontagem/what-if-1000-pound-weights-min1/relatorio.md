@@ -1,6 +1,6 @@
 # Extração automática — min1.mp4
 
-Gerado em 21/12/2026 03:09 pelo extrator v1.0.
+Gerado em 21/12/2026 04:01 pelo extrator v1.0.
 
 ## Verificação da extração
 
@@ -14,13 +14,13 @@ Gerado em 21/12/2026 03:09 pelo extrator v1.0.
 | loudness lido | ✅ |  |
 | BPM em faixa plausível (40–220) | ✅ | 117.5 |
 | transcrição gerada | ✅ |  |
-| taxa de cortes plausível (< 120/min) | ✅ | 38 cortes/min — se alta demais, aumente --limiar |
+| taxa de cortes plausível (< 120/min) | ✅ | 47 cortes/min — se alta demais, aumente --limiar |
 
 ## Resumo
 
 - Duração 1:00.00 · 1920x1080 (16:9) · 30.0 fps
-- 39 planos, duração média 1.54 s
-- Paleta geral: #a9a9b3 #363847 #e8dbcf #888d53 #54729c #863e38
+- 48 planos, duração média 1.25 s
+- Paleta geral: #b9b1b0 #3b3c4d #81885c #ebe3df #8d4239 #5583b9
 - Loudness -14.5 LUFS · 117.5 BPM · tonalidade estimada Lá# menor
 - 0 silêncio(s)
 - Correlação corte x batida: sem relação clara com a batida

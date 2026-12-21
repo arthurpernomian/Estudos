@@ -11,11 +11,11 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 PLANOS = AQUI.parents[1] / "desmontagem" / "what-if-1000-pound-weights-min1" / "planos.csv"
 
-VERSAO = "v2"
+VERSAO = "v3"
 # DNA do estilo: observado nos quadros originais em 21/12/2026 (recortes ampliados dos planos 2, 9, 31)
 # e nas medições (saturação média ~37%, contraste moderado, 33-39% de pixels com gradiente suave).
 ESTILO = """STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -297,6 +297,65 @@ P = {
          l="golden hour backlight, warm glow", m="aftermath", t="none", chars=["VELOZ"], ed="0,37 s; corte no fim"),
 }
 
+# ---------------------------------------------------------------- v3: planos conferidos por pessoa
+# A v1/v2 usavam 39 planos da detecção automática; a conferência de 21/12/2026 achou 9 cortes perdidos
+# (cortes-conferidos.csv na desmontagem). P_V1 fica como estava; P é a lista de 48 planos.
+P_V1 = P
+NOVOS = {
+    12: dict(f="Quadro de impacto (flash) antes do estádio", gerar=False, ed="2 quadros: inverter/posterizar o plano 14 na edição"),
+    13: dict(f="Estádio com linhas de impacto", gerar=False, ed="plano 14 com linhas radiais de impacto desenhadas na edição"),
+    16: dict(f="Braço do protagonista avança (entra o chicote)", s="MARU's arm",
+             a="reaching forward toward the camera over a sunlit stone wall; a small paper card flies away in the sky",
+             e="close shot of forearm and hand entering from the bottom-left", c="low angle, 24mm lens",
+             p="arm diagonal from bottom-left to center-right, blue sky, a stadium scoreboard top-right",
+             l="sunny, soft shadows", m="momentum", t="none", chars=["MARU"], ed="termina em chicote (whip pan) borrado para o 17"),
+    17: dict(f="Pulseira de 1000 lb em movimento", s="MARU's wrist with the gunmetal cuff",
+             a="the cuff swings into view; strong directional motion blur in the background",
+             e="close-up of the wrist and cuff", c="eye-level, 50mm lens",
+             p="cuff center-left, a bystander's navy trouser leg on the right, grass and track blurred behind",
+             l="daylight, specular highlight on the metal", m="weight in motion", t="the cuff reads exactly: 1000 LB",
+             chars=["MARU"], ed="entra e sai com chicote (whip pan)"),
+    19: dict(f="Chicote: a mão varre a tela", s="MARU's open hand",
+             a="sweeping across the frame toward the right, heavy motion blur", e="close-up of the hand",
+             c="eye-level, 35mm lens", p="hand on the right half, stadium smeared into streaks",
+             l="daylight", m="speed", t="none", chars=["MARU"],
+             ed="é quase uma transição; alternativa sem gerar: borrar o plano 18 na edição"),
+    22: dict(f="Primeiro quadro do 23", gerar=False, ed="use a imagem do plano 23 (dura 1 quadro)"),
+    25: dict(f="Olhar desconfiado", s="MARU's eyes",
+             a="one eye half-closed in a skeptical squint, the other wide open; a tiny reflection of the field in the squinting eye",
+             e="extreme close-up of both eyes, the face fills the frame", c="eye-level, macro lens",
+             p="eyes across the upper middle of the frame", l="soft even light, lavender shadows", m="suspicion",
+             t="none", chars=["MARU"], ed="micro push-in"),
+    26: dict(f="Três semanas antes: zombaria na pista", s="MARU walking slowly on a wet red running track",
+             a="spectators in the foreground raise their arms holding smartphones to film him; a trackside sign reads FINALS: 21 DAYS",
+             e="wide shot", c="high angle from the stands, 35mm lens",
+             p="sign top-left, MARU in the center, raised arms and phones across the bottom third, athletes training in the background",
+             l="overcast, wet reflections", m="mockery", t="the sign reads exactly: FINALS: 21 DAYS", chars=["MARU"],
+             ed="leve travelling lateral"),
+    34: dict(f="A barra fixa vista de longe", s="MARU hanging from a pull-up rig",
+             a="feet dangling over blue crash mats with small dust puffs; coaches with clipboards and spectators with umbrellas watch",
+             e="wide shot", c="eye-level, 28mm lens", p="rig centered with MARU in the middle, observers on both sides, grey stadium behind",
+             l="overcast", m="public failure", t="none", chars=["MARU"], ed="corte seco"),
+    39: dict(f="A multidão se abre", s="spectators with umbrellas in the foreground and four distant figures",
+             a="the crowd parts; the four champions are seen far away, walking toward the camera",
+             e="wide shot", c="eye-level, 35mm lens, shallow depth of field",
+             p="spectators framing the left and right edges, four small figures in the center",
+             l="clearing sky, soft warm light", m="anticipation", t="none",
+             chars=["VELOZ", "BRUTO", "ALTA", "COLOSSO"], ed="travelling para a frente"),
+}
+DE_V1 = {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 14: 12, 15: 13, 18: 14, 20: 15, 21: 16,
+         23: 18, 24: 19, 27: 20, 28: 21, 29: 22, 30: 23, 31: 24, 32: 25, 33: 26, 35: 27, 36: 28, 37: 29, 38: 30,
+         40: 31, 41: 32, 42: 33, 43: 34, 44: 35, 45: 36, 46: 37, 47: 38, 48: 39}
+AJUSTE_ED = {21: "dura 2 quadros; leva ao plano 23", 27: "travelling lento para a frente (4,0 s)",
+             43: "1 quadro. Alternativa sem gerar: inverter e posterizar o plano 42 na edição",
+             40: "travelling para trás; os quatro mais perto da câmera"}
+P = {}
+for _n in range(1, 49):
+    _d = dict(NOVOS[_n]) if _n in NOVOS else dict(P_V1[DE_V1[_n]])
+    if _n in AJUSTE_ED:
+        _d["ed"] = AJUSTE_ED[_n]
+    P[_n] = _d
+
 FOLHAS = [
     ("00a", "Quadro de estilo (style frame)", "estilo.png", []),
     ("00b", "Ficha do protagonista MARU", "ficha_maru.png", ["MARU"]),
@@ -368,7 +427,7 @@ def folhas():
                     "FRAMING: wide establishing shot. CAMERA: eye-level, 28mm lens.",
                     "LIGHTING: hazy midday sun from the top-right, gentle bloom, aerial perspective (distance paler and softer).",
                     "COLOR PALETTE (measured): sky #5da2df / #9dc3e2, grass #779d45, track #853634, brick #874a43, stone #d6c2b7, shadows #515c5e. "
-                    "Medium saturation (~40%), not vivid; soft contrast.",
+                    "Natural medium saturation (~45%, like the reference: not vivid, not washed out); soft contrast.",
                     "DETAIL: moderate - fewer, larger shapes than a detailed anime background; crowd as soft color noise, not individual heads.",
                     "FORMAT: 16:9 landscape.", f"NEVER: {NUNCA}.", f"AVOID: people in the foreground, {EVITAR_BASE}."])),
         ("00b", "Ficha do protagonista MARU", "ficha_maru.png", ["referencias/plano_04.jpg", "referencias/plano_09.jpg", "estilo.png"],

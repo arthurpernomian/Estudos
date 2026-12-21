@@ -611,9 +611,11 @@ def montar_ficha(saida, video, tec, planos, cortes, audio, transc, vis, corr, se
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("video"); ap.add_argument("saida")
-    ap.add_argument("--limiar", type=float, default=0.3, help="sensibilidade da detecção de corte (0-1; menor = mais cortes)")
-    ap.add_argument("--limiar-cor", type=float, default=0.5,
+    ap.add_argument("--limiar", type=float, default=0.15, help="sensibilidade da detecção de corte (0-1; menor = mais cortes)")
+    ap.add_argument("--limiar-cor", type=float, default=0.3,
                     help="sensibilidade da detecção de corte por cor/RGB (0-1); ainda não calibrada em vídeo real")
+    ap.add_argument("--cortes-conferidos", help="CSV (tempo, conferido=sim/nao) com os cortes conferidos por pessoa; "
+                    "substitui a detecção automática na divisão em planos (a detecção continua registrada em visual.json)")
     ap.add_argument("--sem-transcricao", action="store_true")
     ap.add_argument("--modelo-whisper", default="small", help="tiny, base, small, medium, large-v3 (maior = melhor e mais lento)")
     ap.add_argument("--idioma", default=None, help="idioma da fala (pt, en, es...); sem isso, detecta sozinho")
@@ -645,6 +647,12 @@ def main():
     etapa("tarjas, telas pretas, congelamentos")
     vis = detectores_visuais(video)
     vis["cortes_fracos"] = vis_fracos
+    vis["cortes_detectados"] = [round(t, 3) for t in cortes]
+    if a.cortes_conferidos:
+        conf = [float(r["tempo"]) for r in csv.DictReader(open(a.cortes_conferidos, encoding="utf-8"))
+                if r.get("conferido", "sim").strip().lower() in ("sim", "s", "1", "true")]
+        vis["cortes_conferidos_de"] = str(a.cortes_conferidos)
+        cortes = sorted(t for t in conf if 0.05 < t < dur - 0.05)
     etapa("série visual (brilho, cor, movimento)")
     serie = amostrar_visual(video)
 

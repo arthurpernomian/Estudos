@@ -30,8 +30,8 @@ python3 ferramentas/verificar_identidade.py video.mp4 saida/ --idioma pt
 ```
 
 Opções do extrator:
-- `--limiar 0.3`: sensibilidade da detecção de cortes por brilho (menor = mais cortes).
-- `--limiar-cor 0.5`: sensibilidade da detecção de cortes por cor (ainda não calibrada em vídeo real).
+- `--limiar 0.15` / `--limiar-cor 0.3`: sensibilidade da detecção de cortes (padrão desde a calibração no 1º vídeo real: cobre todos os cortes conferidos, com cerca de 10% de falsos).
+- `--cortes-conferidos arquivo.csv`: usa a lista de cortes conferida por pessoa (colunas `tempo`, `conferido`) para dividir os planos.
 - `--sem-transcricao`: pula a transcrição.
 - `--modelo-whisper small`: o modelo de transcrição (tiny, base, small, medium, large-v3).
 

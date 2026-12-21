@@ -33,3 +33,8 @@
   e `producao-visual/referencias/metodo-geracao-com-referencia.md` (**proposta**). COLOSSO redesenhado (a v1 lembrava um
   personagem conhecido de animação):
   > "Não acho que as imagens estão no padrão correto. Crie um método para que explique detalhadamente o que o chat tem que olhar na imagem de referencia. Diga o que ele tem que manter, quais detalhes tem que seguir e outras instrucões. A única que seguiu melhor foi a do estadio. O que você acha; está dentro ou fora do padrão do vídeo que te mandei?"
+- Imagens v2 recebidas (melhores: MARU e elenco 6/7 medidas ok). O usuário perguntou se o original é "gerado por código"
+  e o que falta para chegar lá. Resposta em `producao-visual/referencias/como-o-original-e-feito.md` (produção de estúdio:
+  3D + 2D + composição; caminho A recomendado, **aguardando escolha do usuário**). Na análise, achados 9 cortes
+  perdidos; a lista virou 48 planos conferidos e os prompts foram para a v3:
+  > "Eu acho que são imagens geradas por código o do vídeo referência. O que precisamos fazer para chegar no resultao da referência?"

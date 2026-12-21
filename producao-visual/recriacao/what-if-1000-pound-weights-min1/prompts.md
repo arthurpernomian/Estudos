@@ -1,4 +1,4 @@
-# Prompts para o ChatGPT — 1º minuto (v2)
+# Prompts para o ChatGPT — 1º minuto (v3)
 
 _Gerado por `gerar_prompts.py`. v2 de 21/12/2026, depois de a v1 sair fora do estilo (fichas chapadas, olhos grandes, proporções de desenho infantil). PROPOSTA._
 
@@ -15,7 +15,7 @@ _Gerado por `gerar_prompts.py`. v2 de 21/12/2026, depois de a v1 sair fora do es
 
 ```
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -38,7 +38,7 @@ STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -48,7 +48,7 @@ STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its 
 SUBJECT: an empty sunlit athletics field beside OUR terracotta-brick academy hall with a teal copper dome and white trim; green lawn, red running track with white lanes, distant stands with a soft impression of a crowd.
 FRAMING: wide establishing shot. CAMERA: eye-level, 28mm lens.
 LIGHTING: hazy midday sun from the top-right, gentle bloom, aerial perspective (distance paler and softer).
-COLOR PALETTE (measured): sky #5da2df / #9dc3e2, grass #779d45, track #853634, brick #874a43, stone #d6c2b7, shadows #515c5e. Medium saturation (~40%), not vivid; soft contrast.
+COLOR PALETTE (measured): sky #5da2df / #9dc3e2, grass #779d45, track #853634, brick #874a43, stone #d6c2b7, shadows #515c5e. Natural medium saturation (~45%, like the reference: not vivid, not washed out); soft contrast.
 DETAIL: moderate - fewer, larger shapes than a detailed anime background; crowd as soft color noise, not individual heads.
 FORMAT: 16:9 landscape.
 NEVER: chibi or super-deformed proportions, big shiny anime/cartoon eyes, flat vector clip-art with no shadows, thick uniform black outlines, neon or oversaturated colors, glossy plastic 3D characters (Pixar look), anime-background painting style, copying any character, face, costume, logo or building from the reference.
@@ -64,7 +64,7 @@ AVOID: people in the foreground, watermark, logos, brand names, extra or missing
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -89,7 +89,7 @@ AVOID: text labels, watermark, logos, brand names, extra or missing fingers, def
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -118,7 +118,7 @@ AVOID: text labels, watermark, logos, brand names, extra or missing fingers, def
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -134,7 +134,7 @@ FRAMING: extreme close-up of the plates, the bar crossing the frame diagonally f
 CAMERA ANGLE & LENS: low angle, ultra-wide 18mm lens, strong perspective distortion.
 COMPOSITION: plates fill the right two-thirds, bright blue sky and a blurred stadium edge and green field on the left.
 LIGHTING: hard midday sun from top-right, metallic rim highlights on the plates.
-COLOR PALETTE (measured in the original, dominant first): #454a6b (35%), #2f7cc4 (23%), #dbd5cd (16%), #8892ac (15%), #6c894a (12%). Overall mid-tone exposure (~47% brightness) and medium saturation (~39%), like the reference.
+COLOR PALETTE (measured in the original, dominant first): #464b6c (34%), #3681c6 (25%), #cfcccb (19%), #6b8b47 (12%), #7c849b (11%). Overall mid-tone exposure (~47% brightness) and medium saturation (~39%), like the reference.
 MOOD: explosive, sudden, dangerous.
 TEXT IN IMAGE: none.
 FORMAT: 16:9 landscape, one single frame.
@@ -156,7 +156,7 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -194,7 +194,7 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -232,7 +232,7 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -270,7 +270,7 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -286,7 +286,7 @@ FRAMING: side view two-shot silhouette.
 CAMERA ANGLE & LENS: eye-level, flat graphic.
 COMPOSITION: inverted two-tone ink illustration: cream (#eee3cb) shapes on near-black navy (#1d1f2e); MARU silhouette on the right, barbell plates on both sides, explosion of radial lines from the contact point.
 LIGHTING: no realistic light, pure two-tone graphic.
-COLOR PALETTE (measured in the original, dominant first): #1d1f2e (46%), #0e1017 (27%), #eee3cb (17%), #3a3e4f (7%), #8d8b88 (3%). Overall dark exposure (~26% brightness) and muted saturation (~32%), like the reference.
+COLOR PALETTE (measured in the original, dominant first): #d4c7ae (46%), #292b3f (21%), #e7dec7 (16%), #464556 (8%), #aca18f (8%). Overall dark exposure (~26% brightness) and muted saturation (~32%), like the reference.
 MOOD: shock.
 TEXT IN IMAGE: none.
 FORMAT: 16:9 landscape, one single frame.
@@ -317,7 +317,7 @@ _Não gerar imagem._
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -355,7 +355,7 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -393,7 +393,7 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -431,7 +431,7 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -469,7 +469,7 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -495,19 +495,37 @@ AVOID: filled colors inside the chalk drawing, watermark, logos, brand names, ex
 
 ---
 
-## Plano 12 — 0:17.87 → 0:19.47 (1.60 s)
+## Plano 12 — 0:17.87 → 0:17.93 (0.07 s)
+
+**Função:** Quadro de impacto (flash) antes do estádio  
+**Edição:** 2 quadros: inverter/posterizar o plano 14 na edição
+
+_Não gerar imagem._
+
+---
+
+## Plano 13 — 0:17.93 → 0:18.03 (0.10 s)
+
+**Função:** Estádio com linhas de impacto  
+**Edição:** plano 14 com linhas radiais de impacto desenhadas na edição
+
+_Não gerar imagem._
+
+---
+
+## Plano 14 — 0:18.03 → 0:19.47 (1.43 s)
 
 **Função:** Estabelece o estádio lotado  
 **Edição:** travelling lateral lento
 
-**Anexar:** referencias/plano_12.jpg, estilo.png · **salvar como:** `plano_12.png` · texto completo em `pacote-chatgpt/prompts/plano_12.txt`
+**Anexar:** referencias/plano_14.jpg, estilo.png · **salvar como:** `plano_14.png` · texto completo em `pacote-chatgpt/prompts/plano_14.txt`
 
-![referência plano 12](referencias-originais/plano_12.jpg)
+![referência plano 14](referencias-originais/plano_14.jpg)
 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -523,7 +541,7 @@ FRAMING: extreme wide establishing shot.
 CAMERA ANGLE & LENS: high angle from the top of the stands, 24mm lens.
 COMPOSITION: stands curve from the left foreground to the distance, track and field fill the center.
 LIGHTING: bright afternoon light, slight haze.
-COLOR PALETTE (measured in the original, dominant first): #8f967d (28%), #485258 (22%), #9fcaeb (22%), #d6c2b7 (15%), #a85448 (12%). Overall bright exposure (~62% brightness) and muted saturation (~31%), like the reference.
+COLOR PALETTE (measured in the original, dominant first): #8d967c (29%), #485058 (23%), #a1cbeb (22%), #d6c2b6 (15%), #a95448 (11%). Overall bright exposure (~62% brightness) and muted saturation (~30%), like the reference.
 MOOD: grand scale.
 TEXT IN IMAGE: none.
 FORMAT: 16:9 landscape, one single frame.
@@ -533,19 +551,19 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 
 ---
 
-## Plano 13 — 0:19.47 → 0:20.10 (0.63 s)
+## Plano 15 — 0:19.47 → 0:20.10 (0.63 s)
 
 **Função:** Mão do protagonista contra o céu  
 **Edição:** tilt para cima
 
-**Anexar:** referencias/plano_13.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_13.png` · texto completo em `pacote-chatgpt/prompts/plano_13.txt`
+**Anexar:** referencias/plano_15.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_15.png` · texto completo em `pacote-chatgpt/prompts/plano_15.txt`
 
-![referência plano 13](referencias-originais/plano_13.jpg)
+![referência plano 15](referencias-originais/plano_15.jpg)
 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -571,19 +589,95 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 
 ---
 
-## Plano 14 — 0:20.10 → 0:22.60 (2.50 s)
+## Plano 16 — 0:20.10 → 0:20.60 (0.50 s)
 
-**Função:** As tornozeleiras: quatro pesos  
-**Edição:** grama balançando
+**Função:** Braço do protagonista avança (entra o chicote)  
+**Edição:** termina em chicote (whip pan) borrado para o 17
 
-**Anexar:** referencias/plano_14.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_14.png` · texto completo em `pacote-chatgpt/prompts/plano_14.txt`
+**Anexar:** referencias/plano_16.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_16.png` · texto completo em `pacote-chatgpt/prompts/plano_16.txt`
 
-![referência plano 14](referencias-originais/plano_14.jpg)
+![referência plano 16](referencias-originais/plano_16.jpg)
 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
+- CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
+- LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
+- HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
+- PROTAGONIST: the ONLY deliberately simple, geometric character (minimal face), drawn with the same lines and two-tone shading so he still belongs in the world.
+- LIGHT: hazy sunlight with gentle bloom and soft backlight; shadows are cool lavender-grey, not black.
+
+LOOK AT THE ATTACHED ORIGINAL FRAME AND KEEP EXACTLY: (1) camera height and angle; (2) lens feel (wide/normal/tele) and perspective; (3) framing and crop - what the frame edges cut; (4) where each element sits in the frame (left/center/right, thirds, foreground/midground/background); (5) light direction, haze and time of day; (6) color temperature, brightness and saturation level; (7) amount of detail and texture; (8) the line and two-tone shading style described in STYLE DNA.
+CHANGE (make it ours): every character must be OUR character from the attached sheet(s); buildings become our terracotta-brick academy hall with a teal copper dome; remove all logos; show only the text written in TEXT IN IMAGE.
+
+SUBJECT: MARU's arm. CHARACTER DESIGN: MARU, the protagonist (see character sheet): the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
+ACTION / MOMENT: reaching forward toward the camera over a sunlit stone wall; a small paper card flies away in the sky.
+FRAMING: close shot of forearm and hand entering from the bottom-left.
+CAMERA ANGLE & LENS: low angle, 24mm lens.
+COMPOSITION: arm diagonal from bottom-left to center-right, blue sky, a stadium scoreboard top-right.
+LIGHTING: sunny, soft shadows.
+COLOR PALETTE (measured in the original, dominant first): #dac9b8 (35%), #373f58 (25%), #62a0d9 (19%), #f9f3f3 (11%), #959d6f (10%). Overall bright exposure (~61% brightness) and muted saturation (~30%), like the reference.
+MOOD: momentum.
+TEXT IN IMAGE: none.
+FORMAT: 16:9 landscape, one single frame.
+NEVER: chibi or super-deformed proportions, big shiny anime/cartoon eyes, flat vector clip-art with no shadows, thick uniform black outlines, neon or oversaturated colors, glossy plastic 3D characters (Pixar look), anime-background painting style, copying any character, face, costume, logo or building from the reference.
+AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, cropped heads, random unreadable text, borders, split panels.
+```
+
+---
+
+## Plano 17 — 0:20.60 → 0:21.03 (0.43 s)
+
+**Função:** Pulseira de 1000 lb em movimento  
+**Edição:** entra e sai com chicote (whip pan)
+
+**Anexar:** referencias/plano_17.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_17.png` · texto completo em `pacote-chatgpt/prompts/plano_17.txt`
+
+![referência plano 17](referencias-originais/plano_17.jpg)
+
+```
+MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
+STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
+- CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
+- LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
+- HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
+- PROTAGONIST: the ONLY deliberately simple, geometric character (minimal face), drawn with the same lines and two-tone shading so he still belongs in the world.
+- LIGHT: hazy sunlight with gentle bloom and soft backlight; shadows are cool lavender-grey, not black.
+
+LOOK AT THE ATTACHED ORIGINAL FRAME AND KEEP EXACTLY: (1) camera height and angle; (2) lens feel (wide/normal/tele) and perspective; (3) framing and crop - what the frame edges cut; (4) where each element sits in the frame (left/center/right, thirds, foreground/midground/background); (5) light direction, haze and time of day; (6) color temperature, brightness and saturation level; (7) amount of detail and texture; (8) the line and two-tone shading style described in STYLE DNA.
+CHANGE (make it ours): every character must be OUR character from the attached sheet(s); buildings become our terracotta-brick academy hall with a teal copper dome; remove all logos; show only the text written in TEXT IN IMAGE.
+
+SUBJECT: MARU's wrist with the gunmetal cuff. CHARACTER DESIGN: MARU, the protagonist (see character sheet): the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
+ACTION / MOMENT: the cuff swings into view; strong directional motion blur in the background.
+FRAMING: close-up of the wrist and cuff.
+CAMERA ANGLE & LENS: eye-level, 50mm lens.
+COMPOSITION: cuff center-left, a bystander's navy trouser leg on the right, grass and track blurred behind.
+LIGHTING: daylight, specular highlight on the metal.
+COLOR PALETTE (measured in the original, dominant first): #484c66 (28%), #7c9c48 (25%), #282f58 (24%), #beb2b6 (14%), #f1e8e3 (9%). Overall mid-tone exposure (~47% brightness) and medium saturation (~40%), like the reference.
+MOOD: weight in motion.
+TEXT IN IMAGE: the cuff reads exactly: 1000 LB.
+FORMAT: 16:9 landscape, one single frame.
+NEVER: chibi or super-deformed proportions, big shiny anime/cartoon eyes, flat vector clip-art with no shadows, thick uniform black outlines, neon or oversaturated colors, glossy plastic 3D characters (Pixar look), anime-background painting style, copying any character, face, costume, logo or building from the reference.
+AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, cropped heads, random unreadable text, borders, split panels.
+```
+
+---
+
+## Plano 18 — 0:21.03 → 0:21.57 (0.53 s)
+
+**Função:** As tornozeleiras: quatro pesos  
+**Edição:** grama balançando
+
+**Anexar:** referencias/plano_18.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_18.png` · texto completo em `pacote-chatgpt/prompts/plano_18.txt`
+
+![referência plano 18](referencias-originais/plano_18.jpg)
+
+```
+MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
+STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -599,7 +693,7 @@ FRAMING: close-up from knees down.
 CAMERA ANGLE & LENS: low angle at grass level, 35mm lens.
 COMPOSITION: both ankles centered, long grass blades in the foreground, a blue-and-white towel lying to the right.
 LIGHTING: daylight, warm sunlit grass.
-COLOR PALETTE (measured in the original, dominant first): #6b9d3e (27%), #434f65 (26%), #dfcdb6 (23%), #95b369 (15%), #24283f (9%). Overall mid-tone exposure (~56% brightness) and medium saturation (~34%), like the reference.
+COLOR PALETTE (measured in the original, dominant first): #404c64 (29%), #6c9e3e (27%), #dfcdb6 (24%), #94b169 (14%), #22242d (6%). Overall mid-tone exposure (~51% brightness) and medium saturation (~40%), like the reference.
 MOOD: weight, endurance.
 TEXT IN IMAGE: each ankle cuff reads: 1000 LB.
 FORMAT: 16:9 landscape, one single frame.
@@ -609,19 +703,57 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 
 ---
 
-## Plano 15 — 0:22.60 → 0:23.00 (0.40 s)
+## Plano 19 — 0:21.57 → 0:22.60 (1.03 s)
 
-**Função:** Plano geral da academia  
-**Edição:** estático, 0,4 s
+**Função:** Chicote: a mão varre a tela  
+**Edição:** é quase uma transição; alternativa sem gerar: borrar o plano 18 na edição
 
-**Anexar:** referencias/plano_15.jpg, estilo.png · **salvar como:** `plano_15.png` · texto completo em `pacote-chatgpt/prompts/plano_15.txt`
+**Anexar:** referencias/plano_19.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_19.png` · texto completo em `pacote-chatgpt/prompts/plano_19.txt`
 
-![referência plano 15](referencias-originais/plano_15.jpg)
+![referência plano 19](referencias-originais/plano_19.jpg)
 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
+- CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
+- LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
+- HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
+- PROTAGONIST: the ONLY deliberately simple, geometric character (minimal face), drawn with the same lines and two-tone shading so he still belongs in the world.
+- LIGHT: hazy sunlight with gentle bloom and soft backlight; shadows are cool lavender-grey, not black.
+
+LOOK AT THE ATTACHED ORIGINAL FRAME AND KEEP EXACTLY: (1) camera height and angle; (2) lens feel (wide/normal/tele) and perspective; (3) framing and crop - what the frame edges cut; (4) where each element sits in the frame (left/center/right, thirds, foreground/midground/background); (5) light direction, haze and time of day; (6) color temperature, brightness and saturation level; (7) amount of detail and texture; (8) the line and two-tone shading style described in STYLE DNA.
+CHANGE (make it ours): every character must be OUR character from the attached sheet(s); buildings become our terracotta-brick academy hall with a teal copper dome; remove all logos; show only the text written in TEXT IN IMAGE.
+
+SUBJECT: MARU's open hand. CHARACTER DESIGN: MARU, the protagonist (see character sheet): the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
+ACTION / MOMENT: sweeping across the frame toward the right, heavy motion blur.
+FRAMING: close-up of the hand.
+CAMERA ANGLE & LENS: eye-level, 35mm lens.
+COMPOSITION: hand on the right half, stadium smeared into streaks.
+LIGHTING: daylight.
+COLOR PALETTE (measured in the original, dominant first): #363e56 (26%), #c8bdc9 (24%), #f8f3f3 (22%), #889455 (16%), #709fd3 (12%). Overall bright exposure (~61% brightness) and muted saturation (~30%), like the reference.
+MOOD: speed.
+TEXT IN IMAGE: none.
+FORMAT: 16:9 landscape, one single frame.
+NEVER: chibi or super-deformed proportions, big shiny anime/cartoon eyes, flat vector clip-art with no shadows, thick uniform black outlines, neon or oversaturated colors, glossy plastic 3D characters (Pixar look), anime-background painting style, copying any character, face, costume, logo or building from the reference.
+AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, cropped heads, random unreadable text, borders, split panels.
+```
+
+---
+
+## Plano 20 — 0:22.60 → 0:23.00 (0.40 s)
+
+**Função:** Plano geral da academia  
+**Edição:** estático, 0,4 s
+
+**Anexar:** referencias/plano_20.jpg, estilo.png · **salvar como:** `plano_20.png` · texto completo em `pacote-chatgpt/prompts/plano_20.txt`
+
+![referência plano 20](referencias-originais/plano_20.jpg)
+
+```
+MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
+STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -647,19 +779,19 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 
 ---
 
-## Plano 16 — 0:23.00 → 0:23.07 (0.07 s)
+## Plano 21 — 0:23.00 → 0:23.07 (0.07 s)
 
 **Função:** Quadro de impacto: o olho  
-**Edição:** dura 2 quadros; leva ao plano 18
+**Edição:** dura 2 quadros; leva ao plano 23
 
-**Anexar:** referencias/plano_16.jpg, estilo.png · **salvar como:** `plano_16.png` · texto completo em `pacote-chatgpt/prompts/plano_16.txt`
+**Anexar:** referencias/plano_21.jpg, estilo.png · **salvar como:** `plano_21.png` · texto completo em `pacote-chatgpt/prompts/plano_21.txt`
 
-![referência plano 16](referencias-originais/plano_16.jpg)
+![referência plano 21](referencias-originais/plano_21.jpg)
 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -675,7 +807,7 @@ FRAMING: extreme close-up.
 CAMERA ANGLE & LENS: flat graphic.
 COMPOSITION: two-tone ink: near-black navy background (#1c1d2a) with cream (#ede3cc) radial lines; a dark almond eye shape left of center.
 LIGHTING: no realistic light.
-COLOR PALETTE (measured in the original, dominant first): #1c1d2a (65%), #ede3cc (17%), #373a4c (12%), #6d6c6f (3%), #a19f9e (3%). Overall dark exposure (~29% brightness) and muted saturation (~28%), like the reference.
+COLOR PALETTE (measured in the original, dominant first): #d4c7b0 (61%), #434355 (17%), #b5a995 (13%), #292b40 (6%), #847b74 (4%). Overall dark exposure (~29% brightness) and muted saturation (~28%), like the reference.
 MOOD: sudden focus.
 TEXT IN IMAGE: none.
 FORMAT: 16:9 landscape, one single frame.
@@ -685,28 +817,28 @@ AVOID: color, gradients, watermark, logos, brand names, extra or missing fingers
 
 ---
 
-## Plano 17 — 0:23.07 → 0:23.10 (0.03 s)
+## Plano 22 — 0:23.07 → 0:23.10 (0.03 s)
 
-**Função:** Primeiro quadro do 18  
-**Edição:** use a imagem do plano 18 (dura 1 quadro)
+**Função:** Primeiro quadro do 23  
+**Edição:** use a imagem do plano 23 (dura 1 quadro)
 
 _Não gerar imagem._
 
 ---
 
-## Plano 18 — 0:23.10 → 0:24.60 (1.50 s)
+## Plano 23 — 0:23.10 → 0:24.60 (1.50 s)
 
 **Função:** Olho do protagonista reflete o campo  
 **Edição:** micro zoom-in
 
-**Anexar:** referencias/plano_18.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_18.png` · texto completo em `pacote-chatgpt/prompts/plano_18.txt`
+**Anexar:** referencias/plano_23.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_23.png` · texto completo em `pacote-chatgpt/prompts/plano_23.txt`
 
-![referência plano 18](referencias-originais/plano_18.jpg)
+![referência plano 23](referencias-originais/plano_23.jpg)
 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -732,19 +864,19 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 
 ---
 
-## Plano 19 — 0:24.60 → 0:26.17 (1.57 s)
+## Plano 24 — 0:24.60 → 0:26.17 (1.57 s)
 
 **Função:** Close no rosto, mão com a ponta no queixo  
 **Edição:** corte seco
 
-**Anexar:** referencias/plano_19.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_19.png` · texto completo em `pacote-chatgpt/prompts/plano_19.txt`
+**Anexar:** referencias/plano_24.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_24.png` · texto completo em `pacote-chatgpt/prompts/plano_24.txt`
 
-![referência plano 19](referencias-originais/plano_19.jpg)
+![referência plano 24](referencias-originais/plano_24.jpg)
 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -770,19 +902,95 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 
 ---
 
-## Plano 20 — 0:26.17 → 0:34.10 (7.93 s)
+## Plano 25 — 0:26.17 → 0:26.93 (0.77 s)
 
-**Função:** Três semanas antes: a pista na chuva  
-**Edição:** travelling lento para a frente (7,9 s; o plano mais longo)
+**Função:** Olhar desconfiado  
+**Edição:** micro push-in
 
-**Anexar:** referencias/plano_20.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_20.png` · texto completo em `pacote-chatgpt/prompts/plano_20.txt`
+**Anexar:** referencias/plano_25.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_25.png` · texto completo em `pacote-chatgpt/prompts/plano_25.txt`
 
-![referência plano 20](referencias-originais/plano_20.jpg)
+![referência plano 25](referencias-originais/plano_25.jpg)
 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
+- CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
+- LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
+- HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
+- PROTAGONIST: the ONLY deliberately simple, geometric character (minimal face), drawn with the same lines and two-tone shading so he still belongs in the world.
+- LIGHT: hazy sunlight with gentle bloom and soft backlight; shadows are cool lavender-grey, not black.
+
+LOOK AT THE ATTACHED ORIGINAL FRAME AND KEEP EXACTLY: (1) camera height and angle; (2) lens feel (wide/normal/tele) and perspective; (3) framing and crop - what the frame edges cut; (4) where each element sits in the frame (left/center/right, thirds, foreground/midground/background); (5) light direction, haze and time of day; (6) color temperature, brightness and saturation level; (7) amount of detail and texture; (8) the line and two-tone shading style described in STYLE DNA.
+CHANGE (make it ours): every character must be OUR character from the attached sheet(s); buildings become our terracotta-brick academy hall with a teal copper dome; remove all logos; show only the text written in TEXT IN IMAGE.
+
+SUBJECT: MARU's eyes. CHARACTER DESIGN: MARU, the protagonist (see character sheet): the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
+ACTION / MOMENT: one eye half-closed in a skeptical squint, the other wide open; a tiny reflection of the field in the squinting eye.
+FRAMING: extreme close-up of both eyes, the face fills the frame.
+CAMERA ANGLE & LENS: eye-level, macro lens.
+COMPOSITION: eyes across the upper middle of the frame.
+LIGHTING: soft even light, lavender shadows.
+COLOR PALETTE (measured in the original, dominant first): #f0ebeb (57%), #aeadc9 (21%), #e0dade (16%), #161025 (5%), #4d4c67 (1%). Overall bright exposure (~82% brightness) and muted saturation (~9%), like the reference.
+MOOD: suspicion.
+TEXT IN IMAGE: none.
+FORMAT: 16:9 landscape, one single frame.
+NEVER: chibi or super-deformed proportions, big shiny anime/cartoon eyes, flat vector clip-art with no shadows, thick uniform black outlines, neon or oversaturated colors, glossy plastic 3D characters (Pixar look), anime-background painting style, copying any character, face, costume, logo or building from the reference.
+AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, cropped heads, random unreadable text, borders, split panels.
+```
+
+---
+
+## Plano 26 — 0:26.93 → 0:30.10 (3.17 s)
+
+**Função:** Três semanas antes: zombaria na pista  
+**Edição:** leve travelling lateral
+
+**Anexar:** referencias/plano_26.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_26.png` · texto completo em `pacote-chatgpt/prompts/plano_26.txt`
+
+![referência plano 26](referencias-originais/plano_26.jpg)
+
+```
+MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
+STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
+- CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
+- LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
+- HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
+- PROTAGONIST: the ONLY deliberately simple, geometric character (minimal face), drawn with the same lines and two-tone shading so he still belongs in the world.
+- LIGHT: hazy sunlight with gentle bloom and soft backlight; shadows are cool lavender-grey, not black.
+
+LOOK AT THE ATTACHED ORIGINAL FRAME AND KEEP EXACTLY: (1) camera height and angle; (2) lens feel (wide/normal/tele) and perspective; (3) framing and crop - what the frame edges cut; (4) where each element sits in the frame (left/center/right, thirds, foreground/midground/background); (5) light direction, haze and time of day; (6) color temperature, brightness and saturation level; (7) amount of detail and texture; (8) the line and two-tone shading style described in STYLE DNA.
+CHANGE (make it ours): every character must be OUR character from the attached sheet(s); buildings become our terracotta-brick academy hall with a teal copper dome; remove all logos; show only the text written in TEXT IN IMAGE.
+
+SUBJECT: MARU walking slowly on a wet red running track. CHARACTER DESIGN: MARU, the protagonist (see character sheet): the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
+ACTION / MOMENT: spectators in the foreground raise their arms holding smartphones to film him; a trackside sign reads FINALS: 21 DAYS.
+FRAMING: wide shot.
+CAMERA ANGLE & LENS: high angle from the stands, 35mm lens.
+COMPOSITION: sign top-left, MARU in the center, raised arms and phones across the bottom third, athletes training in the background.
+LIGHTING: overcast, wet reflections.
+COLOR PALETTE (measured in the original, dominant first): #779754 (36%), #9f4740 (26%), #526166 (15%), #262332 (12%), #bfb1b1 (11%). Overall mid-tone exposure (~49% brightness) and medium saturation (~40%), like the reference.
+MOOD: mockery.
+TEXT IN IMAGE: the sign reads exactly: FINALS: 21 DAYS.
+FORMAT: 16:9 landscape, one single frame.
+NEVER: chibi or super-deformed proportions, big shiny anime/cartoon eyes, flat vector clip-art with no shadows, thick uniform black outlines, neon or oversaturated colors, glossy plastic 3D characters (Pixar look), anime-background painting style, copying any character, face, costume, logo or building from the reference.
+AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, cropped heads, random unreadable text, borders, split panels.
+```
+
+---
+
+## Plano 27 — 0:30.10 → 0:34.10 (4.00 s)
+
+**Função:** Três semanas antes: a pista na chuva  
+**Edição:** travelling lento para a frente (4,0 s)
+
+**Anexar:** referencias/plano_27.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_27.png` · texto completo em `pacote-chatgpt/prompts/plano_27.txt`
+
+![referência plano 27](referencias-originais/plano_27.jpg)
+
+```
+MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
+STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -798,7 +1006,7 @@ FRAMING: extreme wide, symmetrical one-point perspective down the lanes.
 CAMERA ANGLE & LENS: eye-level at track height, 24mm lens.
 COMPOSITION: track lanes converge to MARU in the center; the academy hall on the right, a long freight train and banners on the left.
 LIGHTING: overcast after rain, soft diffused light, wet reflections.
-COLOR PALETTE (measured in the original, dominant first): #853634 (30%), #9ca0ae (24%), #927e75 (19%), #cec8c8 (15%), #484556 (12%). Overall mid-tone exposure (~52% brightness) and muted saturation (~32%), like the reference.
+COLOR PALETTE (measured in the original, dominant first): #853634 (28%), #9b9fad (23%), #cac5c8 (18%), #917b73 (18%), #464256 (13%). Overall mid-tone exposure (~49% brightness) and muted saturation (~30%), like the reference.
 MOOD: melancholic, quiet.
 TEXT IN IMAGE: none.
 FORMAT: 16:9 landscape, one single frame.
@@ -808,19 +1016,19 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 
 ---
 
-## Plano 21 — 0:34.10 → 0:35.40 (1.30 s)
+## Plano 28 — 0:34.10 → 0:35.40 (1.30 s)
 
 **Função:** Placar: 41 segundos  
 **Edição:** corte seco
 
-**Anexar:** referencias/plano_21.jpg, estilo.png · **salvar como:** `plano_21.png` · texto completo em `pacote-chatgpt/prompts/plano_21.txt`
+**Anexar:** referencias/plano_28.jpg, estilo.png · **salvar como:** `plano_28.png` · texto completo em `pacote-chatgpt/prompts/plano_28.txt`
 
-![referência plano 21](referencias-originais/plano_21.jpg)
+![referência plano 28](referencias-originais/plano_28.jpg)
 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -846,19 +1054,19 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 
 ---
 
-## Plano 22 — 0:35.40 → 0:39.90 (4.50 s)
+## Plano 29 — 0:35.40 → 0:39.90 (4.50 s)
 
 **Função:** Comparação: carregando o peso de um carro  
 **Edição:** o contorno do carro se desenha; leve travelling lateral
 
-**Anexar:** referencias/plano_22.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_22.png` · texto completo em `pacote-chatgpt/prompts/plano_22.txt`
+**Anexar:** referencias/plano_29.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_29.png` · texto completo em `pacote-chatgpt/prompts/plano_29.txt`
 
-![referência plano 22](referencias-originais/plano_22.jpg)
+![referência plano 29](referencias-originais/plano_29.jpg)
 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -884,19 +1092,19 @@ AVOID: filled colors inside the car outline, watermark, logos, brand names, extr
 
 ---
 
-## Plano 23 — 0:39.90 → 0:40.80 (0.90 s)
+## Plano 30 — 0:39.90 → 0:40.80 (0.90 s)
 
 **Função:** Plateia filma e ri  
 **Edição:** leve tremor de mão
 
-**Anexar:** referencias/plano_23.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_23.png` · texto completo em `pacote-chatgpt/prompts/plano_23.txt`
+**Anexar:** referencias/plano_30.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_30.png` · texto completo em `pacote-chatgpt/prompts/plano_30.txt`
 
-![referência plano 23](referencias-originais/plano_23.jpg)
+![referência plano 30](referencias-originais/plano_30.jpg)
 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -922,19 +1130,19 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 
 ---
 
-## Plano 24 — 0:40.80 → 0:41.53 (0.73 s)
+## Plano 31 — 0:40.80 → 0:41.53 (0.73 s)
 
 **Função:** Barra fixa: zero  
 **Edição:** corte seco
 
-**Anexar:** referencias/plano_24.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_24.png` · texto completo em `pacote-chatgpt/prompts/plano_24.txt`
+**Anexar:** referencias/plano_31.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_31.png` · texto completo em `pacote-chatgpt/prompts/plano_31.txt`
 
-![referência plano 24](referencias-originais/plano_24.jpg)
+![referência plano 31](referencias-originais/plano_31.jpg)
 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -950,7 +1158,7 @@ FRAMING: medium wide, full figure.
 CAMERA ANGLE & LENS: low angle, 28mm lens.
 COMPOSITION: MARU centered under the bar, grey stadium structure behind.
 LIGHTING: overcast.
-COLOR PALETTE (measured in the original, dominant first): #9fa5b1 (49%), #687dad (18%), #ccc8c8 (15%), #485989 (13%), #2b2f4c (5%). Overall mid-tone exposure (~58% brightness) and muted saturation (~23%), like the reference.
+COLOR PALETTE (measured in the original, dominant first): #9da4b4 (48%), #5d73a8 (25%), #ccc6c7 (15%), #363d64 (10%), #ae884a (2%). Overall mid-tone exposure (~58% brightness) and muted saturation (~23%), like the reference.
 MOOD: struggle.
 TEXT IN IMAGE: none.
 FORMAT: 16:9 landscape, one single frame.
@@ -960,19 +1168,19 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 
 ---
 
-## Plano 25 — 0:41.53 → 0:42.20 (0.67 s)
+## Plano 32 — 0:41.53 → 0:42.20 (0.67 s)
 
 **Função:** Prancheta com o zero  
 **Edição:** o 0 sendo escrito
 
-**Anexar:** referencias/plano_25.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_25.png` · texto completo em `pacote-chatgpt/prompts/plano_25.txt`
+**Anexar:** referencias/plano_32.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_32.png` · texto completo em `pacote-chatgpt/prompts/plano_32.txt`
 
-![referência plano 25](referencias-originais/plano_25.jpg)
+![referência plano 32](referencias-originais/plano_32.jpg)
 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -998,19 +1206,19 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 
 ---
 
-## Plano 26 — 0:42.20 → 0:43.07 (0.87 s)
+## Plano 33 — 0:42.20 → 0:43.07 (0.87 s)
 
 **Função:** A barra entorta antes dos braços  
 **Edição:** tremor; barra entortando
 
-**Anexar:** referencias/plano_26.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_26.png` · texto completo em `pacote-chatgpt/prompts/plano_26.txt`
+**Anexar:** referencias/plano_33.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_33.png` · texto completo em `pacote-chatgpt/prompts/plano_33.txt`
 
-![referência plano 26](referencias-originais/plano_26.jpg)
+![referência plano 33](referencias-originais/plano_33.jpg)
 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -1036,19 +1244,57 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 
 ---
 
-## Plano 27 — 0:43.07 → 0:44.23 (1.17 s)
+## Plano 34 — 0:43.07 → 0:43.67 (0.60 s)
 
-**Função:** Outro aluno comemora  
+**Função:** A barra fixa vista de longe  
 **Edição:** corte seco
 
-**Anexar:** referencias/plano_27.jpg, estilo.png, ficha_maru.png, ficha_elenco.png · **salvar como:** `plano_27.png` · texto completo em `pacote-chatgpt/prompts/plano_27.txt`
+**Anexar:** referencias/plano_34.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_34.png` · texto completo em `pacote-chatgpt/prompts/plano_34.txt`
 
-![referência plano 27](referencias-originais/plano_27.jpg)
+![referência plano 34](referencias-originais/plano_34.jpg)
 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
+- CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
+- LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
+- HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
+- PROTAGONIST: the ONLY deliberately simple, geometric character (minimal face), drawn with the same lines and two-tone shading so he still belongs in the world.
+- LIGHT: hazy sunlight with gentle bloom and soft backlight; shadows are cool lavender-grey, not black.
+
+LOOK AT THE ATTACHED ORIGINAL FRAME AND KEEP EXACTLY: (1) camera height and angle; (2) lens feel (wide/normal/tele) and perspective; (3) framing and crop - what the frame edges cut; (4) where each element sits in the frame (left/center/right, thirds, foreground/midground/background); (5) light direction, haze and time of day; (6) color temperature, brightness and saturation level; (7) amount of detail and texture; (8) the line and two-tone shading style described in STYLE DNA.
+CHANGE (make it ours): every character must be OUR character from the attached sheet(s); buildings become our terracotta-brick academy hall with a teal copper dome; remove all logos; show only the text written in TEXT IN IMAGE.
+
+SUBJECT: MARU hanging from a pull-up rig. CHARACTER DESIGN: MARU, the protagonist (see character sheet): the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
+ACTION / MOMENT: feet dangling over blue crash mats with small dust puffs; coaches with clipboards and spectators with umbrellas watch.
+FRAMING: wide shot.
+CAMERA ANGLE & LENS: eye-level, 28mm lens.
+COMPOSITION: rig centered with MARU in the middle, observers on both sides, grey stadium behind.
+LIGHTING: overcast.
+COLOR PALETTE (measured in the original, dominant first): #beb9b9 (27%), #7d89a7 (24%), #446290 (24%), #7c8854 (17%), #2f354b (8%). Overall mid-tone exposure (~52% brightness) and muted saturation (~31%), like the reference.
+MOOD: public failure.
+TEXT IN IMAGE: none.
+FORMAT: 16:9 landscape, one single frame.
+NEVER: chibi or super-deformed proportions, big shiny anime/cartoon eyes, flat vector clip-art with no shadows, thick uniform black outlines, neon or oversaturated colors, glossy plastic 3D characters (Pixar look), anime-background painting style, copying any character, face, costume, logo or building from the reference.
+AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, cropped heads, random unreadable text, borders, split panels.
+```
+
+---
+
+## Plano 35 — 0:43.67 → 0:44.23 (0.57 s)
+
+**Função:** Outro aluno comemora  
+**Edição:** corte seco
+
+**Anexar:** referencias/plano_35.jpg, estilo.png, ficha_maru.png, ficha_elenco.png · **salvar como:** `plano_35.png` · texto completo em `pacote-chatgpt/prompts/plano_35.txt`
+
+![referência plano 35](referencias-originais/plano_35.jpg)
+
+```
+MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
+STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -1064,7 +1310,7 @@ FRAMING: medium wide.
 CAMERA ANGLE & LENS: eye-level, 35mm lens.
 COMPOSITION: ALTA right of center, MARU on the left edge, bent bar above.
 LIGHTING: overcast.
-COLOR PALETTE (measured in the original, dominant first): #5b739c (28%), #9d9ca7 (26%), #807c56 (23%), #cfc6c3 (14%), #2e395e (8%). Overall mid-tone exposure (~52% brightness) and muted saturation (~30%), like the reference.
+COLOR PALETTE (measured in the original, dominant first): #5a739d (27%), #9a98a5 (27%), #817c55 (23%), #cbc3c4 (16%), #303960 (8%). Overall mid-tone exposure (~53% brightness) and muted saturation (~30%), like the reference.
 MOOD: contrast.
 TEXT IN IMAGE: none.
 FORMAT: 16:9 landscape, one single frame.
@@ -1074,19 +1320,19 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 
 ---
 
-## Plano 28 — 0:44.23 → 0:45.80 (1.57 s)
+## Plano 36 — 0:44.23 → 0:45.80 (1.57 s)
 
 **Função:** O ranking da academia  
 **Edição:** pan lento
 
-**Anexar:** referencias/plano_28.jpg, estilo.png · **salvar como:** `plano_28.png` · texto completo em `pacote-chatgpt/prompts/plano_28.txt`
+**Anexar:** referencias/plano_36.jpg, estilo.png · **salvar como:** `plano_36.png` · texto completo em `pacote-chatgpt/prompts/plano_36.txt`
 
-![referência plano 28](referencias-originais/plano_28.jpg)
+![referência plano 36](referencias-originais/plano_36.jpg)
 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -1112,19 +1358,19 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 
 ---
 
-## Plano 29 — 0:45.80 → 0:47.40 (1.60 s)
+## Plano 37 — 0:45.80 → 0:47.40 (1.60 s)
 
 **Função:** Olhando para baixo: o ranking refletido na poça  
 **Edição:** ondulação na poça
 
-**Anexar:** referencias/plano_29.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_29.png` · texto completo em `pacote-chatgpt/prompts/plano_29.txt`
+**Anexar:** referencias/plano_37.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_37.png` · texto completo em `pacote-chatgpt/prompts/plano_37.txt`
 
-![referência plano 29](referencias-originais/plano_29.jpg)
+![referência plano 37](referencias-originais/plano_37.jpg)
 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -1150,19 +1396,19 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 
 ---
 
-## Plano 30 — 0:47.40 → 0:49.77 (2.37 s)
+## Plano 38 — 0:47.40 → 0:49.77 (2.37 s)
 
 **Função:** O ranking de perto: último lugar  
 **Edição:** push-in lento
 
-**Anexar:** referencias/plano_30.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_30.png` · texto completo em `pacote-chatgpt/prompts/plano_30.txt`
+**Anexar:** referencias/plano_38.jpg, estilo.png, ficha_maru.png · **salvar como:** `plano_38.png` · texto completo em `pacote-chatgpt/prompts/plano_38.txt`
 
-![referência plano 30](referencias-originais/plano_30.jpg)
+![referência plano 38](referencias-originais/plano_38.jpg)
 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -1188,19 +1434,57 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 
 ---
 
-## Plano 31 — 0:49.77 → 0:53.60 (3.83 s)
+## Plano 39 — 0:49.77 → 0:51.67 (1.90 s)
 
-**Função:** Os quatro campeões vêm até ele  
-**Edição:** travelling para trás
+**Função:** A multidão se abre  
+**Edição:** travelling para a frente
 
-**Anexar:** referencias/plano_31.jpg, estilo.png, ficha_elenco.png · **salvar como:** `plano_31.png` · texto completo em `pacote-chatgpt/prompts/plano_31.txt`
+**Anexar:** referencias/plano_39.jpg, estilo.png, ficha_elenco.png · **salvar como:** `plano_39.png` · texto completo em `pacote-chatgpt/prompts/plano_39.txt`
 
-![referência plano 31](referencias-originais/plano_31.jpg)
+![referência plano 39](referencias-originais/plano_39.jpg)
 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
+- CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
+- LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
+- HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
+- PROTAGONIST: the ONLY deliberately simple, geometric character (minimal face), drawn with the same lines and two-tone shading so he still belongs in the world.
+- LIGHT: hazy sunlight with gentle bloom and soft backlight; shadows are cool lavender-grey, not black.
+
+LOOK AT THE ATTACHED ORIGINAL FRAME AND KEEP EXACTLY: (1) camera height and angle; (2) lens feel (wide/normal/tele) and perspective; (3) framing and crop - what the frame edges cut; (4) where each element sits in the frame (left/center/right, thirds, foreground/midground/background); (5) light direction, haze and time of day; (6) color temperature, brightness and saturation level; (7) amount of detail and texture; (8) the line and two-tone shading style described in STYLE DNA.
+CHANGE (make it ours): every character must be OUR character from the attached sheet(s); buildings become our terracotta-brick academy hall with a teal copper dome; remove all logos; show only the text written in TEXT IN IMAGE.
+
+SUBJECT: spectators with umbrellas in the foreground and four distant figures. CHARACTER DESIGN: VELOZ, the sprinter (see cast sheet): lean athletic young man, short platinum hair, electric-purple and white track jacket (#6b3fa0 / #ffffff), confident smirk; BRUTO, the strongman/thrower (see cast sheet): huge muscular man, shaved head, thick black braided beard, warm tan skin, olive-green singlet (#5f7a3a), brown leather lifting belt, chalk on his hands, cocky grin; ALTA, the tall one (see cast sheet): extremely tall slender woman, high black bun, deep brown skin, teal-and-orange jersey (#1f8a8a / #e8822e); COLOSSO, the giant (see cast sheet): enormous man, twice the width of a normal athlete, semi-realistic proportions, short black flat-top haircut, dark stubble, calm serious face, slate-grey sleeveless compression top and charcoal track pants (#5a616c / #2e3440).
+ACTION / MOMENT: the crowd parts; the four champions are seen far away, walking toward the camera.
+FRAMING: wide shot.
+CAMERA ANGLE & LENS: eye-level, 35mm lens, shallow depth of field.
+COMPOSITION: spectators framing the left and right edges, four small figures in the center.
+LIGHTING: clearing sky, soft warm light.
+COLOR PALETTE (measured in the original, dominant first): #aaadb4 (36%), #758452 (30%), #3f3f4c (15%), #e8ddc8 (11%), #be9b5b (8%). Overall mid-tone exposure (~54% brightness) and muted saturation (~29%), like the reference.
+MOOD: anticipation.
+TEXT IN IMAGE: none.
+FORMAT: 16:9 landscape, one single frame.
+NEVER: chibi or super-deformed proportions, big shiny anime/cartoon eyes, flat vector clip-art with no shadows, thick uniform black outlines, neon or oversaturated colors, glossy plastic 3D characters (Pixar look), anime-background painting style, copying any character, face, costume, logo or building from the reference.
+AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, cropped heads, random unreadable text, borders, split panels.
+```
+
+---
+
+## Plano 40 — 0:51.67 → 0:53.60 (1.93 s)
+
+**Função:** Os quatro campeões vêm até ele  
+**Edição:** travelling para trás; os quatro mais perto da câmera
+
+**Anexar:** referencias/plano_40.jpg, estilo.png, ficha_elenco.png · **salvar como:** `plano_40.png` · texto completo em `pacote-chatgpt/prompts/plano_40.txt`
+
+![referência plano 40](referencias-originais/plano_40.jpg)
+
+```
+MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
+STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -1216,7 +1500,7 @@ FRAMING: wide shot, full bodies.
 CAMERA ANGLE & LENS: eye-level, 35mm lens.
 COMPOSITION: the four champions in a row in the center, spectators on both sides.
 LIGHTING: clearing sky, soft warm light breaking through.
-COLOR PALETTE (measured in the original, dominant first): #b2b4b9 (36%), #697655 (31%), #929398 (14%), #2d3445 (12%), #f9e8c1 (7%). Overall mid-tone exposure (~55% brightness) and muted saturation (~26%), like the reference.
+COLOR PALETTE (measured in the original, dominant first): #b4b4b8 (40%), #6b7454 (25%), #919497 (16%), #2f3646 (13%), #f9e7c2 (6%). Overall mid-tone exposure (~56% brightness) and muted saturation (~22%), like the reference.
 MOOD: intimidating.
 TEXT IN IMAGE: none.
 FORMAT: 16:9 landscape, one single frame.
@@ -1226,19 +1510,19 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 
 ---
 
-## Plano 32 — 0:53.60 → 0:54.37 (0.77 s)
+## Plano 41 — 0:53.60 → 0:54.37 (0.77 s)
 
 **Função:** O velocista  
 **Edição:** corte no passo
 
-**Anexar:** referencias/plano_32.jpg, estilo.png, ficha_elenco.png · **salvar como:** `plano_32.png` · texto completo em `pacote-chatgpt/prompts/plano_32.txt`
+**Anexar:** referencias/plano_41.jpg, estilo.png, ficha_elenco.png · **salvar como:** `plano_41.png` · texto completo em `pacote-chatgpt/prompts/plano_41.txt`
 
-![referência plano 32](referencias-originais/plano_32.jpg)
+![referência plano 41](referencias-originais/plano_41.jpg)
 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -1264,19 +1548,19 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 
 ---
 
-## Plano 33 — 0:54.37 → 0:54.63 (0.27 s)
+## Plano 42 — 0:54.37 → 0:54.63 (0.27 s)
 
 **Função:** Largada: atletas nos blocos  
 **Edição:** 0,27 s
 
-**Anexar:** referencias/plano_33.jpg, estilo.png, ficha_elenco.png · **salvar como:** `plano_33.png` · texto completo em `pacote-chatgpt/prompts/plano_33.txt`
+**Anexar:** referencias/plano_42.jpg, estilo.png, ficha_elenco.png · **salvar como:** `plano_42.png` · texto completo em `pacote-chatgpt/prompts/plano_42.txt`
 
-![referência plano 33](referencias-originais/plano_33.jpg)
+![referência plano 42](referencias-originais/plano_42.jpg)
 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -1302,19 +1586,19 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 
 ---
 
-## Plano 34 — 0:54.63 → 0:54.67 (0.03 s)
+## Plano 43 — 0:54.63 → 0:54.67 (0.03 s)
 
 **Função:** Quadro de impacto da largada (opcional)  
-**Edição:** 1 quadro. Alternativa sem gerar: inverter e posterizar o plano 33 na edição
+**Edição:** 1 quadro. Alternativa sem gerar: inverter e posterizar o plano 42 na edição
 
-**Anexar:** referencias/plano_34.jpg, estilo.png · **salvar como:** `plano_34.png` · texto completo em `pacote-chatgpt/prompts/plano_34.txt`
+**Anexar:** referencias/plano_43.jpg, estilo.png · **salvar como:** `plano_43.png` · texto completo em `pacote-chatgpt/prompts/plano_43.txt`
 
-![referência plano 34](referencias-originais/plano_34.jpg)
+![referência plano 43](referencias-originais/plano_43.jpg)
 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -1340,19 +1624,19 @@ AVOID: color, gradients, watermark, logos, brand names, extra or missing fingers
 
 ---
 
-## Plano 35 — 0:54.67 → 0:54.97 (0.30 s)
+## Plano 44 — 0:54.67 → 0:54.97 (0.30 s)
 
 **Função:** O tiro de largada  
 **Edição:** 0,3 s
 
-**Anexar:** referencias/plano_35.jpg, estilo.png, ficha_elenco.png · **salvar como:** `plano_35.png` · texto completo em `pacote-chatgpt/prompts/plano_35.txt`
+**Anexar:** referencias/plano_44.jpg, estilo.png, ficha_elenco.png · **salvar como:** `plano_44.png` · texto completo em `pacote-chatgpt/prompts/plano_44.txt`
 
-![referência plano 35](referencias-originais/plano_35.jpg)
+![referência plano 44](referencias-originais/plano_44.jpg)
 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -1378,19 +1662,19 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 
 ---
 
-## Plano 36 — 0:54.97 → 0:56.43 (1.47 s)
+## Plano 45 — 0:54.97 → 0:56.43 (1.47 s)
 
 **Função:** Placar de reação  
 **Edição:** números trocando
 
-**Anexar:** referencias/plano_36.jpg, estilo.png · **salvar como:** `plano_36.png` · texto completo em `pacote-chatgpt/prompts/plano_36.txt`
+**Anexar:** referencias/plano_45.jpg, estilo.png · **salvar como:** `plano_45.png` · texto completo em `pacote-chatgpt/prompts/plano_45.txt`
 
-![referência plano 36](referencias-originais/plano_36.jpg)
+![referência plano 45](referencias-originais/plano_45.jpg)
 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -1416,19 +1700,19 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 
 ---
 
-## Plano 37 — 0:56.43 → 0:57.13 (0.70 s)
+## Plano 46 — 0:56.43 → 0:57.13 (0.70 s)
 
 **Função:** O juiz com a fumaça  
 **Edição:** corte seco
 
-**Anexar:** referencias/plano_37.jpg, estilo.png, ficha_elenco.png · **salvar como:** `plano_37.png` · texto completo em `pacote-chatgpt/prompts/plano_37.txt`
+**Anexar:** referencias/plano_46.jpg, estilo.png, ficha_elenco.png · **salvar como:** `plano_46.png` · texto completo em `pacote-chatgpt/prompts/plano_46.txt`
 
-![referência plano 37](referencias-originais/plano_37.jpg)
+![referência plano 46](referencias-originais/plano_46.jpg)
 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -1454,19 +1738,19 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 
 ---
 
-## Plano 38 — 0:57.13 → 0:59.63 (2.50 s)
+## Plano 47 — 0:57.13 → 0:59.63 (2.50 s)
 
 **Função:** Queima de largada: bandeira vermelha  
 **Edição:** bandeira tremulando
 
-**Anexar:** referencias/plano_38.jpg, estilo.png, ficha_elenco.png · **salvar como:** `plano_38.png` · texto completo em `pacote-chatgpt/prompts/plano_38.txt`
+**Anexar:** referencias/plano_47.jpg, estilo.png, ficha_elenco.png · **salvar como:** `plano_47.png` · texto completo em `pacote-chatgpt/prompts/plano_47.txt`
 
-![referência plano 38](referencias-originais/plano_38.jpg)
+![referência plano 47](referencias-originais/plano_47.jpg)
 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
@@ -1492,19 +1776,19 @@ AVOID: watermark, logos, brand names, extra or missing fingers, deformed hands, 
 
 ---
 
-## Plano 39 — 0:59.63 → 1:00.00 (0.37 s)
+## Plano 48 — 0:59.63 → 1:00.00 (0.37 s)
 
 **Função:** Atletas voltam caminhando  
 **Edição:** 0,37 s; corte no fim
 
-**Anexar:** referencias/plano_39.jpg, estilo.png, ficha_elenco.png · **salvar como:** `plano_39.png` · texto completo em `pacote-chatgpt/prompts/plano_39.txt`
+**Anexar:** referencias/plano_48.jpg, estilo.png, ficha_elenco.png · **salvar como:** `plano_48.png` · texto completo em `pacote-chatgpt/prompts/plano_48.txt`
 
-![referência plano 39](referencias-originais/plano_39.jpg)
+![referência plano 48](referencias-originais/plano_48.jpg)
 
 ```
 MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.
 STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
-- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are natural and slightly muted (saturation 30-45% depending on the scene, see COLOR PALETTE), never neon, never washed-out grey.
 - CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
 - LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
 - HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
