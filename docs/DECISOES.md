@@ -125,3 +125,13 @@
   ambiente e dos recursos do plano 40; **a confirmar com o usuário** se era outra lista.
   Sessão local (session_013mA3F66EDJ6orKA356tEMh): parada desde 17:14 esperando aprovação de um envio de mensagem no app.
   O usuário autorizou (cartão no app, 21/12/2026) esta sessão da nuvem a mandar mensagens para as sessões do computador dele.
+- Pergunta do usuário (21/12/2026, ~18:05), sobre render na nuvem:
+  > "Termine suas tarfas. você está renderizando na nuvem? se sim, porque?"
+  Resposta: na nuvem só rodaram testes curtos em baixa resolução (25% e 50%, 3 quadros e uma prévia de 56 quadros), para
+  achar erros do script antes de passar para o PC (o pedido da T03 era "testar aqui em baixa resolução"). Foi assim que
+  apareceu o defeito do tronco dobrado. O render final (T04, 1920x1080) é da sessão local, na placa de vídeo.
+- O usuário esclareceu qual era a "lista": a tabela do ambiente do PC (coleta da sessão local, 21/12) e mandou adicionar o que
+  não foi encontrado, depois continuar as tarefas:
+  > "A lista era essa: [tabela do PC] Acho que é a mesma lista que voce esta falando. Depois de completar e adicionar os itens da lista, continue as suas tarefas"
+  Feito: T08 no quadro (sessão local instala os gratuitos via winget; os pagos ou com conta ficam para o usuário decidir:
+  eu não crio contas nem compro no nome dele). Dados da tabela já estavam em `docs/prompt-duas-sessoes.md`.

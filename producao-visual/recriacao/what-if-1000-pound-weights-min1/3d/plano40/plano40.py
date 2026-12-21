@@ -232,8 +232,9 @@ for lado, L_ in (("l", "Left"), ("r", "Right")):
     MAPA.update({
         f"thigh_{lado}": (f"{L_}UpLeg", f"{L_}Leg"), f"calf_{lado}": (f"{L_}Leg", f"{L_}Foot"),
         f"foot_{lado}": (f"{L_}Foot", f"{L_}ToeBase"), f"ball_{lado}": (f"{L_}ToeBase", f"@{L_}ToeBase"),
-        f"clavicle_{lado}": (f"{L_}Shoulder", f"{L_}Arm"), f"upperarm_{lado}": (f"{L_}Arm", f"{L_}ForeArm"),
-        f"lowerarm_{lado}": (f"{L_}ForeArm", f"{L_}Hand"), f"hand_{lado}": (f"{L_}Hand", f"{L_}HandIndex1"),
+        f"upperarm_{lado}": (f"{L_}Arm", f"{L_}ForeArm"), f"lowerarm_{lado}": (f"{L_}ForeArm", f"{L_}Hand"),
+        # clavícula e mão ficam na pose de repouso do MPFB (em relação ao pai): copiadas da captura, erguiam os ombros
+        # e abriam as mãos para fora (teste de 21/12). Para ligar de novo: clavicle <- (Shoulder, Arm); hand <- (Hand, HandIndex1)
     })
 
 def direcao(q, par):

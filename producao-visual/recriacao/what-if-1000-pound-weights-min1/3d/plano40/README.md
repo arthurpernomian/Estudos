@@ -38,7 +38,9 @@ para a câmera no estádio. Referência: `../../v5/plano40/referencia_plano40.pn
 ## Limites conhecidos (não esconder do usuário)
 - **Personagens provisórios:** corpo-base do MPFB sem rosto desenhado, sem cabelo modelado e sem roupa. A "roupa" é cor pintada
   por região do corpo, com bordas serrilhadas. O design final é do usuário (ou de um artista); nada aqui é "o ideal".
-- Ombros um pouco erguidos e mãos abertas para fora: o redirecionamento por direção não copia o giro dos ossos nem os dedos.
+- **Corrigido (21/12, 18:20):** ombros erguidos e mãos abertas para fora. Clavícula e mão agora ficam na pose de repouso do MPFB
+  (`teste_ombros_maos_antes_depois.jpg`; a imagem da esquerda é anterior ao ajuste da câmera). O giro dos ossos e os dedos
+  continuam sem vir da captura.
 - A torcida é feita de cilindros e esferas: serve só como mancha desfocada.
 - A linha de contorno é fina a 25%; conferir a espessura em 1080p (Estudo C: ~4 px com o personagem a ~900 px de altura).
 - Medidas de câmera (distância, altura, lente, crescimento ×1,2) são estimativas; conferir lado a lado com o original (T05).
