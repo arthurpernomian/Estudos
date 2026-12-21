@@ -1,0 +1,8 @@
+# mídia pesada fica fora do git
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.m4a
+**/frames-brutos/
