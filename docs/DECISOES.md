@@ -192,3 +192,12 @@
 - Revisão do GPT aplicada (21/12/2026): estudos, padrão (v2.0 como proposta; v1 segue em vigor), Bíblia, checklist (94 itens;
   7 auto, 28 semi, 59 manual), métodos, lacunas da base (novo), ferramentas (portão, comparar, extrair, verificar_ficha;
   novas auditar_midia e ritmo_texto). **Tudo PROPOSTA, aguardando aprovação do usuário.**
+- Aprovação da base (21/12/2026) — **SUSPENSA logo em seguida pelo usuário, para revisar antes:**
+  > "Aprovo a base"
+  Vale para a base revisada: Bíblia 1.1 (base A/B + Estudos C–F + anexo de medição), padrão de estudo v2.0 (passa a valer;
+  v1 fica como histórico), checklist/catálogo (94 itens), camadas de análise, métodos (desmontagem, geração com referência,
+  recriação e linguagens, ferramentas por tarefa), lacunas da base e as ferramentas revisadas. Não inclui: anexos de caso
+  (análises do What If), padrão de identidade, regras PROPOSTA do CLAUDE.md, método do revisor GPT.
+  Em seguida, antes de qualquer arquivo mudar de estado:
+  > "Na verdade, quero revisar"
+  Estado: a base revisada continua **PROPOSTA**; nada foi marcado como aprovado. Aguardando a revisão do usuário.
