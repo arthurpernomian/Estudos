@@ -151,3 +151,6 @@
   > "Antes eu preciso que você crie um método para deixarmos ele o mais profissional possivel. eu preciso que ele saiba tudo, porque só assim ele vai conseguir apontar o defeito e saber como corrigir. Além disso, preciso que você aapresente os limites dele e como podemos contornar. Você vai ensinar o gpt e ele vai te ensinar. o que ele apresentar de maneira insatisfatatoria voce vai precisar corrigir"
   Feito: `producao-visual/referencias/metodo-revisor-gpt.md` (proposta, aguarda aprovação), briefing em
   `ferramentas/revisor/briefing-plano40.md`, ferramenta `ferramentas/revisor_gpt.py`, calibração registrada.
+- Créditos da OpenAI: o usuário não conseguiu adicionar. Revisor substituto, por enquanto:
+  > "não consegui colocar créditos lá. Use outro claude para isso por enquanto."
+  Feito: §10 do `metodo-revisor-gpt.md` (revisor Claude separado: mesmo briefing, calibração e ciclo; limites próprios).

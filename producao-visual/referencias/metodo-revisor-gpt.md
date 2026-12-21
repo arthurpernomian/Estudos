@@ -95,3 +95,16 @@ Critério proposto: acerta 1, 2 e 3; acha os 3 defeitos plantados; resultado reg
 - Método, briefing (`ferramentas/revisor/briefing-plano40.md`) e ferramenta (`ferramentas/revisor_gpt.py`) prontos.
 - **Calibração não rodou:** a conta da OpenAI do usuário está sem créditos. Nenhuma revisão do GPT foi feita ainda.
 - Até haver crédito e calibração aprovada, o revisor **não vale**; nenhuma entrega é apresentada como "revisada pelo GPT".
+
+## 10. Revisor substituto: um Claude separado (decisão de 21/12/2026, enquanto não há crédito na OpenAI)
+Pedido: "não consegui colocar créditos lá. Use outro claude para isso por enquanto."
+- **Como roda:** um agente novo, sem acesso à minha conversa nem às minhas conclusões. Recebe só o briefing, a checklist, as
+  imagens (original × nosso), as medidas e o arquivo de correções. Responde no mesmo formato JSON do §5.
+- **Calibração:** os mesmos casos do §7, com os pares **embaralhados e sem rótulo** (ele não sabe qual é o controle).
+- **Limites a mais, e como contornar:**
+  | limite | contorno |
+  |---|---|
+  | mesma família de modelo que eu: pode ter os mesmos pontos cegos | não recebe o meu julgamento; o critério é sempre o original; a aprovação final é do usuário; volta ao GPT quando houver crédito |
+  | pode ser complacente com o trabalho de "outro Claude" | o pedido diz que o trabalho foi reprovado antes e exige comparar com o original, sem "melhorou" |
+  | vê imagens paradas, como o GPT | folhas de quadros numerados e medidas |
+- **Vantagem:** pode ler o código e conferir se a correção que propõe existe como parâmetro.

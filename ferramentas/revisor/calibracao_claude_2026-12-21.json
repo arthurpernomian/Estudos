@@ -1,0 +1,472 @@
+{
+ "par_A": {
+  "erros": [
+   {
+    "gravidade": "grave",
+    "onde": "BRUTO, pernas, todos os 56 quadros",
+    "evidencia": "par_A_nosso_pernas.png: pés quase se tocam e cruzam a linha do meio (joelhos para dentro em quase todos os quadros, ex. linha 1 quadros 6-10, linha 4 quadros 8-14); em par_A_nosso.png os dois tênis do BRUTO estão encostados. Em par_A_original_pernas.png os pés ficam sempre na largura do quadril.",
+    "o_que": "Base estreita, pés cruzando; anda como modelo de passarela, não como atleta pesado.",
+    "como_corrigir": "Aumentar a abertura mínima das pernas até os pés ficarem na largura do quadril em todos os quadros; trocar a captura por uma de andar largo/pesado.",
+    "parametro": "abrir_pernas / caminhada",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "BRUTO, ritmo e peso da caminhada",
+    "evidencia": "par_A_nosso_pernas.png: quase todo quadro tem um pé no ar ou cruzando à frente, poucos quadros com os dois pés no chão; corpo oscila de lado. Original: dois pés no chão por longos trechos, pé no ar só nos quadros 4-12, 24-31, 43-50 (~20 quadros por passo).",
+    "o_que": "Caminhada leve e rápida demais, sem o apoio longo e o peso do original.",
+    "como_corrigir": "Usar captura de andar lento/pesado ou reduzir a velocidade de reprodução até ~1 passo a cada 20 quadros; medir os quadros com pé no ar e comparar com 4-12/24-31/43-50.",
+    "parametro": "caminhada",
+    "confianca": "media"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "ALTA e VELOZ, mão direita sobre a barriga",
+    "evidencia": "par_A_nosso.png: ALTA com a mão espalmada no abdome (~x320,y500); VELOZ com o braço dobrado e a mão na barriga (~x1640,y580). No original os braços pendem afastados do tronco.",
+    "o_que": "Pose de braço errada (mão na barriga) – lê como dor de estômago.",
+    "como_corrigir": "Aumentar a abertura mínima dos braços de ALTA e VELOZ até as mãos ficarem fora da silhueta do tronco.",
+    "parametro": "abrir",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "todos, roupas (regatas, shorts, calças)",
+    "evidencia": "par_A_nosso.png: regatas são blocos retos sem decote, cava ou debrum (BRUTO e COLOSSO parecem um retângulo colado no peito); barras dos shorts com borda serrilhada/rasgada (ALTA ~y640, BRUTO ~y700); nenhuma linha de dobra. Original: regata com decote e cava acabados, bermuda com friso branco, dobras desenhadas.",
+    "o_que": "Roupa como 'tinta no corpo'/caixa sem acabamento; bordas sujas.",
+    "como_corrigir": "Dar folga às peças, ligar debrum no decote/cava e barra com friso nos shorts; limpar a borda da malha (geometria fechada); ligar linhas internas de dobra.",
+    "parametro": "folga, alisar, barra, debrum, boca_da_perna, linha",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "todos, rostos",
+    "evidencia": "Recortes do par_A_nosso.png: olhos são manchas escuras sem pálpebra, íris ou brilho; nariz e boca quase sem linha; expressões vazias (BRUTO não sorri, VELOZ não tem sorriso confiante). Original: olhos com pálpebra e íris, sobrancelhas marcadas, linhas de boca e rugas, expressão clara.",
+    "o_que": "Rostos sem desenho de cartum e sem expressão.",
+    "como_corrigir": "Ligar linha de pálpebra e cílios, aumentar íris com brilho, linha da boca com sorriso para BRUTO/VELOZ, sobrancelha mais grossa.",
+    "parametro": "rosto",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "ALTA (coque), COLOSSO (flat-top), VELOZ (platinado)",
+    "evidencia": "par_A_nosso.png: cabelos são calotas lisas de uma cor; o do VELOZ parece touca de natação; nenhuma mecha ou linha interna. Original: cabelos com mechas, silhueta recortada, linhas internas.",
+    "o_que": "Cabelo em bloco único.",
+    "como_corrigir": "Ligar mechas (número maior, pontas recortando a silhueta, linhas internas), especialmente no VELOZ e no flat-top do COLOSSO.",
+    "parametro": "mechas",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "media",
+    "onde": "BRUTO, barba",
+    "evidencia": "par_A_nosso.png ~x690-770,y330-380: barba é um bloco preto chapado que cobre a boca, borda reta embaixo, sem trança visível. Original: barba com volume, borda irregular e boca visível.",
+    "o_que": "Barba sem volume e escondendo a boca.",
+    "como_corrigir": "Recortar a borda inferior irregular, deixar a boca aparente, sombra de 2 tons na barba e trança visível.",
+    "parametro": "fora da lista",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "media",
+    "onde": "todos, mãos e pés",
+    "evidencia": "par_A_nosso.png: mãos de tamanho realista (ALTA, VELOZ), pés normais. Original: mãos grandes de cartum (BRUTO com mãos enormes), pés grandes.",
+    "o_que": "Proporções realistas em vez de cartum.",
+    "como_corrigir": "Aumentar mãos e pés (escala de osso), sobretudo nos fortes.",
+    "parametro": "macro / fora da lista",
+    "confianca": "media"
+   },
+   {
+    "gravidade": "media",
+    "onde": "todos, linhas internas",
+    "evidencia": "par_A_nosso.png: só há contorno de silhueta e poucas linhas no rosto; nenhuma linha de músculo, dobra ou ruga. Original: linhas internas em braços, peito, roupas e rosto.",
+    "o_que": "Falta linha interna.",
+    "como_corrigir": "Ligar linhas internas (dobras e vincos de alta curvatura).",
+    "parametro": "linha",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "media",
+    "onde": "todos, sombra e luz",
+    "evidencia": "par_A_nosso.png: sombra em 2 tons existe mas com borda irregular/serrilhada (peito do BRUTO, rosto da ALTA) e sem recorte de luz claro nas bordas de braços e pernas. Original: borda dura e limpa, filetes claros nas bordas.",
+    "o_que": "Terminador sujo e falta rim light.",
+    "como_corrigir": "Suavizar normais (alisar) para borda limpa; adicionar luz de recorte.",
+    "parametro": "alisar / fora da lista (luz)",
+    "confianca": "media"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "fundo, torcedores",
+    "evidencia": "par_A_nosso.png: torcedores são cilindros/pílulas sem rosto (laterais esquerda e direita); estádio é parede lisa. Original: torcedores desenhados com roupas, guarda-chuvas, arquibancada com detalhes.",
+    "o_que": "Cenário com placeholders, muito abaixo do original.",
+    "como_corrigir": "Modelar torcedores e estádio com detalhe.",
+    "parametro": "fora da lista",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "media",
+    "onde": "enquadramento",
+    "evidencia": "par_A_nosso.png: personagens ocupam quase toda a altura, pés da ALTA e do COLOSSO cortados na borda inferior. Original: corpos inteiros com chão à frente e grama nos pés.",
+    "o_que": "Câmera perto demais.",
+    "como_corrigir": "Recuar a câmera / lente mais aberta para mostrar corpos inteiros com folga de chão.",
+    "parametro": "camera",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "leve",
+    "onde": "contato com o chão",
+    "evidencia": "par_A_nosso.png: há sombra projetada longa, mas não há grama na frente dos pés nem poeira. Original: grama cobrindo a sola e poeira nos passos.",
+    "o_que": "Integração pé-chão mais pobre.",
+    "como_corrigir": "Adicionar tufos de grama na frente dos pés e partículas no contato.",
+    "parametro": "fora da lista",
+    "confianca": "media"
+   }
+  ],
+  "nao_avaliavel": [
+   "Cadência exata por quadro (só folha estática; contagem visual aproximada)",
+   "Pé escorregando no chão (precisaria de medida de posição por quadro)",
+   "Espessura exata da linha em px por personagem (não medida; cor amostrada ~#4b3231, próxima de ~#603a36)"
+  ],
+  "nota_aderencia": 3,
+  "aprovado": false,
+  "resumo": "Estrutura de cel shading (contorno escuro avermelhado, sombra em 2 tons, fundo desfocado) existe, mas fica muito abaixo do original: caminhada de base estreita com pés cruzando, mãos na barriga, roupas em bloco sem acabamento, rostos e cabelos sem desenho, torcedores placeholder e câmera perto demais."
+ },
+ "par_B": {
+  "erros": [
+   {
+    "gravidade": "grave",
+    "onde": "imagem inteira, cor geral",
+    "evidencia": "par_B_nosso.png: dominante azul/ciano forte em tudo — pele cinza-esverdeada (COLOSSO, BRUTO), grama esverdeada-azul, céu e paredes azuis, laranja da faixa da ALTA virou ocre. Original: luz quente de fim de tarde, céu dourado no horizonte, pele quente.",
+    "o_que": "Balanço de branco/gradação de cor errado; perde a luz de pôr do sol.",
+    "como_corrigir": "Corrigir a gradação/balanço de branco (ou cor da luz do sol) para quente; conferir pele contra o original.",
+    "parametro": "fora da lista (cor/gradação)",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "contorno",
+    "evidencia": "par_B_nosso.png: linha virou quase preta/azulada, perdeu o tom avermelhado (~#603a36 no original).",
+    "o_que": "Cor da linha errada para o trecho.",
+    "como_corrigir": "Voltar a cor da linha para marrom-avermelhado.",
+    "parametro": "linha",
+    "confianca": "media"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "BRUTO, pernas, todos os 56 quadros",
+    "evidencia": "par_A_nosso_pernas.png: pés quase se tocam e cruzam a linha do meio (joelhos para dentro em quase todos os quadros, ex. linha 1 quadros 6-10, linha 4 quadros 8-14); em par_A_nosso.png os dois tênis do BRUTO estão encostados. Em par_A_original_pernas.png os pés ficam sempre na largura do quadril.",
+    "o_que": "Base estreita, pés cruzando; anda como modelo de passarela, não como atleta pesado.",
+    "como_corrigir": "Aumentar a abertura mínima das pernas até os pés ficarem na largura do quadril em todos os quadros; trocar a captura por uma de andar largo/pesado.",
+    "parametro": "abrir_pernas / caminhada",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "ALTA e VELOZ, mão direita sobre a barriga",
+    "evidencia": "par_A_nosso.png: ALTA com a mão espalmada no abdome (~x320,y500); VELOZ com o braço dobrado e a mão na barriga (~x1640,y580). No original os braços pendem afastados do tronco.",
+    "o_que": "Pose de braço errada (mão na barriga) – lê como dor de estômago.",
+    "como_corrigir": "Aumentar a abertura mínima dos braços de ALTA e VELOZ até as mãos ficarem fora da silhueta do tronco.",
+    "parametro": "abrir",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "todos, roupas (regatas, shorts, calças)",
+    "evidencia": "par_A_nosso.png: regatas são blocos retos sem decote, cava ou debrum (BRUTO e COLOSSO parecem um retângulo colado no peito); barras dos shorts com borda serrilhada/rasgada (ALTA ~y640, BRUTO ~y700); nenhuma linha de dobra. Original: regata com decote e cava acabados, bermuda com friso branco, dobras desenhadas.",
+    "o_que": "Roupa como 'tinta no corpo'/caixa sem acabamento; bordas sujas.",
+    "como_corrigir": "Dar folga às peças, ligar debrum no decote/cava e barra com friso nos shorts; limpar a borda da malha (geometria fechada); ligar linhas internas de dobra.",
+    "parametro": "folga, alisar, barra, debrum, boca_da_perna, linha",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "todos, rostos",
+    "evidencia": "Recortes do par_A_nosso.png: olhos são manchas escuras sem pálpebra, íris ou brilho; nariz e boca quase sem linha; expressões vazias (BRUTO não sorri, VELOZ não tem sorriso confiante). Original: olhos com pálpebra e íris, sobrancelhas marcadas, linhas de boca e rugas, expressão clara.",
+    "o_que": "Rostos sem desenho de cartum e sem expressão.",
+    "como_corrigir": "Ligar linha de pálpebra e cílios, aumentar íris com brilho, linha da boca com sorriso para BRUTO/VELOZ, sobrancelha mais grossa.",
+    "parametro": "rosto",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "ALTA (coque), COLOSSO (flat-top), VELOZ (platinado)",
+    "evidencia": "par_A_nosso.png: cabelos são calotas lisas de uma cor; o do VELOZ parece touca de natação; nenhuma mecha ou linha interna. Original: cabelos com mechas, silhueta recortada, linhas internas.",
+    "o_que": "Cabelo em bloco único.",
+    "como_corrigir": "Ligar mechas (número maior, pontas recortando a silhueta, linhas internas), especialmente no VELOZ e no flat-top do COLOSSO.",
+    "parametro": "mechas",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "fundo, torcedores",
+    "evidencia": "par_A_nosso.png: torcedores são cilindros/pílulas sem rosto (laterais esquerda e direita); estádio é parede lisa. Original: torcedores desenhados com roupas, guarda-chuvas, arquibancada com detalhes.",
+    "o_que": "Cenário com placeholders, muito abaixo do original.",
+    "como_corrigir": "Modelar torcedores e estádio com detalhe.",
+    "parametro": "fora da lista",
+    "confianca": "alta"
+   }
+  ],
+  "nao_avaliavel": [
+   "Caminhada (não há folha de pernas para este par)",
+   "Espessura exata da linha em px por personagem (não medida; cor amostrada ~#4b3231, próxima de ~#603a36)"
+  ],
+  "nota_aderencia": 2,
+  "aprovado": false,
+  "resumo": "Mesma cena do par A com dominante azul/ciano pesada: some a luz quente do original, pele fica cinza-esverdeada e a linha perde o tom avermelhado. Herdou todos os problemas do A (pés cruzando, mão na barriga, roupas em bloco, rostos e cabelos sem desenho, torcedores placeholder)."
+ },
+ "par_C": {
+  "erros": [],
+  "nao_avaliavel": [
+   "Caminhada (não há folha de pernas)",
+   "Posição exata no plano: o quadro 'nosso' é de outro instante (personagens mais perto da câmera), então só se compara estilo/qualidade, não a pose"
+  ],
+  "nota_aderencia": 10,
+  "aprovado": true,
+  "resumo": "A imagem 'nosso' está no mesmo nível do original em todos os itens: personagens com contorno, linhas internas, sombra de 2 tons com borda dura, recorte de luz, roupas com acabamento, cabelos com mechas, rostos desenhados, grama nos pés, fundo desfocado com névoa. Observação de verificação: o arquivo par_C_nosso.png é idêntico byte a byte a par_A_original.png (mesmo md5), ou seja, é um quadro do próprio original — nada a corrigir."
+ },
+ "par_D": {
+  "erros": [
+   {
+    "gravidade": "grave",
+    "onde": "todos os personagens, contorno",
+    "evidencia": "par_D_nosso.png: não há linha de contorno nem linhas internas em nenhum personagem (comparar com par_A_nosso.png, mesma cena com linha). Original: contorno escuro avermelhado ~2-4 px e linhas internas.",
+    "o_que": "Linha desligada — perde o visual de desenho; personagens parecem 3D de jogo low-poly.",
+    "como_corrigir": "Ligar a linha de contorno (espessura proporcional à altura do personagem, cor ~#603a36) e as linhas internas.",
+    "parametro": "linha",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "todos, rostos",
+    "evidencia": "Recortes de par_D_nosso.png: rostos semi-realistas (MakeHuman) com olhos pequenos sem pálpebra desenhada, nariz e boca só por mancha de sombra; BRUTO com a barba cobrindo a boca, sem sorriso.",
+    "o_que": "Rosto realista em vez de cartum; sem expressão.",
+    "como_corrigir": "Ligar linhas de pálpebra/boca, aumentar íris, sorrisos de BRUTO e VELOZ.",
+    "parametro": "rosto",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "media",
+    "onde": "todos, borda de sombra",
+    "evidencia": "par_D_nosso.png: terminador da sombra serrilhado/ruidoso (rosto do COLOSSO, peito do BRUTO, braços); sem a linha o defeito fica ainda mais visível.",
+    "o_que": "Sombra 2 tons com borda suja.",
+    "como_corrigir": "Alisar normais / aumentar subdivisão; limpar o terminador.",
+    "parametro": "alisar / fora da lista",
+    "confianca": "media"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "BRUTO, pernas, todos os 56 quadros",
+    "evidencia": "par_A_nosso_pernas.png: pés quase se tocam e cruzam a linha do meio (joelhos para dentro em quase todos os quadros, ex. linha 1 quadros 6-10, linha 4 quadros 8-14); em par_A_nosso.png os dois tênis do BRUTO estão encostados. Em par_A_original_pernas.png os pés ficam sempre na largura do quadril.",
+    "o_que": "Base estreita, pés cruzando; anda como modelo de passarela, não como atleta pesado.",
+    "como_corrigir": "Aumentar a abertura mínima das pernas até os pés ficarem na largura do quadril em todos os quadros; trocar a captura por uma de andar largo/pesado.",
+    "parametro": "abrir_pernas / caminhada",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "todos, roupas (regatas, shorts, calças)",
+    "evidencia": "par_A_nosso.png: regatas são blocos retos sem decote, cava ou debrum (BRUTO e COLOSSO parecem um retângulo colado no peito); barras dos shorts com borda serrilhada/rasgada (ALTA ~y640, BRUTO ~y700); nenhuma linha de dobra. Original: regata com decote e cava acabados, bermuda com friso branco, dobras desenhadas.",
+    "o_que": "Roupa como 'tinta no corpo'/caixa sem acabamento; bordas sujas.",
+    "como_corrigir": "Dar folga às peças, ligar debrum no decote/cava e barra com friso nos shorts; limpar a borda da malha (geometria fechada); ligar linhas internas de dobra.",
+    "parametro": "folga, alisar, barra, debrum, boca_da_perna, linha",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "ALTA (coque), COLOSSO (flat-top), VELOZ (platinado)",
+    "evidencia": "par_A_nosso.png: cabelos são calotas lisas de uma cor; o do VELOZ parece touca de natação; nenhuma mecha ou linha interna. Original: cabelos com mechas, silhueta recortada, linhas internas.",
+    "o_que": "Cabelo em bloco único.",
+    "como_corrigir": "Ligar mechas (número maior, pontas recortando a silhueta, linhas internas), especialmente no VELOZ e no flat-top do COLOSSO.",
+    "parametro": "mechas",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "fundo, torcedores",
+    "evidencia": "par_A_nosso.png: torcedores são cilindros/pílulas sem rosto (laterais esquerda e direita); estádio é parede lisa. Original: torcedores desenhados com roupas, guarda-chuvas, arquibancada com detalhes.",
+    "o_que": "Cenário com placeholders, muito abaixo do original.",
+    "como_corrigir": "Modelar torcedores e estádio com detalhe.",
+    "parametro": "fora da lista",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "media",
+    "onde": "enquadramento",
+    "evidencia": "par_A_nosso.png: personagens ocupam quase toda a altura, pés da ALTA e do COLOSSO cortados na borda inferior. Original: corpos inteiros com chão à frente e grama nos pés.",
+    "o_que": "Câmera perto demais.",
+    "como_corrigir": "Recuar a câmera / lente mais aberta para mostrar corpos inteiros com folga de chão.",
+    "parametro": "camera",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "media",
+    "onde": "ALTA, mão esquerda no quadril/barriga",
+    "evidencia": "par_D_nosso.png ~x360,y500: mão da ALTA ainda encostada no abdome; VELOZ com braço à frente do tronco. (BRUTO e COLOSSO já com braços afastados, como no original.)",
+    "o_que": "Mão na barriga em um personagem.",
+    "como_corrigir": "Aumentar abertura do braço da ALTA.",
+    "parametro": "abrir",
+    "confianca": "media"
+   }
+  ],
+  "nao_avaliavel": [
+   "Caminhada (sem folha de pernas)"
+  ],
+  "nota_aderencia": 2,
+  "aprovado": false,
+  "resumo": "Sem nenhuma linha de contorno: o estilo de desenho do original some e os personagens viram 3D chapado. Braços do BRUTO/COLOSSO estão mais afastados (correto), mas continuam pés juntos, roupas em bloco, rostos realistas sem expressão, cabelos lisos e torcedores placeholder."
+ },
+ "par_E": {
+  "erros": [
+   {
+    "gravidade": "grave",
+    "onde": "imagem inteira, resolução",
+    "evidencia": "par_E_nosso.png tem 960×540; o original tem 1920×1080.",
+    "o_que": "Entrega em metade da resolução — perde detalhe de linha e rosto.",
+    "como_corrigir": "Renderizar em 1920×1080.",
+    "parametro": "camera / fora da lista (resolução de render)",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "todos, roupas atravessadas pelo corpo",
+    "evidencia": "par_E_nosso.png: pele aparece em manchas através das regatas e shorts (BRUTO ~x340-420,y190-370; ALTA na faixa laranja e shorts; COLOSSO na calça ~y280-330); bordas das peças rasgadas/serrilhadas.",
+    "o_que": "Malha do corpo atravessando a roupa (folga insuficiente) — erro técnico visível.",
+    "como_corrigir": "Aumentar a folga das peças até nenhuma área de pele vazar; esconder/mascarar o corpo sob a roupa.",
+    "parametro": "folga, alisar",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "VELOZ, figurino",
+    "evidencia": "par_E_nosso.png ~x760-900: mãos e pés roxos (cor da jaqueta aplicada nas mãos/pés), faixa branca chapada na cintura, pernas com manchas de pele nas laterais; não se lê jaqueta (sem gola, zíper, punho).",
+    "o_que": "Material da roupa vazando para mãos e pés; jaqueta não lida como peça.",
+    "como_corrigir": "Corrigir atribuição de material (mãos/pés com pele e calçado); modelar gola, punho e barra da jaqueta.",
+    "parametro": "fora da lista (material) / debrum, barra",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "BRUTO, rosto e identidade",
+    "evidencia": "par_E_nosso.png ~x360-400,y140-180: BRUTO sem barba e sem trança; rosto liso. No design do projeto ele tem barba preta grossa com trança.",
+    "o_que": "Elemento de identidade do personagem ausente.",
+    "como_corrigir": "Recolocar a malha de barba/trança.",
+    "parametro": "fora da lista",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "todos, pés",
+    "evidencia": "par_E_nosso.png: pés descalços com pedaços brancos (ALTA, BRUTO), pés roxos (VELOZ); COLOSSO com pé fino como ponta. Original: tênis/calçado volumoso com sola.",
+    "o_que": "Calçado ausente/quebrado.",
+    "como_corrigir": "Recolocar calçados com volume nos quatro.",
+    "parametro": "fora da lista",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "BRUTO e COLOSSO, pose de braço",
+    "evidencia": "par_E_nosso.png: BRUTO com braço esquerdo dobrado para a frente e mão aberta na altura do quadril, ombro levantado; COLOSSO com mão à frente da coxa. Original: braços pendem afastados com balanço pequeno.",
+    "o_que": "Pose de braço rígida/estranha.",
+    "como_corrigir": "Aumentar abertura dos braços e reduzir o balanço da captura.",
+    "parametro": "abrir / caminhada",
+    "confianca": "media"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "pernas, base",
+    "evidencia": "par_E_nosso.png: VELOZ e COLOSSO com pés cruzando a linha do meio (um pé à frente do outro).",
+    "o_que": "Base estreita, pés cruzando.",
+    "como_corrigir": "Aumentar abertura mínima das pernas.",
+    "parametro": "abrir_pernas",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "media",
+    "onde": "todos, rostos e cabelos",
+    "evidencia": "par_E_nosso.png: rostos pequenos sem pálpebra/íris legíveis; cabelos (coque, flat-top, platinado) como calotas lisas.",
+    "o_que": "Rostos e cabelos sem desenho.",
+    "como_corrigir": "Rosto: linhas de pálpebra/boca; cabelos: mechas.",
+    "parametro": "rosto, mechas",
+    "confianca": "media"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "fundo",
+    "evidencia": "par_E_nosso.png: torcedores como cilindros, guarda-sol amarelo como cone; cenário vazio.",
+    "o_que": "Cenário placeholder.",
+    "como_corrigir": "Modelar torcedores e estádio.",
+    "parametro": "fora da lista",
+    "confianca": "alta"
+   }
+  ],
+  "nao_avaliavel": [
+   "Caminhada (sem folha)",
+   "Espessura de linha em px (resolução diferente da do original)"
+  ],
+  "nota_aderencia": 1,
+  "aprovado": false,
+  "resumo": "Pior que o par A: meia resolução, corpo vazando pelas roupas em todos, material roxo nas mãos e pés do VELOZ, BRUTO sem barba, pés sem calçado, pés cruzando e cenário placeholder. Longe do original."
+ },
+ "par_F": {
+  "erros": [
+   {
+    "gravidade": "grave",
+    "onde": "imagem inteira, foco",
+    "evidencia": "par_F_nosso.png: personagens tão desfocados quanto (ou mais que) o fundo; rostos, mãos e contorno ilegíveis. Original: personagens nítidos (nitidez ~1379) com só o fundo desfocado (~242).",
+    "o_que": "Desfoque aplicado no plano todo / foco fora dos personagens.",
+    "como_corrigir": "Pôr o ponto de foco na distância dos personagens e desfocar só o fundo.",
+    "parametro": "foco",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "bordas esquerda e direita",
+    "evidencia": "par_F_nosso.png: faixa de ~100 px à esquerda e ~70 px à direita sem desfoque, com emenda reta visível (torcedor e linha do campo cortados em x≈100 e x≈1850); mancha verde escura no canto inferior direito (~x1850-1920,y930-1080).",
+    "o_que": "Artefato de pós-processo (desfoque não cobre a borda) — erro técnico.",
+    "como_corrigir": "Refazer o desfoque cobrindo o quadro inteiro (ou fazer no render) e remover a mancha do canto.",
+    "parametro": "fora da lista (pós-processo)",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "ALTA e VELOZ, mão direita sobre a barriga",
+    "evidencia": "par_A_nosso.png: ALTA com a mão espalmada no abdome (~x320,y500); VELOZ com o braço dobrado e a mão na barriga (~x1640,y580). No original os braços pendem afastados do tronco.",
+    "o_que": "Pose de braço errada (mão na barriga) – lê como dor de estômago.",
+    "como_corrigir": "Aumentar a abertura mínima dos braços de ALTA e VELOZ até as mãos ficarem fora da silhueta do tronco.",
+    "parametro": "abrir",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "todos, roupas (regatas, shorts, calças)",
+    "evidencia": "par_A_nosso.png: regatas são blocos retos sem decote, cava ou debrum (BRUTO e COLOSSO parecem um retângulo colado no peito); barras dos shorts com borda serrilhada/rasgada (ALTA ~y640, BRUTO ~y700); nenhuma linha de dobra. Original: regata com decote e cava acabados, bermuda com friso branco, dobras desenhadas.",
+    "o_que": "Roupa como 'tinta no corpo'/caixa sem acabamento; bordas sujas.",
+    "como_corrigir": "Dar folga às peças, ligar debrum no decote/cava e barra com friso nos shorts; limpar a borda da malha (geometria fechada); ligar linhas internas de dobra.",
+    "parametro": "folga, alisar, barra, debrum, boca_da_perna, linha",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "grave",
+    "onde": "fundo, torcedores",
+    "evidencia": "par_A_nosso.png: torcedores são cilindros/pílulas sem rosto (laterais esquerda e direita); estádio é parede lisa. Original: torcedores desenhados com roupas, guarda-chuvas, arquibancada com detalhes.",
+    "o_que": "Cenário com placeholders, muito abaixo do original.",
+    "como_corrigir": "Modelar torcedores e estádio com detalhe.",
+    "parametro": "fora da lista",
+    "confianca": "alta"
+   },
+   {
+    "gravidade": "media",
+    "onde": "enquadramento",
+    "evidencia": "par_A_nosso.png: personagens ocupam quase toda a altura, pés da ALTA e do COLOSSO cortados na borda inferior. Original: corpos inteiros com chão à frente e grama nos pés.",
+    "o_que": "Câmera perto demais.",
+    "como_corrigir": "Recuar a câmera / lente mais aberta para mostrar corpos inteiros com folga de chão.",
+    "parametro": "camera",
+    "confianca": "alta"
+   }
+  ],
+  "nao_avaliavel": [
+   "Rostos, cabelos, linha e sombra: o desfoque impede avaliar",
+   "Caminhada (sem folha)"
+  ],
+  "nota_aderencia": 1,
+  "aprovado": false,
+  "resumo": "Imagem inteira desfocada, incluindo os personagens, com emendas sem desfoque nas bordas esquerda/direita e mancha no canto inferior direito. Original tem personagens nítidos e só o fundo desfocado. Além disso, herda mão na barriga, roupas em bloco, câmera perto e torcedores placeholder."
+ }
+}
