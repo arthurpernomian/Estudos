@@ -21,7 +21,9 @@ _Última atualização: 21/12/2026_
 
 ## Onde parou
 - **21/12 17:20 — troca de sessão pedida pelo usuário ("Open both sessions").** Esta sessão (session_013mA3F3ruTnoAawUuJ2QEde)
-  ficou grande e foi encerrada. Abertas: uma sessão NOVA da nuvem (continua T03 e T05) e uma LOCAL no PC (T01 e T02).
+  ficou grande e foi encerrada. Abertas: nuvem **session_013mA3F74U4j2e32Pb5pvPy6** ("Estudos – nuvem (continuação)", continua
+  T03 e T05) e local **session_013mA3F55u5eyzwKSqpRVraH** ("Estudos – local (render 3D)", T01 e T02, no PC).
+  Mensagens entre sessões pedem aprovação no app; a passagem por arquivo é a garantida.
   Quadro: `docs/QUADRO.md`. Primeira passagem: `docs/passagens/2026-12-21_1720_nuvem-para-local.md`.
 - **Caminho 3D escolhido.** Blender 4.5 instalado em /opt (o container novo precisa reinstalar: baixar
   blender-4.5.18-linux-x64.tar.xz de download.blender.org; `apt-get install -y xvfb libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1`;
