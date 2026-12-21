@@ -107,3 +107,6 @@
 - Pedido de melhorar o prompt para dividir o projeto entre duas sessões (local e nuvem) que conversam entre si.
   Versão reescrita em `docs/prompt-duas-sessoes.md` (**rascunho; campos entre colchetes a preencher**):
   > "Use duas sessões, uma local e uma na nuvem para esse projeto do estudo, cada uma com suas respectivas funções. Elas precisam conversar entre si, pois sao o mesmo projeto. cada uma vai desenvolver o que faz de melhor. Primeiro defina o tipo de tarefa que cada uma vai desenvolver. preciso que você seja específico e direcione corretamente. É o mesmo projeto, então elas tem que conversar entre si. melhore esse prompt"
+- Regra de troca de sessão (eu abro a sessão nova; integridade e qualidade preservadas, local e nuvem), gravada no `CLAUDE.md`
+  com a checagem `ferramentas/checar_integridade.py`:
+  > "Regra: Sempre que eu pedir para continuar o projeto em outra sessão, voce que vai abrir ela para mim. eu preciso garantir também a integridade do projeto. mesmo mudando de sessão eu preciso que as informaçoes fiquem salvas e que o projeto não perca qualidade com o tempo. Isso vale para a sessão local e na nuvem."

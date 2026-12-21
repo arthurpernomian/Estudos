@@ -47,3 +47,24 @@ Pedido do usuário: "Eu preciso garantir que você use as melhores fontes de pes
 - **Portão de entrega:** nenhum vídeo é entregue sem `ferramentas/verificar_identidade.py` aprovado
   (código 0) e a conferência manual marcada. Recriações passam também por `ferramentas/comparar.py`.
 - Ativos só de `padrao/ativos/`; prompts de IA registrados em `padrao/prompts/` (modelo, versão, seed, referências).
+
+## Troca de sessão e integridade (regra do usuário, 21/12/2026)
+Pedido: "Sempre que eu pedir para continuar o projeto em outra sessão, voce que vai abrir ela para mim. eu preciso garantir também a integridade do projeto. mesmo mudando de sessão eu preciso que as informaçoes fiquem salvas e que o projeto não perca qualidade com o tempo. Isso vale para a sessão local e na nuvem."
+1. **Quem abre a sessão nova sou eu** (ferramenta create_session), quando o usuário pedir para continuar em outra sessão:
+   - **nuvem:** no ambiente da nuvem deste projeto;
+   - **local:** no ambiente ligado ao computador dele (PICHAUP-GJ8S4KT, pasta "Recriando-videos" ou a pasta que ele indicar).
+2. **Antes de abrir:**
+   - atualizar `docs/PROXIMA_SESSAO.md` (feito, onde parou, próximos passos, pendências, ambiente) e `docs/DECISOES.md`;
+   - rodar `python3 ferramentas/checar_integridade.py --completo`; tem que dar OK;
+   - commit e push;
+   - só depois abrir a sessão.
+3. **O pedido da sessão nova é curto e aponta para os arquivos:** "Leia CLAUDE.md, docs/PROXIMA_SESSAO.md e docs/DECISOES.md;
+   rode python3 ferramentas/checar_integridade.py; continue de <ponto exato>". A sessão nova começa por essa checagem e
+   não confia só no resumo.
+4. **Qualidade com o tempo:**
+   - calibrações rodam de novo a cada troca de sessão (`--completo`);
+   - o padrão só muda com versão e aprovação;
+   - a revisão de deriva (`ferramentas/revisar_deriva.py`) roda a cada ~4 entregas;
+   - a Bíblia e o catálogo são gerados das partes e conferidos pela checagem.
+5. **Duas sessões ao mesmo tempo (local e nuvem):** seguem `docs/prompt-duas-sessoes.md`. O repositório é a fonte única,
+   há um quadro de tarefas e passagens por escrito, e cada sessão trabalha no seu branch.

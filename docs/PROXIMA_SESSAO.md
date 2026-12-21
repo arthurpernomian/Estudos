@@ -74,6 +74,7 @@ _Última atualização: 21/12/2026_
 6. Criar templates (Remotion/FFmpeg) que leiam o `identidade.yaml`, depois que houver identidade definida.
 
 ## Ambiente (container novo precisa reinstalar)
+Cheque tudo com: `python3 ferramentas/checar_integridade.py` (rápido) ou `--completo` (inclui calibrações).
 Fatos verificados: sem GPU, 4 CPUs, 15 GB RAM, Node 22 presente, Blender ausente,
 YouTube bloqueia download (pede login) → o usuário envia o arquivo.
 ```
