@@ -104,3 +104,6 @@
   Feito: Blender 4.5 LTS instalado e testado aqui (3D com sombra de 2 tons e borda dura, sombra projetada, contorno com a cor
   medida, névoa pela distância), em `producao-visual/recriacao/what-if-1000-pound-weights-min1/3d/`. O mapa de ferramentas
   por tarefa está em `producao-visual/referencias/ferramentas-por-tarefa.md`. Nenhuma conta é necessária agora.
+- Pedido de melhorar o prompt para dividir o projeto entre duas sessões (local e nuvem) que conversam entre si.
+  Versão reescrita em `docs/prompt-duas-sessoes.md` (**rascunho; campos entre colchetes a preencher**):
+  > "Use duas sessões, uma local e uma na nuvem para esse projeto do estudo, cada uma com suas respectivas funções. Elas precisam conversar entre si, pois sao o mesmo projeto. cada uma vai desenvolver o que faz de melhor. Primeiro defina o tipo de tarefa que cada uma vai desenvolver. preciso que você seja específico e direcione corretamente. É o mesmo projeto, então elas tem que conversar entre si. melhore esse prompt"
