@@ -1,70 +1,76 @@
 # PADRÃO DE IDENTIDADE — fonte única da identidade das produções.
-# Versão do padrão: 0.0.0 (MODELO VAZIO, 21/12/2026). Nenhum valor foi definido pelo usuário ainda.
+# Versão 0.1.0-proposta (21/12/2026). Valores MEDIDOS no vídeo de referência ("What If You Wore 1,000-Pound
+# Weights for 10 Years?", vídeo inteiro e 1º minuto). Nada aqui está aprovado: vira 1.0.0 quando o usuário aprovar.
 #
 # Regras:
-# - Só o usuário aprova mudanças aqui. Cada mudança sobe a versão e entra no CHANGELOG.md
-#   e em docs/DECISOES.md, com data e as palavras dele.
-# - Campo com valor null = "ainda não definido". O verificador lista esses campos e não os cobra.
-# - Os números são checados automaticamente por ferramentas/verificar_identidade.py.
-#   O que não dá para medir fica em "conferencia_manual" e é checado por pessoa.
+# - Só o usuário aprova mudanças. Cada mudança sobe a versão (CHANGELOG.md) e entra em docs/DECISOES.md.
+# - Campo null = ainda não definido; o verificador lista e não cobra.
+# - Números: ferramentas/verificar_identidade.py. Estilo de imagem: ferramentas/estilo.py (só ordena, não aprova).
+#   Aprovação final: ferramentas/portao.py exige a aprovação do usuário registrada.
 
-versao: "0.0.0"
-nome: null                     # nome do canal, marca ou projeto
+versao: "0.1.0-proposta"
+nome: "Recriação estilo 'What If' (estudo)"
 
 formato:
-  proporcao: null              # ex.: "9:16"
-  resolucao_min: null          # ex.: [1080, 1920]
-  fps: null                    # ex.: 30
-  duracao_s: null              # ex.: [20, 60]  (mínimo, máximo)
+  proporcao: "16:9"
+  resolucao_min: [1920, 1080]
+  fps: 30
+  duracao_s: null              # o formato longo do original tem ~15 min; definir por projeto
 
 cor:
-  paleta: null                 # ex.: ["#0f0f12", "#f5f1e8", "#e4572e"]  cores oficiais
-  delta_e_max: 12              # distância CIEDE2000 máxima para uma cor contar como "da paleta"
-  tempo_na_paleta_min_pct: null  # ex.: 70 → em 70% do tempo a cor dominante do plano é da paleta
-  brilho_medio: null           # ex.: [70, 160]  (0-255)
-  saturacao_media: null        # ex.: [60, 160]  (0-255)
-  lut: null                    # ex.: "ativos/luts/oficial.cube"
+  paleta: ["#a9a9b3", "#363847", "#e8dbcf", "#888d53", "#54729c", "#863e38"]  # paleta geral medida no 1º minuto
+  delta_e_max: 14
+  tempo_na_paleta_min_pct: null  # medir em mais vídeos antes de cobrar
+  brilho_medio: [110, 160]       # 1º minuto: 133
+  saturacao_media: [60, 120]     # 1º minuto: ~87; varia com o clima do bloco (sol > chuva > fim de tarde)
+  lut: null
 
-tipografia:                    # conferência manual (OCR não identifica fonte)
-  titulo: null                 # ex.: {fonte: "ativos/fontes/X-Bold.ttf", altura_pct_do_quadro: 6, cor: "#f5f1e8", contorno: "#0f0f12 6px"}
-  legenda: null                # ex.: {fonte: ..., estilo: "palavra a palavra", destaque: "#e4572e", posicao: "terço inferior"}
+desenho:                         # medido por ferramentas/ficha_visual.py (fichas-visuais/atributos.json)
+  linha_cor: "azul-marinho/ameixa escuro (#353347 a #443c53), nunca preto puro"
+  linha_espessura_px_1080p: "2,5–4 px em planos gerais; 6–8 px em closes (até 12 px na silhueta externa)"
+  sombra: "cel shading com borda dura; sombra fria e arroxeada (ex.: #573b41 na pele, #605b68 no geral)"
+  tons_por_plano: [5, 9]
+  personagens: "humanos semi-realistas (cabeça ~1/7,5 da altura, olhos pequenos, rosto anguloso); protagonista geométrico simples"
+
+tipografia:                      # conferência manual
+  titulo: null
+  legenda: null
+  texto_em_cena: "placares e placas em fonte sem serifa condensada, maiúsculas, integradas ao cenário (FINALS: 21 DAYS, 412 OF 412, REACTION 0.110)"
 
 layout:
-  zona_segura: null            # ex.: {topo_pct: 12, base_pct: 20, laterais_pct: 6}  (área coberta pela interface da plataforma)
+  zona_segura: null
 
-movimento:                     # conferência manual
-  entrada_texto: null          # ex.: "escala 90%→100% em 6 quadros, ease-out"
-  transicoes_permitidas: null  # ex.: ["corte seco", "whip pan"]
+movimento:                       # conferência manual
+  camera: "câmera 3D com paralaxe; avanços lentos; chicotes (whip pan) como transição"
+  transicoes_permitidas: ["corte seco", "chicote (whip pan)", "quadro de impacto 1-2 quadros", "fusão de 1 quadro"]
 
-ritmo:
-  duracao_media_plano_s: null  # ex.: [1.2, 2.5]
-  primeiro_corte_max_s: null   # ex.: 2.0
-  cortes_na_batida_min_pct: null  # ex.: 50 (se a identidade é editar na batida)
-  palavras_por_minuto: null    # ex.: [150, 190]
+ritmo:                           # 1º minuto, 48 planos conferidos
+  duracao_media_plano_s: [1.0, 1.6]   # medido: 1,25 s
+  primeiro_corte_max_s: 2.5           # medido: 2,07 s
+  cortes_na_batida_min_pct: null      # sem relação clara com a batida no original
+  palavras_por_minuto: [140, 175]     # medido: 157 no vídeo; 212 durante a fala
 
 som:
-  loudness_lufs: null          # ex.: -14   (alvo integrado)
+  loudness_lufs: -14                  # medido: -14,1 LUFS no vídeo inteiro; -14,5 no 1º minuto
   loudness_tol_lu: 1.0
-  pico_real_max_dbtp: null     # ex.: -1.0
-  bpm: null                    # ex.: [90, 130]
-  voz: null                    # ex.: {tipo: "própria" | "sintética", voice_id: "...", modelo: "..."}
-  vinheta: null                # ex.: "ativos/sons/vinheta.wav"
-  efeitos: null                # ex.: "ativos/sons/"  (biblioteca fechada de efeitos)
+  pico_real_max_dbtp: -1.0            # medido: -1,6 dBTP
+  lra_lu: [4, 7]                      # medido: 5,1 LU
+  bpm: null                           # a trilha precisa ser separada da voz para medir
+  voz: "narração única em 2ª pessoa, contínua, ritmo rápido; timbre a definir pelo usuário (voice_id fixo se for sintética)"
+  vinheta: null                       # não há vinheta no 1º minuto; definir se o projeto terá
+  efeitos: "padrao/som/efeitos.md (conjunto fechado; a lista precisa ser conferida de ouvido)"
 
-estrutura:                     # receitas por tipo de vídeo (conferência manual)
-  receitas: null               # ex.: {tutorial: ["gancho 0-3s", "problema", "3 passos", "resultado", "CTA"]}
+estrutura:
+  receitas: "padrao/receitas/"
 
-texto_e_tom:                   # conferência manual
-  voz_da_marca: null           # ex.: "direto, bem-humorado, sem jargão"
-  usar: null                   # palavras e expressões da marca
-  evitar: null                 # palavras proibidas
+texto_e_tom: "padrao/texto-e-tom.md"
 
-referencias_ouro: []           # vídeos aprovados que definem o padrão, ex.: ["referencias-ouro/2026-12-video-01"]
+referencias_ouro: ["../producao-visual/desmontagem/what-if-1000-pound-weights-min1"]   # extração da referência-ouro 1 (quadros em referencias-ouro/what-if-1000lb)
+anti_exemplos: "anti-exemplos/"
 
-conferencia_manual:            # itens que uma pessoa confere em toda entrega
-  - "Fontes, tamanhos e cores de texto conforme 'tipografia'"
-  - "Nada importante dentro das áreas cobertas pela interface (zona_segura)"
-  - "Animações e transições conforme 'movimento'"
-  - "Estrutura segue a receita do tipo de vídeo"
-  - "Texto e fala seguem 'texto_e_tom'"
-  - "Comparado com pelo menos uma referência-ouro (ferramentas/comparar.py) e julgado de olho e ouvido"
+conferencia_manual:
+  - "Personagens no desenho do padrão (linha, sombra de borda dura, proporções) — comparar com a referência-ouro"
+  - "Texto em cena correto e integrado ao cenário"
+  - "Narração segue texto-e-tom.md; estrutura segue a receita do tipo de vídeo"
+  - "Efeitos sonoros só do conjunto fechado (som/efeitos.md)"
+  - "Comparado lado a lado com a referência-ouro (ferramentas/comparar.py) e aprovado de olho e ouvido"

@@ -51,3 +51,12 @@
   `producao-visual/referencias/diagnostico-recriacao-21-12.md`. Métricas automáticas deixam de valer como aprovação;
   a aprovação é do usuário:
   > "Ficou muito diferente. Não use o caminho A ou use ele minimamente. O seu método de extração e conferencia estão ruins e a geração de imagens também não está acompanhando"
+- O usuário pediu para consertar (em vez de só diagnosticar) a extração, a conferência e a geração, porque isso
+  "vai virar uma skill", e para incluir no padrão os 9 itens (identidade sonora, texto e tom, receitas,
+  referências-ouro, registro de prompts, anti-exemplos, versão, portão, deriva). Feito: `ferramentas/estilo.py`
+  (calibrado; só ordena), `ferramentas/ficha_visual.py`, prompts v4 (`gerar_prompts_v4.py`), padrão v0.1.0-proposta,
+  `ferramentas/portao.py`, `ferramentas/revisar_deriva.py` e a skill `.claude/skills/recriar-video-no-padrao/`:
+  > "Se você errou e sabe o porquê errou, porque voce não conserta e me entrega o que eu pedi? Eu quero que você arrume essa parte antes, porque ela vai virar uma skill. Preciamos melhorar e colocar tudo isso: [identidade sonora; guia de texto e tom; receitas de estrutura; referências-ouro; registro de prompts de IA; exemplos do que não é a identidade; padrão com número de versão; portão de entrega; revisão periódica de deriva]"
+- Pedido de estudo de produção amadora × profissional usando filmes da Marvel, com teorias validadas da indústria
+  (**na fila**; os filmes precisam ser fornecidos pelo usuário: o YouTube bloqueia o download aqui e há direitos autorais):
+  > "Você vai pegar os filmes da marvel e ver tudo o que tem nele. Separando em cada uma das divisões que você fez e completar no nosso arquivo. Eu quero que você entenda a diferenca de uma producao amadora de uma profissional. O que uma tem que a outra nao tem? porque? qual a diferença entre elas? Busque teorias validadas na industria cinematografica sobre todas essas informacoes"

@@ -1,0 +1,626 @@
+{
+ "1": {
+  "linha_espessura_px": [
+   2.7,
+   7.6
+  ],
+  "linha_cor": "#42577a",
+  "linha_cobertura_pct": 7.7,
+  "niveis_de_tom": 6,
+  "sombra_cor": "#546f89",
+  "luz_cor": "#bbc1c9",
+  "saturacao_mediana_pct": 38,
+  "contraste": 48.0
+ },
+ "2": {
+  "linha_espessura_px": [
+   7.6,
+   12.0
+  ],
+  "linha_cor": "#36262b",
+  "linha_cobertura_pct": 6.2,
+  "niveis_de_tom": 9,
+  "sombra_cor": "#573b41",
+  "luz_cor": "#bea399",
+  "saturacao_mediana_pct": 65,
+  "contraste": 39.4
+ },
+ "3": {
+  "linha_espessura_px": [
+   3.8,
+   11.5
+  ],
+  "linha_cor": "#353347",
+  "linha_cobertura_pct": 8.7,
+  "niveis_de_tom": 8,
+  "sombra_cor": "#383c49",
+  "luz_cor": "#a8a89f",
+  "saturacao_mediana_pct": 55,
+  "contraste": 51.1
+ },
+ "4": {
+  "linha_espessura_px": [
+   5.7,
+   13.7
+  ],
+  "linha_cor": "#3f394b",
+  "linha_cobertura_pct": 7.0,
+  "niveis_de_tom": 5,
+  "sombra_cor": "#5c5d5f",
+  "luz_cor": "#afb0af",
+  "saturacao_mediana_pct": 47,
+  "contraste": 39.8
+ },
+ "5": {
+  "linha_espessura_px": [
+   11.5,
+   21.0
+  ],
+  "linha_cor": "#3a3948",
+  "linha_cobertura_pct": 14.7,
+  "niveis_de_tom": 5,
+  "sombra_cor": "#41414f",
+  "luz_cor": "#d7cdb8",
+  "saturacao_mediana_pct": 19,
+  "contraste": 70.4
+ },
+ "6": {
+  "linha_espessura_px": [
+   0.0,
+   0.0
+  ],
+  "linha_cor": null,
+  "linha_cobertura_pct": 0.0,
+  "niveis_de_tom": 3,
+  "sombra_cor": "#ada195",
+  "luz_cor": "#ede1cd",
+  "saturacao_mediana_pct": 12,
+  "contraste": 23.8
+ },
+ "7": {
+  "linha_espessura_px": [
+   3.8,
+   9.6
+  ],
+  "linha_cor": "#443c53",
+  "linha_cobertura_pct": 5.9,
+  "niveis_de_tom": 7,
+  "sombra_cor": "#605b68",
+  "luz_cor": "#bcb9b2",
+  "saturacao_mediana_pct": 24,
+  "contraste": 56.7
+ },
+ "8": {
+  "linha_espessura_px": [
+   5.7,
+   9.6
+  ],
+  "linha_cor": "#3f3847",
+  "linha_cobertura_pct": 8.6,
+  "niveis_de_tom": 8,
+  "sombra_cor": "#4c465e",
+  "luz_cor": "#b9ad9d",
+  "saturacao_mediana_pct": 46,
+  "contraste": 51.6
+ },
+ "9": {
+  "linha_espessura_px": [
+   10.1,
+   13.4
+  ],
+  "linha_cor": "#2c2739",
+  "linha_cobertura_pct": 7.4,
+  "niveis_de_tom": 5,
+  "sombra_cor": "#454454",
+  "luz_cor": "#b2afb2",
+  "saturacao_mediana_pct": 27,
+  "contraste": 53.0
+ },
+ "10": {
+  "linha_espessura_px": [
+   8.2,
+   13.4
+  ],
+  "linha_cor": "#2e2b35",
+  "linha_cobertura_pct": 6.2,
+  "niveis_de_tom": 6,
+  "sombra_cor": "#72645e",
+  "luz_cor": "#d1cdce",
+  "saturacao_mediana_pct": 29,
+  "contraste": 62.5
+ },
+ "11": {
+  "linha_espessura_px": [
+   7.6,
+   13.4
+  ],
+  "linha_cor": "#454862",
+  "linha_cobertura_pct": 7.9,
+  "niveis_de_tom": 9,
+  "sombra_cor": "#585c76",
+  "luz_cor": "#ccc8c4",
+  "saturacao_mediana_pct": 37,
+  "contraste": 53.3
+ },
+ "12": {
+  "linha_espessura_px": [
+   3.8,
+   7.6
+  ],
+  "linha_cor": "#50485e",
+  "linha_cobertura_pct": 11.6,
+  "niveis_de_tom": 5,
+  "sombra_cor": "#5d5b6d",
+  "luz_cor": "#bdb4a4",
+  "saturacao_mediana_pct": 36,
+  "contraste": 50.9
+ },
+ "13": {
+  "linha_espessura_px": [
+   3.8,
+   9.6
+  ],
+  "linha_cor": "#554e61",
+  "linha_cobertura_pct": 8.2,
+  "niveis_de_tom": 5,
+  "sombra_cor": "#62616f",
+  "luz_cor": "#baaf9e",
+  "saturacao_mediana_pct": 33,
+  "contraste": 47.0
+ },
+ "14": {
+  "linha_espessura_px": [
+   3.8,
+   8.5
+  ],
+  "linha_cor": "#594a56",
+  "linha_cobertura_pct": 15.7,
+  "niveis_de_tom": 6,
+  "sombra_cor": "#676063",
+  "luz_cor": "#c1b3a6",
+  "saturacao_mediana_pct": 33,
+  "contraste": 50.3
+ },
+ "15": {
+  "linha_espessura_px": [
+   7.6,
+   11.2
+  ],
+  "linha_cor": "#34344a",
+  "linha_cobertura_pct": 2.3,
+  "niveis_de_tom": 7,
+  "sombra_cor": "#5a627d",
+  "luz_cor": "#cbcbd1",
+  "saturacao_mediana_pct": 35,
+  "contraste": 54.5
+ },
+ "16": {
+  "linha_espessura_px": [
+   10.1,
+   11.5
+  ],
+  "linha_cor": "#2e2735",
+  "linha_cobertura_pct": 2.1,
+  "niveis_de_tom": 6,
+  "sombra_cor": "#6e6c80",
+  "luz_cor": "#e4dbd9",
+  "saturacao_mediana_pct": 25,
+  "contraste": 63.2
+ },
+ "17": {
+  "linha_espessura_px": [
+   9.3,
+   12.9
+  ],
+  "linha_cor": "#404144",
+  "linha_cobertura_pct": 1.2,
+  "niveis_de_tom": 8,
+  "sombra_cor": "#54545e",
+  "luz_cor": "#bdbab7",
+  "saturacao_mediana_pct": 45,
+  "contraste": 59.7
+ },
+ "18": {
+  "linha_espessura_px": [
+   5.7,
+   11.5
+  ],
+  "linha_cor": "#333b38",
+  "linha_cobertura_pct": 6.5,
+  "niveis_de_tom": 7,
+  "sombra_cor": "#51694c",
+  "luz_cor": "#acbd83",
+  "saturacao_mediana_pct": 45,
+  "contraste": 56.4
+ },
+ "19": {
+  "linha_espessura_px": [
+   9.3,
+   12.9
+  ],
+  "linha_cor": "#2b242f",
+  "linha_cobertura_pct": 2.4,
+  "niveis_de_tom": 8,
+  "sombra_cor": "#787692",
+  "luz_cor": "#dcd4d3",
+  "saturacao_mediana_pct": 25,
+  "contraste": 68.1
+ },
+ "20": {
+  "linha_espessura_px": [
+   5.7,
+   9.6
+  ],
+  "linha_cor": "#525160",
+  "linha_cobertura_pct": 5.2,
+  "niveis_de_tom": 4,
+  "sombra_cor": "#595f5f",
+  "luz_cor": "#9aa7a6",
+  "saturacao_mediana_pct": 54,
+  "contraste": 30.5
+ },
+ "21": {
+  "linha_espessura_px": [
+   9.6,
+   13.7
+  ],
+  "linha_cor": "#484655",
+  "linha_cobertura_pct": 14.3,
+  "niveis_de_tom": 4,
+  "sombra_cor": "#4f4f5a",
+  "luz_cor": "#d1c5b0",
+  "saturacao_mediana_pct": 19,
+  "contraste": 57.3
+ },
+ "22": {
+  "linha_espessura_px": [
+   9.6,
+   13.4
+  ],
+  "linha_cor": "#251f30",
+  "linha_cobertura_pct": 4.5,
+  "niveis_de_tom": 5,
+  "sombra_cor": "#57536b",
+  "luz_cor": "#ded7e3",
+  "saturacao_mediana_pct": 5,
+  "contraste": 58.5
+ },
+ "23": {
+  "linha_espessura_px": [
+   11.5,
+   13.4
+  ],
+  "linha_cor": "#342e42",
+  "linha_cobertura_pct": 3.7,
+  "niveis_de_tom": 5,
+  "sombra_cor": "#655f74",
+  "luz_cor": "#dbd4e2",
+  "saturacao_mediana_pct": 5,
+  "contraste": 54.7
+ },
+ "24": {
+  "linha_espessura_px": [
+   11.0,
+   12.9
+  ],
+  "linha_cor": "#221b2f",
+  "linha_cobertura_pct": 3.8,
+  "niveis_de_tom": 5,
+  "sombra_cor": "#534d6b",
+  "luz_cor": "#dfd7e4",
+  "saturacao_mediana_pct": 6,
+  "contraste": 66.4
+ },
+ "25": {
+  "linha_espessura_px": [
+   9.6,
+   13.4
+  ],
+  "linha_cor": "#262137",
+  "linha_cobertura_pct": 2.5,
+  "niveis_de_tom": 4,
+  "sombra_cor": "#48425b",
+  "luz_cor": "#ddd8e2",
+  "saturacao_mediana_pct": 2,
+  "contraste": 51.6
+ },
+ "26": {
+  "linha_espessura_px": [
+   4.6,
+   11.5
+  ],
+  "linha_cor": "#543b44",
+  "linha_cobertura_pct": 12.6,
+  "niveis_de_tom": 7,
+  "sombra_cor": "#533e44",
+  "luz_cor": "#ada797",
+  "saturacao_mediana_pct": 47,
+  "contraste": 40.6
+ },
+ "27": {
+  "linha_espessura_px": [
+   3.8,
+   9.6
+  ],
+  "linha_cor": "#5f424e",
+  "linha_cobertura_pct": 7.5,
+  "niveis_de_tom": 5,
+  "sombra_cor": "#7c595e",
+  "luz_cor": "#c2b5b3",
+  "saturacao_mediana_pct": 23,
+  "contraste": 49.9
+ },
+ "28": {
+  "linha_espessura_px": [
+   3.8,
+   9.6
+  ],
+  "linha_cor": "#474253",
+  "linha_cobertura_pct": 11.4,
+  "niveis_de_tom": 8,
+  "sombra_cor": "#47465c",
+  "luz_cor": "#afa9a8",
+  "saturacao_mediana_pct": 35,
+  "contraste": 49.0
+ },
+ "29": {
+  "linha_espessura_px": [
+   5.7,
+   11.5
+  ],
+  "linha_cor": "#3d3947",
+  "linha_cobertura_pct": 7.5,
+  "niveis_de_tom": 8,
+  "sombra_cor": "#313143",
+  "luz_cor": "#898386",
+  "saturacao_mediana_pct": 27,
+  "contraste": 32.2
+ },
+ "30": {
+  "linha_espessura_px": [
+   9.3,
+   13.4
+  ],
+  "linha_cor": "#433840",
+  "linha_cobertura_pct": 8.0,
+  "niveis_de_tom": 7,
+  "sombra_cor": "#5e4950",
+  "luz_cor": "#aca39c",
+  "saturacao_mediana_pct": 35,
+  "contraste": 38.0
+ },
+ "31": {
+  "linha_espessura_px": [
+   3.8,
+   7.6
+  ],
+  "linha_cor": "#3e415e",
+  "linha_cobertura_pct": 5.4,
+  "niveis_de_tom": 7,
+  "sombra_cor": "#576086",
+  "luz_cor": "#bebac2",
+  "saturacao_mediana_pct": 17,
+  "contraste": 41.9
+ },
+ "32": {
+  "linha_espessura_px": [
+   7.6,
+   10.1
+  ],
+  "linha_cor": "#48404c",
+  "linha_cobertura_pct": 7.2,
+  "niveis_de_tom": 7,
+  "sombra_cor": "#6d6876",
+  "luz_cor": "#dacec7",
+  "saturacao_mediana_pct": 15,
+  "contraste": 56.4
+ },
+ "33": {
+  "linha_espessura_px": [
+   3.8,
+   11.0
+  ],
+  "linha_cor": "#42415c",
+  "linha_cobertura_pct": 6.0,
+  "niveis_de_tom": 6,
+  "sombra_cor": "#666a89",
+  "luz_cor": "#cbc2c3",
+  "saturacao_mediana_pct": 22,
+  "contraste": 44.1
+ },
+ "34": {
+  "linha_espessura_px": [
+   3.8,
+   9.6
+  ],
+  "linha_cor": "#424864",
+  "linha_cobertura_pct": 9.2,
+  "niveis_de_tom": 8,
+  "sombra_cor": "#58607e",
+  "luz_cor": "#b9b4ac",
+  "saturacao_mediana_pct": 33,
+  "contraste": 44.3
+ },
+ "35": {
+  "linha_espessura_px": [
+   3.8,
+   8.2
+  ],
+  "linha_cor": "#474762",
+  "linha_cobertura_pct": 6.3,
+  "niveis_de_tom": 8,
+  "sombra_cor": "#616583",
+  "luz_cor": "#beb4b1",
+  "saturacao_mediana_pct": 30,
+  "contraste": 40.2
+ },
+ "36": {
+  "linha_espessura_px": [
+   3.8,
+   9.6
+  ],
+  "linha_cor": "#614949",
+  "linha_cobertura_pct": 20.1,
+  "niveis_de_tom": 7,
+  "sombra_cor": "#694949",
+  "luz_cor": "#cfb792",
+  "saturacao_mediana_pct": 45,
+  "contraste": 53.0
+ },
+ "37": {
+  "linha_espessura_px": [
+   3.8,
+   11.5
+  ],
+  "linha_cor": "#603a36",
+  "linha_cobertura_pct": 16.0,
+  "niveis_de_tom": 7,
+  "sombra_cor": "#5c3536",
+  "luz_cor": "#baa37c",
+  "saturacao_mediana_pct": 56,
+  "contraste": 43.5
+ },
+ "38": {
+  "linha_espessura_px": [
+   3.8,
+   10.1
+  ],
+  "linha_cor": "#543d37",
+  "linha_cobertura_pct": 18.6,
+  "niveis_de_tom": 7,
+  "sombra_cor": "#62433f",
+  "luz_cor": "#d5b77a",
+  "saturacao_mediana_pct": 55,
+  "contraste": 60.6
+ },
+ "39": {
+  "linha_espessura_px": [
+   5.7,
+   9.6
+  ],
+  "linha_cor": "#494142",
+  "linha_cobertura_pct": 4.6,
+  "niveis_de_tom": 7,
+  "sombra_cor": "#625a60",
+  "luz_cor": "#bbb393",
+  "saturacao_mediana_pct": 22,
+  "contraste": 48.8
+ },
+ "40": {
+  "linha_espessura_px": [
+   3.8,
+   11.0
+  ],
+  "linha_cor": "#413c42",
+  "linha_cobertura_pct": 6.8,
+  "niveis_de_tom": 7,
+  "sombra_cor": "#554f58",
+  "luz_cor": "#bdb7a8",
+  "saturacao_mediana_pct": 14,
+  "contraste": 50.9
+ },
+ "41": {
+  "linha_espessura_px": [
+   4.6,
+   11.5
+  ],
+  "linha_cor": "#4e3c3f",
+  "linha_cobertura_pct": 4.5,
+  "niveis_de_tom": 8,
+  "sombra_cor": "#5b5057",
+  "luz_cor": "#bdb7a5",
+  "saturacao_mediana_pct": 16,
+  "contraste": 44.2
+ },
+ "42": {
+  "linha_espessura_px": [
+   3.8,
+   9.6
+  ],
+  "linha_cor": "#6a4240",
+  "linha_cobertura_pct": 18.6,
+  "niveis_de_tom": 9,
+  "sombra_cor": "#764a42",
+  "luz_cor": "#d5b191",
+  "saturacao_mediana_pct": 33,
+  "contraste": 51.8
+ },
+ "43": {
+  "linha_espessura_px": [
+   5.7,
+   13.4
+  ],
+  "linha_cor": "#34282f",
+  "linha_cobertura_pct": 26.5,
+  "niveis_de_tom": 2,
+  "sombra_cor": "#211820",
+  "luz_cor": "#f6e4c4",
+  "saturacao_mediana_pct": 24,
+  "contraste": 101.8
+ },
+ "44": {
+  "linha_espessura_px": [
+   3.8,
+   9.6
+  ],
+  "linha_cor": "#5e3f3e",
+  "linha_cobertura_pct": 19.1,
+  "niveis_de_tom": 8,
+  "sombra_cor": "#654240",
+  "luz_cor": "#c5a890",
+  "saturacao_mediana_pct": 29,
+  "contraste": 50.3
+ },
+ "45": {
+  "linha_espessura_px": [
+   3.8,
+   11.5
+  ],
+  "linha_cor": "#5c393d",
+  "linha_cobertura_pct": 6.3,
+  "niveis_de_tom": 6,
+  "sombra_cor": "#655056",
+  "luz_cor": "#c2a791",
+  "saturacao_mediana_pct": 22,
+  "contraste": 41.3
+ },
+ "46": {
+  "linha_espessura_px": [
+   3.8,
+   11.5
+  ],
+  "linha_cor": "#56353d",
+  "linha_cobertura_pct": 8.3,
+  "niveis_de_tom": 10,
+  "sombra_cor": "#684c51",
+  "luz_cor": "#c3af9b",
+  "saturacao_mediana_pct": 28,
+  "contraste": 58.4
+ },
+ "47": {
+  "linha_espessura_px": [
+   7.6,
+   11.5
+  ],
+  "linha_cor": "#523438",
+  "linha_cobertura_pct": 6.7,
+  "niveis_de_tom": 9,
+  "sombra_cor": "#5f4852",
+  "luz_cor": "#d2be99",
+  "saturacao_mediana_pct": 36,
+  "contraste": 60.6
+ },
+ "48": {
+  "linha_espessura_px": [
+   3.8,
+   11.5
+  ],
+  "linha_cor": "#6f3637",
+  "linha_cobertura_pct": 11.3,
+  "niveis_de_tom": 10,
+  "sombra_cor": "#6f4242",
+  "luz_cor": "#d1b89d",
+  "saturacao_mediana_pct": 32,
+  "contraste": 70.1
+ }
+}

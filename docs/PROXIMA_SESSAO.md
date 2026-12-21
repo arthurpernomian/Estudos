@@ -20,6 +20,13 @@ _Última atualização: 21/12/2026_
   `producao-visual/referencias/recriacao-limites-e-linguagens.md` (proposta).
 
 ## Onde parou
+- **21/12 (mais recente):** conserto feito e skill criada (`.claude/skills/recriar-video-no-padrao/SKILL.md`).
+  - Conferência: `estilo.py`. Calibração honesta: achados e corrigidos 3 vazamentos (conteúdo, nitidez, JPEG). Hoje só ORDENA
+    variantes; quadros originais novos variam de 0,34 a 1,00. Para virar portão: mais referências-ouro de OUTROS vídeos do mesmo estilo.
+  - Extração: `ficha_visual.py`, com 48 fichas em `desmontagem/.../fichas-visuais/` (linha, tons, sombra, recortes 1:1, desenho de linhas).
+  - Geração: prompts v4 (modo estudo = editar o quadro; modo autoral = linhas + ficha) e `pacote-chatgpt-v4.zip` (fora do git).
+  - Padrão v0.1.0-proposta preenchido com medidas; portão e deriva testados (bloqueia sem aprovação; deriva achou as 3 medidas plantadas).
+  - Fila: estudo amador × profissional (Marvel): o usuário precisa fornecer os vídeos.
 - **21/12 (último):** usuário reprovou a prova do caminho A e os métodos de extração, conferência e geração.
   Ver `producao-visual/referencias/diagnostico-recriacao-21-12.md`. Caminho A só para montagem. Métricas = indício, não aprovação.
   Aguardando o usuário escolher a geração (a: editar quadro original / b: controle por estrutura / c: 3D Blender)

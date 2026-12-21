@@ -1,0 +1,7 @@
+data,ativo,servico,modelo,versao_modelo,seed,prompt_arquivo,referencias,resultado,aprovado,observacao
+2026-12-21,estilo_v1,ChatGPT,imagem do ChatGPT,não informada pelo serviço,não exposta,pacote-chatgpt v1 00a,plano_03.jpg;plano_20.jpg,anti-exemplos/v1__estilo_v1.jpg,nao,reprovado: anime saturado
+2026-12-21,ficha_maru_v1,ChatGPT,imagem do ChatGPT,não informada pelo serviço,não exposta,pacote-chatgpt v1 00b,estilo.png,anti-exemplos/v1__ficha_maru_v1.jpg,nao,reprovado: vetor chapado
+2026-12-21,ficha_elenco_v1,ChatGPT,imagem do ChatGPT,não informada pelo serviço,não exposta,pacote-chatgpt v1 00c,estilo.png;ficha_maru.png,anti-exemplos/v1__ficha_elenco_v1.jpg,nao,reprovado: proporções infantis
+2026-12-21,estilo_v2,ChatGPT,imagem do ChatGPT,não informada pelo serviço,não exposta,pacote-chatgpt v2 00a,plano_15.jpg;plano_20.jpg,anti-exemplos/v2__estilo_v2.jpg,nao,reprovado: apagado
+2026-12-21,ficha_maru_v2,ChatGPT,imagem do ChatGPT,não informada pelo serviço,não exposta,pacote-chatgpt v2 00b,plano_04.jpg;plano_09.jpg;estilo.png,anti-exemplos/v2__ficha_maru_v2.jpg,nao,mais próximo até agora; usado como design na v4
+2026-12-21,ficha_elenco_v2,ChatGPT,imagem do ChatGPT,não informada pelo serviço,não exposta,pacote-chatgpt v2 00c,plano_31.jpg;plano_02.jpg;estilo.png;ficha_maru.png,anti-exemplos/v2__ficha_elenco_v2.jpg,nao,designs usados como referência na v4

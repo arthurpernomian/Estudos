@@ -10,3 +10,5 @@ __pycache__/
 *.ocr.png
 pacote-chatgpt/
 *.zip
+pacote-chatgpt-v4/
+deriva-*.md

@@ -48,7 +48,8 @@ def main():
         res.append({"grupo": grupo, "regra": nome, "padrao": valor_padrao, "medido": medido, "ok": bool(ok), "detalhe": det})
 
     def campo(grupo, chave):
-        v = (P.get(grupo) or {}).get(chave)
+        g = P.get(grupo)
+        v = g.get(chave) if isinstance(g, dict) else g  # grupo pode apontar para um arquivo (ex.: texto_e_tom)
         if v is None:
             nao_def.append(f"{grupo}.{chave}")
         return v
