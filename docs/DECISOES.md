@@ -10,3 +10,6 @@
   > "Em cada uma dessas camadas, busque todas as informações disponiveis que tem em cada uma delas. Além do que você citou, o que mais teria dentro dessas categorias? Veja também como conseguir extrair essas informacoes da producao audiovisual. Tem informacoes que são correlacionadas e precisam ser analisadas juntas? Como você conseguiria garantir que as informações foram extraidas com exito? precisa de uma verificação que garanta o check-list delas."
 - Exigência sobre fontes e métodos (proposta de regra no `CLAUDE.md`, **aguardando aprovação**):
   > "Termine suas tarefas. Eu preciso garantir que você use as melhores fontes de pesquisas e use os melhores métodos sempre, como garantir isso?"
+- Pergunta sobre limites da recriação, linguagens e gargalos (respondida com proposta em
+  `producao-visual/referencias/recriacao-limites-e-linguagens.md`, **não aprovada**; as aprovações anteriores seguem pendentes):
+  > "Ao recriar esses elementos existe algum limite. Qual a linguagem de programação obtem o melhor resultado? As kinguagens tem usos específicos? Você tem algum gargalo para conseguir replicar essas informações? Como resolver?"
