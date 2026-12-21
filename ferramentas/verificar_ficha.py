@@ -165,11 +165,11 @@ def catalogo(destino):
          "e interpreta · **👁 manual** = olho e ouvido.", ""]
     for k, nome in modelo["camadas"].items():
         its = [i for i in modelo["itens"] if i["id"].startswith(k + ".")]
-        L += [f"## {nome}", "", "| id | item | o que observar | como extrair |", "|---|---|---|---|"]
+        L += [f"## {nome}", "", "| id | item | o que observar | como extrair | Bíblia |", "|---|---|---|---|---|"]
         for i in its:
             como = rot[i["como"]] + (f" — {i['ferramenta']}" if i.get("ferramenta") else "")
             dep = f" _(cruza: {', '.join(i['depende_de'])})_" if i.get("depende_de") else ""
-            L.append(f"| {i['id']} | {i['item']} | {i['detalhe']}{dep} | {como} |")
+            L.append(f"| {i['id']} | {i['item']} | {i['detalhe']}{dep} | {como} | {i.get('biblia', '')} |")
         L.append("")
     n = {c: sum(1 for i in modelo["itens"] if i["como"] == c) for c in rot}
     L.append(f"Total: {len(modelo['itens'])} itens — {n['auto']} automáticos, {n['semi']} semiautomáticos, {n['manual']} manuais.")

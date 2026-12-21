@@ -77,3 +77,12 @@
   `producao-visual/referencias/biblia-producao-audiovisual-1.0.md`) e perguntou se vale fazer um estudo assim para cada
   divisão da skill:
   > "Saiu errado. Os bonecos são gerados por imagem? Se não forem, eu não quero que sejam gerados imagens deles. Há alguns dias eu fiz um estudo de produção de audio. O que você acha de fazer um estudo desses de cada uma das divisões que a gente está criando na skill? Faz sentido? vai melhorar? Qual a sua opinião sobre?"
+- Fazer as três condições como estudos: (1) fundir o catálogo de 94 itens na Bíblia, sem documento paralelo; (2) cada
+  estudo testado no vídeo What If e aprovado pelo usuário; (3) estudos novos para as lacunas: produção de personagens e
+  cenários, roteiro e texto, verificação e identidade, limites das ferramentas de IA. Regra: maior biblioteca possível;
+  **nunca fixar um parâmetro como ideal**; cada opção com o estilo e o público em que funciona:
+  > "Faça isso: [...] Crie um estudo para cada item. ao realizar o estudo sempre procure ter a maior biblioteca de informações sobre o assunto. Você não pode fixar parametros, porque cada tipo de vídeo e público tem suas preferencias. Ex: esse movimento de camera é o ideal; essa constatação está errada. Eu quero que você consiga a maior variedade de parâmetros, porque ao analisar um vídeo referencia voce vai saber o que ele usa. O que é bom em um estilo, não necessariamente é bom em outro."
+- Revisar a Bíblia do usuário contra fontes primárias (a 1.0 fica guardada; as correções vão para a 1.1, cada uma com motivo e fonte):
+  > "Corrija a biblia que eu te mandei se ela estiver incorreta."
+- Padrão de qualidade de estudo (7 itens) em `producao-visual/referencias/estudos/padrao-de-estudo.md`:
+  > "O que seria um estudo com profundidade? O que ele deveria ter para ser profissional e abordar o tema por completo? Use isso para fazer os seus estudos"

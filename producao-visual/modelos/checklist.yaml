@@ -1,4 +1,7 @@
-# Catálogo de itens da desmontagem — fonte única do checklist.
+# Catálogo de itens da desmontagem — checklist de MEDIÇÃO da Bíblia de produção audiovisual.
+# Fundido na Bíblia em 21/12/2026: cada item aponta para o fundamento que ele mede (campo biblia:
+#   A01–A30 = estudo visual; B01–B20 = estudo de áudio; §N = seções da Bíblia; C/D/E/F = novos estudos).
+# O que observar e por quê fica na Bíblia; aqui ficam só o ID, a forma de extrair e a ferramenta.
 # PROPOSTA (21/12/2026), ainda não aprovada pelo usuário.
 #
 # como:
@@ -20,109 +23,109 @@ camadas:
 
 itens:
   # ---------------- 0. CONTEXTO E TÉCNICO ----------------
-  - {id: CTX.01, item: "Origem", detalhe: "Link, autor/canal, data de publicação, plataforma.", como: manual}
-  - {id: CTX.02, item: "Gênero e objetivo", detalhe: "Anúncio, tutorial, videoclipe, vlog, documentário, trend... O que o vídeo quer que o público faça ou sinta.", como: manual}
-  - {id: CTX.03, item: "Público presumido", detalhe: "Para quem foi feito (idade, nicho, nível de conhecimento).", como: manual}
-  - {id: CTX.04, item: "Duração total", detalhe: "Em segundos.", como: auto, ferramenta: ffprobe}
-  - {id: CTX.05, item: "Resolução e proporção", detalhe: "Largura x altura e proporção (9:16, 16:9, 1:1, 4:5).", como: auto, ferramenta: ffprobe}
-  - {id: CTX.06, item: "Taxa de quadros", detalhe: "fps; se é variável (VFR, típico de celular).", como: auto, ferramenta: ffprobe}
-  - {id: CTX.07, item: "Codec, bitrate e container", detalhe: "Indica qualidade e quantas vezes foi recomprimido.", como: auto, ferramenta: ffprobe}
-  - {id: CTX.08, item: "Formato do áudio", detalhe: "Canais (mono/estéreo), taxa de amostragem, codec.", como: auto, ferramenta: ffprobe}
-  - {id: CTX.09, item: "Metadados e faixas extras", detalhe: "Legendas embutidas, capítulos, software/aparelho de origem, data de criação.", como: auto, ferramenta: ffprobe}
-  - {id: CTX.10, item: "Área útil da imagem", detalhe: "Tarjas pretas (letterbox/pillarbox) e a área realmente usada.", como: auto, ferramenta: "ffmpeg cropdetect"}
-  - {id: CTX.11, item: "Zonas seguras da plataforma", detalhe: "Onde a interface (botões, legenda do post) cobre a imagem e se o vídeo respeita isso.", como: manual}
-  - {id: CTX.12, item: "Intenção em uma frase", detalhe: "Resultado da 1ª passada: o que o vídeo faz com quem assiste.", como: manual}
-  - {id: CTX.13, item: "Emoção dominante", detalhe: "O que se sente ao fim (curiosidade, riso, desejo, urgência, calma...).", como: manual}
+  - {id: CTX.01, item: "Origem", biblia: "§5 acervo; §2 referências", detalhe: "Link, autor/canal, data de publicação, plataforma.", como: manual}
+  - {id: CTX.02, item: "Gênero e objetivo", biblia: "§2 gênero e tom; §2 objetivo", detalhe: "Anúncio, tutorial, videoclipe, vlog, documentário, trend... O que o vídeo quer que o público faça ou sinta.", como: manual}
+  - {id: CTX.03, item: "Público presumido", biblia: "§2 público", detalhe: "Para quem foi feito (idade, nicho, nível de conhecimento).", como: manual}
+  - {id: CTX.04, item: "Duração total", biblia: "A30; B20", detalhe: "Em segundos.", como: auto, ferramenta: ffprobe}
+  - {id: CTX.05, item: "Resolução e proporção", biblia: "A30", detalhe: "Largura x altura e proporção (9:16, 16:9, 1:1, 4:5).", como: auto, ferramenta: ffprobe}
+  - {id: CTX.06, item: "Taxa de quadros", biblia: "A24; A30", detalhe: "fps; se é variável (VFR, típico de celular).", como: auto, ferramenta: ffprobe}
+  - {id: CTX.07, item: "Codec, bitrate e container", biblia: "A30", detalhe: "Indica qualidade e quantas vezes foi recomprimido.", como: auto, ferramenta: ffprobe}
+  - {id: CTX.08, item: "Formato do áudio", biblia: "B13; B20", detalhe: "Canais (mono/estéreo), taxa de amostragem, codec.", como: auto, ferramenta: ffprobe}
+  - {id: CTX.09, item: "Metadados e faixas extras", biblia: "A30", detalhe: "Legendas embutidas, capítulos, software/aparelho de origem, data de criação.", como: auto, ferramenta: ffprobe}
+  - {id: CTX.10, item: "Área útil da imagem", biblia: "A30", detalhe: "Tarjas pretas (letterbox/pillarbox) e a área realmente usada.", como: auto, ferramenta: "ffmpeg cropdetect"}
+  - {id: CTX.11, item: "Zonas seguras da plataforma", biblia: "§2 formato e plataforma; A29", detalhe: "Onde a interface (botões, legenda do post) cobre a imagem e se o vídeo respeita isso.", como: manual}
+  - {id: CTX.12, item: "Intenção em uma frase", biblia: "A01; §2 objetivo", detalhe: "Resultado da 1ª passada: o que o vídeo faz com quem assiste.", como: manual}
+  - {id: CTX.13, item: "Emoção dominante", biblia: "§2 objetivo e intenção emocional", detalhe: "O que se sente ao fim (curiosidade, riso, desejo, urgência, calma...).", como: manual}
 
   # ---------------- 1. CONTEÚDO ----------------
-  - {id: CON.01, item: "Transcrição com tempos", detalhe: "Tudo o que é falado, com início/fim de cada frase e palavra.", como: semi, ferramenta: "faster-whisper (conferir nomes, gírias e termos técnicos)"}
-  - {id: CON.02, item: "Mensagem central", detalhe: "A tese ou ideia que sobra se tudo o mais for removido.", como: manual}
-  - {id: CON.03, item: "Estrutura em blocos", detalhe: "Blocos com tempo de início/fim e função: gancho, contexto, desenvolvimento, virada, clímax, fechamento, CTA.", como: manual}
-  - {id: CON.04, item: "Gancho (0-3 s)", detalhe: "O que promete, que pergunta abre, que tensão cria. Por que alguém não arrasta.", como: manual}
-  - {id: CON.05, item: "Curva de tensão", detalhe: "Onde sobe, onde descansa, onde resolve. Loops abertos e quando fecham.", como: manual}
-  - {id: CON.06, item: "Ponto de vista e narrador", detalhe: "1ª ou 3ª pessoa, voz off, fala para a câmera, entrevista, diálogo, sem fala.", como: manual}
-  - {id: CON.07, item: "Pessoas e papéis", detalhe: "Quem aparece e que função tem (especialista, cliente, personagem, figurante).", como: manual}
-  - {id: CON.08, item: "Argumentos e provas", detalhe: "Fatos, dados, demonstrações, depoimentos, antes/depois; em que ordem aparecem.", como: manual}
-  - {id: CON.09, item: "Linguagem e tom", detalhe: "Formal/informal, vocabulário, bordões, perguntas retóricas, repetições, gatilhos.", como: manual}
-  - {id: CON.10, item: "Densidade de fala", detalhe: "Palavras por minuto e % do tempo com fala.", como: semi, ferramenta: "a partir da transcrição"}
-  - {id: CON.11, item: "Chamada para ação", detalhe: "Qual é, em que momento, por qual canal (fala, texto, gesto).", como: manual}
-  - {id: CON.12, item: "Texto na tela (conteúdo)", detalhe: "Tudo o que está escrito; se repete a fala, resume ou acrescenta.", como: semi, ferramenta: "OCR tesseract nos quadros-chave (conferir)"}
-  - {id: CON.13, item: "Referências e intertexto", detalhe: "Memes, trends, citações, paródias, referências culturais.", como: manual}
-  - {id: CON.14, item: "Surpresa e humor", detalhe: "Reviravoltas, quebra de expectativa, piadas, onde ficam.", como: manual}
-  - {id: CON.15, item: "Final e loop", detalhe: "Como termina; se o fim emenda no começo para gerar replay.", como: manual}
-  - {id: CON.16, item: "Subtexto", detalhe: "O que é mostrado e não dito; valores, status, identidade transmitidos.", como: manual}
+  - {id: CON.01, item: "Transcrição com tempos", biblia: "D", detalhe: "Tudo o que é falado, com início/fim de cada frase e palavra.", como: semi, ferramenta: "faster-whisper (conferir nomes, gírias e termos técnicos)"}
+  - {id: CON.02, item: "Mensagem central", biblia: "D", detalhe: "A tese ou ideia que sobra se tudo o mais for removido.", como: manual}
+  - {id: CON.03, item: "Estrutura em blocos", biblia: "D; §2 curva de cada cena", detalhe: "Blocos com tempo de início/fim e função: gancho, contexto, desenvolvimento, virada, clímax, fechamento, CTA.", como: manual}
+  - {id: CON.04, item: "Gancho (0-3 s)", biblia: "D; A03", detalhe: "O que promete, que pergunta abre, que tensão cria. Por que alguém não arrasta.", como: manual}
+  - {id: CON.05, item: "Curva de tensão", biblia: "D; A03", detalhe: "Onde sobe, onde descansa, onde resolve. Loops abertos e quando fecham.", como: manual}
+  - {id: CON.06, item: "Ponto de vista e narrador", biblia: "D; A02", detalhe: "1ª ou 3ª pessoa, voz off, fala para a câmera, entrevista, diálogo, sem fala.", como: manual}
+  - {id: CON.07, item: "Pessoas e papéis", biblia: "A04; A05", detalhe: "Quem aparece e que função tem (especialista, cliente, personagem, figurante).", como: manual}
+  - {id: CON.08, item: "Argumentos e provas", biblia: "D", detalhe: "Fatos, dados, demonstrações, depoimentos, antes/depois; em que ordem aparecem.", como: manual}
+  - {id: CON.09, item: "Linguagem e tom", biblia: "D", detalhe: "Formal/informal, vocabulário, bordões, perguntas retóricas, repetições, gatilhos.", como: manual}
+  - {id: CON.10, item: "Densidade de fala", biblia: "D; B03", detalhe: "Palavras por minuto e % do tempo com fala.", como: semi, ferramenta: "a partir da transcrição"}
+  - {id: CON.11, item: "Chamada para ação", biblia: "D", detalhe: "Qual é, em que momento, por qual canal (fala, texto, gesto).", como: manual}
+  - {id: CON.12, item: "Texto na tela (conteúdo)", biblia: "A29; D", detalhe: "Tudo o que está escrito; se repete a fala, resume ou acrescenta.", como: semi, ferramenta: "OCR tesseract nos quadros-chave (conferir)"}
+  - {id: CON.13, item: "Referências e intertexto", biblia: "D", detalhe: "Memes, trends, citações, paródias, referências culturais.", como: manual}
+  - {id: CON.14, item: "Surpresa e humor", biblia: "D", detalhe: "Reviravoltas, quebra de expectativa, piadas, onde ficam.", como: manual}
+  - {id: CON.15, item: "Final e loop", biblia: "D", detalhe: "Como termina; se o fim emenda no começo para gerar replay.", como: manual}
+  - {id: CON.16, item: "Subtexto", biblia: "D; A19", detalhe: "O que é mostrado e não dito; valores, status, identidade transmitidos.", como: manual}
 
   # ---------------- 2. ÁUDIO ----------------
-  - {id: AUD.01, item: "Inventário de fontes sonoras", detalhe: "Voz, música, efeitos, ambiente, foley, silêncio; quando cada um entra e sai.", como: manual}
-  - {id: AUD.02, item: "Voz: quem e como soa", detalhe: "Timbre, grave/agudo, idade aparente, sotaque, energia; voz real, dublada ou sintética.", como: manual}
-  - {id: AUD.03, item: "Voz: ritmo e entonação", detalhe: "Velocidade, pausas, ênfases, subidas e descidas de tom.", como: semi, ferramenta: "transcrição + detecção de silêncio"}
-  - {id: AUD.04, item: "Voz: captação e tratamento", detalhe: "Lapela, microfone de estúdio, câmera, eco de sala; compressão, EQ, de-esser, reverb.", como: manual}
-  - {id: AUD.05, item: "Música: identidade", detalhe: "Gênero, instrumentos, clima; nome da faixa se for conhecida (Shazam).", como: manual}
-  - {id: AUD.06, item: "Música: BPM e batidas", detalhe: "Andamento e posição das batidas.", como: semi, ferramenta: "librosa beat_track (conferir; erra o dobro/metade)"}
-  - {id: AUD.07, item: "Música: estrutura e energia", detalhe: "Intro, crescimento, drop, refrão, quebra; curva de energia.", como: semi, ferramenta: "curva RMS + ouvido"}
-  - {id: AUD.08, item: "Música: tonalidade", detalhe: "Tom e modo (maior/menor).", como: semi, ferramenta: "librosa chroma + perfil Krumhansl (estimativa)"}
-  - {id: AUD.09, item: "Música: origem e licença", detalhe: "Biblioteca, áudio em alta da plataforma, trilha original, licenciada.", como: manual}
-  - {id: AUD.10, item: "Efeitos sonoros", detalhe: "Lista com tempo: whoosh, riser, impacto, pop, clique, notificação, risada...", como: semi, ferramenta: "onsets librosa como candidatos + ouvido"}
-  - {id: AUD.11, item: "Ambiente e foley", detalhe: "Som de fundo, room tone, ruídos de ação (passos, objetos).", como: manual}
-  - {id: AUD.12, item: "Silêncios", detalhe: "Onde o som some e por quanto tempo.", como: auto, ferramenta: "ffmpeg silencedetect"}
-  - {id: AUD.13, item: "Loudness", detalhe: "Volume integrado (LUFS), faixa dinâmica (LRA), pico real (dBTP).", como: auto, ferramenta: "ffmpeg ebur128"}
-  - {id: AUD.14, item: "Mixagem voz x música", detalhe: "Quem domina; se a música abaixa quando a voz entra (ducking).", como: semi, ferramenta: "curva RMS + ouvido"}
-  - {id: AUD.15, item: "Espacialização", detalhe: "Mono/estéreo real, abertura, panorâmica.", como: auto, ferramenta: "correlação entre canais"}
-  - {id: AUD.16, item: "Espectro", detalhe: "Graves, médios, agudos; som cheio, fino, abafado, brilhante.", como: semi, ferramenta: "espectrograma + ouvido"}
-  - {id: AUD.17, item: "Clima sonoro x emoção", detalhe: "Como o som sustenta (ou contradiz) a emoção pretendida.", como: manual}
+  - {id: AUD.01, item: "Inventário de fontes sonoras", biblia: "B08; B19", detalhe: "Voz, música, efeitos, ambiente, foley, silêncio; quando cada um entra e sai.", como: manual}
+  - {id: AUD.02, item: "Voz: quem e como soa", biblia: "B03", detalhe: "Timbre, grave/agudo, idade aparente, sotaque, energia; voz real, dublada ou sintética.", como: manual}
+  - {id: AUD.03, item: "Voz: ritmo e entonação", biblia: "B03; B02", detalhe: "Velocidade, pausas, ênfases, subidas e descidas de tom.", como: semi, ferramenta: "transcrição + detecção de silêncio"}
+  - {id: AUD.04, item: "Voz: captação e tratamento", biblia: "B02; B15; §4 processos", detalhe: "Lapela, microfone de estúdio, câmera, eco de sala; compressão, EQ, de-esser, reverb.", como: manual}
+  - {id: AUD.05, item: "Música: identidade", biblia: "B09", detalhe: "Gênero, instrumentos, clima; nome da faixa se for conhecida (Shazam).", como: manual}
+  - {id: AUD.06, item: "Música: BPM e batidas", biblia: "B09", detalhe: "Andamento e posição das batidas.", como: semi, ferramenta: "librosa beat_track (conferir; erra o dobro/metade)"}
+  - {id: AUD.07, item: "Música: estrutura e energia", biblia: "B09; B11", detalhe: "Intro, crescimento, drop, refrão, quebra; curva de energia.", como: semi, ferramenta: "curva RMS + ouvido"}
+  - {id: AUD.08, item: "Música: tonalidade", biblia: "B09", detalhe: "Tom e modo (maior/menor).", como: semi, ferramenta: "librosa chroma + perfil Krumhansl (estimativa)"}
+  - {id: AUD.09, item: "Música: origem e licença", biblia: "B09; F", detalhe: "Biblioteca, áudio em alta da plataforma, trilha original, licenciada.", como: manual}
+  - {id: AUD.10, item: "Efeitos sonoros", biblia: "B07; vocabulário de 18 efeitos", detalhe: "Lista com tempo: whoosh, riser, impacto, pop, clique, notificação, risada...", como: semi, ferramenta: "onsets librosa como candidatos + ouvido"}
+  - {id: AUD.11, item: "Ambiente e foley", biblia: "B04; B05; B06", detalhe: "Som de fundo, room tone, ruídos de ação (passos, objetos).", como: manual}
+  - {id: AUD.12, item: "Silêncios", biblia: "B12", detalhe: "Onde o som some e por quanto tempo.", como: auto, ferramenta: "ffmpeg silencedetect"}
+  - {id: AUD.13, item: "Loudness", biblia: "B20; B11", detalhe: "Volume integrado (LUFS), faixa dinâmica (LRA), pico real (dBTP).", como: auto, ferramenta: "ffmpeg ebur128"}
+  - {id: AUD.14, item: "Mixagem voz x música", biblia: "B19; §4 ducking", detalhe: "Quem domina; se a música abaixa quando a voz entra (ducking).", como: semi, ferramenta: "curva RMS + ouvido"}
+  - {id: AUD.15, item: "Espacialização", biblia: "B13", detalhe: "Mono/estéreo real, abertura, panorâmica.", como: auto, ferramenta: "correlação entre canais"}
+  - {id: AUD.16, item: "Espectro", biblia: "B17", detalhe: "Graves, médios, agudos; som cheio, fino, abafado, brilhante.", como: semi, ferramenta: "espectrograma + ouvido"}
+  - {id: AUD.17, item: "Clima sonoro x emoção", biblia: "B01; B09", detalhe: "Como o som sustenta (ou contradiz) a emoção pretendida.", como: manual}
 
   # ---------------- 3. VISUAL ----------------
-  - {id: VIS.01, item: "Tamanho dos planos", detalhe: "Por plano: grande geral, geral, médio, americano, close, primeiríssimo, detalhe.", como: manual, ferramenta: "quadros-chave"}
-  - {id: VIS.02, item: "Ângulo de câmera", detalhe: "Altura do olho, plongée, contra-plongée, zenital, holandês, POV.", como: manual, ferramenta: "quadros-chave"}
-  - {id: VIS.03, item: "Composição", detalhe: "Terços, centro, simetria, linhas, espaço negativo, onde o sujeito fica no quadro vertical, profundidade.", como: manual, ferramenta: "quadros-chave"}
-  - {id: VIS.04, item: "Movimento de câmera", detalhe: "Fixa, pan, tilt, travelling, dolly, handheld, gimbal, drone, zoom; quanto se mexe.", como: semi, ferramenta: "fluxo óptico por plano + olho"}
-  - {id: VIS.05, item: "Movimento no quadro", detalhe: "Como o sujeito e os objetos se movem; direção do movimento entre planos.", como: manual}
-  - {id: VIS.06, item: "Lente e profundidade de campo", detalhe: "Grande-angular/tele, distorção, fundo desfocado, bokeh.", como: manual, ferramenta: "quadros-chave"}
-  - {id: VIS.07, item: "Foco", detalhe: "Troca de foco (rack focus), foco perdido proposital, desfoque de transição.", como: manual}
-  - {id: VIS.08, item: "Iluminação", detalhe: "Clave alta/baixa, direção e dureza da luz, contraluz, luzes práticas no cenário, luz natural.", como: manual, ferramenta: "quadros-chave"}
-  - {id: VIS.09, item: "Exposição e contraste", detalhe: "Brilho médio e contraste por plano e ao longo do vídeo.", como: auto, ferramenta: "OpenCV"}
-  - {id: VIS.10, item: "Paleta de cores", detalhe: "Cores dominantes por plano e do vídeo inteiro.", como: auto, ferramenta: "k-means sobre os quadros-chave"}
-  - {id: VIS.11, item: "Tratamento de cor", detalhe: "Quente/frio, saturação, look (filme, teal & orange, dessaturado), consistência entre planos.", como: semi, ferramenta: "saturação/matiz medidos + olho"}
-  - {id: VIS.12, item: "Textura da imagem", detalhe: "Grão, nitidez, ruído, compressão; cara de celular, câmera ou cinema.", como: manual}
-  - {id: VIS.13, item: "Velocidade", detalhe: "Câmera lenta, acelerado, timelapse, speed ramp, reverso.", como: manual}
-  - {id: VIS.14, item: "Direção de arte", detalhe: "Locação/cenário, objetos, figurino, maquiagem, cores dos objetos em cena.", como: manual}
-  - {id: VIS.15, item: "Pessoas em cena", detalhe: "Expressão, gestos, olhar para a câmera, postura, atuação natural ou encenada.", como: manual}
-  - {id: VIS.16, item: "Tipografia e texto animado", detalhe: "Fonte, peso, tamanho, cor, contorno/sombra, caixa de fundo, posição, animação de entrada/saída.", como: semi, ferramenta: "OCR mostra onde há texto; estilo é manual"}
-  - {id: VIS.17, item: "Legendas", detalhe: "Estilo (frase, palavra a palavra, karaokê), destaque de palavra, posição.", como: manual}
-  - {id: VIS.18, item: "Grafismos", detalhe: "Ícones, setas, emojis, stickers, molduras, barras de progresso, telas de interface.", como: manual}
-  - {id: VIS.19, item: "Efeitos visuais", detalhe: "Zoom digital (punch-in), tremor, glitch, chroma key, máscaras, tracking, composições, partículas.", como: manual}
-  - {id: VIS.20, item: "Marca", detalhe: "Logo, cores de marca, assinatura visual recorrente.", como: manual}
+  - {id: VIS.01, item: "Tamanho dos planos", biblia: "A09", detalhe: "Por plano: grande geral, geral, médio, americano, close, primeiríssimo, detalhe.", como: manual, ferramenta: "quadros-chave"}
+  - {id: VIS.02, item: "Ângulo de câmera", biblia: "A10", detalhe: "Altura do olho, plongée, contra-plongée, zenital, holandês, POV.", como: manual, ferramenta: "quadros-chave"}
+  - {id: VIS.03, item: "Composição", biblia: "A08; A07", detalhe: "Terços, centro, simetria, linhas, espaço negativo, onde o sujeito fica no quadro vertical, profundidade.", como: manual, ferramenta: "quadros-chave"}
+  - {id: VIS.04, item: "Movimento de câmera", biblia: "A14", detalhe: "Fixa, pan, tilt, travelling, dolly, handheld, gimbal, drone, zoom; quanto se mexe.", como: semi, ferramenta: "fluxo óptico por plano + olho"}
+  - {id: VIS.05, item: "Movimento no quadro", biblia: "A04; A22", detalhe: "Como o sujeito e os objetos se movem; direção do movimento entre planos.", como: manual}
+  - {id: VIS.06, item: "Lente e profundidade de campo", biblia: "A11; A13", detalhe: "Grande-angular/tele, distorção, fundo desfocado, bokeh.", como: manual, ferramenta: "quadros-chave"}
+  - {id: VIS.07, item: "Foco", biblia: "A13", detalhe: "Troca de foco (rack focus), foco perdido proposital, desfoque de transição.", como: manual}
+  - {id: VIS.08, item: "Iluminação", biblia: "A16; A17", detalhe: "Clave alta/baixa, direção e dureza da luz, contraluz, luzes práticas no cenário, luz natural.", como: manual, ferramenta: "quadros-chave"}
+  - {id: VIS.09, item: "Exposição e contraste", biblia: "A17", detalhe: "Brilho médio e contraste por plano e ao longo do vídeo.", como: auto, ferramenta: "OpenCV"}
+  - {id: VIS.10, item: "Paleta de cores", biblia: "A18", detalhe: "Cores dominantes por plano e do vídeo inteiro.", como: auto, ferramenta: "k-means sobre os quadros-chave"}
+  - {id: VIS.11, item: "Tratamento de cor", biblia: "A28; A18", detalhe: "Quente/frio, saturação, look (filme, teal & orange, dessaturado), consistência entre planos.", como: semi, ferramenta: "saturação/matiz medidos + olho"}
+  - {id: VIS.12, item: "Textura da imagem", biblia: "A21; A28; C", detalhe: "Grão, nitidez, ruído, compressão; cara de celular, câmera ou cinema.", como: manual}
+  - {id: VIS.13, item: "Velocidade", biblia: "A24", detalhe: "Câmera lenta, acelerado, timelapse, speed ramp, reverso.", como: manual}
+  - {id: VIS.14, item: "Direção de arte", biblia: "A19", detalhe: "Locação/cenário, objetos, figurino, maquiagem, cores dos objetos em cena.", como: manual}
+  - {id: VIS.15, item: "Pessoas em cena", biblia: "A05; A20", detalhe: "Expressão, gestos, olhar para a câmera, postura, atuação natural ou encenada.", como: manual}
+  - {id: VIS.16, item: "Tipografia e texto animado", biblia: "A29", detalhe: "Fonte, peso, tamanho, cor, contorno/sombra, caixa de fundo, posição, animação de entrada/saída.", como: semi, ferramenta: "OCR mostra onde há texto; estilo é manual"}
+  - {id: VIS.17, item: "Legendas", biblia: "A29; D", detalhe: "Estilo (frase, palavra a palavra, karaokê), destaque de palavra, posição.", como: manual}
+  - {id: VIS.18, item: "Grafismos", biblia: "A29", detalhe: "Ícones, setas, emojis, stickers, molduras, barras de progresso, telas de interface.", como: manual}
+  - {id: VIS.19, item: "Efeitos visuais", biblia: "A27; C", detalhe: "Zoom digital (punch-in), tremor, glitch, chroma key, máscaras, tracking, composições, partículas.", como: manual}
+  - {id: VIS.20, item: "Marca", biblia: "E", detalhe: "Logo, cores de marca, assinatura visual recorrente.", como: manual}
 
   # ---------------- 4. MONTAGEM ----------------
-  - {id: MON.01, item: "Lista de cortes", detalhe: "Tempo de cada corte.", como: semi, ferramenta: "detecção de cena ffmpeg (conferir na folha de contato: falsos e perdidos)"}
-  - {id: MON.02, item: "Estatística dos planos", detalhe: "Número de planos; duração média, mediana, mínima e máxima.", como: semi, ferramenta: "derivado de MON.01"}
-  - {id: MON.03, item: "Curva de ritmo", detalhe: "Duração dos planos ao longo do tempo: onde acelera e onde respira.", como: semi, ferramenta: "gráfico da linha do tempo"}
-  - {id: MON.04, item: "Tipos de corte", detalhe: "Seco, jump cut, match cut, corte na ação, J-cut/L-cut, inserto, contraplano.", como: manual}
-  - {id: MON.05, item: "Transições", detalhe: "Fusão, fade para preto/branco, whip pan, zoom, wipe, máscara, glitch.", como: semi, ferramenta: "blackdetect acha fades para preto; o resto é olho"}
-  - {id: MON.06, item: "Continuidade", detalhe: "Eixo, direção de olhar e de movimento, raccord de luz e objetos; quebras propositais.", como: manual}
-  - {id: MON.07, item: "Organização do tempo", detalhe: "Linear, flashback, montagem paralela, sequência de montagem (montage), tempo real.", como: manual}
-  - {id: MON.08, item: "Planos repetidos", detalhe: "Reaproveitamento do mesmo plano ou de planos quase iguais.", como: semi, ferramenta: "hash perceptual dos quadros-chave"}
-  - {id: MON.09, item: "Congelamentos", detalhe: "Freeze frame, imagem estática, foto.", como: semi, ferramenta: "ffmpeg freezedetect"}
-  - {id: MON.10, item: "A-roll x B-roll", detalhe: "Proporção entre a imagem principal (quem fala) e as imagens de cobertura.", como: manual}
-  - {id: MON.11, item: "Primeiro corte", detalhe: "Quanto tempo até o primeiro corte.", como: semi, ferramenta: "derivado de MON.01"}
-  - {id: MON.12, item: "Fechamento da edição", detalhe: "Corte seco, fade, tela final, loop.", como: manual}
-  - {id: MON.13, item: "Ferramenta e estilo provável", detalhe: "Template de app, editor profissional, motion design; o que denuncia isso.", como: manual}
+  - {id: MON.01, item: "Lista de cortes", biblia: "A25", detalhe: "Tempo de cada corte.", como: semi, ferramenta: "detecção de cena ffmpeg (conferir na folha de contato: falsos e perdidos)"}
+  - {id: MON.02, item: "Estatística dos planos", biblia: "A25", detalhe: "Número de planos; duração média, mediana, mínima e máxima.", como: semi, ferramenta: "derivado de MON.01"}
+  - {id: MON.03, item: "Curva de ritmo", biblia: "A25", detalhe: "Duração dos planos ao longo do tempo: onde acelera e onde respira.", como: semi, ferramenta: "gráfico da linha do tempo"}
+  - {id: MON.04, item: "Tipos de corte", biblia: "A25; §3 montagem", detalhe: "Seco, jump cut, match cut, corte na ação, J-cut/L-cut, inserto, contraplano.", como: manual}
+  - {id: MON.05, item: "Transições", biblia: "A26; §3 montagem", detalhe: "Fusão, fade para preto/branco, whip pan, zoom, wipe, máscara, glitch.", como: semi, ferramenta: "blackdetect acha fades para preto; o resto é olho"}
+  - {id: MON.06, item: "Continuidade", biblia: "A26; A15", detalhe: "Eixo, direção de olhar e de movimento, raccord de luz e objetos; quebras propositais.", como: manual}
+  - {id: MON.07, item: "Organização do tempo", biblia: "A26; D", detalhe: "Linear, flashback, montagem paralela, sequência de montagem (montage), tempo real.", como: manual}
+  - {id: MON.08, item: "Planos repetidos", biblia: "A25", detalhe: "Reaproveitamento do mesmo plano ou de planos quase iguais.", como: semi, ferramenta: "hash perceptual dos quadros-chave"}
+  - {id: MON.09, item: "Congelamentos", biblia: "A24", detalhe: "Freeze frame, imagem estática, foto.", como: semi, ferramenta: "ffmpeg freezedetect"}
+  - {id: MON.10, item: "A-roll x B-roll", biblia: "A06", detalhe: "Proporção entre a imagem principal (quem fala) e as imagens de cobertura.", como: manual}
+  - {id: MON.11, item: "Primeiro corte", biblia: "A25; D", detalhe: "Quanto tempo até o primeiro corte.", como: semi, ferramenta: "derivado de MON.01"}
+  - {id: MON.12, item: "Fechamento da edição", biblia: "A26", detalhe: "Corte seco, fade, tela final, loop.", como: manual}
+  - {id: MON.13, item: "Ferramenta e estilo provável", biblia: "C", detalhe: "Template de app, editor profissional, motion design; o que denuncia isso.", como: manual}
 
   # ---------------- 5. ENCAIXE (CORRELAÇÕES) ----------------
-  - {id: ENC.01, item: "Corte x batida", detalhe: "Quantos cortes caem na batida, comparado ao acaso.", como: semi, ferramenta: "cálculo automático", depende_de: [MON.01, AUD.06]}
-  - {id: ENC.02, item: "Corte x fala", detalhe: "Corta no fim da frase, na pausa, no meio da palavra (jump cut)?", como: semi, ferramenta: "cálculo automático", depende_de: [MON.01, CON.01, AUD.12]}
-  - {id: ENC.03, item: "Texto x fala", detalhe: "O texto aparece junto com a palavra? Antes? Repete ou complementa?", como: manual, depende_de: [VIS.16, CON.01, CON.12]}
-  - {id: ENC.04, item: "Efeito sonoro x evento visual", detalhe: "Whoosh na transição, pop no texto, impacto no corte.", como: manual, depende_de: [AUD.10, MON.05, VIS.18]}
-  - {id: ENC.05, item: "Energia sonora x ritmo de corte", detalhe: "Nos trechos mais intensos os planos ficam mais curtos?", como: semi, ferramenta: "correlação automática", depende_de: [AUD.07, MON.03]}
-  - {id: ENC.06, item: "Cor e luz x narrativa", detalhe: "A cor ou a luz muda nas viradas da história?", como: manual, depende_de: [VIS.10, VIS.11, CON.03]}
-  - {id: ENC.07, item: "Música x estrutura", detalhe: "Drop, entrada ou corte da música coincidem com as viradas?", como: manual, depende_de: [AUD.07, CON.03]}
-  - {id: ENC.08, item: "Movimento x ritmo", detalhe: "Movimentos de câmera ou do sujeito acompanham o andamento?", como: manual, depende_de: [VIS.04, AUD.06]}
-  - {id: ENC.09, item: "Imagem x fala", detalhe: "A imagem é redundante (mostra o que é dito), complementar ou contraditória?", como: manual, depende_de: [CON.01, VIS.01]}
-  - {id: ENC.10, item: "Anatomia do gancho", detalhe: "O que som, imagem, texto e fala fazem juntos nos primeiros 3 s.", como: manual, depende_de: [CON.04, AUD.01, VIS.16]}
-  - {id: ENC.11, item: "Silêncio x imagem", detalhe: "O que a imagem faz quando o som some (pausa dramática, respiro).", como: manual, depende_de: [AUD.12]}
-  - {id: ENC.12, item: "Assinatura", detalhe: "Os 3 a 5 elementos que carregam o efeito do vídeo; prioridade da recriação.", como: manual, depende_de: [CTX.12, CON.03, AUD.01, VIS.01, MON.03]}
+  - {id: ENC.01, item: "Corte x batida", biblia: "A29; B09", detalhe: "Quantos cortes caem na batida, comparado ao acaso.", como: semi, ferramenta: "cálculo automático", depende_de: [MON.01, AUD.06]}
+  - {id: ENC.02, item: "Corte x fala", biblia: "A25; B02", detalhe: "Corta no fim da frase, na pausa, no meio da palavra (jump cut)?", como: semi, ferramenta: "cálculo automático", depende_de: [MON.01, CON.01, AUD.12]}
+  - {id: ENC.03, item: "Texto x fala", biblia: "A29; D", detalhe: "O texto aparece junto com a palavra? Antes? Repete ou complementa?", como: manual, depende_de: [VIS.16, CON.01, CON.12]}
+  - {id: ENC.04, item: "Efeito sonoro x evento visual", biblia: "B07; A29", detalhe: "Whoosh na transição, pop no texto, impacto no corte.", como: manual, depende_de: [AUD.10, MON.05, VIS.18]}
+  - {id: ENC.05, item: "Energia sonora x ritmo de corte", biblia: "B11; A25", detalhe: "Nos trechos mais intensos os planos ficam mais curtos?", como: semi, ferramenta: "correlação automática", depende_de: [AUD.07, MON.03]}
+  - {id: ENC.06, item: "Cor e luz x narrativa", biblia: "A18", detalhe: "A cor ou a luz muda nas viradas da história?", como: manual, depende_de: [VIS.10, VIS.11, CON.03]}
+  - {id: ENC.07, item: "Música x estrutura", biblia: "B09; B10", detalhe: "Drop, entrada ou corte da música coincidem com as viradas?", como: manual, depende_de: [AUD.07, CON.03]}
+  - {id: ENC.08, item: "Movimento x ritmo", biblia: "A14; A23", detalhe: "Movimentos de câmera ou do sujeito acompanham o andamento?", como: manual, depende_de: [VIS.04, AUD.06]}
+  - {id: ENC.09, item: "Imagem x fala", biblia: "A29; D", detalhe: "A imagem é redundante (mostra o que é dito), complementar ou contraditória?", como: manual, depende_de: [CON.01, VIS.01]}
+  - {id: ENC.10, item: "Anatomia do gancho", biblia: "D; A03", detalhe: "O que som, imagem, texto e fala fazem juntos nos primeiros 3 s.", como: manual, depende_de: [CON.04, AUD.01, VIS.16]}
+  - {id: ENC.11, item: "Silêncio x imagem", biblia: "B12", detalhe: "O que a imagem faz quando o som some (pausa dramática, respiro).", como: manual, depende_de: [AUD.12]}
+  - {id: ENC.12, item: "Assinatura", biblia: "E", detalhe: "Os 3 a 5 elementos que carregam o efeito do vídeo; prioridade da recriação.", como: manual, depende_de: [CTX.12, CON.03, AUD.01, VIS.01, MON.03]}
 
   # ---------------- 6. VERIFICAÇÃO ----------------
-  - {id: VER.01, item: "Conferência das detecções", detalhe: "Cortes, batidas e OCR conferidos na folha de contato e no ouvido; erros anotados.", como: manual, depende_de: [MON.01, AUD.06, CON.12]}
-  - {id: VER.02, item: "Segunda passada com a ficha", detalhe: "Rever o vídeo inteiro lendo a ficha; anotar o que faltou ou está errado.", como: manual}
-  - {id: VER.03, item: "Teste de reconstrução", detalhe: "Só com a ficha, dá para descrever o vídeo plano a plano sem assistir? Se não, falta informação.", como: manual}
+  - {id: VER.01, item: "Conferência das detecções", biblia: "E", detalhe: "Cortes, batidas e OCR conferidos na folha de contato e no ouvido; erros anotados.", como: manual, depende_de: [MON.01, AUD.06, CON.12]}
+  - {id: VER.02, item: "Segunda passada com a ficha", biblia: "E; checklists A §7 e B §7", detalhe: "Rever o vídeo inteiro lendo a ficha; anotar o que faltou ou está errado.", como: manual}
+  - {id: VER.03, item: "Teste de reconstrução", biblia: "E", detalhe: "Só com a ficha, dá para descrever o vídeo plano a plano sem assistir? Se não, falta informação.", como: manual}
