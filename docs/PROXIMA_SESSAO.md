@@ -3,16 +3,18 @@
 _Última atualização: 21/12/2026_
 
 ## Feito
-- Repositório iniciado (estava vazio).
-- Criados `CLAUDE.md`, `docs/DECISOES.md`, este arquivo e a estrutura
+- Repositório iniciado; `CLAUDE.md`, `docs/DECISOES.md`, este arquivo e a estrutura
   `producao-visual/{desmontagem,recriacao,referencias}`.
+- Proposta de método de desmontagem em `producao-visual/referencias/metodo-de-desmontagem.md`
+  (resposta à pergunta do usuário sobre como olhar uma produção). **Ainda não aprovada.**
 
 ## Onde parou
-- Foco definido (desmontagem de vídeos, recriação, produção visual). Nenhum vídeo analisado ainda.
+- Nenhum vídeo analisado ainda.
 
 ## Próximos passos
-- Usuário escolher o primeiro vídeo para desmontar (link ou arquivo).
-- Definir junto com ele o formato da ficha de desmontagem (o que analisar e como registrar).
+- Usuário aprovar/ajustar o método.
+- Usuário escolher o primeiro vídeo para desmontar; testar o método nele.
+- Transformar o método numa ficha de desmontagem (modelo para cada vídeo).
 
 ## Pendências
-- Nenhuma.
+- Aprovação do método.
