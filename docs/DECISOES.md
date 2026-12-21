@@ -159,3 +159,7 @@
   Consequência: paro de entregar remendos no caminho atual. Diagnóstico do que este caminho consegue e não consegue, e do que
   seria preciso para nível de estúdio grande, em `producao-visual/referencias/diagnostico-qualidade-estudio-21-12.md`.
   O usuário decide o caminho antes de qualquer trabalho novo de personagem.
+- Caminho escolhido para os personagens (T11), 21/12/2026:
+  > "Personagens prontos"
+  Caminho 2 do diagnóstico: personagens 3D profissionais prontos (licenciados) + animações de biblioteca profissional.
+  Próximo: pesquisa com fontes abertas e citadas; lista curta com preço, licença e teto de qualidade; o usuário escolhe e compra.
