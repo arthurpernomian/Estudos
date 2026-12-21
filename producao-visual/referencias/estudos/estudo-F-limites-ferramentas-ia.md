@@ -52,7 +52,7 @@ alimenta as mesmas decisões.
 | Treinar ou ajustar modelos (fine-tuning, LoRA próprio) | não há placa de vídeo no ambiente; citado só como opção | — |
 
 ### Para que vídeos vale
-Para qualquer vídeo em que alguma etapa use IA: animação 2D, 3D, mista (como o What If), explicativo com
+Para qualquer vídeo em que alguma etapa use IA: animação 2D, 3D, mista (personagem sobre cenário 3D), explicativo com
 grafismo, documentário com reconstituição, vídeo com atores e efeitos, vídeo curto vertical. Em cada classe, a
 §5 diz em que estilos a ferramenta costuma servir e em quais costuma atrapalhar.
 
@@ -102,7 +102,7 @@ modelo** (exige mudar de ferramenta, de fluxo ou de etapa). Muitas falhas têm a
 | L05 | **Texto na imagem** | letras trocadas, palavras inventadas, rótulos pequenos ilegíveis, números errados | modelo (texto pequeno e longo continua frágil; a OpenAI ainda lista isso como limitação, conferido 21/12/2026) | leia cada texto ampliado; compare com o roteiro |
 | L06 | **Anatomia e física** | mãos com dedos a mais, membros fundidos, pés que deslizam, objetos que atravessam, peso falso | modelo (sobretudo em vídeo e em poses complexas); piora em multidões e mãos pequenas | avance quadro a quadro nos contatos (Bíblia, visual 22) |
 | L07 | **Composição e posição precisas** | o elemento não fica onde foi pedido; escala errada; quantidades erradas ("4 atletas" vira 3 ou 5) | modelo (a OpenAI lista "composition control" como limitação, conferido 21/12/2026) | sobreponha o resultado ao esboço ou ao quadro original |
-| L08 | **Edição que não preserva** | a área fora da seleção também muda (cor, nitidez, detalhes); a resolução muda | modelo (em vários serviços a máscara é só guia e a imagem inteira é refeita; na OpenAI "masking is entirely prompt-based", conferido 21/12/2026) | diferença de pixels fora da seleção contra uma linha de base de reamostragem (ver §9.3) |
+| L08 | **Edição que não preserva** | a área fora da seleção também muda (cor, nitidez, detalhes); a resolução muda | modelo (em vários serviços a máscara é só guia e a imagem inteira é refeita; na OpenAI "masking is entirely prompt-based", conferido 21/12/2026) | diferença de pixels fora da seleção contra uma linha de base de reamostragem (ver anexo de caso, §9.3) |
 | L09 | **Integração de camadas** | personagem "colado" no fundo: luz, sombra de contato, borda, desfoque e cor da linha diferentes | fluxo (camadas feitas em separado sem ajuste) + modelo (gera cada camada com sua própria luz) | Bíblia, visual 27: pés, cabelo, mãos, bordas em movimento |
 | L10 | **Coerência temporal** | cintilação, textura que "ferve", objetos que aparecem e somem, rosto que muda no meio do plano | modelo (vídeo gerado e interpolação) | assista em velocidade normal e depois quadro a quadro; compare início e fim do plano |
 | L11 | **Movimento sem intenção** | câmera que flutua, ação genérica, personagem que "posa" em vez de agir | modelo (movimento médio aprendido) + instrução sem tempo nem gatilho | compare com a ficha de plano da Bíblia (ação no tempo, câmera, último quadro) |
@@ -152,7 +152,7 @@ marcas recorrentes "may occasionally struggle"; "composition control" em layouts
 
 | Serve bem (tendência) | Atrapalha (tendência) |
 |---|---|
-| concept art, cenários parados, fundos de explicativo, ilustração única, miniaturas, pranchas de estilo para aprovação | estilo de estúdio específico a ser repetido em dezenas de planos; personagens que precisam animar; texto longo na tela; layouts com posições exatas; séries que exigem o mesmo cenário de vários ângulos (no original do What If o cenário vem de um modelo 3D único, inferido) |
+| concept art, cenários parados, fundos de explicativo, ilustração única, miniaturas, pranchas de estilo para aprovação | estilo de estúdio específico a ser repetido em dezenas de planos; personagens que precisam animar; texto longo na tela; layouts com posições exatas; séries que exigem o mesmo cenário de vários ângulos |
 
 ### C02 · Edição de imagem (seleção, máscara, inpainting, outpainting)
 
@@ -166,7 +166,7 @@ marcas recorrentes "may occasionally struggle"; "composition control" em layouts
 
 | Falha típica | Limite | Contorno | Como conferir |
 |---|---|---|---|
-| A área fora da seleção mudou de cor ou de nitidez | L08 | colar de volta, por código, os pixels originais de fora da máscara (com borda suavizada) | diferença fora da máscara contra linha de base (§9.3) |
+| A área fora da seleção mudou de cor ou de nitidez | L08 | colar de volta, por código, os pixels originais de fora da máscara (com borda suavizada) | diferença fora da máscara contra linha de base (anexo de caso, §9.3) |
 | Resolução de saída diferente da entrada | L16 | redimensionar de volta e conferir proporção | leitura do tamanho do arquivo |
 | O sujeito editado copia a referência anexada (estilo, anatomia) | L04 | anexar só referências no estilo desejado; um sujeito por edição; dizer o papel de cada anexo | gerar com e sem o anexo |
 | O sujeito editado fica parecido demais com o original | L04, L14 | mudar silhueta e proporção, não só cor e cabelo | sobrepor contornos do original e do editado |
@@ -211,7 +211,7 @@ marcas recorrentes "may occasionally struggle"; "composition control" em layouts
 | Referência nativa do serviço ("references", "elements") | o serviço mantém o sujeito entre gerações | vídeos curtos, estilos próximos do padrão do modelo | estilo de estúdio fora do padrão do modelo | material do Runway (secundário) |
 | LoRA / ajuste fino em imagens do personagem | modelo treinado no personagem | séries longas com modelo aberto | exige placa de vídeo e dezenas de imagens aprovadas | não conferido |
 | IP-Adapter / referência de identidade | condiciona pela imagem | modelos abertos | mistura estilo e identidade | não conferido |
-| **Ativo construído** (modelo 3D, boneco rigado 2D) | a consistência vem da geometria | animação de estúdio; muitos planos e ângulos; personagem que anima | custo de construção (estudo de produção de personagens) | inferido do original (§9) |
+| **Ativo construído** (modelo 3D, boneco rigado 2D) | a consistência vem da geometria | animação de estúdio; muitos planos e ângulos; personagem que anima | custo de construção (estudo de produção de personagens) | inferido do original (anexo de caso, §9) |
 
 ### C05 · Ampliação (upscale) e interpolação de quadros
 
@@ -331,7 +331,7 @@ marcas recorrentes "may occasionally struggle"; "composition control" em layouts
 | Shader de desenho em 3D (toon) | linha e tons por regra, consistente | precisa da cena 3D | inferido (caminho C) |
 
 **Distinção que o caso real ensinou:** estilo de superfície (cor, tons, linha) é transferível; **desenho de forma**
-(proporção, silhueta, simplificação do rosto) não costuma vir junto. Ver §9.
+(proporção, silhueta, simplificação do rosto) não costuma vir junto. Ver o anexo de caso (`casos/what-if/estudo-F.md`).
 
 ### C12 · Modelos de visão e métricas como juiz
 
@@ -354,7 +354,7 @@ marcas recorrentes "may occasionally struggle"; "composition control" em layouts
 
 | Tipo de vídeo e público | Onde a IA costuma ajudar | Onde costuma atrapalhar | O que conferir primeiro |
 |---|---|---|---|
-| Animação 2D com contorno sobre cenário 3D (What If) | pranchas de estilo para aprovação, fundos de estudo, B-roll de atmosfera, voz provisória, transcrição da referência | personagens animados (o original os anima; decisão do usuário: não gerar personagem como imagem), cadência 2D, texto na tela | linha, tons e forma do personagem contra o quadro do mesmo plano |
+| Animação com personagem de contorno sobre cenário 3D | pranchas de estilo para aprovação, fundos de estudo, B-roll de atmosfera, voz provisória, transcrição da referência | personagens animados (personagem recorrente é animado, não gerado como imagem), cadência 2D, texto na tela | linha, tons e forma do personagem contra o quadro do mesmo plano |
 | 3D estilizado (infantil) | conceitos, texturas, variações de cenário | identidade do personagem entre planos, contato com o chão | ficha de continuidade |
 | Vídeo explicativo com grafismo | ícones, fundos, ilustrações únicas, narração | números e textos (sempre por código), gráficos com dados | cada número contra a fonte |
 | Documentário | limpeza de áudio, transcrição, legendas, ampliação de arquivo | reconstituição que pode ser confundida com registro (identificar, como pede a Bíblia), "melhorar" rosto em arquivo histórico | separar registro, explicação e ilustração |
@@ -368,8 +368,8 @@ marcas recorrentes "may occasionally struggle"; "composition control" em layouts
 
 | Tema | Posição A | Posição B | Como decidir no projeto |
 |---|---|---|---|
-| Texto × estrutura | prompts mais detalhados resolvem quase tudo | estilo de estúdio só vem de estrutura (pixels, contorno, 3D, ativos) | o caso real apoia B para personagens (§9); A ainda serve para cenário e conceito; testar por camada |
-| Uma imagem × camadas | gerar a cena inteira dá integração natural de luz | gerar camadas separadas dá controle, mas exige integração | depende de como o original foi feito; no What If as camadas são diferentes (medido) |
+| Texto × estrutura | prompts mais detalhados resolvem quase tudo | estilo de estúdio só vem de estrutura (pixels, contorno, 3D, ativos) | o caso real apoia B para personagens (anexo de caso, §9); A ainda serve para cenário e conceito; testar por camada |
+| Uma imagem × camadas | gerar a cena inteira dá integração natural de luz | gerar camadas separadas dá controle, mas exige integração | depende de como o original foi feito; medir antes (exemplo no anexo de caso) |
 | Vídeo gerado × animação feita | modelos de vídeo já substituem animação simples | animação de estúdio exige rig, poses e cadência controladas | testar 1 plano com aprovação de custo; personagens: decisão do usuário (não gerar) |
 | Métrica × olho | uma métrica bem escolhida pode aprovar sozinha | só o olho de quem decide aprova; métrica ordena | regra do projeto: métrica é indício até concordar com o usuário |
 | Juiz por modelo de visão | modelos grandes já avaliam estilo bem | vieses documentados (posição, linguagem) e discordância com humanos | usar para listar diferenças com evidência, não para aprovar |
@@ -378,7 +378,7 @@ marcas recorrentes "may occasionally struggle"; "composition control" em layouts
 
 **O que este estudo não consegue saber:**
 - Como cada serviço fechado funciona por dentro (peso da referência, se refaz a imagem inteira, versão exata).
-  Só dá para inferir pelo resultado (§9.3) ou pela documentação.
+  Só dá para inferir pelo resultado (anexo de caso, §9.3) ou pela documentação.
 - Se o vídeo de referência usou IA em alguma etapa: o quadro pronto não revela (indeterminado,
   `como-o-original-e-feito.md`).
 - Os limites de amanhã: as tabelas da §5 são retrato de 21/12/2026.
@@ -416,76 +416,9 @@ marcas recorrentes "may occasionally struggle"; "composition control" em layouts
 
 ---
 
-## 9. Teste no caso real: What If, 1º minuto — **aguardando aprovação do usuário**
-
-**Material:** imagens geradas pelo usuário no ChatGPT (v1, v2, v4) em
-`producao-visual/recriacao/what-if-1000-pound-weights-min1/imagens-geradas/` e `padrao/anti-exemplos/`; prova do
-caminho A (`padrao/anti-exemplos/prova__*`); registro em `padrao/prompts/registro.csv`; avaliações em
-`avaliacao-v1.md` e `avaliacao-v2.md`; quadros originais em `referencias-originais/plano_NN.jpg` (1280×720).
-**Método:** olhei cada imagem (descrição = observado), reaproveitei as medidas já registradas (medido) e fiz
-uma medida nova de preservação das edições (§9.3). A avaliação final de cada imagem é do usuário e está citada.
-
-### 9.1 Classificação das falhas de geração
-
-| # | Rodada e imagem | Sintoma (observado / medido) | Limite | Causa: instrução × modelo (inferido) | Contorno tentado | Resultado |
-|---|---|---|---|---|---|---|
-| 1 | v1 `estilo_v1` × plano 15 | cenário de anime limpo, céu azul saturado, brilho de sol e reflexo de lente no canto superior direito, multidão detalhada (observado); detalhe +116%, contraste +31% (medido, `avaliacao-v1.md`) | L01, L03 | instrução: estilo descrito por adjetivos, referência só anexada; modelo: padrão "anime de paisagem" forte | v2: modelo descreve a referência antes; DNA do estilo por medidas; vetos por nome | v2 apagado demais (linha 4) |
-| 2 | v1 `ficha_maru_v1` × plano 4 | vetor chapado, cabelo espetado de anime, olhos grandes, sem sombra de dois tons, fundo cinza liso (observado); saturação −77%, sombreamento −52% (medido) | L01, L13 | instrução: ficha sobre fundo cinza liso (sem a luz do filme) e "cartoon"; modelo: padrão de ficha de personagem | v2: ficha no cenário, vetos | v2 mais próxima (linha 5) |
-| 3 | v1 `ficha_elenco_v1` × plano 31 | proporções infantis (cabeça e olhos grandes); a figura grande de agasalho vermelho lembrava um personagem conhecido de animação (registrado em `DECISOES.md`); MARU igual à ficha v1 (observado) | L01, L13, L14 | instrução: arquétipos ("gigante", punhos grandes) sem silhueta própria; modelo: associação aprendida | COLOSSO redesenhado | v2 sem a semelhança (observado) |
-| 4 | v2 `estilo_v2` × plano 15 | apagado, céu pálido, sem o contraste do original (observado); saturação −38% (medido) | L12 | instrução: vetos e "muted" fortes demais; modelo: resposta não linear | nenhum depois (o usuário escolheu outro caminho) | reprovado ("correção exagerada") |
-| 5 | v2 `ficha_maru_v2` × plano 4 | cabeça redonda e topete, mais perto do desenho original; rótulos "1000 LB" dos pesos pequenos e quase ilegíveis; boneco "colado" sobre o cenário (observado); 6/7 medidas ok (medido) | L04, L05, L09 | instrução: referência do mascote original anexada; modelo: texto pequeno frágil; fluxo: sem integração de luz | usado como design na v4 | "perto, mas o rosto e o volume são de outro desenho" (usuário) |
-| 6 | v2 `ficha_elenco_v2` × plano 31 | humanos de quadrinho com músculos definidos, rosto detalhado (observado); 6/7 medidas ok, bordas +61% (medido) | L01, L13, **L18** | modelo: padrão "quadrinho"; instrução: "strongman", "giant"; **juiz: a métrica quase aprovou o que o usuário reprovou** | métrica deixou de aprovar (decisão 21/12) | reprovado |
-| 7 | prova caminho A, `prova__*` | figura recortada parada sobre o cenário, sem movimento de corpo, sem sombra de contato; brilho de sol estourado (observado) | **L19**, L09 | método: imagem parada + animação 2,5D por código não produz animação de corpo (não é limite do gerador) | caminho A só para montagem | "muito diferente" (usuário) |
-| 8 | v4 `juiz_ref_v4` × plano 47 (edição com seleção) | cabeça redesenhada (boné branco, bigode, olhos fechados); placar "REACTION 0.110", bandeira, estádio mantidos (observado); fora da seleção: diferença média 3,8 contra linha de base 0,9 (medido, §9.3); saída 1672×941 para entrada 1280×720 (observado) | L08 (leve), L16 | modelo: refaz a imagem inteira e muda a resolução | — | "acertou ou está bem próximo" (usuário) |
-| 9 | v4 `elenco_ref_v4` × plano 40 | os 4 atletas redesenhados com anatomia de fisiculturista, rostos detalhados de quadrinho, roupas e cores da ficha v2 (observado); cenário e figurantes mantidos (diferença 4,6 no céu, medido) | L04, L07, L13 | **instrução (maior parte):** 4 figuras numa edição, ficha v2 anexada (em outro estilo), "huge/enormous"; modelo: edição grande | v4.1: uma figura por edição, sem anexo em outro estilo, âncora nas figuras intactas | v4.1 não chegou a ser rodada (indeterminado); o processo passou à v5 |
-| 10 | v4 `maru_ref_v4` × plano 4 | estilo de linha e sombra bate; cabeça redonda, pose, enquadramento e meia-luz amarela iguais ao mascote original, só cor e cabelo trocados (observado); fora da seleção: diferença 8,1 e deriva global de cor (+7 no vermelho, +10 no verde em 0–255) (medido) | L04, L14 (cópia da referência), L08 | modelo: a edição preserva a estrutura do original; instrução: pedido de "estilo" sobre o próprio personagem | marcado "só modo estudo" | pendente (registro.csv) |
-| 11 | v5 camadas, plano 40 (pacote em `v5/plano40/`) | resultado "saiu errado" (usuário); **as imagens geradas não estão no repositório** (indeterminado) | L19 (inferido), L09 | método: personagem gerado como imagem parada, para um original em que ele é animado | **decisão do usuário: não gerar personagens como imagem** | encerrado; segue para o estudo de produção de personagens |
-
-**Padrão que aparece nas 11 linhas (inferido):**
-- O **cenário** ficou próximo do original sempre que partiu dos pixels do original (edição v4: diferenças de 3,8 a
-  8,1 fora da seleção) e ficou longe quando partiu de texto (v1, v2).
-- Os **personagens** falharam em todas as rodadas por texto e em parte das edições. As causas se dividem:
-  instrução (adjetivos, arquétipos, fundo cinza, anexo em outro estilo, 4 figuras por edição) e modelo
-  (padrão de estilo, texto pequeno, edição grande). A causa de fundo é de categoria (L19): no original, o
-  personagem é animado (inferido em `como-o-original-e-feito.md`; decisão do usuário em 21/12/2026).
-- O **juiz automático** discordou do usuário (linha 6): 6/7 medidas ok numa imagem reprovada.
-- A **reprodutibilidade** é nula no serviço usado: versão "não informada" e semente "não exposta" em todas as 9
-  linhas do `registro.csv` (observado).
-
-### 9.2 Limites das ferramentas de análise no mesmo vídeo
-
-| # | Ferramenta | Sintoma (observado / medido) | Limite | Causa (inferido, com fonte) | Contorno feito | Resultado |
-|---|---|---|---|---|---|---|
-| 12 | OCR (Tesseract) | quadros ilustrados devolveram só ruído; "1000 LB", "41" e o placar não foram lidos; "PAUAVRA" em vez de "PALAVRA" em texto branco sobre amarelo (`camadas-de-analise.md`) | L17 | ferramenta feita para página impressa (300 dpi, Otsu, psm de página inteira: documentação, conferido) aplicada a texto em cena | leitura normal e invertida, ampliação | itens de texto ficam "semi", com conferência humana |
-| 13 | Transcrição (Whisper) | idioma errado em voz sintética curta | L17 | a detecção de idioma do Whisper não é competitiva (artigo, tabela 5) e trecho curto dá pouca evidência (inferido) | `--idioma pt` | resolvido no teste; nomes e gírias ainda exigem conferência |
-| 14 | Detecção de corte (FFmpeg, limiar fixo) | com limiar 0,3: 38 cortes achados, **9 perdidos** de 47 do gabarito humano (cobertura 81%); com 0,15 + cor 0,3: cobertura 100%, acerto 89% (6 falsos: fusão, pose, fumaça) (medido) | L17 | chicotes borrados e planos de cor parecida; a medida padrão só vê luminância | segunda medida em RGB; gabarito humano | padrão mudado; cortes abaixo de 0,15 não verificados (indeterminado) |
-| 15 | Métrica de estilo (`verificar_imagem.py`) e autoavaliação do ChatGPT | 6/7 "ok" em imagens reprovadas; notas do modelo sobre si mesmo não confiáveis | L18 | métrica mede médias globais, não desenho (`diagnostico-recriacao-21-12.md`) | métrica só ordena; aprovação do usuário | em vigor |
-
-### 9.3 Medida nova: a edição com seleção preserva o resto da imagem?
-
-**Pergunta:** quando o usuário seleciona só o personagem no ChatGPT, os pixels de fora ficam iguais?
-**Método (reproduzível):** `python3 producao-visual/referencias/estudos/evidencias/F/medir_preservacao_edicao.py`
-(a partir da raiz). A imagem gerada é reduzida ao tamanho do original (LANCZOS) e comparada numa caixa sem o
-personagem editado. **Linha de base:** o próprio original ampliado para 1672×941, salvo em JPEG 85 e reduzido de
-volta, para saber quanto a reamostragem sozinha muda. Resultado completo em
-`evidencias/F/medir_preservacao_edicao-resultado.txt`.
-
-| Imagem | Caixa sem personagem | Diferença média (0–255) | p95 | Linha de base | Cor média original → gerada |
-|---|---|---|---|---|---|
-| `juiz_ref_v4` | x 0–700 | 3,8 | 10,0 | 0,9 (p95 3,0) | quase igual |
-| `maru_ref_v4` | x 0–650 | 8,1 | 19,0 | 0,9 (p95 3,0) | R 119,9 → 127,1; G 149,9 → 159,5 |
-| `elenco_ref_v4` | faixa do céu, y 0–200 | 4,6 | 7,0 | — | quase igual |
-
-**Leitura (inferido):** a área de fora **não é preservada pixel a pixel**: a diferença fica 4 a 9 vezes acima da
-linha de base. Isso é coerente com a documentação da OpenAI ("masking is entirely prompt-based", conferido
-21/12/2026). A mudança é pequena para o olho, mas no MARU houve uma deriva de cor global visível em medida.
-Todas as saídas vieram em 1672×941, não no tamanho de entrada (observado).
-**Contorno proposto:** reduzir a saída ao tamanho original e colar de volta, por código, os pixels originais de
-fora da máscara, com borda suavizada.
-**Limite da medida:** as caixas foram escolhidas à mão. Uma parte da diferença pode vir de pequenas
-deformações geométricas, e não de cor. A medida não diz se o usuário perceberia a diferença.
-
----
+## 9. Teste em caso real
+O método deste estudo é testado em vídeos reais, cada um num anexo de caso em `casos/<video>/estudo-F.md`.
+Casos feitos: What If, 1º minuto (`casos/what-if/estudo-F.md`).
 
 ## 10. Do problema visível à correção
 
@@ -498,7 +431,7 @@ deformações geométricas, e não de cor. A medida não diz se o usuário perce
 | O resultado copia o original ou lembra personagem famoso | L04, L14 | mudar silhueta e proporção; não descrever arquétipos; busca reversa | sobreposição de contornos; revisão humana |
 | Palavras na imagem saem erradas | L05 | gerar sem texto e compor o texto por código | leitura ampliada |
 | Elementos fora de lugar ou em número errado | L07 | gerar por elemento e compor por código | sobrepor ao esboço |
-| Fora da seleção a imagem mudou | L08 | colar de volta os pixels originais fora da máscara | diferença contra a linha de base (§9.3) |
+| Fora da seleção a imagem mudou | L08 | colar de volta os pixels originais fora da máscara | diferença contra a linha de base (anexo de caso, §9.3) |
 | Personagem "colado" no fundo | L09 | igualar luz, cor de linha, desfoque, sombra de contato (`compor.py`) | Bíblia, visual 27 |
 | Rosto ou textura "ferve" no vídeo | L10 | planos mais curtos; quadro inicial e final; trocar o plano por câmera sobre imagem | quadro a quadro |
 | Câmera ou ação sem motivo | L11 | ficha de plano com gatilho, início e parada | comparar com versão imóvel |
@@ -565,7 +498,7 @@ Estados: "verificado", "a corrigir", "não aplicável", "não verificável".
 | Lacuna | Por que importa | Próximo passo (proposto) |
 |---|---|---|
 | Documentação de Kling não abriu; Runway e parte da Luma só por fonte secundária | parâmetros de vídeo gerado incompletos | reconferir nas páginas oficiais quando o usuário for usar uma delas |
-| Resultado da v5 não está no repositório | a linha 11 da §9.1 está indeterminada | pedir ao usuário as imagens da v5, se ainda existirem, e salvar em `anti-exemplos` |
+| Resultado da v5 não está no repositório | a linha 11 da §9.1 do anexo de caso está indeterminada | pedir ao usuário as imagens da v5, se ainda existirem, e salvar em `anti-exemplos` |
 | Prompts v4.1 (uma figura por edição) não foram testados | não se sabe quanto da falha da linha 9 era instrução | testar só se o usuário quiser estudar edição; personagens não serão gerados como imagem |
 | Nenhuma métrica concorda com o usuário ainda | sem isso, toda conferência é manual | rodada de avaliação "parece / não parece" proposta em `diagnostico-recriacao-21-12.md` |
 | Juiz por modelo de visão não foi calibrado no projeto | usar sem calibrar repete a falha da linha 15 | testar com pares cegos e ordem trocada contra as avaliações do usuário |
@@ -634,5 +567,5 @@ e imagens, `padrao/prompts/registro.csv`, `imagens-geradas/avaliacao-v1.md` e `a
 | 3 | Taxonomia completa, sem "ideal" | cumprido | §4 (20 limites) e §5 (12 classes, faixas, serve/atrapalha); completude limitada à data |
 | 4 | Visões divergentes e limites | cumprido | §7 |
 | 5 | Método de análise e criação passo a passo | cumprido | §8 |
-| 6 | Teste num caso real | parcial | §9: 15 casos classificados e 1 medida nova reproduzível; v5 sem imagens no repositório; v4.1 não testada; **aguardando aprovação do usuário** |
+| 6 | Teste num caso real | parcial | anexo de caso: 15 casos classificados e 1 medida nova reproduzível; v5 sem imagens no repositório; v4.1 não testada; **aguardando aprovação do usuário** |
 | 7 | Fecho prático | cumprido | §10 (problema → correção → conferir), §12 checklist, §13 lacunas |

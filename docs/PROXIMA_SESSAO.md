@@ -20,6 +20,11 @@ _Última atualização: 21/12/2026 18:00 (sessão da nuvem session_013mA3F74U4j2
   `producao-visual/referencias/recriacao-limites-e-linguagens.md` (proposta).
 
 ## Onde parou
+- **21/12 ~20:40 — de volta aos estudos.** Os estudos e a Bíblia são base geral para qualquer produção (decisão do usuário).
+  Testes do What If saíram dos estudos para `producao-visual/referencias/estudos/casos/what-if/`; métodos gerais de medição
+  voltaram ao Estudo C (§7.1); Bíblia 1.1 remontada. Prompt para o GPT revisar a base: `producao-visual/referencias/prompt-revisao-base-gpt.md`.
+  Próximo: o usuário roda o prompt no ChatGPT e traz as respostas; eu confiro cada apontamento e aplico os aceitos.
+  Piloto de personagens prontos (T12) aguardando a compra do usuário.
 - **21/12 ~20:15 — versão 2 do plano 40 REPROVADA pelo usuário** ("eu quero uma produção estilo empresa gigante de cinema").
   Trabalho de personagem PARADO. Diagnóstico e caminhos: `producao-visual/referencias/diagnostico-qualidade-estudio-21-12.md`.
   Aguardando a escolha do usuário (T11). Revisor: Claude separado calibrado (`ferramentas/revisor/calibracao.md`); GPT sem crédito.

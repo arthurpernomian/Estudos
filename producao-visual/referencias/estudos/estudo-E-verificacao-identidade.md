@@ -2,7 +2,7 @@
 
 **Edição 0.1 (proposta) · 21/12/2026 · Como saber se uma análise ou uma produção está certa, e como uma série mantém a mesma cara ao longo do tempo**
 
-> **Estado:** PROPOSTA. A seção 7 (teste no caso real) e a seção 8 (protocolo de avaliação) estão **aguardando aprovação do usuário**.
+> **Estado:** PROPOSTA. O teste no caso real (anexo `casos/what-if/estudo-E.md`) e a seção 8 (protocolo de avaliação) estão **aguardando aprovação do usuário**.
 > Este estudo complementa a *Bíblia de produção audiovisual 1.0* e não a substitui. Ele aprofunda três pontos que a Bíblia já cita:
 > a linha "Fundamentar a análise" (observado, medido, inferido, proposto), o fundamento visual 30 ("Consistência temporal e entrega")
 > e o fundamento sonoro 20 ("Finalização e controle de qualidade"). O catálogo de 94 itens (`producao-visual/modelos/checklist.yaml`)
@@ -37,7 +37,7 @@ Por isso nenhuma tabela deste estudo diz "o método certo". Cada método traz **
 | Estatística além do necessário para decidir | Mantém o estudo utilizável; as fontes da seção 13 aprofundam | Seção 13 |
 
 ### Para que tipo de vídeo e público vale
-Para qualquer produção que precise de **uma decisão repetível** sobre "está bom" ou "está no padrão": recriação de referência (o caso What If), série com identidade própria, vídeo único de marca, documentário. Muda **qual** método serve (seção 5), não a lógica.
+Para qualquer produção que precise de **uma decisão repetível** sobre "está bom" ou "está no padrão": recriação de referência, série com identidade própria, vídeo único de marca, documentário. Muda **qual** método serve (seção 5), não a lógica.
 
 ---
 
@@ -49,12 +49,12 @@ Para qualquer produção que precise de **uma decisão repetível** sobre "está
 | **Validação** | "A especificação é a certa?" Confere contra quem decide ou contra o público | O usuário acha que −14 LUFS e o desenho estão "na cara" do original |
 | **Fidelidade** | Quanto o resultado reproduz **estes** pixels ou **esta** onda sonora | SSIM entre a edição e o quadro original |
 | **Qualidade** | Ausência de defeitos percebidos (ruído, borrão, cintilação, distorção) | VMAF de uma exportação comprimida |
-| **Estilo** | O conjunto de escolhas que se repete com conteúdos diferentes (linha, sombra, proporção, paleta, ritmo) | Dois planos diferentes do What If têm o mesmo estilo e pixels diferentes |
+| **Estilo** | O conjunto de escolhas que se repete com conteúdos diferentes (linha, sombra, proporção, paleta, ritmo) | Dois planos diferentes do mesmo vídeo têm o mesmo estilo e pixels diferentes |
 | **Identidade** | Estilo + voz + estrutura + regras que fazem uma série ser reconhecida ao longo do tempo | O padrão em `padrao/identidade.yaml` |
 | **Deriva** | Mudança lenta que nenhuma conferência isolada vê | Cortes ficando 5% mais longos a cada episódio |
-| **Medida válida** | Medida que concorda com quem decide, **em casos que ela não viu**, e pelo motivo certo | Ainda não temos nenhuma para estilo (seção 7) |
+| **Medida válida** | Medida que concorda com quem decide, **em casos que ela não viu**, e pelo motivo certo | Ainda não temos nenhuma para estilo (ver anexo de caso) |
 
-**A confusão que mais custou no projeto:** fidelidade, qualidade e estilo são perguntas diferentes. Uma métrica de fidelidade (SSIM) não responde a uma pergunta de estilo. O teste da seção 7 mostra isso com números.
+**A confusão mais comum:** fidelidade, qualidade e estilo são perguntas diferentes. Uma métrica de fidelidade (SSIM) não responde a uma pergunta de estilo. O teste em caso real (anexo `casos/what-if/estudo-E.md`) mostra isso com números.
 
 ---
 
@@ -104,7 +104,7 @@ Para cada métrica: **o que mede**, **com o que se correlaciona**, **onde falha*
 | Nº | Métrica | Tipo | Mede | Correlaciona com | Falha conhecida (com exemplo) | Quando usar | Quando não usar |
 |---|---|---|---|---|---|---|---|
 | M01 | **PSNR** | ref. completa | Erro médio quadrático, em dB | Qualidade de codec em um mesmo conteúdo | Um deslocamento de 1 px derruba o valor sem mudar nada para o olho; borrão e ruído com o mesmo PSNR parecem muito diferentes | Regressão técnica (o render mudou?) | Qualquer pergunta de estilo |
-| M02 | **SSIM** (Wang et al. 2004) | ref. completa | Semelhança local de luminância, contraste e estrutura (janela 11×11 gaussiana, σ 1,5) | Percepção de degradação **do mesmo conteúdo** melhor que PSNR | Sensível a deslocamento, rotação e troca de textura; dá nota baixa a dois quadros do **mesmo estilo** com conteúdo diferente (seção 7: 0,56–0,60) | Edição localizada, compressão, "mexeu onde não devia?" | Comparar estilos; comparar recriação autoral com original |
+| M02 | **SSIM** (Wang et al. 2004) | ref. completa | Semelhança local de luminância, contraste e estrutura (janela 11×11 gaussiana, σ 1,5) | Percepção de degradação **do mesmo conteúdo** melhor que PSNR | Sensível a deslocamento, rotação e troca de textura; dá nota baixa a dois quadros do **mesmo estilo** com conteúdo diferente (medido num caso real: 0,56–0,60; anexo `casos/what-if/estudo-E.md`) | Edição localizada, compressão, "mexeu onde não devia?" | Comparar estilos; comparar recriação autoral com original |
 | M03 | **MS-SSIM** | ref. completa | SSIM em várias escalas | Melhor que SSIM em resoluções e distâncias de exibição variadas | Mesmas limitações de conteúdo | Exportações em telas diferentes | Estilo |
 | M04 | **VMAF** (Netflix) | ref. completa, vídeo | Fusão aprendida de medidas elementares, treinada em notas humanas de streaming | Qualidade de compressão/escalonamento em streaming | Fora do domínio de treino perde validade; operações de realce (nitidez, contraste) inflam a nota — por isso existe o modo "NEG" (repositório Netflix/vmaf); modelos diferentes para TV, celular e 4K (*detalhes não conferidos*) | Controle de qualidade de exportação | Animação estilizada x outro estilo; vídeo gerado sem original |
 | M05 | **LPIPS** (Zhang et al. 2018) | ref. completa, aprendida | Distância entre ativações de rede profunda | Julgamentos humanos de semelhança perceptual de recortes, bem melhor que PSNR/SSIM no conjunto dos autores | Ainda mede "estes pixels": troca de pose ou de enquadramento afasta muito; depende da rede escolhida (AlexNet, VGG) | Comparar variantes do **mesmo** plano com a mesma composição | Imagens de composição diferente |
@@ -112,15 +112,15 @@ Para cada métrica: **o que mede**, **com o que se correlaciona**, **onde falha*
 | M07 | **Matriz de Gram / perda de estilo** (Gatys et al. 2016 — *não conferido*) | estatística de textura | Correlação entre canais de uma rede | "Textura" e pincelada, independente da posição | Mistura cor e textura; confunde conteúdo repetitivo com estilo | Comparar estilo entre cenas diferentes, como **indício** | Aprovar |
 | M08 | **FID** (Heusel et al. 2017) | distribuição | Distância de Fréchet entre estatísticas de vetores Inception de dois **conjuntos** | Qualidade e diversidade de geradores | Precisa de milhares de imagens; viesado com amostras pequenas; sensível a redimensionamento e compressão; a rede foi treinada em fotos (ImageNet) e pode ignorar o que define um estilo desenhado (*críticas de 2023–2024 não conferidas*) | Comparar dois geradores em grande volume | 10 imagens de um projeto |
 | M09 | **KID** (Bińkowski et al. 2018) | distribuição | Discrepância de média máxima (MMD) com núcleo polinomial | Igual ao FID | Menos viés em amostra pequena que o FID (*vantagem não conferida na página; vem do artigo, de memória*) | Conjuntos de dezenas a centenas | Item único |
-| M10 | **Cosseno de embeddings CLIP / DINO** | ref. completa ou conjunto | Semelhança "semântica" entre imagens | Assunto, objetos, composição geral | Mistura **conteúdo** com estilo: na seção 7, recortes de atletas reprovados tiveram cosseno maior que a cabeça aprovada | Agrupar, buscar referências parecidas | Aprovar estilo |
+| M10 | **Cosseno de embeddings CLIP / DINO** | ref. completa ou conjunto | Semelhança "semântica" entre imagens | Assunto, objetos, composição geral | Mistura **conteúdo** com estilo: no caso real do anexo, recortes de atletas reprovados tiveram cosseno maior que a cabeça aprovada | Agrupar, buscar referências parecidas | Aprovar estilo |
 | M11 | **CLIPScore** (Hessel et al. 2021) | sem referência, texto–imagem | Se a imagem corresponde ao texto | Adequação de legenda/prompt | Não vê estilo fino; favorece o que é fácil de nomear | Conferir se o prompt foi obedecido (objeto, cor, ação) | Fidelidade de desenho |
-| M12 | **Sonda linear treinada** (ex.: `ferramentas/estilo.py`: CLIP + regressão logística com positivos e negativos) | aprendida | "Parece com os positivos e não com os negativos" | Com o que estiver nos exemplos — inclusive atalhos | Aprende conteúdo, nitidez e JPEG em vez de estilo (3 vazamentos achados no projeto); avaliar em imagens do treino infla a nota (seção 7) | Ordenar variantes de um plano; apontar quadrante suspeito | Portão de aprovação, enquanto não for validada em rodada nova |
+| M12 | **Sonda linear treinada** (ex.: `ferramentas/estilo.py`: CLIP + regressão logística com positivos e negativos) | aprendida | "Parece com os positivos e não com os negativos" | Com o que estiver nos exemplos — inclusive atalhos | Aprende conteúdo, nitidez e JPEG em vez de estilo (3 vazamentos achados no projeto); avaliar em imagens do treino infla a nota (caso real no anexo) | Ordenar variantes de um plano; apontar quadrante suspeito | Portão de aprovação, enquanto não for validada em rodada nova |
 | M13 | **Identidade de rosto/personagem** (embeddings de reconhecimento facial; para desenho, embeddings treinados no próprio elenco) | ref. por personagem | "É o mesmo personagem?" | Identidade de pessoas reais em foto | Em desenho e estilização, redes de rosto real falham; risco de privacidade com pessoas reais | Continuidade de personagem entre planos | Estilo |
-| M14 | **ΔE2000** (CIEDE2000; Sharma et al. 2005 — *não conferido*) | cor | Diferença de cor perceptual em Lab | Diferença de cor percebida em amostras planas | Média por pixel mistura composição com cor; em imagens com conteúdo diferente o valor explode (seção 7: 18–26 entre planos vizinhos do mesmo estilo) | Paleta, correção de cor, objeto recorrente | Comparar quadros diferentes pixel a pixel |
+| M14 | **ΔE2000** (CIEDE2000; Sharma et al. 2005 — *não conferido*) | cor | Diferença de cor perceptual em Lab | Diferença de cor percebida em amostras planas | Média por pixel mistura composição com cor; em imagens com conteúdo diferente o valor explode (medido num caso real: 18–26 entre planos vizinhos do mesmo estilo; anexo `casos/what-if/estudo-E.md`) | Paleta, correção de cor, objeto recorrente | Comparar quadros diferentes pixel a pixel |
 | M15 | **Paleta dominante e tempo na paleta** (k-médias + ΔE para a paleta da série) | cor | Se as cores ficam dentro da paleta | Identidade de cor | A mesma paleta com outra distribuição muda a cara; k-médias varia com a semente | Identidade de série | Distinguir desenho |
 | M16 | **Linha e sombra medidas** (espessura, cor de contorno, número de tons, borda da sombra — `ficha_visual.py`) | atributos de estilo | Propriedades do desenho | O que o desenhista controla | Medidas globais aprovaram imagens reprovadas (`verificar_imagem.py`, 6/7 "ok"); dependem da resolução | Ficha visual, prompt com medidas | Aprovar sozinhas |
 | M17 | **Medidas temporais** (cintilação, estabilidade de identidade quadro a quadro, fluxo óptico) | vídeo | Saltos e tremores | Defeitos de vídeo gerado | Movimento intencional (chicote, tremor) vira "defeito" | Vídeo gerado por IA | Estilos com tremor proposital |
-| M18 | **Segmentação de planos** (precisão e revocação dos cortes) | análise | Se o extrator achou os cortes | Montagem | Fusões, chicotes e quadros de impacto confundem; no What If o extrator perdeu 9 de 48 cortes (**medido a partir do registro**: revocação ≈ 81%) | Validar a desmontagem | Sem gabarito humano |
+| M18 | **Segmentação de planos** (precisão e revocação dos cortes) | análise | Se o extrator achou os cortes | Montagem | Fusões, chicotes e quadros de impacto confundem; exemplo medido no anexo de caso | Validar a desmontagem | Sem gabarito humano |
 | M19 | **Estatística de duração de plano** (média, mediana, coeficiente de variação, distribuição — tradição de Barry Salt e Cinemetrics, *não conferido*) | ritmo | Ritmo de montagem | Época, gênero, estilo de montagem | A média engana com distribuição assimétrica (poucos planos longos); depende da detecção de cortes | Identidade de ritmo, deriva | Sozinha como "bom ritmo" |
 | M20 | **OCR: CER/WER** | texto | Erro de leitura de texto na tela | Fidelidade de texto | Fontes estilizadas, texto em perspectiva | Conferir texto em cena e legendas | Tipografia (o *desenho* da letra) |
 
@@ -136,7 +136,7 @@ Para cada métrica: **o que mede**, **com o que se correlaciona**, **onde falha*
 | M26 | **Qualidade de áudio perceptual** (PEAQ, ITU-R BS.1387; POLQA, ITU-T P.863; ViSQOL — *não conferidos*) | Degradação de codec | Notas de testes formais | Fora do domínio (música, efeitos estilizados) perde sentido | Codec, transmissão | Estética |
 | M27 | **Semelhança de voz** (embeddings de locutor) | "É a mesma voz?" | Identidade vocal | Engana com mesma voz em emoção muito diferente; voz sintética nova pode imitar | Voz fixa da série | Interpretação |
 | M28 | **BPM, tonalidade, onsets** | Pulso e harmonia | Identidade musical | Música sem pulso fixo; voz por cima atrapalha | Identidade de trilha | Mixagem |
-| M29 | **Sincronia corte × batida** (com acaso como base — `extrair.py` já calcula "esperado pelo acaso") | Se a montagem segue a música | Estilo de montagem musical | Sem base de acaso, qualquer coincidência parece intenção | Videoclipe, shorts musicais | Narrativa sem relação com a música (o What If não tem relação clara) |
+| M29 | **Sincronia corte × batida** (com acaso como base — `extrair.py` já calcula "esperado pelo acaso") | Se a montagem segue a música | Estilo de montagem musical | Sem base de acaso, qualquer coincidência parece intenção | Videoclipe, shorts musicais | Narrativa sem relação com a música |
 | M30 | **Fala por minuto** | Densidade de narração | Ritmo verbal | Pausas dramáticas e música mudam a leitura | Identidade de narração | Qualidade |
 
 ---
@@ -174,7 +174,7 @@ Identidade é o que permite reconhecer a série sem ver o logo. Ela vive em trê
 |---|---|---|---|---|---|
 | I01 | **Model sheet / turnaround** (frente, ¾, perfil, costas) | Proporções e volumes de um personagem | Base de toda animação de personagem; evita "cada desenhista um rosto" | Só cobre poses desenhadas; não cobre luz | Animação 2D/3D, personagens recorrentes |
 | I02 | **Folha de expressões e de poses** | Faixa de atuação | Mantém a personalidade | Mesma |  Séries com atuação |
-| I03 | **Modelo de cor** (cores de pele, roupa, sombra e luz por condição) | Cor de cada personagem em cada luz | Evita cor que muda com o clima | Muitas variações a manter | Séries com várias luzes (o What If muda de sol para chuva e fim de tarde) |
+| I03 | **Modelo de cor** (cores de pele, roupa, sombra e luz por condição) | Cor de cada personagem em cada luz | Evita cor que muda com o clima | Muitas variações a manter | Séries com várias luzes (sol, chuva, fim de tarde) |
 | I04 | **Guia de estilo / art bible** | Linha, sombra, materiais, linguagem de forma do cenário, câmera | Une personagem e cenário | Texto vago se não tiver exemplos visuais e medidas | Qualquer série visual |
 | I05 | **Bíblia de série** (personagens, mundo, regras, tom, estrutura) | O que pode e o que não pode acontecer | Continuidade narrativa | Desatualiza | Séries de ficção, formatos recorrentes |
 | I06 | **Guia de marca** (logo, cores, fontes, usos proibidos) | Assinatura visual | Simples de cobrar | Pode engessar | Canais de marca |
@@ -187,7 +187,7 @@ Identidade é o que permite reconhecer a série sem ver o logo. Ela vive em trê
 
 | Nº | Sistema | O que fixa | Força | Fraqueza | Onde serve |
 |---|---|---|---|---|---|
-| I11 | **Geometria e rigs compartilhados** (o mesmo modelo 3D, o mesmo rig 2D, o mesmo cenário) | Forma, proporção e luz | **A forma mais forte de identidade**: o estilo vem do próprio ativo, não de uma descrição | Custo inicial alto | Animação de série (é como o original do What If parece ser feito — **inferido** em `como-o-original-e-feito.md`) |
+| I11 | **Geometria e rigs compartilhados** (o mesmo modelo 3D, o mesmo rig 2D, o mesmo cenário) | Forma, proporção e luz | **A forma mais forte de identidade**: o estilo vem do próprio ativo, não de uma descrição | Custo inicial alto | Animação de série |
 | I12 | **Templates de montagem e de grafismo** que leem os tokens | Tipografia, posições, transições | Impossível errar a fonte | Exige programar | Motion design, legendas |
 | I13 | **Biblioteca fechada de ativos com hash** (fontes, LUT, sons, músicas) | O arquivo exato | Evita "versão parecida" | Precisa de disciplina | Toda série |
 | I14 | **Registro de geração por IA** (serviço, modelo, versão, seed, prompt, referências, resultado, aprovado) | Reprodutibilidade | Permite refazer e entender a deriva do modelo | Serviços fechados não expõem versão nem seed (o caso do ChatGPT em `padrao/prompts/registro.csv`) | Qualquer uso de IA |
@@ -199,7 +199,7 @@ Identidade é o que permite reconhecer a série sem ver o logo. Ela vive em trê
 |---|---|---|---|---|---|
 | I16 | **Versionamento** (Semantic Versioning 2.0.0: MAIOR.MENOR.CORREÇÃO) | Diz se uma mudança quebra a compatibilidade | Mudança consciente em vez de silenciosa | Em identidade, "quebrar" é julgamento: o projeto adaptou (MAIOR = nova identidade; MENOR = regra nova; CORREÇÃO = erro de digitação) | `padrao/CHANGELOG.md` |
 | I17 | **Controle de mudança** (quem pode mudar, registro com data e palavras de quem aprovou) | Impede deriva por decisão informal | Rastreável | Lento se tudo exigir aprovação | `docs/DECISOES.md` |
-| I18 | **Referências-ouro e anti-exemplos** | Definem o centro e a borda | Exemplos valem mais que adjetivos | Com **uma** referência só, ensinam "este vídeo", não "este estilo" (`referencias-ouro/what-if-1000lb/README.md`) | Toda série |
+| I18 | **Referências-ouro e anti-exemplos** | Definem o centro e a borda | Exemplos valem mais que adjetivos | Com **uma** referência só, ensinam "este vídeo", não "este estilo" | Toda série |
 | I19 | **Portão de entrega** (lista + medidas + aprovação humana registrada) | Nada sai sem conferência | Não depende de memória | Se as medidas não forem válidas, o portão aprova errado; por isso o `portao.py` exige a aprovação humana | Toda entrega |
 | I20 | **Monitoramento de deriva** — cartas de controle | Pega mudança lenta | Vê a série, não o episódio | Precisa de muitas entregas | Séries com muitos episódios |
 
@@ -213,86 +213,9 @@ Identidade é o que permite reconhecer a série sem ver o logo. Ela vive em trê
 
 ---
 
-## 7. Teste no caso real — What If (1º minuto), v4 — **aguardando aprovação do usuário**
-
-### 7.1 Ferramentas construídas, como foram calibradas e se concordam com o usuário
-
-| Ferramenta | Função | Calibração feita | Tipo (seção 5) | O que errou ou não cobre | Concorda com os veredictos do usuário? |
-|---|---|---|---|---|---|
-| `extrair.py` | Desmontagem: cortes, cor, áudio, OCR, ASR | 39/39 em vídeo sintético (`calibracao-resultado.md`) | C01 | No vídeo real perdeu 9 de 48 cortes (achados à mão, depois corrigido com detecção por cor). Sem gabarito real, não mede falsos positivos | Não se aplica (análise, não estilo). Revocação real ≈ 81% (**medido** a partir do registro) |
-| `verificar_ficha.py` | Cobra evidência e conferência na ficha | 8 erros plantados, todos achados | C01, C14 | Confere a forma da ficha, não se a análise está certa | Não se aplica |
-| `verificar_imagem.py` | 7 medidas globais de estilo | Perturbações plantadas (saturar, clarear, achatar, engrossar) | C02 | Deu 6/7 "ok" a imagens reprovadas (v2) | **Não** (observado em `avaliacao-v2.md` e no diagnóstico) |
-| `comparar.py` | Original × recriação em números globais | Cópia recodificada e variante com diferenças conhecidas | C01, C02 | Nada mede "é do mesmo desenho" | Não testado contra veredicto; não serve para estilo (**inferido**) |
-| `verificar_identidade.py` | Regras numéricas do padrão | Padrões de teste | C01 | Só cobre o que é número | Não se aplica |
-| `estilo.py` | Sonda CLIP: ordena por estilo | 3 vazamentos achados (C03, C06); AUC 0,93–0,97 por rodada fora do treino (C04) | C03, C04, C06 | Originais novos de 0,34 a 1,00; nenhum limiar separa; teste v4 contaminado (7.3) | Ordena v4 como o usuário, **mas sem valor de prova** (7.3) |
-| `ficha_visual.py` | Mede linha, tons, sombra; mostra recortes | Nenhuma calibração formal registrada | — | Serve para o olho conferir | Indeterminado |
-| `compor.py` | Integra camadas | Autodestruição controlada do próprio plano 40 (`calibracao-composicao.md`); 4 erros meus achados | C02 | Recuperou medidas, não o veredicto: a v5 "saiu errado" | **Não** (a v5 foi reprovada) |
-| `animar.py` (caminho A) | Animação 2,5D | — | — | Prova reprovada: "muito diferente" | **Não** |
-| `portao.py` | Portão: regras + estilo informativo + aprovação humana | Bloqueia sem aprovação (testado) | I19 | Depende das medidas acima | Correto por desenho: a decisão é do usuário |
-| `revisar_deriva.py` | Tendência entre entregas | Achou as 3 derivas plantadas | C01 | Ainda não há entregas reais | Não testável ainda |
-
-**Veredictos do usuário usados como gabarito (palavras dele em `docs/DECISOES.md`):** v1 fora; v2 fora (MARU "mais próximo até agora"); prova do caminho A "muito diferente"; v4 juiz "acertou ou está bem próximo"; v4 atletas "o estilo deles ficou diferente"; v5 "saiu errado".
-
-### 7.2 Teste medido: edições v4 × quadros originais
-
-**Pergunta:** as métricas ordenam as duas edições v4 como o usuário (juiz = próximo; atletas = fora)? E por qual motivo?
-
-**Dados:** `imagens-geradas/juiz_ref_v4.png` × `referencias-originais/plano_47.jpg`; `imagens-geradas/elenco_ref_v4.png` × `referencias-originais/plano_40.jpg` (pasta `producao-visual/recriacao/what-if-1000-pound-weights-min1/`).
-
-**Método (refazível):** `python3 producao-visual/referencias/estudos/evidencias/E/medir_v4.py` na raiz do repositório → `evidencias/E/metricas_v4.csv`.
-- Gerada (1672×941) reduzida para 1280×720 (INTER_AREA), o tamanho do original.
-- SSIM implementado conforme Wang et al. 2004 (janela gaussiana 11×11, σ 1,5, K1 0,01, K2 0,03) na luminância. **Conferido** contra o filtro `ssim` do ffmpeg: 0,9659 × 0,9641 (juiz) e 0,7948 × 0,7948 (atletas).
-- PSNR; ΔE2000 médio por pixel; cosseno CLIP ViT-B-32 (o mesmo modelo do `estilo.py`).
-- Regiões: quadro inteiro; juiz pela caixa oficial (x 0,55–0,98, y 0,25–0,95); **cabeça do juiz** pela minha estimativa visual (x 0,58–0,74, y 0,27–0,47 — **inferido**, é a parte que o modelo redesenhou); atletas pelas caixas de `v5/plano40/caixas.json`.
-- **Âncoras (C10):** original × ele mesmo em JPEG qualidade 35 (só técnica); original × plano vizinho do mesmo vídeo (mesmo estilo, outro conteúdo).
-- Sonda: `python3 ferramentas/estilo.py pontuar --modelo padrao/estilo-modelo.npz ...` → `evidencias/E/estilo_pontuar_v4.md`.
-
-**Resultados (medido, 21/12/2026):**
-
-| Caso | Região | SSIM | PSNR (dB) | ΔE2000 médio | Cosseno CLIP |
-|---|---|---|---|---|---|
-| juiz v4 × plano 47 (usuário: **próximo**) | quadro | 0,964 | 26,6 | 2,8 | 0,919 |
-|  | juiz (caixa oficial) | 0,928 | 22,1 | 3,8 | 0,899 |
-|  | só a cabeça (estimada) | **0,670** | 13,7 | **10,6** | **0,809** |
-| atletas v4 × plano 40 (usuário: **fora**) | quadro | 0,795 | 15,4 | 9,6 | 0,827 |
-|  | 4 atletas (união) | 0,626 | 12,7 | 15,6 | 0,784 |
-|  | ALTA | 0,451 | 12,4 | 19,3 | 0,770 |
-|  | BRUTO | 0,539 | 13,6 | 17,3 | 0,824 |
-|  | COLOSSO | 0,417 | 9,5 | 28,2 | 0,835 |
-|  | VELOZ | 0,630 | 15,6 | **10,2** | **0,860** |
-| âncora: plano 47 × ele mesmo em JPEG 35 | quadro | 0,978 | 36,2 | 1,6 | 0,946 |
-| âncora: plano 40 × ele mesmo em JPEG 35 | quadro | 0,973 | 35,8 | 1,7 | 0,958 |
-| âncora: plano 46 × plano 47 (**mesmo estilo**, outro plano) | quadro | **0,560** | 11,1 | **25,8** | **0,657** |
-| âncora: plano 39 × plano 40 (**mesmo estilo**, outro plano) | quadro | **0,600** | 13,0 | **18,6** | **0,721** |
-
-| Imagem (sonda `estilo.py`) | Nota | Estava no treino? |
-|---|---|---|
-| juiz_ref_v4 | 1,00 | Não, mas ≈ 96% dos pixels são os do plano 47, que está no treino como positivo (**inferido** pela área alterada) |
-| plano_47 (original) | 1,00 | **Sim** (positivo `min1_plano_47.jpg`) |
-| elenco_ref_v4 | 0,06 | **Sim** (anti-exemplo `v4__elenco_ref_v4.jpg`) |
-| plano_40 (original) | 0,93 (quadrante sup. esq. 0,23) | **Sim** (positivo) |
-| maru_ref_v4 | 0,65 | Não |
-| plano_04 (original) | 0,92 (quadrante inf. dir. **0,00**) | **Sim** (positivo) |
-
-### 7.3 O que os números dizem
-
-1. **No quadro inteiro, todas as métricas concordam com o usuário** (juiz mais perto que atletas em SSIM, PSNR, ΔE e CLIP) — **medido**.
-2. **Mas concordam pelo motivo errado** — **inferido, com evidência medida:** a edição do juiz trocou uma área pequena (só a cabeça, ~3% do quadro pela caixa estimada); a dos atletas trocou cerca de metade do quadro (união das caixas ≈ 52%). O SSIM do juiz no quadro (0,964) está quase no nível da âncora de pura compressão (0,978). As métricas de referência completa medem **quanto do original ficou intocado**, não se o desenho novo está no estilo.
-3. **As âncoras provam isso** — **medido:** dois planos **originais** do mesmo vídeo, com estilo idêntico, têm SSIM 0,56–0,60, ΔE 18,6–25,8 e CLIP 0,66–0,72 — **piores** que a edição reprovada dos atletas (0,795 / 9,6 / 0,827). Se essas métricas fossem de estilo, diriam que o próprio original está "mais fora do estilo" que o anti-exemplo.
-4. **Olhando só a parte redesenhada, a concordância quase some** — **medido:** cabeça aprovada × atletas reprovados:
-   - SSIM: cabeça 0,670 × melhor atleta 0,630. Ainda ordena certo, por 0,04, com uma caixa que eu estimei (sensível à caixa — **inferido**).
-   - ΔE2000: VELOZ (reprovado) 10,2 fica **melhor** que a cabeça aprovada (10,6).
-   - CLIP: VELOZ 0,860, COLOSSO 0,835 e BRUTO 0,824 ficam **acima** da cabeça aprovada (0,809). O CLIP ordena **errado** 3 de 4 comparações.
-   - Atenção: as comparações não são justas (cabeça × corpo inteiro; o corpo do juiz foi mantido). É exatamente a confusão C07: não dá para separar estilo de conteúdo e de área com estas imagens.
-5. **A sonda `estilo.py` acerta a ordem, mas o teste não prova nada** — **medido (contaminação) / inferido (consequência):** três das quatro imagens estavam no treino (dois positivos e o próprio anti-exemplo reprovado); a quarta (juiz v4) é quase toda pixels de um positivo. A nota 0,06 dos atletas é a sonda **lembrando** do treino (C05). Além disso, quadros originais têm quadrantes com nota 0,23 e 0,00: o mapa por quadrante também não é confiável.
-6. **Amostra:** são **2 veredictos**. Qualquer métrica que ordene dois itens concorda por acaso em 50% das vezes. Este teste **não pode** validar nenhuma métrica; ele só pode **refutar** — e refuta o uso de SSIM, PSNR, ΔE e CLIP de referência completa como medida de estilo (item 3).
-
-**Implicações (proposto):**
-- Métricas de referência completa (SSIM, PSNR, ΔE pixel a pixel, LPIPS) servem para a pergunta "a edição mexeu só onde devia?" — útil no modo estudo (editar o quadro original). Não servem para "o desenho novo está no estilo?".
-- Para estilo, a única referência válida hoje é o usuário. Uma medida automática só pode ser promovida depois de calibrada contra ele em **rodadas novas**, com **variantes que alteram a mesma área** (para tirar a confusão de área e conteúdo) e com **âncoras** (original, outro plano original, anti-exemplo).
-- Retreinar a sonda **sem** as imagens do teste, ou testar só em imagens novas. Mais referências-ouro de **outros vídeos do mesmo estilo** continuam sendo o passo que falta (já registrado no `estilo.py`).
-
----
+## 7. Teste em caso real
+O método deste estudo é testado em vídeos reais, cada um num anexo de caso em `casos/<video>/estudo-E.md`.
+Casos feitos: What If, 1º minuto (`casos/what-if/estudo-E.md`).
 
 ## 8. Protocolo de avaliação humana para calibrar as ferramentas — **aguardando aprovação do usuário**
 
@@ -370,7 +293,7 @@ Tempo estimado: 10–15 min por rodada de 8 planos (**proposto**, não medido).
 **Por tipo de produção (o que pesa mais, não regra):**
 | Tipo | Pesa mais | Pesa menos |
 |---|---|---|
-| Animação estilizada de canal (What If) | Desenho, linha, sombra, ritmo de narração, voz | Métricas de fidelidade fotográfica |
+| Animação estilizada de canal com narração | Desenho, linha, sombra, ritmo de narração, voz | Métricas de fidelidade fotográfica |
 | Documentário | Exatidão de fatos, clareza da voz, distinção registro × reconstituição | Consistência de estilo gráfico |
 | Shorts musicais | Sincronia com a batida, legibilidade no celular | Paleta fixa |
 | Marca/publicidade | Guia de marca, tokens, legibilidade de logo e texto | Variedade de estilo |
@@ -384,7 +307,7 @@ Tempo estimado: 10–15 min por rodada de 8 planos (**proposto**, não medido).
 | Tema | Posição A | Posição B | Como o estudo trata |
 |---|---|---|---|
 | **Métrica ou olho?** | Métricas aprendidas (LPIPS, DISTS, VMAF) já se aproximam do juízo humano | Correlacionam com o juízo **no conjunto de treino**; fora dele falham (Geirhos 2020) | Métrica só depois de calibrada no caso (seção 5) |
-| **Loudness alvo** | EBU R 128 recomenda −23 LUFS para radiodifusão (conferido) | Plataformas de streaming normalizam perto de −14 LUFS (*prática corrente; números por plataforma não conferidos*) | O alvo é do destino, não universal; o What If mediu −14,1 |
+| **Loudness alvo** | EBU R 128 recomenda −23 LUFS para radiodifusão (conferido) | Plataformas de streaming normalizam perto de −14 LUFS (*prática corrente; números por plataforma não conferidos*) | O alvo é do destino, não universal |
 | **FID como padrão** | Medida de referência de geradores desde 2017 | Viesado em amostra pequena; rede de fotos (*críticas recentes não conferidas*) | Só em grandes volumes; nunca por imagem |
 | **Kappa e suas faixas** | Faixas de Landis & Koch (1977) | Arbitrárias e dependentes da prevalência | Relatar o valor e a tabela de concordância, não o rótulo |
 | **Nota absoluta (MOS) ou comparação?** | MOS é rápido e comparável entre testes | Comparação detecta diferenças menores e cansa menos o decisor | Para um decisor e variantes próximas: comparação/ordenação |
@@ -431,7 +354,7 @@ Decisor: [nome/papel] · aprovação registrada em: [arquivo]
 ```
 | Item | Pergunta | Método (código H/M/C/I) | Validade do método neste caso (calibrado? onde?) | Resultado | Rótulo | Âncoras usadas | Decisão / pendência |
 |---|---|---|---|---|---|---|---|
-| [ex.: estilo do plano 40] | [o desenho novo está no estilo?] | [H04 + M12 como triagem] | [M12 não validada em rodada nova] | [...] | [medido / inferido] | [original escondido, anti-exemplo v1] | [vai ao usuário] |
+| [ex.: estilo de um plano] | [o desenho novo está no estilo?] | [H04 + M12 como triagem] | [M12 não validada em rodada nova] | [...] | [medido / inferido] | [original escondido, anti-exemplo v1] | [vai ao usuário] |
 
 ### Para manter a identidade de uma série
 | Camada | Onde está | Versão | Quem aprova | Como é conferida | Última revisão de deriva |
@@ -510,7 +433,7 @@ Decisor: [nome/papel] · aprovação registrada em: [arquivo]
 
 ## 15. Lacunas abertas e próximos passos
 
-1. **Aprovação do usuário** para a seção 7 (interpretação do teste) e a seção 8 (protocolo).
+1. **Aprovação do usuário** para o teste do anexo de caso (interpretação) e a seção 8 (protocolo).
 2. **Primeira rodada do protocolo** (seção 8) com 6–10 planos, variantes que alteram a mesma área, âncoras e repetição.
 3. **Retreinar o `estilo.py` sem as imagens de teste** e testar só em rodadas novas; acrescentar referências-ouro de **outros vídeos do mesmo estilo**.
 4. **Testar LPIPS e DISTS por região** contra a rodada 1 (não estão instalados; exige `pip install lpips` ou equivalente).

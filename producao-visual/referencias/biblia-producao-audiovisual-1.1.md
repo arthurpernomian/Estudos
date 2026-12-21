@@ -555,9 +555,8 @@ personagem "cola" no cenário. Ele não diz qual técnica é a melhor. Para cada
 reconhecê-la num vídeo pronto, que efeito produz, em que estilo, público e orçamento funciona e onde atrapalha.
 O que é bom num estilo não é necessariamente bom em outro.
 
-**Por que este estudo existe.** A recriação do vídeo What If falhou porque os personagens foram gerados como
-imagens paradas de IA. A decisão do usuário (21/12/2026): personagens **não** são gerados como imagens; são
-**construídos uma vez e animados**. Este estudo ensina como se constrói, articula (rig), anima e compõe um
+**Por que este estudo existe.** Personagens recorrentes não se fazem como imagens paradas geradas plano a plano: são
+**construídos uma vez e animados** (regra do usuário, 21/12/2026; a origem da regra está no anexo de caso). Este estudo ensina como se constrói, articula (rig), anima e compõe um
 personagem e um cenário, em todos os estilos.
 
 **Rótulos de evidência** (os mesmos da Bíblia): **observado** (visível no material), **medido** (calculado, com
@@ -597,7 +596,7 @@ personagem. Cel shading ou toon shading = sombreamento em faixas chapadas, imita
 
 ### Para que vídeos vale
 Qualquer vídeo com personagem ou cenário construído: animação 2D e 3D, explicativos, vídeos de curiosidade
-(como o What If), infantis, publicidade, motion graphics com personagem, vídeos híbridos com gente filmada.
+(animação de canal com narração), infantis, publicidade, motion graphics com personagem, vídeos híbridos com gente filmada.
 Para vídeo só com pessoas filmadas, valem apenas as partes de cenário, integração e rotoscopia.
 
 ---
@@ -885,7 +884,7 @@ desenhado, em muitos planos isolados; a taxa de quadros da animação antes da c
 sombra foi pintada ou calculada; se houve IA em alguma etapa. Esses itens só se tornam **inferidos** com
 vários indícios convergentes; nunca **observados**.
 
-**Limites dos métodos deste estudo.** O resíduo com compensação de movimento (§9.2) separa pose nova de pose
+**Limites dos métodos deste estudo.** O resíduo com compensação de movimento (§7.1) separa pose nova de pose
 repetida, mas perde precisão em séries curtas (menos de ~20 pares), em objetos pequenos e quando partes do
 cenário entram na região medida. O teste de paralaxe só vale com pontos rastreáveis no fundo; superfícies
 lisas (céu, grama desfocada) dão poucos pontos. A largura de linha medida tem precisão de ±1 pixel.
@@ -899,10 +898,10 @@ lisas (céu, grama desfocada) dão poucos pontos. A largura de linha medida tem 
    texto. Compare contorno, sombra e nitidez de cada camada (ficha visual existente: `ferramentas/ficha_visual.py`).
 2. **Meça a cadência da câmera.** Diferença entre quadros vizinhos do quadro inteiro. Pares idênticos em
    padrão fixo indicam conversão de taxa de quadros; ausência indica mestre nativo na taxa de entrega.
-3. **Meça a cadência de cada personagem**, com compensação do movimento de câmera (§9.2). Rode o controle
+3. **Meça a cadência de cada personagem**, com compensação do movimento de câmera (§7.1). Rode o controle
    sintético (pausa, uns, dois, três) antes de interpretar. Registre a razão de periodicidade e confira
    visualmente 6 a 8 quadros seguidos.
-4. **Procure os indícios decisivos de construção** (§9.3): giros de corpo e cabeça, troca de partes,
+4. **Procure os indícios decisivos de construção** (§7.1): giros de corpo e cabeça, troca de partes,
    sombra que desliza, linha que muda com a distância, deformação de partes.
 5. **Teste o cenário:** paralaxe medida em faixas de profundidade, o mesmo objeto visto de vários ângulos,
    névoa, desfoque, reflexos.
@@ -928,6 +927,41 @@ quadro de evidência, confiança e o que distinguiria a hipótese concorrente.
 
 ---
 
+### 7.1 Métodos de medição (calibrados)
+**Cadência de cada personagem (resíduo com compensação de movimento).** Para cada personagem: uma caixa inicial; a cada
+par de quadros, localiza-se a caixa no quadro seguinte (correlação de modelo), estima-se uma transformação afim (ECC do
+OpenCV) usando só os pixels de contorno (pixels escuros < 80, dilatados 5x5), desfaz-se essa transformação e mede-se a
+diferença residual média nesses pixels. Pose repetida, apenas deslocada pela câmera: resíduo baixo; pose nova: resíduo
+alto. A **razão de periodicidade** r2 (ou r3) é a média da fase mais alta dividida pela média das outras fases, para
+período 2 (ou 3).
+Calibração (medido, em clipes sintéticos feitos de quadros reais, zoom 0,3% e 0,8 px por quadro, H.264 9 Mbit/s):
+
+| Controle | r2 | r3 |
+|---|---|---|
+| pose fixa | 1,06–1,13 | 1,11–1,14 |
+| em uns | 1,04–1,05 | 1,01–1,05 |
+| em dois | **2,28–3,36** | 1,11–1,13 |
+| em três | 1,02–1,04 | **2,53–3,93** |
+
+Limiar proposto: r ≥ 1,8 indica degraus daquele período; r ≤ 1,2, ausência de degraus regulares. Pose fixa e "em uns"
+têm a mesma razão: distinguem-se pelo nível do resíduo (controle pose fixa: 4–14) e pela conferência visual.
+
+**Paralaxe do cenário (resíduo de homografia por faixa).** Pontos de canto rastreados quadro a quadro (Lucas-Kanade com
+verificação de ida e volta < 0,3 px), nas áreas sem personagem. Ajusta-se uma homografia, que explica qualquer movimento
+de uma imagem **plana**. Resíduo baixo em toda a imagem = fundo plano (foto com zoom); resíduo que cresce numa faixa de
+profundidade = paralaxe real (cena 3D ou multiplano). Controle sintético (quadro parado, zoom 0,4%, 1 px por quadro):
+92,5% dos pontos na homografia, resíduo mediano 0,44 px, percentil 90 = 0,90 px (medido). Poucos pontos (borrão, céu,
+grama desfocada) tornam o método indeterminado.
+
+**Testes para distinguir 3D com cel shading de 2D (quadro a quadro ou recortado).**
+1. Sobrepor o mesmo personagem em ângulos diferentes e medir razões de proporção: um modelo 3D mantém as razões em
+   perspectiva; desenhos variam.
+2. Procurar artefatos típicos de 3D: mão atravessando o corpo, contorno que falha em interseções, sombra com "dentes".
+3. Procurar giros lentos de cabeça: o 2D tende a trocar de desenho em ângulos-chave; o 3D gira continuamente.
+4. Fronteira de sombra que desliza a cada quadro acompanhando a forma, em uns: indica sombra calculada por luz (3D).
+5. Procurar créditos e vagas de emprego do estúdio (programas exigidos) — fonte externa.
+Aplicação e resultados num caso real: `casos/what-if/estudo-C.md`.
+
 ## 8. Do problema visível à correção
 
 | Sinal | Causa provável | Correção a testar | Como conferir |
@@ -940,182 +974,22 @@ quadro de evidência, confiança e o que distinguiria a hipótese concorrente.
 | O giro de cabeça "estala" | rig recortado com substituição em ângulos distantes | ângulos intermediários, deformação de grade, ou smear no quadro de troca | quadro a quadro no giro |
 | A linha muda de espessura sem motivo | escala do rig engrossando a linha, ou linha de IA | linha independente da escala, ou espessura ligada à distância de forma consistente | medir a largura em 2 tamanhos do mesmo personagem |
 | O cenário muda de forma entre planos | cada plano pintado ou gerado separadamente | cenário-mestre 3D ou pintura base reaproveitada | sobrepor o mesmo objeto de 2 planos |
-| O fundo parece cartão plano em movimento de câmera | imagem parada com zoom | camadas em profundidade (multiplano) ou 3D | teste de paralaxe (§9.4): resíduo de homografia por faixa |
+| O fundo parece cartão plano em movimento de câmera | imagem parada com zoom | camadas em profundidade (multiplano) ou 3D | teste de paralaxe (§7.1): resíduo de homografia por faixa |
 | Personagem distante "salta" demais | sem névoa e desfoque por distância | aplicar névoa e desfoque também ao personagem | comparar contraste da linha perto e longe |
 | A boca não acompanha a fala | conjunto de bocas pequeno para close, ou cadência diferente | conjunto maior em closes; mesma cadência de corpo e boca | assistir sem som: a boca sugere as vogais? |
 | A caminhada escorrega | ciclo no lugar com velocidade de fundo diferente | IK com pés presos, ou casar a velocidade do fundo ao passo | traçar a posição do pé de apoio |
 
 ---
 
-## 9. Teste no caso real: What If, 1º minuto — **aguardando aprovação do usuário**
-
-**Material.** `min1.mp4` (1920x1080, 30 qps, 1.800 quadros, primeiros 60 s do original; H.264 ~9,3 Mbit/s).
-Planos: `producao-visual/desmontagem/what-if-1000-pound-weights-min1/planos.csv` (48 planos conferidos por
-humano). Fichas visuais: `.../fichas-visuais/`. Medições feitas em 21/12/2026 com Python, NumPy, OpenCV 5.1
-e FFmpeg, em quadros reduzidos para 960x540 em tons de cinza (exceto largura de linha, em 1920x1080).
-Evidências em `producao-visual/referencias/estudos/evidencias/C/`. Tempos em segundos; quadro *n* = *n*/30 s.
-
-### 9.1 Cadência da câmera e do mestre
-- **Medido.** Diferença entre quadros vizinhos do quadro inteiro, por plano: dos 41 planos com 3 quadros ou
-  mais (os 7 planos de 1 a 3 quadros ficaram de fora), 38 não têm nenhum par de quadros idênticos (fração de pixels com diferença > 10 abaixo de 0,3%). Pares
-  idênticos só em pausas reais: plano 11 (3 pares), plano 25 (8 pares, 26,17–26,43 s), plano 38 (9 pares).
-- **Inferido.** Não há padrão de duplicação de conversão 24→30 (que daria 1 duplicado a cada 5 quadros). O
-  mestre foi produzido a 30 qps, ou a uma taxa maior reduzida; câmera e composição rodam em uns.
-
-### 9.2 Cadência dos personagens (método calibrado)
-**Método.** Para cada personagem: uma caixa inicial; a cada par de quadros, localiza-se a caixa no quadro
-seguinte (correlação de modelo), estima-se uma transformação afim (ECC do OpenCV) usando só os pixels de
-contorno (pixels escuros < 80, dilatados 5x5), desfaz-se essa transformação e mede-se a diferença residual
-média nesses pixels. Uma pose repetida, apenas deslocada pela câmera, dá resíduo baixo; uma pose nova dá
-resíduo alto. A **razão de periodicidade** r2 (ou r3) é a média da fase mais alta dividida pela média das
-outras fases, para período 2 (ou 3).
-
-**Calibração (medido).** Quatro clipes sintéticos feitos de quadros reais do plano 40, com zoom de 0,3% e
-deslocamento de 0,8 px por quadro e recodificados em H.264 9 Mbit/s: pose fixa, em uns, em dois, em três.
-
-| Controle | r2 | r3 |
-|---|---|---|
-| pose fixa | 1,06–1,13 | 1,11–1,14 |
-| em uns | 1,04–1,05 | 1,01–1,05 |
-| em dois | **2,28–3,36** | 1,11–1,13 |
-| em três | 1,02–1,04 | **2,53–3,93** |
-
-Limiar proposto: r ≥ 1,8 indica cadência em degraus daquele período; r ≤ 1,2 indica ausência de degraus
-regulares. A pose fixa e os uns têm a mesma razão: a distinção entre eles é feita pelo nível do resíduo
-(controle pose fixa: 4–14) e pela conferência visual.
-
-**Resultados (medido, exceto onde indicado).**
-| Plano e intervalo | Personagem | Pares | r2 | r3 | Leitura | Poses novas por segundo |
-|---|---|---|---|---|---|---|
-| 2 · 2,10–3,03 s | forte, rosto | 27 | 1,12 | 1,03 | uns | ~30 |
-| 3 · 3,10–5,30 s | arremessador | 65 | **2,53** | 1,05 | **em dois**; série alterna 11/5, 13/6, 20/6 | **~15** |
-| 7 · 6,57–8,70 s | forte | 35 | 1,07 | 1,04 | uns | ~30 |
-| 7 · 6,57–8,70 s | MARU | 63 | 1,03 | 1,04 | uns | ~30 |
-| 27 · 30,13–34,07 s | MARU (pequeno, ao fundo) | 117 | 1,04 | 1,03 | uns | ~30 |
-| 29 · 35,43–39,87 s | MARU | 132 | 1,18 | 1,01 | uns (r2 levemente alto; mistura não descartada) | ~30 |
-| 33 · 42,23–42,77 s | MARU | 15 | 1,08 | 1,16 | uns (série curta, confiança baixa) | — |
-| 39 · 49,80–51,63 s | duas torcedoras | 28 e 54 | 1,04–1,05 | 1,07–1,38 | uns (r3 1,38 em série curta) | ~30 |
-| 40 · 51,70–53,57 s | 4 atletas caminhando | 55 cada | 1,00–1,12 | 1,01–1,10 | **uns** | ~30 |
-| 41 · 53,63–53,90 s | pernas | 7 | 1,09 | 1,07 | **indeterminado** (série curta) | — |
-| 45 · 55,03–55,83 s | corredores na largada | 23 | 1,07 | 1,06 | uns | ~30 |
-| 47 · 57,17–59,60 s | juiz com bandeira | 72 | 1,03 | 1,07 | uns nos gestos; entre gestos o resíduo cai para 3–7, no nível do controle "pose fixa" | gestos ~30; quase-pausas |
-
-- **Observado (conferência visual).** Plano 3, quadros 130–137 (4,33–4,57 s): pares de quadros com a mesma
-  pose (4,33=4,37; 4,40=4,43; 4,47=4,50; 4,53=4,57) enquanto a torcida ao fundo muda a cada quadro
-  (`C01_plano03_em_dois_quadro_a_quadro.jpg`). Plano 40, quadros 1570–1576 (52,33–52,53 s): joelhos e
-  bermuda mudam a cada quadro (`C11_plano40_pernas_quadro_a_quadro.jpg`).
-- **Medido.** Camada de efeito em dois: no plano 11 (quadros 420–470, 14,0–15,67 s), o desenho de giz do
-  atleta (região x 593–871, y 122–381 em 960x540) só muda nos pares ímpares: diferença média 3,39 nos ímpares
-  contra 0,80 nos pares (`C12_plano11_giz_em_dois.jpg`).
-- **Inferido.** A cadência é **mista por personagem e por camada**: a maior parte da atuação em uns; uma ação
-  de corpo inteiro (o giro do arremessador) em dois; o efeito de giz em dois; câmera em uns. Isso combina com
-  a prática de cadência variável descrita para Spider-Verse (fontes secundárias, §13).
-- **Poses únicas por segundo (medido):** ~30 nos planos em uns,
-  ~15 no plano 3. Não há plano medido em três.
-
-**Decisão do usuário sobre cadência (21/12/2026):** não há número fixo. A cadência varia com o personagem, a ação e a
-intensidade, para mais ou para menos. Se o resultado ficar ruim, use o padrão medido na referência (no What If, 30 poses
-por segundo na maior parte dos personagens).
-
-### 9.3 2D com rig, 3D com cel shading ou quadro a quadro?
-| Indício | Onde | Rótulo | Favorece |
-|---|---|---|---|
-| Giro de corpo inteiro com a fivela do cinto passando para a lateral e voltando, volumes estáveis, anilhas que passam de círculo a elipse e a cilindro visto de lado com perspectiva correta | plano 3, 3,17–5,17 s (`C02`) | observado | 3D (ou 2D de altíssimo nível) |
-| A fronteira de sombra do rosto desliza um pouco a cada quadro, acompanhando nariz, sobrancelha e bochecha | plano 2, 2,47–2,70 s (`C03`) | observado; cadência em uns medida | 3D com cel shading (sombra calculada por luz); em 2D exigiria redesenhar a sombra 30 vezes por segundo |
-| Caminhada de frente para a câmera, em uns, com encurtamento das pernas e as linhas internas do joelho deslizando com a superfície | plano 40 (`C04`, `C11`) | observado e medido | 3D; difícil em rig recortado |
-| Nenhuma troca súbita de parte (estalo de substituição) nem junta circular de pivô nos planos examinados | planos 2, 3, 7, 40, 47 | observado (amostra) | contra 2D recortado |
-| Linha de contorno: mediana ~2 px com o personagem a ~364 px de altura (51,13 s) e ~4 px a ~900 px (53,53 s) | planos 39–40 (`C08`) | medido, precisão ±1 px | linha cresce **menos** que o tamanho (2,5x de tamanho, ~2x de linha): compatível com contorno 3D com espessura limitada ou pós-processo ajustado à distância; **não decide** |
-| Personagens distantes recebem névoa (pixel mais escuro da linha 38 e percentil 2 = 91 a distância, contra 0 e 15 de perto) e entram e saem de foco numa troca de foco | plano 39, 49,80–51,63 s (`C06`, `C08`) | medido e observado | personagens posicionados em profundidade na cena 3D (modelo 3D ou cartão 2D em 3D) |
-| Grama na frente dos pés e manchas de sombra de contato sob cada pé | plano 39 (`C09`) | observado | integração em profundidade |
-| Multidão grande e variada com o mesmo acabamento | planos 12–14, 39 | observado | 3D com instâncias (ou cartões) |
-| Linhas internas de rugas e músculos que acompanham a forma | planos 2, 40 | observado | linhas na textura de modelo 3D, ou desenho |
-
-**Conclusão (inferido, confiança média).** A hipótese mais provável é **personagens em 3D com cel shading
-(sombra em 2 tons com fronteira nítida e contorno escuro), animados com cadência mista (maioria em uns, ações
-de corpo em dois), compostos dentro de cenários 3D renderizados sem contorno**. Hipóteses concorrentes:
-2D quadro a quadro de alto nível (confiança baixa a média: possível, mas o volume de poses em uns com
-perspectiva exata seria muito caro); 2D recortado com rig (confiança baixa: nenhum sinal de partes rígidas ou
-substituições); cartões 2D em espaço 3D para figurantes (possível em parte da multidão).
-
-**Correção proposta a documentos anteriores (não editados aqui).** `como-o-original-e-feito.md` e
-`diagnostico-recriacao-21-12.md` dizem que os personagens "são desenhos 2D com contorno". A medição daquele
-dia (mais contorno e mais nitidez no personagem que no fundo) é correta, mas não distingue desenho 2D de
-modelo 3D com cel shading. O texto deveria dizer "personagens **com aparência** 2D (contorno e sombra em
-faixas), provavelmente 3D com cel shading". A decisão do usuário ("construir uma vez e animar") vale para as
-duas hipóteses.
-
-**O que distinguiria as hipóteses restantes (proposto).**
-1. Sobrepor o mesmo personagem (o forte aparece nos planos 2, 3, 7, 8, 40) em ângulos diferentes e medir
-   razões de proporção: um modelo 3D mantém as razões exatas em perspectiva; desenhos variam.
-2. Procurar artefatos típicos de 3D: mão atravessando corpo, contorno que falha em interseções, sombra com
-   "dentes" na fronteira.
-3. Assistir aos 14 minutos completos procurando giros lentos de cabeça (o 2D tende a trocar de desenho em
-   ângulos-chave; o 3D gira continuamente).
-4. Procurar créditos do estúdio e vagas de emprego do canal (programas exigidos) — fonte externa.
-
-### 9.4 Cenário
-**Método da paralaxe.** Pontos de canto rastreados quadro a quadro (Lucas-Kanade com verificação de ida e volta
-< 0,3 px), do primeiro ao último quadro do intervalo, nas áreas sem personagem. Ajusta-se uma homografia (a
-transformação que explica qualquer movimento de uma imagem **plana**). Resíduo baixo em toda a imagem = fundo
-plano (foto com zoom). Resíduo que cresce numa faixa de profundidade = paralaxe real (cena 3D ou multiplano).
-**Controle sintético:** um quadro parado com zoom de 0,4% e deslocamento de 1 px por quadro: 92,5% dos pontos
-na homografia, resíduo mediano 0,44 px, percentil 90 = 0,90 px (medido).
-
-| Plano e intervalo | Pontos | Na homografia | Resíduo mediano por faixa (topo / meio / baixo), px em 960x540 | Leitura |
-|---|---|---|---|---|
-| 27 · 30,17–32,17 s | 681 | 64,6% | 0,25 / 1,26 / **4,78** | paralaxe forte no chão próximo: câmera 3D em movimento |
-| 47 · 57,20–59,53 s (fundo) | 86 | 76,7% | 0,55 / 0,31 / **8,28** | paralaxe no chão próximo |
-| 20 · 22,60–22,97 s | 310 | 38,1% | 0,69 / 1,29 / **3,32** | paralaxe |
-| 4 · 5,37–6,33 s | 298 | 65,4% | 0,62 / 0,80 / — (p90 2,75) | paralaxe moderada |
-| 36 · 44,33–45,67 s | 291 | 82,5% | 0,36 / 0,37 / 0,41 | fachada quase plana: a homografia explica; **não decide** |
-| 7, 14, 26, 40 | 8–42 | — | — | poucos pontos (borrão, céu, grama desfocada): **indeterminado** por este método |
-
-- **Medido.** Paralaxe nos planos 4, 20, 27 e 47, acima do controle plano. **Inferido:** cenário 3D com câmera 3D.
-- **Observado.** O mesmo prédio de tijolos, com a mesma cúpula, o mesmo placar amarelo e as mesmas janelas,
-  aparece de quatro pontos de vista (planos 4, 20, 27, 36; `C07`). **Inferido:** um único modelo 3D.
-- **Observado.** Reflexos do prédio e das bandeiras nas poças da pista (plano 27; plano 45), névoa que clareia o
-  fundo, desfoque de fundo atrás dos atletas (plano 40; nitidez do personagem 1379 contra 242 do fundo,
-  medida de 21/12 em `como-o-original-e-feito.md`), multidão de milhares de figuras (planos 12–14).
-- **Observado.** Em planos próximos (36, 37), o cenário tem linhas finas escuras nos detalhes da fachada; nos
-  planos abertos, quase não tem. Densidade de contorno medida antes: personagem 10,9–12,6% contra fundo
-  2,4–8,5%. **Inferido:** o cenário tem pouca linha, talvez só em texturas; o contorno forte é exclusivo dos
-  personagens.
-
-### 9.5 Composição e integração
-| Técnica | Presente? | Onde | Rótulo |
-|---|---|---|---|
-| Sombra de contato (mancha elíptica suave sob os pés) | sim | plano 39, 49,83 s (`C09`) | observado |
-| Sombra projetada no chão | sim | plano 41, 53,63 s: sombra suave na grama, separada do personagem no ar (`C09`) | observado |
-| Oclusão pelo cenário | sim | plano 39: folhas de grama na frente dos sapatos | observado |
-| Halo claro fora do contorno (contraluz) | sim | plano 4, 5,50 s: faixa creme ao redor de MARU contra o sol (`C10`) | observado |
-| Recorte de luz interno | sim | plano 40: filetes claros nas bordas dos braços e pernas | observado |
-| Névoa no personagem por distância | sim | plano 39: contraste da linha cai com a distância (pixel mais escuro 38 contra 0) | medido |
-| Profundidade de campo no personagem | sim | plano 39: troca de foco da torcida para os atletas | observado |
-| Cor da linha | escura, pouco saturada, tingida pela cena | 47 planos com linha detectada: luminosidade mediana 27% (15–37%), saturação mediana 16%, matiz mediano ~258° (azul-violeta); nos planos de pôr do sol (37–48) a linha fica avermelhada (#6f3637, #603a36) | medido (a medida mistura linhas do cenário; conferência humana pendente) |
-| Grão | **indeterminado** | a compressão do arquivo encobre grão fino | — |
-| Linhas de velocidade e impacto desenhadas | sim | planos 1, 5–7, 21 (folha de contato) | observado |
-
-### 9.6 Quais caminhos poderiam reproduzir este visual
-| Caminho | Como faria cada camada | Fidelidade esperada | Custo e quem | O que dá para fazer por código aqui |
-|---|---|---|---|---|
-| **A. 3D completo no Blender** | personagens modelados e rigados, material de cel shading (2 tons) + contorno (casco invertido ou Line Art); cenário 3D sem contorno, luz suave, névoa, desfoque; câmera 3D; animação em uns e dois por plano | **alta** (é o caminho mais próximo da hipótese principal) | modelagem e rig de personagem = artista 3D (semanas); cenário e câmera = médio | **sim em parte:** instalar Blender headless, gerar cenário simples (pista, prédio de blocos), câmeras, materiais de cel shading, contorno e render na CPU (lento); modelar personagens com apelo **não** (precisa de artista ou de modelos prontos licenciados) |
-| **B. Híbrido: personagens 2D rigados sobre cenário 3D** | personagens desenhados por artista em partes, rig em Moho, Harmony, Spine ou rig SVG por código; cenário 3D no Blender; composição com sombra de contato, névoa, desfoque | média-alta em planos frontais; baixa em giros (plano 3) e caminhadas para a câmera (plano 40) | artista 2D para desenhar partes e ângulos; rig e composição podem ser por código | **sim:** rig SVG por código, câmera e composição (Python, FFmpeg, Remotion), cenário 3D headless; **não:** desenhar as partes |
-| **C. 2D quadro a quadro + cenário 3D** | animador desenha cada pose (TVPaint, OpenToonz, Harmony) | alta no visual; alto custo | animador por segundo de tela | só composição e cenário |
-| **D. 3D com texturas pintadas** (estilo Arcane) | modelo 3D + pintura de luz na textura | média: o original parece ter sombra calculada, não pintada | alto | parcial |
-| **E. IA de imagem para vídeo** | gerar planos a partir de quadros | baixa para personagens recorrentes (falhou no caso real; Estudo F) | créditos | não (usuário pediu para não gastar créditos) |
-
-**Proposta (aguarda o usuário).** Para recriar no padrão do original, A ou B. A é o mais fiel; B é o mais
-viável sem artista 3D, se o usuário (ou um artista) fornecer as partes desenhadas dos personagens. Em ambos,
-o cenário 3D, a câmera, a cadência e a composição podem ser feitos por código aqui; o desenho ou a modelagem
-dos personagens precisa de um artista ou de ativos prontos.
-
----
+## 9. Teste em caso real
+O método deste estudo é testado em vídeos reais, cada um num anexo de caso em `casos/<video>/estudo-C.md`.
+Casos feitos: What If, 1º minuto (`casos/what-if/estudo-C.md`).
 
 ## 10. Modelo de entrega para outra IA
 
 ### Para análise de referência
 1. **Camadas:** lista de camadas (personagem, cenário, efeitos, texto) com contorno, sombra e nitidez de cada uma.
-2. **Caminho de produção:** hipótese principal e concorrentes, com os indícios da §9.3 e a confiança.
+2. **Caminho de produção:** hipótese principal e concorrentes, com os indícios da §7.1 e a confiança.
 3. **Cadência:** tabela por plano e camada, com r2, r3, poses por segundo e quadros de conferência visual.
 4. **Cenário:** paralaxe medida, objetos repetidos entre planos, atmosfera.
 5. **Integração:** técnicas da §5.11 presentes e ausentes.
@@ -1164,8 +1038,8 @@ Estados: "verificado", "a corrigir", "não aplicável", "não verificável".
 ---
 
 ## 12. Lacunas abertas e próximos passos
-1. **Aprovação do usuário** do teste da §9 e da correção proposta a `como-o-original-e-feito.md`.
-2. **Distinguir 3D cel shading de 2D quadro a quadro** com os 4 testes da §9.3 (proporções do mesmo
+1. **Aprovação do usuário** do teste no anexo de caso (`casos/what-if/estudo-C.md`).
+2. **Distinguir 3D cel shading de 2D quadro a quadro** com os testes da §7.1 (proporções do mesmo
    personagem entre planos; artefatos de 3D; giros lentos nos 14 minutos; créditos).
 3. **Cadência em séries curtas** (planos 33, 41): o método precisa de ~20 pares; testar com caixas menores e
    séries agrupadas de vários personagens.
@@ -1203,7 +1077,7 @@ resultado de busca nesta sessão. "Não conferido" = veio de memória.
 | Fontes sobre Spider-Verse (Cartoon Brew, VFX Voice, CG Spectrum; SIGGRAPH History: Oskarsson e Chazot, *Fitting variable rate animation into a modern feature film pipeline*) — https://history.siggraph.org/learning/fitting-variable-rate-animation-into-a-modern-feature-film-pipeline-by-oskarsson-and-chazot | animação principalmente em dois, também em uns e três; cadência variável | trechos em resultado de busca; **artigo SIGGRAPH não lido** |
 | Fontes sobre Arcane (AWN, VFX Voice, SyncSketch) — https://awn.com/animationworld/unveiling-arcane-conversation-pascal-charrue-and-alexis-wanneroy | 3D com texturas pintadas e efeitos 2D compostos | trechos em resultado de busca (fontes secundárias) |
 | Lista dos 12 princípios (handout Duke University) — https://www.cs.duke.edu/brd/Teaching/Previous/Animation/Papers/principles.pdf | nomes dos 12 princípios de Thomas e Johnston | trecho em resultado de busca (fonte secundária do livro) |
-| OpenCV 5.1 (findTransformECC, calcOpticalFlowPyrLK, findHomography) | métodos de medição da §9 | executados nesta sessão |
+| OpenCV 5.1 (findTransformECC, calcOpticalFlowPyrLK, findHomography) | métodos de medição da §7.1 | executados nesta sessão |
 
 ### Não conferidas (de memória)
 | Fonte | O que sustentaria |
@@ -1228,7 +1102,7 @@ resultado de busca nesta sessão. "Não conferido" = veio de memória.
 | 3 | Taxonomia completa sem "ideal" | cumprido | §5, 12 tabelas com "funciona em" e "atrapalha em" |
 | 4 | Visões divergentes e limites | cumprido | §6 |
 | 5 | Método passo a passo | cumprido | §7 |
-| 6 | Teste num caso real | cumprido, aguardando aprovação | §9, com calibração, intervalos, rótulos e evidências em `evidencias/C/` |
+| 6 | Teste num caso real | cumprido, aguardando aprovação | anexo de caso, com calibração, intervalos, rótulos e evidências em `evidencias/C/` |
 | 7 | Fecho prático | cumprido | §8 (problema → correção → conferência), §11 (checklist), §12 (lacunas) |
 
 ---
@@ -1280,8 +1154,8 @@ Nas fontes: **conferido** (aberto nesta sessão, 21/12/2026) e **não conferido*
 
 ### Para que vídeos vale
 Qualquer vídeo com texto: narrado, documental, explicativo, ficção com diálogo, publicidade, vídeo curto vertical,
-animação infantil, vídeo sem palavras (onde o "texto" é a ordem das informações e as cartelas). Os exemplos do teste
-vêm de um vídeo narrativo em inglês ("What If", 14:52); os parâmetros em português são citados quando existe fonte.
+animação infantil, vídeo sem palavras (onde o "texto" é a ordem das informações e as cartelas). Os testes em vídeos
+reais ficam nos anexos de caso (`casos/`); os parâmetros em português são citados quando existe fonte.
 
 ---
 
@@ -1510,14 +1384,14 @@ plataformas não publicam esses limites).
 
 | Parâmetro | Como medir | Faixas encontradas em fontes ou medições (contexto!) |
 |---|---|---|
-| Palavras por minuto (janela) | palavras ÷ duração da janela × 60 | Conversa telefônica em inglês (corpus Switchboard): ~196 ppm em média, variando por método e falante (Yuan, Liberman & Cieri 2006) — **conferido via resumo da busca**. Narração de audiolivro em inglês: ~150–160 ppm — **não conferido**. Referência What If, min. 1: **157 ppm** (medido, seção 7). |
-| Palavras por minuto (só fala) | palavras ÷ tempo com fala × 60 | Depende de como se mede a pausa: o mesmo corpus dá números diferentes com e sem pausas (Yuan et al.). What If, min. 1: **212 ppm** sobre segmentos com fala (medido). |
+| Palavras por minuto (janela) | palavras ÷ duração da janela × 60 | Conversa telefônica em inglês (corpus Switchboard): ~196 ppm em média, variando por método e falante (Yuan, Liberman & Cieri 2006) — **conferido via resumo da busca**. Narração de audiolivro em inglês: ~150–160 ppm — **não conferido**. Valores medidos em casos: ver `casos/`. |
+| Palavras por minuto (só fala) | palavras ÷ tempo com fala × 60 | Depende de como se mede a pausa: o mesmo corpus dá números diferentes com e sem pausas (Yuan et al.). |
 | Sílabas por segundo | sílabas ÷ tempo com fala | Mais comparável entre línguas que palavras por minuto (português tem palavras mais longas que inglês: o mesmo texto dá menos ppm). Faixas por língua: **não conferido**. |
-| Fração do tempo com fala | soma da fala ÷ janela | Narração densa: próxima de 1; documentário observacional: baixa. What If, min. 1: 0,74 (medido). |
-| Tamanho de frase (palavras) | média, mediana, mínimo, máximo | What If, min. 1: média 9,2, mediana 10, 3–17 (medido). Textos acadêmicos têm frases muito mais longas; textos infantis, mais curtas (tendência geral; faixas **não conferidas**). |
-| Frases-soco (≤ 4 palavras) | contagem e posição | What If, min. 1: 4 de 17, sempre fechando ou abrindo um bloco (medido/observado). |
-| Pausas | intervalos entre palavras > 0,3 s e > 1 s | What If, min. 1: 18 pausas > 0,3 s; 3 > 1 s; maior 3,9 s (medido). |
-| Densidade de números | números e quantificadores por minuto | What If, min. 1: 18 em 60 s (medido). |
+| Fração do tempo com fala | soma da fala ÷ janela | Narração densa: próxima de 1; documentário observacional: baixa. |
+| Tamanho de frase (palavras) | média, mediana, mínimo, máximo | Textos acadêmicos têm frases muito mais longas; textos infantis, mais curtas (tendência geral; faixas **não conferidas**). |
+| Frases-soco (≤ 4 palavras) | contagem e posição | Costumam fechar ou abrir blocos (ver casos). |
+| Pausas | intervalos entre palavras > 0,3 s e > 1 s | Contar e localizar; comparar com a estrutura dos blocos. |
+| Densidade de números | números e quantificadores por minuto | Alta em explicativos baseados em dados; baixa em narrativa emocional (tendência). |
 
 **Regra de uso:** derive as faixas do projeto **das referências escolhidas pelo usuário**, medidas com o mesmo método.
 Uma faixa só vale para comparar textos na mesma língua, com a mesma forma de medir pausas.
@@ -1634,9 +1508,9 @@ Para vídeo: **não há estudo equivalente conferido** — use as formas como vo
 | Netflix, guia de português do Brasil — legenda para surdos (SDH) | adulto 20 car./s; infantil 17 car./s | idem | **conferido** |
 | BBC / Ofcom | ~160–180 palavras/min (citado como alvo ou como teto, conforme a fonte) | — | **não conferido na fonte primária** (só em fontes secundárias; o site da BBC não abriu nesta sessão) |
 
-Leitura: a mesma plataforma usa velocidades diferentes por **idioma, tipo de legenda e idade do público**. Narração a
-212 palavras/min (como no What If) não cabe inteira em legenda a 17 car./s: a legenda precisa **condensar** (inferido,
-ver seção 7).
+Leitura: a mesma plataforma usa velocidades diferentes por **idioma, tipo de legenda e idade do público**. Narração
+acima de ~200 palavras/min não cabe inteira em legenda a 17 car./s: a legenda precisa **condensar** (inferido; exemplo
+medido no anexo de caso).
 
 ### 4.15 Localização e dublagem
 
@@ -1735,131 +1609,9 @@ olhar 7%, plano 2D 5%, espaço 3D 4%). Use como lembrete de prioridade, não com
 
 ---
 
-## 7. Teste no caso real — What If ("1000 pound weights") · **Aguardando aprovação do usuário**
-
-### 7.1 Material e método
-| Item | Origem | Estado |
-|---|---|---|
-| Transcrição do 1º minuto, com tempo por palavra | `producao-visual/desmontagem/what-if-1000-pound-weights-min1/transcricao.json` (17 segmentos) | já existente; automática |
-| 48 planos conferidos (47 cortes) | `.../planos.csv` | conferidos em sessão anterior |
-| Vídeo inteiro (14:52) | transcrito nesta sessão: faster-whisper "small", CPU, int8, inglês, áudio a 16 kHz via librosa | automático, **não conferido palavra a palavra** — `evidencias/D/transcricao_video_inteiro_auto.txt` |
-| Métricas | `evidencias/D/analise_texto.py` → `metricas_min1.json`, `metricas_video_inteiro.json`, `por_minuto_video_inteiro.json` | reprodutível; contador de sílabas calibrado (84% exato, ver `evidencias/D/LEIAME.md`) |
-
-**Conferência cruzada (medido):** as duas transcrições independentes do 1º minuto dão 157 e 158 palavras. Diferem em
-detalhes ("leaps his blocks" × "leaves his blocks", 53,8 s; pontuação de "Pull ups, zero" × "Pull ups? Zero"), o que
-muda a contagem de frases. A palavra exata nesses pontos fica **indeterminada** até escuta humana.
-
-### 7.2 Mapa de blocos do 1º minuto
-| Intervalo | Texto (resumo) | Função | Opção da taxonomia | Rótulo |
-|---|---|---|---|---|
-| 0,0–6,3 s | "400 pounds of steel, the strongest man…, and your neck." | Gancho | Lista de três com detalhe final absurdo (4.2, 4.9); incongruência (4.10) | observado |
-| 10,2–17,2 s | Pulseira de 1.000 libras; a maior barra já levantada "pesava pouco mais" | Premissa em número + régua | Número com unidade + comparação com recorde humano (4.9) | observado |
-| 20,3–22,4 s | "You have worn four of them for 10 years." | Escalada de aposta | Revelação em camadas (4.5) | observado |
-| 24,4–26,0 s | "This is for my master." | Fala em 1ª pessoa do protagonista; abre laço | Pergunta implícita (4.6): quem é o mestre? | observado (fala); inferido (função) |
-| 26,5–29,6 s | "Three weeks earlier, the same stadium is laughing at you." | Volta no tempo | **Abertura fria / in medias res** (4.1): os 26 s iniciais são um salto para o futuro | observado |
-| 30,3–49,0 s | 100 m em 41 s; 4.000 libras; barra zero; 412 de 412 | Humilhação medida em números | Contraste grandeza × humilhação; números de fracasso; **ironia dramática**: "Nobody here knows that." (39,96 s) | observado |
-| 49,9–59,5 s | Quatro campeões vêm até você; largada 0,11 s; "abaixo de 0,10 é largada falsa" | Ameaça + fato técnico | Fato-regra que **planta** algo para depois (4.5, plantar e pagar) | observado (fala); inferido (função, confirmado em 7.4) |
-
-**Pergunta na cabeça do público ao fim do 1º minuto (inferido):** "por que ele carrega esse peso, quem é o mestre, e o
-que os quatro vão fazer com ele?" — três laços abertos ao mesmo tempo.
-
-### 7.3 Métricas do 1º minuto (0–60 s)
-| Medida | Valor | Rótulo | Observação |
-|---|---|---|---|
-| Palavras | 157 | medido | — |
-| Palavras por minuto (janela de 60 s) | 157 | medido | — |
-| Palavras por minuto só sobre os segmentos com fala | 212 | medido | segmentos somam 74% da janela |
-| Palavras por minuto sobre a duração das palavras | 225 | medido | exclui também micropausas |
-| Sílabas por segundo de fala (aprox.) | 4,9 | medido | heurística calibrada, erro ~2% |
-| Frases | 17 | medido | pontuação do transcritor |
-| Palavras por frase: média / mediana / mín. / máx. | 9,2 / 10 / 3 / 17 | medido | — |
-| Frases com ≤ 4 palavras | 4 (24%): "You need 41", "Nobody here knows that", "Pull ups, zero", "The hundred meters" | medido | aparecem dentro do bloco de humilhação (30–41 s), observado |
-| Pausas > 0,3 s / > 1 s / maior | 18 / 3 / 3,9 s (entre 6,3 e 10,2 s, depois do gancho) | medido | a maior pausa fica logo depois do gancho, dando espaço à imagem do impacto (inferido) |
-| Números e quantificadores | 18 em 60 s | medido | todos com unidade ou régua (observado) |
-| Pronomes | you 6, your 3, my 1, his 1, I 0, he 0 | medido | 2ª pessoa dominante; 1 fala em 1ª pessoa (24,4 s) |
-| Tempo verbal | 3 frases nominais, sem verbo ("400 pounds of steel…", "The hundred meters", "Pull ups, zero"); das 14 com verbo, 12 no presente; passado em "weighed barely more" (fato histórico) e perfeito em "have worn" | observado | inclusive "Three weeks earlier … is laughing" (presente narrativo) |
-| Flesch Reading Ease (inglês) | 79,5 (± ~3 pelo erro de sílabas) | medido | faixa "razoavelmente fácil" na escala original de Flesch (escala **não conferida** nesta sessão) |
-| Flesch–Kincaid (série escolar EUA) | 4,5 | medido | vocabulário simples; a dificuldade está na densidade de números, não nas palavras (inferido) |
-
-### 7.4 Texto × corte (1º minuto, 47 cortes conferidos)
-| Medida | Referência | Linha de base (cortes sorteados) | Rótulo |
-|---|---|---|---|
-| Cortes que caem **dentro** de uma palavra | 15 de 47 (32%) | 70% | medido |
-| Cortes em pausa ou entre palavras | 32 de 47 (68%) | ~30% | medido |
-| Inícios de frase com um corte a ≤ 0,5 s | 14 de 17 (15 de 17 a ≤ 0,51 s) | ~27% dos cortes estariam a ≤ 0,5 s de um início de frase por acaso (referência: 34%) | medido |
-| Direção: corte antes da 1ª palavra da frase | 12 dos 15 casos próximos; mediana −0,19 s | — | medido; leitura "a imagem anuncia, a palavra confirma" = **inferido** |
-
-**Leitura:** os cortes evitam cair sobre palavras (32% contra 70% esperado ao acaso) e quase toda frase nova começa
-logo depois de um corte. Dos 15 cortes dentro de palavras, 9 estão nas rajadas de montagem rápida (20,6–21,6 s;
-43,1–43,7 s; 54,4–56,4 s), onde planos de 0,03–0,5 s acompanham a fala sem esperar pausa (medido/observado). **Limite:** o erro
-dos tempos por palavra do transcritor não foi calibrado; a defasagem de −0,19 s está na ordem desse erro, então a
-**direção** (imagem antes da palavra) é provável mas não certa — **indeterminado** até marcação manual.
-
-### 7.5 O padrão do 1º minuto se mantém no vídeo inteiro? (transcrição automática, 0–14:52)
-| Padrão do min. 1 | Vídeo inteiro | Rótulo |
-|---|---|---|
-| ~157 ppm na janela; ~212 ppm na fala | 173 ppm sobre 892 s (inclui o fim sem fala); 229 ppm sobre segmentos; entre 107 e 200 palavras por minuto de relógio | medido |
-| Frases curtas (mediana 10) | Média 8,9, mediana 8, de 1 a 25 palavras; 54 de 285 frases com ≤ 4 palavras (19%) | medido (pontuação automática) |
-| 2ª pessoa | "you/your" em todos os minutos, **mas** quase some nos minutos 4–5 (4 e 1 ocorrências), quando a cena é o incêndio na casa do mestre sem o protagonista: o texto passa para **3ª pessoa no presente** ("He walks back into his house", 322,4 s) | medido + observado |
-| Presente narrativo | Dominante; o passado aparece em recordações e na história de fundo ("He took you in at 10", 118,2 s; "50 years ago, your master pulled five wagons", 620,4 s) | observado |
-| Números concretos | 152 números/quantificadores em ~877 s de fala (~10 por minuto), com picos nos minutos 0, 8–11 (fatos científicos) | medido |
-| "Virada pela regra" (fato técnico) | Recorre cerca de uma vez por minuto: largada falsa 57 s; aderência e peso 87 s; colete 193 s; osso cresce com carga 444 s; estalo de dedo 508 s; cérebro lê perigo em 74 ms 651 s; aço da barra 695 s; estrangulamento 726 s; recorde de dardo 784 s; bala 847 s | observado (lista); a veracidade **não foi checada** (escopo do estudo de verificação) |
-| Ironia dramática | Repete: "Nobody here knows that" (39,7 s); "you never see them" (232,9 s); "the orange light … was never his lantern" (397,8 s) | observado |
-
-### 7.6 Laços abertos e pagamentos (plantar → pagar)
-| Laço / plantio | Abre em | Fecha em | Intervalo | Rótulo |
-|---|---|---|---|---|
-| Gancho: barra de 400 libras contra o pescoço | 0,0 s | 675–722 s ("400 pounds in both fists… swing it at your neck"; "That neck stopped 400 pounds of steel") | ~11 min | observado |
-| "This is for my master" | 24,3 s | 775,1 s (mesma frase, repetida) | ~12,5 min | observado |
-| Largada falsa: o velocista reage a sons em ~0,11 s | 57,1 s | 344–353 s (viga estala "exactly like a starting gun") e 667–671 s ("Now you know whose hand it was") | 5–10 min | observado (falas); a ligação causal é dita no texto |
-| "Ninguém nunca viu o alto soltar" | 65,8 s | 750,0 s ("For the first time, somebody sees him let go") | ~11 min | observado |
-| "Grip is weight" (aderência é peso) | 87,3 s | 601,0 s (puxada dos vagões) | ~8,5 min | observado |
-| Caroço de ameixa | 122,3 s | 295,7 s (mestre derruba o gigante), 501 s (técnica do peteleco), 852 s (pega as balas) | 3 pagamentos | observado |
-| "Not ready" | 168,0 s | 552,7 s ("I'm ready") | ~6,5 min | observado |
-| Recorde de 5 vagões, fundador | 580,6 s | 620,4 s (o fundador era o mestre) | 40 s | observado — revelação-surpresa |
-
-**Achado (inferido):** o vídeo funciona como uma rede de plantios em que quase toda informação do primeiro minuto é paga
-no clímax. Isso é uma escolha de estrutura (plantar e pagar + abertura fria), não uma regra do formato "What If".
-
-### 7.7 Estrutura e arco do vídeo inteiro (inferido, a partir da transcrição)
-| Marco | Tempo | % de 877 s de fala | Opção da taxonomia |
-|---|---|---|---|
-| Abertura fria (futuro) | 0–26 s | 0–3% | in medias res |
-| Catalisador: ameaça "don't be here" | 77 s | 9% | batida "catalisador" |
-| "Not ready" e perda das pulseiras | 168–222 s | 19–25% | recusa / conflito com o mentor |
-| Morte do mestre (tudo está perdido) | 364–425 s | 42–48% | ocorre **mais cedo** que os ~75% de Save the Cat |
-| Chamada para ação "Subscribe. It weighs nothing." | 459 s | 52% | **CTA integrado ao motivo do peso**, no ponto mais baixo do arco |
-| Treino e "I'm ready" | 463–552 s | 53–63% | montagem de treino |
-| Final e vingança | 556–877 s | 63–100% | clímax longo, final sem CTA, frase final curta ("He isn't here.") |
-
-Arco emocional (vocabulário de Reagan et al.): começa em baixo (humilhação), sobe pouco (o caroço pego, 134 s), cai
-fundo (morte, ~370 s), sobe até o triunfo — próximo de **"Man in a hole"** com uma queda inicial longa (inferido; não
-foi feita análise de sentimento).
-
-### 7.8 O que este teste corrige ou acrescenta nos rascunhos existentes (proposto, sem editar os arquivos)
-| Rascunho | Diz | O teste mostra | Proposta |
-|---|---|---|---|
-| `padrao/texto-e-tom.md` | "2ª pessoa e presente em todo o texto" | Cenas sem o protagonista vão para 3ª pessoa; recordações vão para o passado | Trocar "em todo o texto" por "nas cenas do protagonista; 3ª pessoa quando ele não está em cena" |
-| `padrao/texto-e-tom.md` | "~160 palavras/min no total, ~210 durante a fala" | Vale no 1º minuto; no vídeo todo, 107–200 por minuto de relógio, 229 na fala | Registrar como faixa, não como valor |
-| `padrao/texto-e-tom.md` | "frases acima de ~20 palavras" a evitar | O vídeo tem frases de até 25 palavras | Manter como tendência, não proibição |
-| `padrao/receitas/what-if-narrativo.md` | Bloco 5 = "regra técnica como gancho" | Confirmado e recorrente: o fato técnico aparece ~1×/min e é pago depois | Acrescentar "fato técnico ↔ pagamento" como recurso de estrutura |
-| — | — | CTA no meio, em forma de piada com o motivo central (459 s) | Acrescentar à receita como opção observada |
-
-### 7.9 Resumo dos achados com rótulo
-1. **observado** · 0–26 s — abertura fria; "Three weeks earlier" (26,4 s) inicia o passado da história.
-2. **observado** · 0–6,3 s — gancho em lista de três com detalhe final absurdo.
-3. **medido** · 0–60 s — 157 ppm na janela, 212 ppm na fala, 74% do tempo com fala.
-4. **medido** · 0–60 s — frases: média 9,2, mediana 10, 3–17; 4 de 17 com ≤ 4 palavras.
-5. **medido** · 0–60 s — 18 números/quantificadores, todos com unidade ou régua (observado).
-6. **medido** · 0–60 s — 32% dos cortes caem dentro de palavras contra 70% ao acaso; 14 de 17 frases começam a ≤ 0,5 s de um corte.
-7. **indeterminado** · 0–60 s — se o corte vem antes da palavra (mediana −0,19 s) depende do erro do transcritor.
-8. **medido + observado** · 4–6 min — a 2ª pessoa cede lugar à 3ª quando o protagonista sai de cena.
-9. **observado** · 0 s → 11–13 min — o gancho e a fala "This is for my master" são pagos literalmente no clímax.
-10. **observado** · 459 s — CTA integrado ("Subscribe. It weighs nothing.") no ponto mais baixo do arco.
-
-**Estado: aguardando aprovação do usuário.** Nada deste teste altera `padrao/` sem pedido.
-
----
+## 7. Teste em caso real
+O método deste estudo é testado em vídeos reais, cada um num anexo de caso em `casos/<video>/estudo-D.md`.
+Casos feitos: What If, 1º minuto (`casos/what-if/estudo-D.md`).
 
 ## 8. Modelo de entrega para outra IA
 
@@ -1980,7 +1732,7 @@ _Estudo novo da edição 1.1 (21/12/2026). Status: **aguardando aprovação do u
 
 **Edição 0.1 (proposta) · 21/12/2026 · Como saber se uma análise ou uma produção está certa, e como uma série mantém a mesma cara ao longo do tempo**
 
-> **Estado:** PROPOSTA. A seção 7 (teste no caso real) e a seção 8 (protocolo de avaliação) estão **aguardando aprovação do usuário**.
+> **Estado:** PROPOSTA. O teste no caso real (anexo `casos/what-if/estudo-E.md`) e a seção 8 (protocolo de avaliação) estão **aguardando aprovação do usuário**.
 > Este estudo complementa a *Bíblia de produção audiovisual 1.0* e não a substitui. Ele aprofunda três pontos que a Bíblia já cita:
 > a linha "Fundamentar a análise" (observado, medido, inferido, proposto), o fundamento visual 30 ("Consistência temporal e entrega")
 > e o fundamento sonoro 20 ("Finalização e controle de qualidade"). O catálogo de 94 itens (`producao-visual/modelos/checklist.yaml`)
@@ -2015,7 +1767,7 @@ Por isso nenhuma tabela deste estudo diz "o método certo". Cada método traz **
 | Estatística além do necessário para decidir | Mantém o estudo utilizável; as fontes da seção 13 aprofundam | Seção 13 |
 
 ### Para que tipo de vídeo e público vale
-Para qualquer produção que precise de **uma decisão repetível** sobre "está bom" ou "está no padrão": recriação de referência (o caso What If), série com identidade própria, vídeo único de marca, documentário. Muda **qual** método serve (seção 5), não a lógica.
+Para qualquer produção que precise de **uma decisão repetível** sobre "está bom" ou "está no padrão": recriação de referência, série com identidade própria, vídeo único de marca, documentário. Muda **qual** método serve (seção 5), não a lógica.
 
 ---
 
@@ -2027,12 +1779,12 @@ Para qualquer produção que precise de **uma decisão repetível** sobre "está
 | **Validação** | "A especificação é a certa?" Confere contra quem decide ou contra o público | O usuário acha que −14 LUFS e o desenho estão "na cara" do original |
 | **Fidelidade** | Quanto o resultado reproduz **estes** pixels ou **esta** onda sonora | SSIM entre a edição e o quadro original |
 | **Qualidade** | Ausência de defeitos percebidos (ruído, borrão, cintilação, distorção) | VMAF de uma exportação comprimida |
-| **Estilo** | O conjunto de escolhas que se repete com conteúdos diferentes (linha, sombra, proporção, paleta, ritmo) | Dois planos diferentes do What If têm o mesmo estilo e pixels diferentes |
+| **Estilo** | O conjunto de escolhas que se repete com conteúdos diferentes (linha, sombra, proporção, paleta, ritmo) | Dois planos diferentes do mesmo vídeo têm o mesmo estilo e pixels diferentes |
 | **Identidade** | Estilo + voz + estrutura + regras que fazem uma série ser reconhecida ao longo do tempo | O padrão em `padrao/identidade.yaml` |
 | **Deriva** | Mudança lenta que nenhuma conferência isolada vê | Cortes ficando 5% mais longos a cada episódio |
-| **Medida válida** | Medida que concorda com quem decide, **em casos que ela não viu**, e pelo motivo certo | Ainda não temos nenhuma para estilo (seção 7) |
+| **Medida válida** | Medida que concorda com quem decide, **em casos que ela não viu**, e pelo motivo certo | Ainda não temos nenhuma para estilo (ver anexo de caso) |
 
-**A confusão que mais custou no projeto:** fidelidade, qualidade e estilo são perguntas diferentes. Uma métrica de fidelidade (SSIM) não responde a uma pergunta de estilo. O teste da seção 7 mostra isso com números.
+**A confusão mais comum:** fidelidade, qualidade e estilo são perguntas diferentes. Uma métrica de fidelidade (SSIM) não responde a uma pergunta de estilo. O teste em caso real (anexo `casos/what-if/estudo-E.md`) mostra isso com números.
 
 ---
 
@@ -2082,7 +1834,7 @@ Para cada métrica: **o que mede**, **com o que se correlaciona**, **onde falha*
 | Nº | Métrica | Tipo | Mede | Correlaciona com | Falha conhecida (com exemplo) | Quando usar | Quando não usar |
 |---|---|---|---|---|---|---|---|
 | M01 | **PSNR** | ref. completa | Erro médio quadrático, em dB | Qualidade de codec em um mesmo conteúdo | Um deslocamento de 1 px derruba o valor sem mudar nada para o olho; borrão e ruído com o mesmo PSNR parecem muito diferentes | Regressão técnica (o render mudou?) | Qualquer pergunta de estilo |
-| M02 | **SSIM** (Wang et al. 2004) | ref. completa | Semelhança local de luminância, contraste e estrutura (janela 11×11 gaussiana, σ 1,5) | Percepção de degradação **do mesmo conteúdo** melhor que PSNR | Sensível a deslocamento, rotação e troca de textura; dá nota baixa a dois quadros do **mesmo estilo** com conteúdo diferente (seção 7: 0,56–0,60) | Edição localizada, compressão, "mexeu onde não devia?" | Comparar estilos; comparar recriação autoral com original |
+| M02 | **SSIM** (Wang et al. 2004) | ref. completa | Semelhança local de luminância, contraste e estrutura (janela 11×11 gaussiana, σ 1,5) | Percepção de degradação **do mesmo conteúdo** melhor que PSNR | Sensível a deslocamento, rotação e troca de textura; dá nota baixa a dois quadros do **mesmo estilo** com conteúdo diferente (medido num caso real: 0,56–0,60; anexo `casos/what-if/estudo-E.md`) | Edição localizada, compressão, "mexeu onde não devia?" | Comparar estilos; comparar recriação autoral com original |
 | M03 | **MS-SSIM** | ref. completa | SSIM em várias escalas | Melhor que SSIM em resoluções e distâncias de exibição variadas | Mesmas limitações de conteúdo | Exportações em telas diferentes | Estilo |
 | M04 | **VMAF** (Netflix) | ref. completa, vídeo | Fusão aprendida de medidas elementares, treinada em notas humanas de streaming | Qualidade de compressão/escalonamento em streaming | Fora do domínio de treino perde validade; operações de realce (nitidez, contraste) inflam a nota — por isso existe o modo "NEG" (repositório Netflix/vmaf); modelos diferentes para TV, celular e 4K (*detalhes não conferidos*) | Controle de qualidade de exportação | Animação estilizada x outro estilo; vídeo gerado sem original |
 | M05 | **LPIPS** (Zhang et al. 2018) | ref. completa, aprendida | Distância entre ativações de rede profunda | Julgamentos humanos de semelhança perceptual de recortes, bem melhor que PSNR/SSIM no conjunto dos autores | Ainda mede "estes pixels": troca de pose ou de enquadramento afasta muito; depende da rede escolhida (AlexNet, VGG) | Comparar variantes do **mesmo** plano com a mesma composição | Imagens de composição diferente |
@@ -2090,15 +1842,15 @@ Para cada métrica: **o que mede**, **com o que se correlaciona**, **onde falha*
 | M07 | **Matriz de Gram / perda de estilo** (Gatys et al. 2016 — *não conferido*) | estatística de textura | Correlação entre canais de uma rede | "Textura" e pincelada, independente da posição | Mistura cor e textura; confunde conteúdo repetitivo com estilo | Comparar estilo entre cenas diferentes, como **indício** | Aprovar |
 | M08 | **FID** (Heusel et al. 2017) | distribuição | Distância de Fréchet entre estatísticas de vetores Inception de dois **conjuntos** | Qualidade e diversidade de geradores | Precisa de milhares de imagens; viesado com amostras pequenas; sensível a redimensionamento e compressão; a rede foi treinada em fotos (ImageNet) e pode ignorar o que define um estilo desenhado (*críticas de 2023–2024 não conferidas*) | Comparar dois geradores em grande volume | 10 imagens de um projeto |
 | M09 | **KID** (Bińkowski et al. 2018) | distribuição | Discrepância de média máxima (MMD) com núcleo polinomial | Igual ao FID | Menos viés em amostra pequena que o FID (*vantagem não conferida na página; vem do artigo, de memória*) | Conjuntos de dezenas a centenas | Item único |
-| M10 | **Cosseno de embeddings CLIP / DINO** | ref. completa ou conjunto | Semelhança "semântica" entre imagens | Assunto, objetos, composição geral | Mistura **conteúdo** com estilo: na seção 7, recortes de atletas reprovados tiveram cosseno maior que a cabeça aprovada | Agrupar, buscar referências parecidas | Aprovar estilo |
+| M10 | **Cosseno de embeddings CLIP / DINO** | ref. completa ou conjunto | Semelhança "semântica" entre imagens | Assunto, objetos, composição geral | Mistura **conteúdo** com estilo: no caso real do anexo, recortes de atletas reprovados tiveram cosseno maior que a cabeça aprovada | Agrupar, buscar referências parecidas | Aprovar estilo |
 | M11 | **CLIPScore** (Hessel et al. 2021) | sem referência, texto–imagem | Se a imagem corresponde ao texto | Adequação de legenda/prompt | Não vê estilo fino; favorece o que é fácil de nomear | Conferir se o prompt foi obedecido (objeto, cor, ação) | Fidelidade de desenho |
-| M12 | **Sonda linear treinada** (ex.: `ferramentas/estilo.py`: CLIP + regressão logística com positivos e negativos) | aprendida | "Parece com os positivos e não com os negativos" | Com o que estiver nos exemplos — inclusive atalhos | Aprende conteúdo, nitidez e JPEG em vez de estilo (3 vazamentos achados no projeto); avaliar em imagens do treino infla a nota (seção 7) | Ordenar variantes de um plano; apontar quadrante suspeito | Portão de aprovação, enquanto não for validada em rodada nova |
+| M12 | **Sonda linear treinada** (ex.: `ferramentas/estilo.py`: CLIP + regressão logística com positivos e negativos) | aprendida | "Parece com os positivos e não com os negativos" | Com o que estiver nos exemplos — inclusive atalhos | Aprende conteúdo, nitidez e JPEG em vez de estilo (3 vazamentos achados no projeto); avaliar em imagens do treino infla a nota (caso real no anexo) | Ordenar variantes de um plano; apontar quadrante suspeito | Portão de aprovação, enquanto não for validada em rodada nova |
 | M13 | **Identidade de rosto/personagem** (embeddings de reconhecimento facial; para desenho, embeddings treinados no próprio elenco) | ref. por personagem | "É o mesmo personagem?" | Identidade de pessoas reais em foto | Em desenho e estilização, redes de rosto real falham; risco de privacidade com pessoas reais | Continuidade de personagem entre planos | Estilo |
-| M14 | **ΔE2000** (CIEDE2000; Sharma et al. 2005 — *não conferido*) | cor | Diferença de cor perceptual em Lab | Diferença de cor percebida em amostras planas | Média por pixel mistura composição com cor; em imagens com conteúdo diferente o valor explode (seção 7: 18–26 entre planos vizinhos do mesmo estilo) | Paleta, correção de cor, objeto recorrente | Comparar quadros diferentes pixel a pixel |
+| M14 | **ΔE2000** (CIEDE2000; Sharma et al. 2005 — *não conferido*) | cor | Diferença de cor perceptual em Lab | Diferença de cor percebida em amostras planas | Média por pixel mistura composição com cor; em imagens com conteúdo diferente o valor explode (medido num caso real: 18–26 entre planos vizinhos do mesmo estilo; anexo `casos/what-if/estudo-E.md`) | Paleta, correção de cor, objeto recorrente | Comparar quadros diferentes pixel a pixel |
 | M15 | **Paleta dominante e tempo na paleta** (k-médias + ΔE para a paleta da série) | cor | Se as cores ficam dentro da paleta | Identidade de cor | A mesma paleta com outra distribuição muda a cara; k-médias varia com a semente | Identidade de série | Distinguir desenho |
 | M16 | **Linha e sombra medidas** (espessura, cor de contorno, número de tons, borda da sombra — `ficha_visual.py`) | atributos de estilo | Propriedades do desenho | O que o desenhista controla | Medidas globais aprovaram imagens reprovadas (`verificar_imagem.py`, 6/7 "ok"); dependem da resolução | Ficha visual, prompt com medidas | Aprovar sozinhas |
 | M17 | **Medidas temporais** (cintilação, estabilidade de identidade quadro a quadro, fluxo óptico) | vídeo | Saltos e tremores | Defeitos de vídeo gerado | Movimento intencional (chicote, tremor) vira "defeito" | Vídeo gerado por IA | Estilos com tremor proposital |
-| M18 | **Segmentação de planos** (precisão e revocação dos cortes) | análise | Se o extrator achou os cortes | Montagem | Fusões, chicotes e quadros de impacto confundem; no What If o extrator perdeu 9 de 48 cortes (**medido a partir do registro**: revocação ≈ 81%) | Validar a desmontagem | Sem gabarito humano |
+| M18 | **Segmentação de planos** (precisão e revocação dos cortes) | análise | Se o extrator achou os cortes | Montagem | Fusões, chicotes e quadros de impacto confundem; exemplo medido no anexo de caso | Validar a desmontagem | Sem gabarito humano |
 | M19 | **Estatística de duração de plano** (média, mediana, coeficiente de variação, distribuição — tradição de Barry Salt e Cinemetrics, *não conferido*) | ritmo | Ritmo de montagem | Época, gênero, estilo de montagem | A média engana com distribuição assimétrica (poucos planos longos); depende da detecção de cortes | Identidade de ritmo, deriva | Sozinha como "bom ritmo" |
 | M20 | **OCR: CER/WER** | texto | Erro de leitura de texto na tela | Fidelidade de texto | Fontes estilizadas, texto em perspectiva | Conferir texto em cena e legendas | Tipografia (o *desenho* da letra) |
 
@@ -2114,7 +1866,7 @@ Para cada métrica: **o que mede**, **com o que se correlaciona**, **onde falha*
 | M26 | **Qualidade de áudio perceptual** (PEAQ, ITU-R BS.1387; POLQA, ITU-T P.863; ViSQOL — *não conferidos*) | Degradação de codec | Notas de testes formais | Fora do domínio (música, efeitos estilizados) perde sentido | Codec, transmissão | Estética |
 | M27 | **Semelhança de voz** (embeddings de locutor) | "É a mesma voz?" | Identidade vocal | Engana com mesma voz em emoção muito diferente; voz sintética nova pode imitar | Voz fixa da série | Interpretação |
 | M28 | **BPM, tonalidade, onsets** | Pulso e harmonia | Identidade musical | Música sem pulso fixo; voz por cima atrapalha | Identidade de trilha | Mixagem |
-| M29 | **Sincronia corte × batida** (com acaso como base — `extrair.py` já calcula "esperado pelo acaso") | Se a montagem segue a música | Estilo de montagem musical | Sem base de acaso, qualquer coincidência parece intenção | Videoclipe, shorts musicais | Narrativa sem relação com a música (o What If não tem relação clara) |
+| M29 | **Sincronia corte × batida** (com acaso como base — `extrair.py` já calcula "esperado pelo acaso") | Se a montagem segue a música | Estilo de montagem musical | Sem base de acaso, qualquer coincidência parece intenção | Videoclipe, shorts musicais | Narrativa sem relação com a música |
 | M30 | **Fala por minuto** | Densidade de narração | Ritmo verbal | Pausas dramáticas e música mudam a leitura | Identidade de narração | Qualidade |
 
 ---
@@ -2152,7 +1904,7 @@ Identidade é o que permite reconhecer a série sem ver o logo. Ela vive em trê
 |---|---|---|---|---|---|
 | I01 | **Model sheet / turnaround** (frente, ¾, perfil, costas) | Proporções e volumes de um personagem | Base de toda animação de personagem; evita "cada desenhista um rosto" | Só cobre poses desenhadas; não cobre luz | Animação 2D/3D, personagens recorrentes |
 | I02 | **Folha de expressões e de poses** | Faixa de atuação | Mantém a personalidade | Mesma |  Séries com atuação |
-| I03 | **Modelo de cor** (cores de pele, roupa, sombra e luz por condição) | Cor de cada personagem em cada luz | Evita cor que muda com o clima | Muitas variações a manter | Séries com várias luzes (o What If muda de sol para chuva e fim de tarde) |
+| I03 | **Modelo de cor** (cores de pele, roupa, sombra e luz por condição) | Cor de cada personagem em cada luz | Evita cor que muda com o clima | Muitas variações a manter | Séries com várias luzes (sol, chuva, fim de tarde) |
 | I04 | **Guia de estilo / art bible** | Linha, sombra, materiais, linguagem de forma do cenário, câmera | Une personagem e cenário | Texto vago se não tiver exemplos visuais e medidas | Qualquer série visual |
 | I05 | **Bíblia de série** (personagens, mundo, regras, tom, estrutura) | O que pode e o que não pode acontecer | Continuidade narrativa | Desatualiza | Séries de ficção, formatos recorrentes |
 | I06 | **Guia de marca** (logo, cores, fontes, usos proibidos) | Assinatura visual | Simples de cobrar | Pode engessar | Canais de marca |
@@ -2165,7 +1917,7 @@ Identidade é o que permite reconhecer a série sem ver o logo. Ela vive em trê
 
 | Nº | Sistema | O que fixa | Força | Fraqueza | Onde serve |
 |---|---|---|---|---|---|
-| I11 | **Geometria e rigs compartilhados** (o mesmo modelo 3D, o mesmo rig 2D, o mesmo cenário) | Forma, proporção e luz | **A forma mais forte de identidade**: o estilo vem do próprio ativo, não de uma descrição | Custo inicial alto | Animação de série (é como o original do What If parece ser feito — **inferido** em `como-o-original-e-feito.md`) |
+| I11 | **Geometria e rigs compartilhados** (o mesmo modelo 3D, o mesmo rig 2D, o mesmo cenário) | Forma, proporção e luz | **A forma mais forte de identidade**: o estilo vem do próprio ativo, não de uma descrição | Custo inicial alto | Animação de série |
 | I12 | **Templates de montagem e de grafismo** que leem os tokens | Tipografia, posições, transições | Impossível errar a fonte | Exige programar | Motion design, legendas |
 | I13 | **Biblioteca fechada de ativos com hash** (fontes, LUT, sons, músicas) | O arquivo exato | Evita "versão parecida" | Precisa de disciplina | Toda série |
 | I14 | **Registro de geração por IA** (serviço, modelo, versão, seed, prompt, referências, resultado, aprovado) | Reprodutibilidade | Permite refazer e entender a deriva do modelo | Serviços fechados não expõem versão nem seed (o caso do ChatGPT em `padrao/prompts/registro.csv`) | Qualquer uso de IA |
@@ -2177,7 +1929,7 @@ Identidade é o que permite reconhecer a série sem ver o logo. Ela vive em trê
 |---|---|---|---|---|---|
 | I16 | **Versionamento** (Semantic Versioning 2.0.0: MAIOR.MENOR.CORREÇÃO) | Diz se uma mudança quebra a compatibilidade | Mudança consciente em vez de silenciosa | Em identidade, "quebrar" é julgamento: o projeto adaptou (MAIOR = nova identidade; MENOR = regra nova; CORREÇÃO = erro de digitação) | `padrao/CHANGELOG.md` |
 | I17 | **Controle de mudança** (quem pode mudar, registro com data e palavras de quem aprovou) | Impede deriva por decisão informal | Rastreável | Lento se tudo exigir aprovação | `docs/DECISOES.md` |
-| I18 | **Referências-ouro e anti-exemplos** | Definem o centro e a borda | Exemplos valem mais que adjetivos | Com **uma** referência só, ensinam "este vídeo", não "este estilo" (`referencias-ouro/what-if-1000lb/README.md`) | Toda série |
+| I18 | **Referências-ouro e anti-exemplos** | Definem o centro e a borda | Exemplos valem mais que adjetivos | Com **uma** referência só, ensinam "este vídeo", não "este estilo" | Toda série |
 | I19 | **Portão de entrega** (lista + medidas + aprovação humana registrada) | Nada sai sem conferência | Não depende de memória | Se as medidas não forem válidas, o portão aprova errado; por isso o `portao.py` exige a aprovação humana | Toda entrega |
 | I20 | **Monitoramento de deriva** — cartas de controle | Pega mudança lenta | Vê a série, não o episódio | Precisa de muitas entregas | Séries com muitos episódios |
 
@@ -2191,86 +1943,9 @@ Identidade é o que permite reconhecer a série sem ver o logo. Ela vive em trê
 
 ---
 
-## 7. Teste no caso real — What If (1º minuto), v4 — **aguardando aprovação do usuário**
-
-### 7.1 Ferramentas construídas, como foram calibradas e se concordam com o usuário
-
-| Ferramenta | Função | Calibração feita | Tipo (seção 5) | O que errou ou não cobre | Concorda com os veredictos do usuário? |
-|---|---|---|---|---|---|
-| `extrair.py` | Desmontagem: cortes, cor, áudio, OCR, ASR | 39/39 em vídeo sintético (`calibracao-resultado.md`) | C01 | No vídeo real perdeu 9 de 48 cortes (achados à mão, depois corrigido com detecção por cor). Sem gabarito real, não mede falsos positivos | Não se aplica (análise, não estilo). Revocação real ≈ 81% (**medido** a partir do registro) |
-| `verificar_ficha.py` | Cobra evidência e conferência na ficha | 8 erros plantados, todos achados | C01, C14 | Confere a forma da ficha, não se a análise está certa | Não se aplica |
-| `verificar_imagem.py` | 7 medidas globais de estilo | Perturbações plantadas (saturar, clarear, achatar, engrossar) | C02 | Deu 6/7 "ok" a imagens reprovadas (v2) | **Não** (observado em `avaliacao-v2.md` e no diagnóstico) |
-| `comparar.py` | Original × recriação em números globais | Cópia recodificada e variante com diferenças conhecidas | C01, C02 | Nada mede "é do mesmo desenho" | Não testado contra veredicto; não serve para estilo (**inferido**) |
-| `verificar_identidade.py` | Regras numéricas do padrão | Padrões de teste | C01 | Só cobre o que é número | Não se aplica |
-| `estilo.py` | Sonda CLIP: ordena por estilo | 3 vazamentos achados (C03, C06); AUC 0,93–0,97 por rodada fora do treino (C04) | C03, C04, C06 | Originais novos de 0,34 a 1,00; nenhum limiar separa; teste v4 contaminado (7.3) | Ordena v4 como o usuário, **mas sem valor de prova** (7.3) |
-| `ficha_visual.py` | Mede linha, tons, sombra; mostra recortes | Nenhuma calibração formal registrada | — | Serve para o olho conferir | Indeterminado |
-| `compor.py` | Integra camadas | Autodestruição controlada do próprio plano 40 (`calibracao-composicao.md`); 4 erros meus achados | C02 | Recuperou medidas, não o veredicto: a v5 "saiu errado" | **Não** (a v5 foi reprovada) |
-| `animar.py` (caminho A) | Animação 2,5D | — | — | Prova reprovada: "muito diferente" | **Não** |
-| `portao.py` | Portão: regras + estilo informativo + aprovação humana | Bloqueia sem aprovação (testado) | I19 | Depende das medidas acima | Correto por desenho: a decisão é do usuário |
-| `revisar_deriva.py` | Tendência entre entregas | Achou as 3 derivas plantadas | C01 | Ainda não há entregas reais | Não testável ainda |
-
-**Veredictos do usuário usados como gabarito (palavras dele em `docs/DECISOES.md`):** v1 fora; v2 fora (MARU "mais próximo até agora"); prova do caminho A "muito diferente"; v4 juiz "acertou ou está bem próximo"; v4 atletas "o estilo deles ficou diferente"; v5 "saiu errado".
-
-### 7.2 Teste medido: edições v4 × quadros originais
-
-**Pergunta:** as métricas ordenam as duas edições v4 como o usuário (juiz = próximo; atletas = fora)? E por qual motivo?
-
-**Dados:** `imagens-geradas/juiz_ref_v4.png` × `referencias-originais/plano_47.jpg`; `imagens-geradas/elenco_ref_v4.png` × `referencias-originais/plano_40.jpg` (pasta `producao-visual/recriacao/what-if-1000-pound-weights-min1/`).
-
-**Método (refazível):** `python3 producao-visual/referencias/estudos/evidencias/E/medir_v4.py` na raiz do repositório → `evidencias/E/metricas_v4.csv`.
-- Gerada (1672×941) reduzida para 1280×720 (INTER_AREA), o tamanho do original.
-- SSIM implementado conforme Wang et al. 2004 (janela gaussiana 11×11, σ 1,5, K1 0,01, K2 0,03) na luminância. **Conferido** contra o filtro `ssim` do ffmpeg: 0,9659 × 0,9641 (juiz) e 0,7948 × 0,7948 (atletas).
-- PSNR; ΔE2000 médio por pixel; cosseno CLIP ViT-B-32 (o mesmo modelo do `estilo.py`).
-- Regiões: quadro inteiro; juiz pela caixa oficial (x 0,55–0,98, y 0,25–0,95); **cabeça do juiz** pela minha estimativa visual (x 0,58–0,74, y 0,27–0,47 — **inferido**, é a parte que o modelo redesenhou); atletas pelas caixas de `v5/plano40/caixas.json`.
-- **Âncoras (C10):** original × ele mesmo em JPEG qualidade 35 (só técnica); original × plano vizinho do mesmo vídeo (mesmo estilo, outro conteúdo).
-- Sonda: `python3 ferramentas/estilo.py pontuar --modelo padrao/estilo-modelo.npz ...` → `evidencias/E/estilo_pontuar_v4.md`.
-
-**Resultados (medido, 21/12/2026):**
-
-| Caso | Região | SSIM | PSNR (dB) | ΔE2000 médio | Cosseno CLIP |
-|---|---|---|---|---|---|
-| juiz v4 × plano 47 (usuário: **próximo**) | quadro | 0,964 | 26,6 | 2,8 | 0,919 |
-|  | juiz (caixa oficial) | 0,928 | 22,1 | 3,8 | 0,899 |
-|  | só a cabeça (estimada) | **0,670** | 13,7 | **10,6** | **0,809** |
-| atletas v4 × plano 40 (usuário: **fora**) | quadro | 0,795 | 15,4 | 9,6 | 0,827 |
-|  | 4 atletas (união) | 0,626 | 12,7 | 15,6 | 0,784 |
-|  | ALTA | 0,451 | 12,4 | 19,3 | 0,770 |
-|  | BRUTO | 0,539 | 13,6 | 17,3 | 0,824 |
-|  | COLOSSO | 0,417 | 9,5 | 28,2 | 0,835 |
-|  | VELOZ | 0,630 | 15,6 | **10,2** | **0,860** |
-| âncora: plano 47 × ele mesmo em JPEG 35 | quadro | 0,978 | 36,2 | 1,6 | 0,946 |
-| âncora: plano 40 × ele mesmo em JPEG 35 | quadro | 0,973 | 35,8 | 1,7 | 0,958 |
-| âncora: plano 46 × plano 47 (**mesmo estilo**, outro plano) | quadro | **0,560** | 11,1 | **25,8** | **0,657** |
-| âncora: plano 39 × plano 40 (**mesmo estilo**, outro plano) | quadro | **0,600** | 13,0 | **18,6** | **0,721** |
-
-| Imagem (sonda `estilo.py`) | Nota | Estava no treino? |
-|---|---|---|
-| juiz_ref_v4 | 1,00 | Não, mas ≈ 96% dos pixels são os do plano 47, que está no treino como positivo (**inferido** pela área alterada) |
-| plano_47 (original) | 1,00 | **Sim** (positivo `min1_plano_47.jpg`) |
-| elenco_ref_v4 | 0,06 | **Sim** (anti-exemplo `v4__elenco_ref_v4.jpg`) |
-| plano_40 (original) | 0,93 (quadrante sup. esq. 0,23) | **Sim** (positivo) |
-| maru_ref_v4 | 0,65 | Não |
-| plano_04 (original) | 0,92 (quadrante inf. dir. **0,00**) | **Sim** (positivo) |
-
-### 7.3 O que os números dizem
-
-1. **No quadro inteiro, todas as métricas concordam com o usuário** (juiz mais perto que atletas em SSIM, PSNR, ΔE e CLIP) — **medido**.
-2. **Mas concordam pelo motivo errado** — **inferido, com evidência medida:** a edição do juiz trocou uma área pequena (só a cabeça, ~3% do quadro pela caixa estimada); a dos atletas trocou cerca de metade do quadro (união das caixas ≈ 52%). O SSIM do juiz no quadro (0,964) está quase no nível da âncora de pura compressão (0,978). As métricas de referência completa medem **quanto do original ficou intocado**, não se o desenho novo está no estilo.
-3. **As âncoras provam isso** — **medido:** dois planos **originais** do mesmo vídeo, com estilo idêntico, têm SSIM 0,56–0,60, ΔE 18,6–25,8 e CLIP 0,66–0,72 — **piores** que a edição reprovada dos atletas (0,795 / 9,6 / 0,827). Se essas métricas fossem de estilo, diriam que o próprio original está "mais fora do estilo" que o anti-exemplo.
-4. **Olhando só a parte redesenhada, a concordância quase some** — **medido:** cabeça aprovada × atletas reprovados:
-   - SSIM: cabeça 0,670 × melhor atleta 0,630. Ainda ordena certo, por 0,04, com uma caixa que eu estimei (sensível à caixa — **inferido**).
-   - ΔE2000: VELOZ (reprovado) 10,2 fica **melhor** que a cabeça aprovada (10,6).
-   - CLIP: VELOZ 0,860, COLOSSO 0,835 e BRUTO 0,824 ficam **acima** da cabeça aprovada (0,809). O CLIP ordena **errado** 3 de 4 comparações.
-   - Atenção: as comparações não são justas (cabeça × corpo inteiro; o corpo do juiz foi mantido). É exatamente a confusão C07: não dá para separar estilo de conteúdo e de área com estas imagens.
-5. **A sonda `estilo.py` acerta a ordem, mas o teste não prova nada** — **medido (contaminação) / inferido (consequência):** três das quatro imagens estavam no treino (dois positivos e o próprio anti-exemplo reprovado); a quarta (juiz v4) é quase toda pixels de um positivo. A nota 0,06 dos atletas é a sonda **lembrando** do treino (C05). Além disso, quadros originais têm quadrantes com nota 0,23 e 0,00: o mapa por quadrante também não é confiável.
-6. **Amostra:** são **2 veredictos**. Qualquer métrica que ordene dois itens concorda por acaso em 50% das vezes. Este teste **não pode** validar nenhuma métrica; ele só pode **refutar** — e refuta o uso de SSIM, PSNR, ΔE e CLIP de referência completa como medida de estilo (item 3).
-
-**Implicações (proposto):**
-- Métricas de referência completa (SSIM, PSNR, ΔE pixel a pixel, LPIPS) servem para a pergunta "a edição mexeu só onde devia?" — útil no modo estudo (editar o quadro original). Não servem para "o desenho novo está no estilo?".
-- Para estilo, a única referência válida hoje é o usuário. Uma medida automática só pode ser promovida depois de calibrada contra ele em **rodadas novas**, com **variantes que alteram a mesma área** (para tirar a confusão de área e conteúdo) e com **âncoras** (original, outro plano original, anti-exemplo).
-- Retreinar a sonda **sem** as imagens do teste, ou testar só em imagens novas. Mais referências-ouro de **outros vídeos do mesmo estilo** continuam sendo o passo que falta (já registrado no `estilo.py`).
-
----
+## 7. Teste em caso real
+O método deste estudo é testado em vídeos reais, cada um num anexo de caso em `casos/<video>/estudo-E.md`.
+Casos feitos: What If, 1º minuto (`casos/what-if/estudo-E.md`).
 
 ## 8. Protocolo de avaliação humana para calibrar as ferramentas — **aguardando aprovação do usuário**
 
@@ -2348,7 +2023,7 @@ Tempo estimado: 10–15 min por rodada de 8 planos (**proposto**, não medido).
 **Por tipo de produção (o que pesa mais, não regra):**
 | Tipo | Pesa mais | Pesa menos |
 |---|---|---|
-| Animação estilizada de canal (What If) | Desenho, linha, sombra, ritmo de narração, voz | Métricas de fidelidade fotográfica |
+| Animação estilizada de canal com narração | Desenho, linha, sombra, ritmo de narração, voz | Métricas de fidelidade fotográfica |
 | Documentário | Exatidão de fatos, clareza da voz, distinção registro × reconstituição | Consistência de estilo gráfico |
 | Shorts musicais | Sincronia com a batida, legibilidade no celular | Paleta fixa |
 | Marca/publicidade | Guia de marca, tokens, legibilidade de logo e texto | Variedade de estilo |
@@ -2362,7 +2037,7 @@ Tempo estimado: 10–15 min por rodada de 8 planos (**proposto**, não medido).
 | Tema | Posição A | Posição B | Como o estudo trata |
 |---|---|---|---|
 | **Métrica ou olho?** | Métricas aprendidas (LPIPS, DISTS, VMAF) já se aproximam do juízo humano | Correlacionam com o juízo **no conjunto de treino**; fora dele falham (Geirhos 2020) | Métrica só depois de calibrada no caso (seção 5) |
-| **Loudness alvo** | EBU R 128 recomenda −23 LUFS para radiodifusão (conferido) | Plataformas de streaming normalizam perto de −14 LUFS (*prática corrente; números por plataforma não conferidos*) | O alvo é do destino, não universal; o What If mediu −14,1 |
+| **Loudness alvo** | EBU R 128 recomenda −23 LUFS para radiodifusão (conferido) | Plataformas de streaming normalizam perto de −14 LUFS (*prática corrente; números por plataforma não conferidos*) | O alvo é do destino, não universal |
 | **FID como padrão** | Medida de referência de geradores desde 2017 | Viesado em amostra pequena; rede de fotos (*críticas recentes não conferidas*) | Só em grandes volumes; nunca por imagem |
 | **Kappa e suas faixas** | Faixas de Landis & Koch (1977) | Arbitrárias e dependentes da prevalência | Relatar o valor e a tabela de concordância, não o rótulo |
 | **Nota absoluta (MOS) ou comparação?** | MOS é rápido e comparável entre testes | Comparação detecta diferenças menores e cansa menos o decisor | Para um decisor e variantes próximas: comparação/ordenação |
@@ -2409,7 +2084,7 @@ Decisor: [nome/papel] · aprovação registrada em: [arquivo]
 ```
 | Item | Pergunta | Método (código H/M/C/I) | Validade do método neste caso (calibrado? onde?) | Resultado | Rótulo | Âncoras usadas | Decisão / pendência |
 |---|---|---|---|---|---|---|---|
-| [ex.: estilo do plano 40] | [o desenho novo está no estilo?] | [H04 + M12 como triagem] | [M12 não validada em rodada nova] | [...] | [medido / inferido] | [original escondido, anti-exemplo v1] | [vai ao usuário] |
+| [ex.: estilo de um plano] | [o desenho novo está no estilo?] | [H04 + M12 como triagem] | [M12 não validada em rodada nova] | [...] | [medido / inferido] | [original escondido, anti-exemplo v1] | [vai ao usuário] |
 
 ### Para manter a identidade de uma série
 | Camada | Onde está | Versão | Quem aprova | Como é conferida | Última revisão de deriva |
@@ -2488,7 +2163,7 @@ Decisor: [nome/papel] · aprovação registrada em: [arquivo]
 
 ## 15. Lacunas abertas e próximos passos
 
-1. **Aprovação do usuário** para a seção 7 (interpretação do teste) e a seção 8 (protocolo).
+1. **Aprovação do usuário** para o teste do anexo de caso (interpretação) e a seção 8 (protocolo).
 2. **Primeira rodada do protocolo** (seção 8) com 6–10 planos, variantes que alteram a mesma área, âncoras e repetição.
 3. **Retreinar o `estilo.py` sem as imagens de teste** e testar só em rodadas novas; acrescentar referências-ouro de **outros vídeos do mesmo estilo**.
 4. **Testar LPIPS e DISTS por região** contra a rodada 1 (não estão instalados; exige `pip install lpips` ou equivalente).
@@ -2569,7 +2244,7 @@ alimenta as mesmas decisões.
 | Treinar ou ajustar modelos (fine-tuning, LoRA próprio) | não há placa de vídeo no ambiente; citado só como opção | — |
 
 ### Para que vídeos vale
-Para qualquer vídeo em que alguma etapa use IA: animação 2D, 3D, mista (como o What If), explicativo com
+Para qualquer vídeo em que alguma etapa use IA: animação 2D, 3D, mista (personagem sobre cenário 3D), explicativo com
 grafismo, documentário com reconstituição, vídeo com atores e efeitos, vídeo curto vertical. Em cada classe, a
 §5 diz em que estilos a ferramenta costuma servir e em quais costuma atrapalhar.
 
@@ -2619,7 +2294,7 @@ modelo** (exige mudar de ferramenta, de fluxo ou de etapa). Muitas falhas têm a
 | L05 | **Texto na imagem** | letras trocadas, palavras inventadas, rótulos pequenos ilegíveis, números errados | modelo (texto pequeno e longo continua frágil; a OpenAI ainda lista isso como limitação, conferido 21/12/2026) | leia cada texto ampliado; compare com o roteiro |
 | L06 | **Anatomia e física** | mãos com dedos a mais, membros fundidos, pés que deslizam, objetos que atravessam, peso falso | modelo (sobretudo em vídeo e em poses complexas); piora em multidões e mãos pequenas | avance quadro a quadro nos contatos (Bíblia, visual 22) |
 | L07 | **Composição e posição precisas** | o elemento não fica onde foi pedido; escala errada; quantidades erradas ("4 atletas" vira 3 ou 5) | modelo (a OpenAI lista "composition control" como limitação, conferido 21/12/2026) | sobreponha o resultado ao esboço ou ao quadro original |
-| L08 | **Edição que não preserva** | a área fora da seleção também muda (cor, nitidez, detalhes); a resolução muda | modelo (em vários serviços a máscara é só guia e a imagem inteira é refeita; na OpenAI "masking is entirely prompt-based", conferido 21/12/2026) | diferença de pixels fora da seleção contra uma linha de base de reamostragem (ver §9.3) |
+| L08 | **Edição que não preserva** | a área fora da seleção também muda (cor, nitidez, detalhes); a resolução muda | modelo (em vários serviços a máscara é só guia e a imagem inteira é refeita; na OpenAI "masking is entirely prompt-based", conferido 21/12/2026) | diferença de pixels fora da seleção contra uma linha de base de reamostragem (ver anexo de caso, §9.3) |
 | L09 | **Integração de camadas** | personagem "colado" no fundo: luz, sombra de contato, borda, desfoque e cor da linha diferentes | fluxo (camadas feitas em separado sem ajuste) + modelo (gera cada camada com sua própria luz) | Bíblia, visual 27: pés, cabelo, mãos, bordas em movimento |
 | L10 | **Coerência temporal** | cintilação, textura que "ferve", objetos que aparecem e somem, rosto que muda no meio do plano | modelo (vídeo gerado e interpolação) | assista em velocidade normal e depois quadro a quadro; compare início e fim do plano |
 | L11 | **Movimento sem intenção** | câmera que flutua, ação genérica, personagem que "posa" em vez de agir | modelo (movimento médio aprendido) + instrução sem tempo nem gatilho | compare com a ficha de plano da Bíblia (ação no tempo, câmera, último quadro) |
@@ -2669,7 +2344,7 @@ marcas recorrentes "may occasionally struggle"; "composition control" em layouts
 
 | Serve bem (tendência) | Atrapalha (tendência) |
 |---|---|
-| concept art, cenários parados, fundos de explicativo, ilustração única, miniaturas, pranchas de estilo para aprovação | estilo de estúdio específico a ser repetido em dezenas de planos; personagens que precisam animar; texto longo na tela; layouts com posições exatas; séries que exigem o mesmo cenário de vários ângulos (no original do What If o cenário vem de um modelo 3D único, inferido) |
+| concept art, cenários parados, fundos de explicativo, ilustração única, miniaturas, pranchas de estilo para aprovação | estilo de estúdio específico a ser repetido em dezenas de planos; personagens que precisam animar; texto longo na tela; layouts com posições exatas; séries que exigem o mesmo cenário de vários ângulos |
 
 ### C02 · Edição de imagem (seleção, máscara, inpainting, outpainting)
 
@@ -2683,7 +2358,7 @@ marcas recorrentes "may occasionally struggle"; "composition control" em layouts
 
 | Falha típica | Limite | Contorno | Como conferir |
 |---|---|---|---|
-| A área fora da seleção mudou de cor ou de nitidez | L08 | colar de volta, por código, os pixels originais de fora da máscara (com borda suavizada) | diferença fora da máscara contra linha de base (§9.3) |
+| A área fora da seleção mudou de cor ou de nitidez | L08 | colar de volta, por código, os pixels originais de fora da máscara (com borda suavizada) | diferença fora da máscara contra linha de base (anexo de caso, §9.3) |
 | Resolução de saída diferente da entrada | L16 | redimensionar de volta e conferir proporção | leitura do tamanho do arquivo |
 | O sujeito editado copia a referência anexada (estilo, anatomia) | L04 | anexar só referências no estilo desejado; um sujeito por edição; dizer o papel de cada anexo | gerar com e sem o anexo |
 | O sujeito editado fica parecido demais com o original | L04, L14 | mudar silhueta e proporção, não só cor e cabelo | sobrepor contornos do original e do editado |
@@ -2728,7 +2403,7 @@ marcas recorrentes "may occasionally struggle"; "composition control" em layouts
 | Referência nativa do serviço ("references", "elements") | o serviço mantém o sujeito entre gerações | vídeos curtos, estilos próximos do padrão do modelo | estilo de estúdio fora do padrão do modelo | material do Runway (secundário) |
 | LoRA / ajuste fino em imagens do personagem | modelo treinado no personagem | séries longas com modelo aberto | exige placa de vídeo e dezenas de imagens aprovadas | não conferido |
 | IP-Adapter / referência de identidade | condiciona pela imagem | modelos abertos | mistura estilo e identidade | não conferido |
-| **Ativo construído** (modelo 3D, boneco rigado 2D) | a consistência vem da geometria | animação de estúdio; muitos planos e ângulos; personagem que anima | custo de construção (estudo de produção de personagens) | inferido do original (§9) |
+| **Ativo construído** (modelo 3D, boneco rigado 2D) | a consistência vem da geometria | animação de estúdio; muitos planos e ângulos; personagem que anima | custo de construção (estudo de produção de personagens) | inferido do original (anexo de caso, §9) |
 
 ### C05 · Ampliação (upscale) e interpolação de quadros
 
@@ -2848,7 +2523,7 @@ marcas recorrentes "may occasionally struggle"; "composition control" em layouts
 | Shader de desenho em 3D (toon) | linha e tons por regra, consistente | precisa da cena 3D | inferido (caminho C) |
 
 **Distinção que o caso real ensinou:** estilo de superfície (cor, tons, linha) é transferível; **desenho de forma**
-(proporção, silhueta, simplificação do rosto) não costuma vir junto. Ver §9.
+(proporção, silhueta, simplificação do rosto) não costuma vir junto. Ver o anexo de caso (`casos/what-if/estudo-F.md`).
 
 ### C12 · Modelos de visão e métricas como juiz
 
@@ -2871,7 +2546,7 @@ marcas recorrentes "may occasionally struggle"; "composition control" em layouts
 
 | Tipo de vídeo e público | Onde a IA costuma ajudar | Onde costuma atrapalhar | O que conferir primeiro |
 |---|---|---|---|
-| Animação 2D com contorno sobre cenário 3D (What If) | pranchas de estilo para aprovação, fundos de estudo, B-roll de atmosfera, voz provisória, transcrição da referência | personagens animados (o original os anima; decisão do usuário: não gerar personagem como imagem), cadência 2D, texto na tela | linha, tons e forma do personagem contra o quadro do mesmo plano |
+| Animação com personagem de contorno sobre cenário 3D | pranchas de estilo para aprovação, fundos de estudo, B-roll de atmosfera, voz provisória, transcrição da referência | personagens animados (personagem recorrente é animado, não gerado como imagem), cadência 2D, texto na tela | linha, tons e forma do personagem contra o quadro do mesmo plano |
 | 3D estilizado (infantil) | conceitos, texturas, variações de cenário | identidade do personagem entre planos, contato com o chão | ficha de continuidade |
 | Vídeo explicativo com grafismo | ícones, fundos, ilustrações únicas, narração | números e textos (sempre por código), gráficos com dados | cada número contra a fonte |
 | Documentário | limpeza de áudio, transcrição, legendas, ampliação de arquivo | reconstituição que pode ser confundida com registro (identificar, como pede a Bíblia), "melhorar" rosto em arquivo histórico | separar registro, explicação e ilustração |
@@ -2885,8 +2560,8 @@ marcas recorrentes "may occasionally struggle"; "composition control" em layouts
 
 | Tema | Posição A | Posição B | Como decidir no projeto |
 |---|---|---|---|
-| Texto × estrutura | prompts mais detalhados resolvem quase tudo | estilo de estúdio só vem de estrutura (pixels, contorno, 3D, ativos) | o caso real apoia B para personagens (§9); A ainda serve para cenário e conceito; testar por camada |
-| Uma imagem × camadas | gerar a cena inteira dá integração natural de luz | gerar camadas separadas dá controle, mas exige integração | depende de como o original foi feito; no What If as camadas são diferentes (medido) |
+| Texto × estrutura | prompts mais detalhados resolvem quase tudo | estilo de estúdio só vem de estrutura (pixels, contorno, 3D, ativos) | o caso real apoia B para personagens (anexo de caso, §9); A ainda serve para cenário e conceito; testar por camada |
+| Uma imagem × camadas | gerar a cena inteira dá integração natural de luz | gerar camadas separadas dá controle, mas exige integração | depende de como o original foi feito; medir antes (exemplo no anexo de caso) |
 | Vídeo gerado × animação feita | modelos de vídeo já substituem animação simples | animação de estúdio exige rig, poses e cadência controladas | testar 1 plano com aprovação de custo; personagens: decisão do usuário (não gerar) |
 | Métrica × olho | uma métrica bem escolhida pode aprovar sozinha | só o olho de quem decide aprova; métrica ordena | regra do projeto: métrica é indício até concordar com o usuário |
 | Juiz por modelo de visão | modelos grandes já avaliam estilo bem | vieses documentados (posição, linguagem) e discordância com humanos | usar para listar diferenças com evidência, não para aprovar |
@@ -2895,7 +2570,7 @@ marcas recorrentes "may occasionally struggle"; "composition control" em layouts
 
 **O que este estudo não consegue saber:**
 - Como cada serviço fechado funciona por dentro (peso da referência, se refaz a imagem inteira, versão exata).
-  Só dá para inferir pelo resultado (§9.3) ou pela documentação.
+  Só dá para inferir pelo resultado (anexo de caso, §9.3) ou pela documentação.
 - Se o vídeo de referência usou IA em alguma etapa: o quadro pronto não revela (indeterminado,
   `como-o-original-e-feito.md`).
 - Os limites de amanhã: as tabelas da §5 são retrato de 21/12/2026.
@@ -2933,76 +2608,9 @@ marcas recorrentes "may occasionally struggle"; "composition control" em layouts
 
 ---
 
-## 9. Teste no caso real: What If, 1º minuto — **aguardando aprovação do usuário**
-
-**Material:** imagens geradas pelo usuário no ChatGPT (v1, v2, v4) em
-`producao-visual/recriacao/what-if-1000-pound-weights-min1/imagens-geradas/` e `padrao/anti-exemplos/`; prova do
-caminho A (`padrao/anti-exemplos/prova__*`); registro em `padrao/prompts/registro.csv`; avaliações em
-`avaliacao-v1.md` e `avaliacao-v2.md`; quadros originais em `referencias-originais/plano_NN.jpg` (1280×720).
-**Método:** olhei cada imagem (descrição = observado), reaproveitei as medidas já registradas (medido) e fiz
-uma medida nova de preservação das edições (§9.3). A avaliação final de cada imagem é do usuário e está citada.
-
-### 9.1 Classificação das falhas de geração
-
-| # | Rodada e imagem | Sintoma (observado / medido) | Limite | Causa: instrução × modelo (inferido) | Contorno tentado | Resultado |
-|---|---|---|---|---|---|---|
-| 1 | v1 `estilo_v1` × plano 15 | cenário de anime limpo, céu azul saturado, brilho de sol e reflexo de lente no canto superior direito, multidão detalhada (observado); detalhe +116%, contraste +31% (medido, `avaliacao-v1.md`) | L01, L03 | instrução: estilo descrito por adjetivos, referência só anexada; modelo: padrão "anime de paisagem" forte | v2: modelo descreve a referência antes; DNA do estilo por medidas; vetos por nome | v2 apagado demais (linha 4) |
-| 2 | v1 `ficha_maru_v1` × plano 4 | vetor chapado, cabelo espetado de anime, olhos grandes, sem sombra de dois tons, fundo cinza liso (observado); saturação −77%, sombreamento −52% (medido) | L01, L13 | instrução: ficha sobre fundo cinza liso (sem a luz do filme) e "cartoon"; modelo: padrão de ficha de personagem | v2: ficha no cenário, vetos | v2 mais próxima (linha 5) |
-| 3 | v1 `ficha_elenco_v1` × plano 31 | proporções infantis (cabeça e olhos grandes); a figura grande de agasalho vermelho lembrava um personagem conhecido de animação (registrado em `DECISOES.md`); MARU igual à ficha v1 (observado) | L01, L13, L14 | instrução: arquétipos ("gigante", punhos grandes) sem silhueta própria; modelo: associação aprendida | COLOSSO redesenhado | v2 sem a semelhança (observado) |
-| 4 | v2 `estilo_v2` × plano 15 | apagado, céu pálido, sem o contraste do original (observado); saturação −38% (medido) | L12 | instrução: vetos e "muted" fortes demais; modelo: resposta não linear | nenhum depois (o usuário escolheu outro caminho) | reprovado ("correção exagerada") |
-| 5 | v2 `ficha_maru_v2` × plano 4 | cabeça redonda e topete, mais perto do desenho original; rótulos "1000 LB" dos pesos pequenos e quase ilegíveis; boneco "colado" sobre o cenário (observado); 6/7 medidas ok (medido) | L04, L05, L09 | instrução: referência do mascote original anexada; modelo: texto pequeno frágil; fluxo: sem integração de luz | usado como design na v4 | "perto, mas o rosto e o volume são de outro desenho" (usuário) |
-| 6 | v2 `ficha_elenco_v2` × plano 31 | humanos de quadrinho com músculos definidos, rosto detalhado (observado); 6/7 medidas ok, bordas +61% (medido) | L01, L13, **L18** | modelo: padrão "quadrinho"; instrução: "strongman", "giant"; **juiz: a métrica quase aprovou o que o usuário reprovou** | métrica deixou de aprovar (decisão 21/12) | reprovado |
-| 7 | prova caminho A, `prova__*` | figura recortada parada sobre o cenário, sem movimento de corpo, sem sombra de contato; brilho de sol estourado (observado) | **L19**, L09 | método: imagem parada + animação 2,5D por código não produz animação de corpo (não é limite do gerador) | caminho A só para montagem | "muito diferente" (usuário) |
-| 8 | v4 `juiz_ref_v4` × plano 47 (edição com seleção) | cabeça redesenhada (boné branco, bigode, olhos fechados); placar "REACTION 0.110", bandeira, estádio mantidos (observado); fora da seleção: diferença média 3,8 contra linha de base 0,9 (medido, §9.3); saída 1672×941 para entrada 1280×720 (observado) | L08 (leve), L16 | modelo: refaz a imagem inteira e muda a resolução | — | "acertou ou está bem próximo" (usuário) |
-| 9 | v4 `elenco_ref_v4` × plano 40 | os 4 atletas redesenhados com anatomia de fisiculturista, rostos detalhados de quadrinho, roupas e cores da ficha v2 (observado); cenário e figurantes mantidos (diferença 4,6 no céu, medido) | L04, L07, L13 | **instrução (maior parte):** 4 figuras numa edição, ficha v2 anexada (em outro estilo), "huge/enormous"; modelo: edição grande | v4.1: uma figura por edição, sem anexo em outro estilo, âncora nas figuras intactas | v4.1 não chegou a ser rodada (indeterminado); o processo passou à v5 |
-| 10 | v4 `maru_ref_v4` × plano 4 | estilo de linha e sombra bate; cabeça redonda, pose, enquadramento e meia-luz amarela iguais ao mascote original, só cor e cabelo trocados (observado); fora da seleção: diferença 8,1 e deriva global de cor (+7 no vermelho, +10 no verde em 0–255) (medido) | L04, L14 (cópia da referência), L08 | modelo: a edição preserva a estrutura do original; instrução: pedido de "estilo" sobre o próprio personagem | marcado "só modo estudo" | pendente (registro.csv) |
-| 11 | v5 camadas, plano 40 (pacote em `v5/plano40/`) | resultado "saiu errado" (usuário); **as imagens geradas não estão no repositório** (indeterminado) | L19 (inferido), L09 | método: personagem gerado como imagem parada, para um original em que ele é animado | **decisão do usuário: não gerar personagens como imagem** | encerrado; segue para o estudo de produção de personagens |
-
-**Padrão que aparece nas 11 linhas (inferido):**
-- O **cenário** ficou próximo do original sempre que partiu dos pixels do original (edição v4: diferenças de 3,8 a
-  8,1 fora da seleção) e ficou longe quando partiu de texto (v1, v2).
-- Os **personagens** falharam em todas as rodadas por texto e em parte das edições. As causas se dividem:
-  instrução (adjetivos, arquétipos, fundo cinza, anexo em outro estilo, 4 figuras por edição) e modelo
-  (padrão de estilo, texto pequeno, edição grande). A causa de fundo é de categoria (L19): no original, o
-  personagem é animado (inferido em `como-o-original-e-feito.md`; decisão do usuário em 21/12/2026).
-- O **juiz automático** discordou do usuário (linha 6): 6/7 medidas ok numa imagem reprovada.
-- A **reprodutibilidade** é nula no serviço usado: versão "não informada" e semente "não exposta" em todas as 9
-  linhas do `registro.csv` (observado).
-
-### 9.2 Limites das ferramentas de análise no mesmo vídeo
-
-| # | Ferramenta | Sintoma (observado / medido) | Limite | Causa (inferido, com fonte) | Contorno feito | Resultado |
-|---|---|---|---|---|---|---|
-| 12 | OCR (Tesseract) | quadros ilustrados devolveram só ruído; "1000 LB", "41" e o placar não foram lidos; "PAUAVRA" em vez de "PALAVRA" em texto branco sobre amarelo (`camadas-de-analise.md`) | L17 | ferramenta feita para página impressa (300 dpi, Otsu, psm de página inteira: documentação, conferido) aplicada a texto em cena | leitura normal e invertida, ampliação | itens de texto ficam "semi", com conferência humana |
-| 13 | Transcrição (Whisper) | idioma errado em voz sintética curta | L17 | a detecção de idioma do Whisper não é competitiva (artigo, tabela 5) e trecho curto dá pouca evidência (inferido) | `--idioma pt` | resolvido no teste; nomes e gírias ainda exigem conferência |
-| 14 | Detecção de corte (FFmpeg, limiar fixo) | com limiar 0,3: 38 cortes achados, **9 perdidos** de 47 do gabarito humano (cobertura 81%); com 0,15 + cor 0,3: cobertura 100%, acerto 89% (6 falsos: fusão, pose, fumaça) (medido) | L17 | chicotes borrados e planos de cor parecida; a medida padrão só vê luminância | segunda medida em RGB; gabarito humano | padrão mudado; cortes abaixo de 0,15 não verificados (indeterminado) |
-| 15 | Métrica de estilo (`verificar_imagem.py`) e autoavaliação do ChatGPT | 6/7 "ok" em imagens reprovadas; notas do modelo sobre si mesmo não confiáveis | L18 | métrica mede médias globais, não desenho (`diagnostico-recriacao-21-12.md`) | métrica só ordena; aprovação do usuário | em vigor |
-
-### 9.3 Medida nova: a edição com seleção preserva o resto da imagem?
-
-**Pergunta:** quando o usuário seleciona só o personagem no ChatGPT, os pixels de fora ficam iguais?
-**Método (reproduzível):** `python3 producao-visual/referencias/estudos/evidencias/F/medir_preservacao_edicao.py`
-(a partir da raiz). A imagem gerada é reduzida ao tamanho do original (LANCZOS) e comparada numa caixa sem o
-personagem editado. **Linha de base:** o próprio original ampliado para 1672×941, salvo em JPEG 85 e reduzido de
-volta, para saber quanto a reamostragem sozinha muda. Resultado completo em
-`evidencias/F/medir_preservacao_edicao-resultado.txt`.
-
-| Imagem | Caixa sem personagem | Diferença média (0–255) | p95 | Linha de base | Cor média original → gerada |
-|---|---|---|---|---|---|
-| `juiz_ref_v4` | x 0–700 | 3,8 | 10,0 | 0,9 (p95 3,0) | quase igual |
-| `maru_ref_v4` | x 0–650 | 8,1 | 19,0 | 0,9 (p95 3,0) | R 119,9 → 127,1; G 149,9 → 159,5 |
-| `elenco_ref_v4` | faixa do céu, y 0–200 | 4,6 | 7,0 | — | quase igual |
-
-**Leitura (inferido):** a área de fora **não é preservada pixel a pixel**: a diferença fica 4 a 9 vezes acima da
-linha de base. Isso é coerente com a documentação da OpenAI ("masking is entirely prompt-based", conferido
-21/12/2026). A mudança é pequena para o olho, mas no MARU houve uma deriva de cor global visível em medida.
-Todas as saídas vieram em 1672×941, não no tamanho de entrada (observado).
-**Contorno proposto:** reduzir a saída ao tamanho original e colar de volta, por código, os pixels originais de
-fora da máscara, com borda suavizada.
-**Limite da medida:** as caixas foram escolhidas à mão. Uma parte da diferença pode vir de pequenas
-deformações geométricas, e não de cor. A medida não diz se o usuário perceberia a diferença.
-
----
+## 9. Teste em caso real
+O método deste estudo é testado em vídeos reais, cada um num anexo de caso em `casos/<video>/estudo-F.md`.
+Casos feitos: What If, 1º minuto (`casos/what-if/estudo-F.md`).
 
 ## 10. Do problema visível à correção
 
@@ -3015,7 +2623,7 @@ deformações geométricas, e não de cor. A medida não diz se o usuário perce
 | O resultado copia o original ou lembra personagem famoso | L04, L14 | mudar silhueta e proporção; não descrever arquétipos; busca reversa | sobreposição de contornos; revisão humana |
 | Palavras na imagem saem erradas | L05 | gerar sem texto e compor o texto por código | leitura ampliada |
 | Elementos fora de lugar ou em número errado | L07 | gerar por elemento e compor por código | sobrepor ao esboço |
-| Fora da seleção a imagem mudou | L08 | colar de volta os pixels originais fora da máscara | diferença contra a linha de base (§9.3) |
+| Fora da seleção a imagem mudou | L08 | colar de volta os pixels originais fora da máscara | diferença contra a linha de base (anexo de caso, §9.3) |
 | Personagem "colado" no fundo | L09 | igualar luz, cor de linha, desfoque, sombra de contato (`compor.py`) | Bíblia, visual 27 |
 | Rosto ou textura "ferve" no vídeo | L10 | planos mais curtos; quadro inicial e final; trocar o plano por câmera sobre imagem | quadro a quadro |
 | Câmera ou ação sem motivo | L11 | ficha de plano com gatilho, início e parada | comparar com versão imóvel |
@@ -3082,7 +2690,7 @@ Estados: "verificado", "a corrigir", "não aplicável", "não verificável".
 | Lacuna | Por que importa | Próximo passo (proposto) |
 |---|---|---|
 | Documentação de Kling não abriu; Runway e parte da Luma só por fonte secundária | parâmetros de vídeo gerado incompletos | reconferir nas páginas oficiais quando o usuário for usar uma delas |
-| Resultado da v5 não está no repositório | a linha 11 da §9.1 está indeterminada | pedir ao usuário as imagens da v5, se ainda existirem, e salvar em `anti-exemplos` |
+| Resultado da v5 não está no repositório | a linha 11 da §9.1 do anexo de caso está indeterminada | pedir ao usuário as imagens da v5, se ainda existirem, e salvar em `anti-exemplos` |
 | Prompts v4.1 (uma figura por edição) não foram testados | não se sabe quanto da falha da linha 9 era instrução | testar só se o usuário quiser estudar edição; personagens não serão gerados como imagem |
 | Nenhuma métrica concorda com o usuário ainda | sem isso, toda conferência é manual | rodada de avaliação "parece / não parece" proposta em `diagnostico-recriacao-21-12.md` |
 | Juiz por modelo de visão não foi calibrado no projeto | usar sem calibrar repete a falha da linha 15 | testar com pares cegos e ordem trocada contra as avaliações do usuário |
@@ -3151,7 +2759,7 @@ e imagens, `padrao/prompts/registro.csv`, `imagens-geradas/avaliacao-v1.md` e `a
 | 3 | Taxonomia completa, sem "ideal" | cumprido | §4 (20 limites) e §5 (12 classes, faixas, serve/atrapalha); completude limitada à data |
 | 4 | Visões divergentes e limites | cumprido | §7 |
 | 5 | Método de análise e criação passo a passo | cumprido | §8 |
-| 6 | Teste num caso real | parcial | §9: 15 casos classificados e 1 medida nova reproduzível; v5 sem imagens no repositório; v4.1 não testada; **aguardando aprovação do usuário** |
+| 6 | Teste num caso real | parcial | anexo de caso: 15 casos classificados e 1 medida nova reproduzível; v5 sem imagens no repositório; v4.1 não testada; **aguardando aprovação do usuário** |
 | 7 | Fecho prático | cumprido | §10 (problema → correção → conferir), §12 checklist, §13 lacunas |
 
 ---

@@ -174,3 +174,9 @@
 - Definição do propósito dos estudos (21/12/2026). Palavras do usuário:
   > "Eu não quero que você me mande os arquivos que você criou das analises dos videos referencia. Eu quero os arquivos base. Os estudos não são para a produção de um único estilo, eles são um arcabouço de informações que vão conter todas as informaçoes para conseguir replicar e entender qualquer produção"
   Regra: os estudos e a Bíblia são uma base geral, válida para qualquer produção; análises de vídeos de referência ficam à parte.
+- Separar os testes de caso dos estudos (21/12/2026):
+  > "Separar em anexos"
+  Os testes no vídeo What If saem dos estudos e da Bíblia para anexos de caso (`producao-visual/referencias/estudos/casos/`).
+- Prompt para revisar a base pelo GPT (21/12/2026):
+  > "Agora eu quero que voce desenvolva um prompt para ajudar a conferir e revisar essas informações através do gpt. Eu preciso que esse prompt peça para apontar possiveis erros e falhas em metodos ou informações. para completar o que faltar e coloque o objetivo desses arquivos"
+  Feito: `producao-visual/referencias/prompt-revisao-base-gpt.md`.
