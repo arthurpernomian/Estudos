@@ -265,21 +265,22 @@ bpy.context.view_layer.active_layer_collection = bpy.context.view_layer.layer_co
 # designs próprios do projeto (gerar_prompts.py). x = posição lateral tirada das caixas do v5/plano40 (caixas.json).
 # Figurino modelado por código (3d/personagens.py; decisão do usuário "Modelar por codigo", 21/12/2026). PROPOSTA.
 ELENCO = [
-    dict(nome="ALTA", abrir=0.22, x=-1.40, fase=0, macro=dict(gender=0.0, height=0.8, weight=0.25, muscle=0.45, proportions=0.9,
+    dict(nome="ALTA", abrir=0.22, abrir_pernas=0.04, x=-1.40, fase=0, macro=dict(gender=0.0, height=0.8, weight=0.25, muscle=0.45, proportions=0.9,
          race=dict(african=1.0, asian=0.0, caucasian=0.0)), pele="#6b4128",
          fig=dict(blusa="#1f8a8a", faixa="#e8822e", short="#1f8a8a", short_comp=0.35, tenis="#f0f0f0",
-                  cabelo="#1b1b1f", estilo="coque")),
-    dict(nome="BRUTO", abrir=0.3, x=-0.47, fase=28, macro=dict(gender=1.0, height=0.55, weight=0.85, muscle=1.0, proportions=0.6,
+                  cabelo="#1b1b1f", estilo="coque", debrum_blusa="#e8822e", debrum_short="#e8822e", folga=0.014)),
+    dict(nome="BRUTO", abrir=0.3, abrir_pernas=0.1, x=-0.47, fase=70, macro=dict(gender=1.0, height=0.55, weight=0.85, muscle=1.0, proportions=0.6,
          race=dict(african=0.0, asian=0.0, caucasian=1.0)), pele="#c48a5c",
          fig=dict(blusa="#5f7a3a", short="#5f7a3a", short_comp=0.4, cinto="#6b4226", tenis="#f0f0f0",
-                  barba="#1b1b1f")),
-    dict(nome="COLOSSO", abrir=0.28, x=0.47, fase=12, macro=dict(gender=1.0, height=0.75, weight=1.0, muscle=0.9, proportions=0.5,
+                  barba="#1b1b1f", debrum_blusa="#e9e4d4", debrum_short="#e9e4d4", boca=0.035, folga=0.02)),
+    dict(nome="COLOSSO", abrir=0.28, abrir_pernas=0.09, x=0.47, fase=140, macro=dict(gender=1.0, height=0.75, weight=1.0, muscle=0.9, proportions=0.5,
          race=dict(african=0.6, asian=0.0, caucasian=0.4)), pele="#a8714a",
-         fig=dict(blusa="#5a616c", calca="#2e3440", tenis="#2e3440", cabelo="#1b1b1f", estilo="topete_reto")),
-    dict(nome="VELOZ", abrir=0.24, x=1.62, fase=44, macro=dict(gender=1.0, height=0.55, weight=0.35, muscle=0.7, proportions=0.7,
+         fig=dict(blusa="#5a616c", calca="#2e3440", tenis="#2e3440", cabelo="#1b1b1f", estilo="topete_reto",
+                  debrum_blusa="#7a818c", folga=0.022)),
+    dict(nome="VELOZ", abrir=0.24, abrir_pernas=0.05, x=1.62, fase=200, macro=dict(gender=1.0, height=0.55, weight=0.35, muscle=0.7, proportions=0.7,
          race=dict(african=0.0, asian=0.0, caucasian=1.0)), pele="#e0b48f",
-         fig=dict(blusa="#6b3fa0", manga=True, gola="#ffffff", calca="#2b2b33", tenis="#6b3fa0",
-                  cabelo="#ece6c8", sobrancelha="#b8ad8a")),
+         fig=dict(blusa="#6b3fa0", manga=True, calca="#2b2b33", tenis="#6b3fa0", debrum_blusa="#ffffff",
+                  cabelo="#ece6c8", sobrancelha="#b8ad8a", folga=0.016)),
 ]
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -336,6 +337,12 @@ def animar(rig, e, cam_y):
             elif b.name in MAPA:
                 d = R_ALINHA @ direcao(q, MAPA[b.name])
                 if d.length < 0.5: raise ValueError(f"direção nula na captura para {b.name}")
+                if b.name.startswith(("thigh", "calf")):
+                    # base dos pés: no original os pés ficam na largura do quadril e nunca cruzam (medido em 21/12);
+                    # a captura é de um ator estreito e, nos corpos largos, os pés cruzavam a linha do meio
+                    lado = 1 if b.name.endswith("_l") else -1
+                    if d.x * lado < e.get("abrir_pernas", 0.0):
+                        d.x = lado * e.get("abrir_pernas", 0.0); d.normalize()
                 if b.name.startswith(("upperarm", "lowerarm")):
                     # o ator da captura é mais estreito que os atletas: sem isto a mão entra na barriga (teste de 21/12).
                     # Garante um mínimo de abertura do braço para fora (x positivo no lado esquerdo).
