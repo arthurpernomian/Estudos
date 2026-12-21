@@ -32,6 +32,9 @@ ap.add_argument("--quadros", default="")
 ap.add_argument("--amostras", type=int, default=16)
 ap.add_argument("--blend", default="")
 ap.add_argument("--retrato", default="", help="nome do personagem: câmera de perto no rosto (conferência)")
+ap.add_argument("--externo", action="append", default=[], help="NOME=arquivo.blend: personagem pronto (ex.: Character Creator) "
+                "numa coleção NOME, com esqueleto e caminhada; substitui o corpo do MPFB desse personagem (piloto, 21/12)")
+ap.add_argument("--externo_vel", type=float, default=1.1, help="m/s, se a caminhada externa for no lugar (sem deslocamento)")
 ap.add_argument("--contorno", default="lineart", choices=["lineart", "casco", "nenhum"])
 A = ap.parse_args(argv)
 
@@ -379,16 +382,100 @@ def animar(rig, e, cam_y):
         rig.keyframe_insert("location", frame=f + 1)
     return s
 
-elenco = []
-for e in ELENCO:
-    corpo, rig = montar(e); s = animar(rig, e, 0); elenco.append((e, corpo, rig))
-    print(f"PERSONAGEM {e['nome']}: altura {corpo.dimensions.z:.2f} m, escala da captura {s:.4f}")
-
 def curvas(obj):
     """Curvas de animação do objeto. 5.x: Action.fcurves saiu; elas ficam no channelbag do slot (achado no 5.3.1, 21/12/2026)."""
     ad = obj.animation_data; ac = ad.action
     if hasattr(ac, "fcurves"): return ac.fcurves
     return ac.layers[0].strips[0].channelbag(ad.action_slot).fcurves
+
+EXTERNOS = dict(x.split("=", 1) for x in A.externo)
+
+def toon_de_material(m):
+    """Converte o material de um personagem pronto (Principled + textura) para o desenho de 2 tons da cena:
+    mesma regra de luz do toon() (corte 0,45), sombra = cor x 0,45 puxada para violeta, névoa pela distância."""
+    if not m or not m.use_nodes: return
+    nt = m.node_tree; L = nt.links.new
+    bsdf = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+    if bsdf is None:
+        # risco registrado (21/12): o Auto Setup do CC pode montar os materiais em grupos de nós; aqui eles não são convertidos
+        print(f"AVISO: material '{m.name}' sem Principled BSDF: não convertido para o desenho (conferir no render)"); return
+    entrada = bsdf.inputs["Base Color"]
+    cor_link = entrada.links[0].from_socket if entrada.is_linked else None
+    alfa_link = bsdf.inputs["Alpha"].links[0].from_socket if bsdf.inputs["Alpha"].is_linked else None
+    cor_fixa = tuple(entrada.default_value)
+    out = next((n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"), None) or nt.nodes.new("ShaderNodeOutputMaterial")
+    d = nt.nodes.new("ShaderNodeBsdfDiffuse"); s2r = nt.nodes.new("ShaderNodeShaderToRGB"); bw = nt.nodes.new("ShaderNodeRGBToBW")
+    div = nt.nodes.new("ShaderNodeMath"); div.operation = "DIVIDE"; div.inputs[1].default_value = 1.5
+    rp = nt.nodes.new("ShaderNodeValToRGB"); rp.color_ramp.interpolation = "CONSTANT"
+    rp.color_ramp.elements[0].color = (0, 0, 0, 1); rp.color_ramp.elements[1].position = 0.45; rp.color_ramp.elements[1].color = (1, 1, 1, 1)
+    L(d.outputs[0], s2r.inputs[0]); L(s2r.outputs[0], bw.inputs[0]); L(bw.outputs[0], div.inputs[0]); L(div.outputs[0], rp.inputs[0])
+    sombra = nt.nodes.new("ShaderNodeMixRGB"); sombra.blend_type = "MULTIPLY"; sombra.inputs[0].default_value = 1.0
+    sombra.inputs[2].default_value = (0.42 * 0.8 + 0.2 * 0.30 * 0.42 / 0.4, 0.42 * 0.8 + 0.2 * 0.22 * 0.42 / 0.4, 0.42 * 0.8 + 0.2 * 0.45 * 0.42 / 0.4, 1)
+    tons = nt.nodes.new("ShaderNodeMixRGB")
+    if cor_link: L(cor_link, sombra.inputs[1]); L(cor_link, tons.inputs[2])
+    else: sombra.inputs[1].default_value = cor_fixa; tons.inputs[2].default_value = cor_fixa
+    L(rp.outputs[0], tons.inputs[0]); L(sombra.outputs[0], tons.inputs[1])
+    cam_ = nt.nodes.new("ShaderNodeCameraData"); mr = nt.nodes.new("ShaderNodeMapRange"); mr.clamp = True
+    mr.inputs[1].default_value, mr.inputs[2].default_value, mr.inputs[3].default_value, mr.inputs[4].default_value = 4.0, 44.0, 0.0, 0.6
+    nev = nt.nodes.new("ShaderNodeMixRGB"); nev.inputs[2].default_value = (*COR_NEVOA, 1)
+    L(cam_.outputs["View Distance"], mr.inputs[0]); L(mr.outputs[0], nev.inputs[0]); L(tons.outputs[0], nev.inputs[1])
+    em = nt.nodes.new("ShaderNodeEmission"); L(nev.outputs[0], em.inputs[0])
+    final = em.outputs[0]
+    if alfa_link:   # cabelo em cartões com transparência
+        tr = nt.nodes.new("ShaderNodeBsdfTransparent"); mx = nt.nodes.new("ShaderNodeMixShader")
+        L(alfa_link, mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(em.outputs[0], mx.inputs[2]); final = mx.outputs[0]
+        for attr, val in (("surface_render_method", "DITHERED"), ("blend_method", "HASHED")):
+            try: setattr(m, attr, val)
+            except Exception: pass
+    L(final, out.inputs[0])
+    return bool(alfa_link)
+
+def importar_externo(e, caminho):
+    with bpy.data.libraries.load(caminho, link=False) as (src, dst):
+        if e["nome"] not in src.collections:
+            sys.exit(f"ERRO: {caminho} não tem a coleção '{e['nome']}' (coleções: {list(src.collections)})")
+        dst.collections = [e["nome"]]
+    col = dst.collections[0]; per.children.link(col)
+    rig = next((o for o in col.all_objects if o.type == "ARMATURE"), None)
+    if rig is None: sys.exit(f"ERRO: a coleção {e['nome']} não tem esqueleto")
+    malhas = [o for o in col.all_objects if o.type == "MESH"]
+    vistos = set(); com_alfa = 0
+    for o in malhas:
+        for m in o.data.materials:
+            if m and m.name not in vistos:
+                vistos.add(m.name); com_alfa += bool(toon_de_material(m))
+        if any(m and m.name in vistos and toon_de_material is not None and m.node_tree and
+               any(n.type == "BSDF_TRANSPARENT" for n in m.node_tree.nodes) for m in o.data.materials):
+            o.lineart.usage = "EXCLUDE"   # cartões de cabelo: sem linha nas bordas dos cartões (limite conhecido)
+    # posição: lado a lado como os outros; deslocamento: o da própria animação ou, se for no lugar, velocidade fixa
+    ad = rig.animation_data
+    fc = curvas(rig).find("location", index=1) if ad and ad.action else None
+    anda = abs(fc.evaluate(N_QUADROS) - fc.evaluate(1)) if fc else 0.0
+    y0 = fc.evaluate(1) if fc else rig.location.y
+    if anda < 0.3:
+        for f in (1, N_QUADROS):
+            rig.location = (e["x"], -A.externo_vel * (f - 1) / QPS, rig.location.z); rig.keyframe_insert("location", frame=f)
+        for c in curvas(rig):
+            if c.data_path == "location":
+                for k in c.keyframe_points: k.interpolation = "LINEAR"
+    else:
+        fx = curvas(rig).find("location", index=0)
+        dx = e["x"] - (fx.evaluate(1) if fx else rig.location.x)
+        for c, desloc in ((fx, dx), (fc, -y0)):     # leva o início para a posição x do personagem e y = 0
+            if c is None: continue
+            for k in c.keyframe_points:
+                k.co.y += desloc; k.handle_left.y += desloc; k.handle_right.y += desloc
+    corpo = max(malhas, key=lambda o: len(o.data.vertices))
+    print(f"EXTERNO {e['nome']}: {len(malhas)} malhas, {len(vistos)} materiais convertidos ({com_alfa} com transparência); "
+          f"anda {anda:.2f} m na própria animação")
+    return corpo, rig
+
+elenco = []
+for e in ELENCO:
+    if e["nome"] in EXTERNOS:
+        corpo, rig = importar_externo(e, EXTERNOS[e["nome"]]); elenco.append((e, corpo, rig)); continue
+    corpo, rig = montar(e); s = animar(rig, e, 0); elenco.append((e, corpo, rig))
+    print(f"PERSONAGEM {e['nome']}: altura {corpo.dimensions.z:.2f} m, escala da captura {s:.4f}")
 
 # ---------------------------------------------------------------- câmera: lente 50, na altura do peito, recuando devagar
 bpy.ops.object.camera_add(location=(0, -CAM_DIST, CAM_ALTURA), rotation=(math.radians(90), 0, 0)); cam = bpy.context.object

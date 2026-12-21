@@ -165,3 +165,7 @@
   Próximo: pesquisa com fontes abertas e citadas; lista curta com preço, licença e teto de qualidade; o usuário escolhe e compra.
 - Regra fixa (gravada no `CLAUDE.md`):
   > "Nunca mais faça isso! SE VOCÊ SABE QUE ESTÁ ERRADA, PORQUE ESTÁ ME ENTREGANDO DESSE JEITO?"
+- Piloto do caminho 2 aprovado (21/12/2026), sabendo do teto (nível de série, não filme de estúdio grande):
+  > "Fazer o piloto"
+  Piloto: BRUTO no Character Creator 5 + 1 caminhada feita à mão (ActorCore), no plano 40, comparado com o original e revisado.
+  Se não ficar perto do original, para. Compra e login: usuário. CC5: sessão local. Ficha, cena e revisão: nuvem.
