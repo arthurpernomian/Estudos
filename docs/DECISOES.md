@@ -205,3 +205,7 @@
   > "deixa quieto, pode aprovar tudo assim mesmo"
   Vale para o escopo listado na entrada "Aprovação da base" acima (base revisada; padrão de estudo v2.0 passa a valer).
   Não inclui anexos de caso, padrão de identidade, regras PROPOSTA do CLAUDE.md nem o método do revisor GPT.
+- Skill a partir da base (21/12/2026). Pergunta e decisão do usuário:
+  > "Esses arquivos base juntos serviriam como uma skill com qual finalidade?"
+  > "Eu não quero substituir. Existem coisas na skill que temos que não tem nessa nova skill que quero criar. Faça a união das duas."
+  Feito: união da skill `recriar-video-no-padrao` com a base aprovada, sem perder nada da antiga.
