@@ -72,3 +72,8 @@
   > "Build layered v5"
   Feito para o plano 40: máscaras pelo contorno, `ferramentas/compor.py` (calibrado; 4 erros meus achados e corrigidos),
   pacote com placa de fundo + 4 personagens (pose + recorte de estilo) e `cena.yaml` pronta para compor.
+- Resultado da v5 "saiu errado". Decisão: **não gerar imagens dos personagens** (no original eles são animados, não
+  imagens). O usuário enviou o estudo próprio "Bíblia de produção audiovisual 1.0" (salvo em
+  `producao-visual/referencias/biblia-producao-audiovisual-1.0.md`) e perguntou se vale fazer um estudo assim para cada
+  divisão da skill:
+  > "Saiu errado. Os bonecos são gerados por imagem? Se não forem, eu não quero que sejam gerados imagens deles. Há alguns dias eu fiz um estudo de produção de audio. O que você acha de fazer um estudo desses de cada uma das divisões que a gente está criando na skill? Faz sentido? vai melhorar? Qual a sua opinião sobre?"

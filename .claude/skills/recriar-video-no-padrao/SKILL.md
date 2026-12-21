@@ -10,6 +10,10 @@ Estado: PROPOSTA (21/12/2026), construída depois de o usuário reprovar a 1ª t
 `producao-visual/referencias/diagnostico-recriacao-21-12.md` (o que deu errado e por quê).
 
 ## Regras que não se negociam
+0. **Personagens NÃO são gerados como imagem** (decisão do usuário, 21/12/2026). No original eles são animados, não
+   imagens soltas. Imagem gerada só para cenário e referência. Personagem = modelo desenhado ou montado uma vez
+   (boneco 2D articulado ou 3D com sombreamento de desenho) e animado. Base de critérios:
+   `producao-visual/referencias/biblia-producao-audiovisual-1.0.md` (estudo do usuário).
 1. **Quem aprova é o usuário.** Nenhuma métrica substitui o olho dele. Métrica que discorda dele está errada:
    registre como limite e não a use como aprovação.
 2. **Toda ferramenta é calibrada antes de valer:**
