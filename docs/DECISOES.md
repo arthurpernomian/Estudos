@@ -211,3 +211,4 @@
   Feito: união da skill `recriar-video-no-padrao` com a base aprovada, sem perder nada da antiga.
 - Skill nova, geral (21/12/2026). A união com `recriar-video-no-padrao` foi descartada:
   > "deixa quieto, essa nova skill não é para a produção desse estilo em especifico, quero que ela seja usada sempre no começo dos novos projetos. Crie ela. vou testar em um novo projeto"
+  Feito: `.claude/skills/iniciar-projeto-audiovisual/` (testada com e sem a skill num projeto vazio; resultado no LEIA-ME).
