@@ -46,3 +46,8 @@
   Versão reescrita em `producao-visual/referencias/pedido-guia-prompts-imagem.md` (**rascunho, aguardando aprovação**):
   > "Vamos usar o caminho C também. Eu preciso que você entenda como fazer um prompt para gerar imagens a fim de obter o melhor resultado possivel da IA. para chegar em um resultado de imagem, voce vai ter que primeiro entender quais informacoes extrair da imagem e o que cada uma delas influencia no prompt. Depois você tem que entender como pedir. Se é em partes ou de uma vez. Quais as limitações do gpt, como contorna-las"
   > "Eu quero que você melhore o meu prompt acima"
+- Avaliação da prova: resultado "muito diferente". Caminho A só no mínimo (montagem e efeitos). Métodos de extração,
+  conferência e geração reprovados pelo usuário. Diagnóstico e proposta em
+  `producao-visual/referencias/diagnostico-recriacao-21-12.md`. Métricas automáticas deixam de valer como aprovação;
+  a aprovação é do usuário:
+  > "Ficou muito diferente. Não use o caminho A ou use ele minimamente. O seu método de extração e conferencia estão ruins e a geração de imagens também não está acompanhando"

@@ -20,6 +20,10 @@ _Última atualização: 21/12/2026_
   `producao-visual/referencias/recriacao-limites-e-linguagens.md` (proposta).
 
 ## Onde parou
+- **21/12 (último):** usuário reprovou a prova do caminho A e os métodos de extração, conferência e geração.
+  Ver `producao-visual/referencias/diagnostico-recriacao-21-12.md`. Caminho A só para montagem. Métricas = indício, não aprovação.
+  Aguardando o usuário escolher a geração (a: editar quadro original / b: controle por estrutura / c: 3D Blender)
+  e fazer a avaliação de imagens que calibra a conferência.
 - Propostas anteriores (método, catálogo, regras do CLAUDE.md, padrão) seguem SEM aprovação.
 - **1º vídeo real:** "What If You Wore 1,000-Pound Weights for 10 Years?" (Drive do usuário, 14:52).
   - 1º minuto extraído: `producao-visual/desmontagem/what-if-1000-pound-weights-min1/` (ficha com itens manuais pendentes).
