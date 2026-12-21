@@ -38,3 +38,11 @@
   3D + 2D + composição; caminho A recomendado, **aguardando escolha do usuário**). Na análise, achados 9 cortes
   perdidos; a lista virou 48 planos conferidos e os prompts foram para a v3:
   > "Eu acho que são imagens geradas por código o do vídeo referência. O que precisamos fazer para chegar no resultao da referência?"
+- Escolhido o **caminho A** para a recriação:
+  > "Seguir caminho A"
+  Feito: `ferramentas/animar.py` (motor 2,5D por código) e uma prova dos planos 1-7 com imagens provisórias
+  (`prova/cenas-prova.yaml`; vídeo lado a lado entregue ao usuário, fora do git).
+- Usar **também o caminho C** e entender a fundo como escrever prompts de imagem; o usuário pediu para melhorar o pedido.
+  Versão reescrita em `producao-visual/referencias/pedido-guia-prompts-imagem.md` (**rascunho, aguardando aprovação**):
+  > "Vamos usar o caminho C também. Eu preciso que você entenda como fazer um prompt para gerar imagens a fim de obter o melhor resultado possivel da IA. para chegar em um resultado de imagem, voce vai ter que primeiro entender quais informacoes extrair da imagem e o que cada uma delas influencia no prompt. Depois você tem que entender como pedir. Se é em partes ou de uma vez. Quais as limitações do gpt, como contorna-las"
+  > "Eu quero que você melhore o meu prompt acima"

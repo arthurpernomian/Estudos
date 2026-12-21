@@ -42,6 +42,7 @@ Opções do extrator:
 | `verificar_ficha.py` | checklist: completude, evidência, conferência, dependências, integridade; `--catalogo` gera o catálogo legível |
 | `comparar.py` | original × recriação: ritmo, som, cor (ΔE2000), SSIM, texto, fala, encaixe; nota de aderência, pares de planos, curvas, vídeo lado a lado |
 | `verificar_identidade.py` | vídeo novo × `padrao/identidade.yaml` + referências-ouro |
+| `animar.py` | animação 2,5D por código a partir de um YAML de cenas: camadas com paralaxe, câmera (zoom, pan, tremor), linhas de velocidade, borrão/chicote, quadro de impacto, clarão, névoa, brilho, reflexo de lente, grão, fusão |
 | `verificar_imagem.py` | imagem gerada × quadro de referência: estilo medido (brilho, saturação, contraste, sombreamento, detalhe, contorno, paleta) e o que pedir para corrigir |
 | `teste_verificar_imagem.py` | calibração do `verificar_imagem.py` com alterações conhecidas de um quadro original (5/5) |
 | `teste_calibracao.py` | vídeo sintético com gabarito, erros plantados na ficha, variante com diferenças conhecidas, padrões de teste |

@@ -29,7 +29,10 @@ _Última atualização: 21/12/2026_
   - v1 das 3 folhas: fora do estilo (medido em `imagens-geradas/avaliacao-v1.md`). Prompts v2 com método de 3 mensagens.
   - v2 das folhas: MARU e elenco quase no estilo (6/7); estilo apagado. 9 cortes perdidos achados: agora são 48 planos
     conferidos (`cortes-conferidos.csv`), prompts v3. Caminhos A/B/C em `producao-visual/referencias/como-o-original-e-feito.md`;
-    recomendado A (imagens em camadas + animação 2,5D por código). **Aguardando escolha do usuário.**
+    recomendado A (imagens em camadas + animação 2,5D por código). **Usuário escolheu A (e também C).**
+  - Motor `ferramentas/animar.py` + prova planos 1-7 (`prova/cenas-prova.yaml`, camadas provisórias). Render ~2 min/9 s na CPU.
+  - Pedido reescrito do guia de prompts em `producao-visual/referencias/pedido-guia-prompts-imagem.md`: aguardando aprovação;
+    depois de aprovado, fazer o guia, a v4 dos prompts (em camadas: fundo, personagem e objeto) e os testes A/B.
   - Antes: aguardando o usuário gerar as folhas com a v2. Ele recebeu `pacote-chatgpt.zip` (refazer com o bloco de empacotamento
     descrito no README da recriação, se precisar). Ele vai mandar as imagens geradas de volta (anexo ou Drive).
 - Para baixar o original de novo: o arquivo do Drive tem id 1SEp0hQ2-MhhGTeh6045wIMSpGHTgZBsJ e baixa direto por

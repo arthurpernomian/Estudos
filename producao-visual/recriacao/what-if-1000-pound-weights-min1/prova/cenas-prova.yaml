@@ -1,0 +1,54 @@
+# Prova do caminho A: planos 1 a 7 (0:00–8:73). Camadas PROVISÓRIAS (recortes das fichas v2 + barra desenhada).
+# Trocar os caminhos 'camadas-provisorias/...' pelas imagens finais quando o usuário gerar.
+fps: 30
+tamanho: [1920, 1080]
+tempos: ../montagem.csv
+planos:
+  - n: 1   # peso voando na direção da câmera
+    camadas:
+      - {img: camadas-provisorias/fundo_estadio.png, encaixe: cobrir, profundidade: 6, anim: {escala: [[0, 1.15], [1, 1.25]], y: [[0, 0.62], [1, 0.6]]}}
+      - {img: camadas-provisorias/barra.png, x: 0.72, y: 0.48, altura: 0.7, profundidade: 1,
+         anim: {escala: [[0, 0.55], [1, 1.5]], x: [[0, 0.8], [1, 0.62]], rot: [[0, -12], [1, 6]]}, facil: entra}
+    camera: {zoom: [[0, 1.0], [1, 1.08]], tremor: {amp: 10, freq: 16, ate: 1.0, decai: false}}
+    efeitos:
+      - {tipo: borrao, angulo: 160, forca: 9}
+      - {tipo: linhas_velocidade, modo: direcional, angulo: 200, qtd: 70, opac: 0.75}
+      - {tipo: brilho, limiar: 210, forca: 0.4}
+      - {tipo: grao, forca: 5}
+  - n: 2   # close no forte girando a barra
+    camadas:
+      - {img: camadas-provisorias/fundo_estadio.png, encaixe: cobrir, profundidade: 6, anim: {escala: [[0, 1.6], [1, 1.6]], y: [[0, 0.95], [1, 0.95]]}}
+      - {img: camadas-provisorias/bruto.png, x: 0.42, y: 1.05, altura: 1.9, profundidade: 1.2, anim: {rot: [[0, -4], [1, 4]], escala: [[0, 1.0], [1, 1.04]]}}
+    camera: {rot: [[0, -1.5], [1, 1.5]]}
+    efeitos: [{tipo: brilho, limiar: 210, forca: 0.3}, {tipo: grao, forca: 5}]
+  - n: 3   # plano geral do arremesso, sol estourado
+    camadas:
+      - {img: camadas-provisorias/fundo_estadio.png, encaixe: cobrir, profundidade: 5}
+      - {img: camadas-provisorias/bruto.png, x: 0.42, y: 0.64, altura: 0.55, profundidade: 1.5, anim: {rot: [[0, -12], [1, 14]]}}
+    camera: {x: [[0, -0.02], [1, 0.02]]}
+    efeitos: [{tipo: lente, x: 0.86, y: 0.08, forca: 0.7}, {tipo: brilho, limiar: 200, forca: 0.5}, {tipo: grao, forca: 5}]
+  - n: 4   # protagonista impassível diante da academia
+    camadas:
+      - {img: camadas-provisorias/fundo_estadio.png, encaixe: cobrir, profundidade: 5, anim: {x: [[0, 0.6], [1, 0.6]]}}
+      - {img: camadas-provisorias/maru.png, x: 0.7, y: 0.86, altura: 1.05, profundidade: 1.3}
+    camera: {zoom: [[0, 1.0], [1, 1.06]]}
+    efeitos: [{tipo: grao, forca: 5}]
+  - n: 5   # quadro de impacto (2 quadros), gerado por código a partir da composição do plano 7
+    camadas: &dupla
+      - {img: camadas-provisorias/fundo_estadio.png, encaixe: cobrir, profundidade: 5}
+      - {img: camadas-provisorias/bruto.png, x: 0.3, y: 0.7, altura: 0.95, profundidade: 1.3}
+      - {img: camadas-provisorias/maru.png, x: 0.7, y: 0.74, altura: 0.8, profundidade: 1.3}
+      - {img: camadas-provisorias/barra.png, x: 0.55, y: 0.5, altura: 0.35, profundidade: 1.2, anim: {rot: [[0, 25], [1, 25]]}}
+    efeitos: [{tipo: impacto, claro: "#eee3cb", escuro: "#1d1f2e", limiar: 110, raios: true}]
+  - n: 6   # fusão de 1 quadro saindo do impacto
+    camadas: *dupla
+    transicao: {tipo: fusao, quadros: 1}
+    efeitos: [{tipo: clarao, opac: 0.6}]
+  - n: 7   # o golpe não move o protagonista: tremor e clarão que se dissipa
+    camadas: *dupla
+    camera: {zoom: [[0, 1.04], [1, 1.0]], tremor: {amp: 16, freq: 18, ate: 0.25}}
+    efeitos:
+      - {tipo: clarao, opac: [[0, 0.7], [0.35, 0.0]]}
+      - {tipo: nevoa, cor: "#e8dbcf", opac: 0.12}
+      - {tipo: brilho, limiar: 205, forca: 0.5}
+      - {tipo: grao, forca: 5}
