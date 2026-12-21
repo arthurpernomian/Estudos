@@ -35,3 +35,5 @@ Ainda é PROPOSTA: personagens provisórios (corpo-base do MPFB, sem rosto, cabe
 - **Contorno mais claro no PC:** no plano 40, medir no render do PC o ponto mais escuro da linha e a espessura
   (Estudo C: ~4 px com o personagem a ~900 px de altura) e registrar na passagem. Não ajustar sem registrar.
 - Use `--python-exit-code 1` em todas as rodadas (achado da local).
+- **18:20 — `plano40.py` atualizado:** clavícula e mão não são mais copiadas da captura (ombros e mãos ficaram naturais).
+  Faça `git pull` antes da T04.
