@@ -212,3 +212,7 @@
 - Skill nova, geral (21/12/2026). A união com `recriar-video-no-padrao` foi descartada:
   > "deixa quieto, essa nova skill não é para a produção desse estilo em especifico, quero que ela seja usada sempre no começo dos novos projetos. Crie ela. vou testar em um novo projeto"
   Feito: `.claude/skills/iniciar-projeto-audiovisual/` (testada com e sem a skill num projeto vazio; resultado no LEIA-ME).
+- Primeiro uso da skill `iniciar-projeto-audiovisual` (21/12/2026):
+  > "vamos usar ela no vídeo de referencia que temos. quero um projeto desenvolvido na linguagem C++ ou three.js . Use a versão mais recente do blender também. Você sabe usar o blender? consegue extrair e usar todos os recursos dele. Quero que voce tire o maior potencial dele, producoes cinemátograficas que saiba usar luz, sombra, profundidade, criação adaptada de personagens de acordo com o estilo que eu quiser, fluidez..."
+  Escolhas (21/12/2026, nas opções oferecidas): "Blender + three.js web (Recommended)"; "Repositório novo (Recommended)";
+  estilo "O do vídeo What If". Blender mais recente conferido: 5.3.1 (download.blender.org, 21/12/2026).
