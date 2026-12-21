@@ -3,18 +3,33 @@
 _Última atualização: 21/12/2026_
 
 ## Feito
-- Repositório iniciado; `CLAUDE.md`, `docs/DECISOES.md`, este arquivo e a estrutura
-  `producao-visual/{desmontagem,recriacao,referencias}`.
-- Proposta de método de desmontagem em `producao-visual/referencias/metodo-de-desmontagem.md`
-  (resposta à pergunta do usuário sobre como olhar uma produção). **Ainda não aprovada.**
+- Estrutura do repositório, `CLAUDE.md`, registro de decisões.
+- Método geral (todo → partes → todo): `producao-visual/referencias/metodo-de-desmontagem.md` (proposta).
+- Catálogo de 94 itens em 7 camadas, com forma de extração e correlações:
+  `producao-visual/modelos/checklist.yaml` (fonte única) → `producao-visual/referencias/catalogo-de-itens.md` (gerado).
+- Explicação completa (camadas, extração, correlações, 4 níveis de verificação, limites, fontes):
+  `producao-visual/referencias/camadas-de-analise.md` (proposta).
+- Ferramentas em `ferramentas/`: `extrair.py`, `verificar_ficha.py`, `teste_calibracao.py`.
+  Calibração: **27/27 ok** em 2 rodadas (`ferramentas/calibracao-resultado.md`).
+- Regra de fontes e métodos proposta no `CLAUDE.md`.
 
 ## Onde parou
-- Nenhum vídeo analisado ainda.
+- Tudo acima está como PROPOSTA; o usuário ainda não aprovou nada.
+- Nenhum vídeo real analisado ainda.
 
 ## Próximos passos
-- Usuário aprovar/ajustar o método.
-- Usuário escolher o primeiro vídeo para desmontar; testar o método nele.
-- Transformar o método numa ficha de desmontagem (modelo para cada vídeo).
+1. Usuário aprovar ou ajustar: método, catálogo, regra de fontes.
+2. Primeiro vídeo real: extrair, preencher a ficha e verificar.
+3. Fazer o gabarito humano desse vídeo (cortes marcados à mão) para calibrar em vídeo real.
+   A calibração atual é sintética e não mede falsos positivos.
+4. Conferir os links das fontes (ainda não abertos).
+
+## Ambiente (container novo precisa reinstalar)
+```
+apt-get install -y tesseract-ocr tesseract-ocr-por espeak-ng
+pip install -r ferramentas/requirements.txt
+```
+O modelo do Whisper (small) é baixado do Hugging Face no primeiro uso.
 
 ## Pendências
-- Aprovação do método.
+- Aprovações acima.

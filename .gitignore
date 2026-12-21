@@ -6,3 +6,5 @@
 *.wav
 *.m4a
 **/frames-brutos/
+__pycache__/
+*.ocr.png

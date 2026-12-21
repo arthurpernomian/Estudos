@@ -25,3 +25,17 @@ Estudos sobre **desmontagem de vídeos**, **recriação deles** e
 
 ## Ferramentas disponíveis no ambiente (verificado em 21/12/2026)
 `ffmpeg`, `ffprobe`, `yt-dlp`, `python3`.
+
+## Fontes e métodos — PROPOSTA (21/12/2026), aguardando aprovação do usuário
+Pedido do usuário: "Eu preciso garantir que você use as melhores fontes de pesquisas e use os melhores métodos sempre, como garantir isso?"
+1. **Fontes primárias primeiro:** normas (ex.: EBU R128, ITU-R BS.1770), documentação oficial das
+   ferramentas, artigos acadêmicos, livros de referência da área. Blogs, vídeos e fóruns só como
+   pista, nunca como base.
+2. **Toda afirmação técnica cita a fonte.** O que veio de memória e não foi conferido é marcado assim.
+   Links não abertos na sessão são marcados como "não conferido".
+3. **Nenhum método é aceito sem calibração:** antes de usar um método ou ferramenta nova, testar contra
+   respostas conhecidas (`ferramentas/teste_calibracao.py`). Mudou o código ou o ambiente: calibrar de novo.
+4. **Registrar onde cada método falha** (seção "Limites conhecidos" de
+   `producao-visual/referencias/camadas-de-analise.md`), com o que foi feito e o que falta.
+5. **Detecção automática nunca é verdade final:** itens "semi" exigem conferência humana anotada na ficha.
+6. Ao escolher entre métodos, dizer quais alternativas existem e por que uma foi escolhida.
