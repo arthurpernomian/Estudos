@@ -163,3 +163,5 @@
   > "Personagens prontos"
   Caminho 2 do diagnóstico: personagens 3D profissionais prontos (licenciados) + animações de biblioteca profissional.
   Próximo: pesquisa com fontes abertas e citadas; lista curta com preço, licença e teto de qualidade; o usuário escolhe e compra.
+- Regra fixa (gravada no `CLAUDE.md`):
+  > "Nunca mais faça isso! SE VOCÊ SABE QUE ESTÁ ERRADA, PORQUE ESTÁ ME ENTREGANDO DESSE JEITO?"

@@ -68,3 +68,11 @@ Pedido: "Sempre que eu pedir para continuar o projeto em outra sessão, voce que
    - a Bíblia e o catálogo são gerados das partes e conferidos pela checagem.
 5. **Duas sessões ao mesmo tempo (local e nuvem):** seguem `docs/prompt-duas-sessoes.md`. O repositório é a fonte única,
    há um quadro de tarefas e passagens por escrito, e cada sessão trabalha no seu branch.
+
+## Regra fixa: avisar antes quando um caminho não chega ao nível pedido (usuário, 21/12/2026)
+Palavras do usuário: "Nunca mais faça isso! SE VOCÊ SABE QUE ESTÁ ERRADA, PORQUE ESTÁ ME ENTREGANDO DESSE JEITO?"
+1. Antes de começar um caminho, dizer por escrito o **teto de qualidade** dele em relação ao que o usuário pediu.
+   Se eu já sei que não chega, digo isso **antes** e paro para ele decidir; não começo.
+2. Nunca entregar como avanço algo que eu sei que está abaixo do pedido. Cada entrega é comparada com o **original e com o
+   nível pedido**, nunca com a versão anterior.
+3. Pesquisa só conta com fonte aberta e citada. O que vem de memória é marcado "de memória, não conferido".
