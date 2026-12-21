@@ -42,3 +42,6 @@ Ainda é PROPOSTA: personagens provisórios (corpo-base do MPFB, sem rosto, cabe
   Tempo na CPU subiu para ≈15–19 s por quadro em 1080p com 8 amostras.
 - **Novas tarefas para a local:** T08 (programas gratuitos) e T09 (programas pagos ou com conta; o usuário faz contas e
   pagamento). Detalhes no `docs/QUADRO.md`.
+- **20:00 — versão 2 (depois da reprovação do usuário).** A caminhada mudou: use **08_04.bvh**
+  (https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/008/08_04.bvh) no lugar de 08_01.
+  Faça `git pull`. Render com `--bvh 08_04.bvh`. A T04 só vale depois que o usuário aprovar a versão 2.

@@ -31,12 +31,13 @@ ap.add_argument("--escala", type=int, default=100)
 ap.add_argument("--quadros", default="")
 ap.add_argument("--amostras", type=int, default=16)
 ap.add_argument("--blend", default="")
+ap.add_argument("--retrato", default="", help="nome do personagem: câmera de perto no rosto (conferência)")
 ap.add_argument("--contorno", default="lineart", choices=["lineart", "casco", "nenhum"])
 A = ap.parse_args(argv)
 
 QPS = 30
 N_QUADROS = 56            # 51,70–53,57 s = 56 quadros (planos.csv)
-CAM_DIST = 6.5            # m; estimado: personagem de ~1,8 m ocupa ~68% da altura com lente de 50 mm (referencia_plano40.png)
+CAM_DIST = 8.0            # m; 1ª estimativa (6,5) deixava os atletas grandes demais: no original ocupam ~2/3 da altura (lado a lado, 21/12)
 CAM_ALTURA = 1.15         # m; o centro do quadro cai a ~1,1 m nos corpos da referência
 CRESCIMENTO = 1.2         # quanto os atletas crescem na tela do 1º ao último quadro (estimado em C04; conferir com o usuário).
                           # A câmera recua o necessário para isso: recuo = caminhada média - aproximação. 1,0 = câmera acompanha
@@ -226,7 +227,8 @@ bvh = [fk_bvh(juntas, q) for q in quadros_bvh]
 # uma direção entre juntas no mesmo ponto vira vetor nulo e dobra o osso. Por isso Spine1->Neck1 e Hand->HandIndex1.
 MAPA = {
     "spine_01": ("LowerBack", "Spine"), "spine_02": ("Spine", "Spine1"), "spine_03": ("Spine1", "Neck1"),
-    "neck_01": ("Neck1", "Head"), "head": ("Head", "@Head"),
+    # pescoço e cabeça ficam na pose de repouso: copiados da captura, as cabeças olhavam para o chão (olhos quase
+    # fechados no retrato de 21/12); no original os atletas olham para a frente.
 }
 for lado, L_ in (("l", "Left"), ("r", "Right")):
     MAPA.update({
@@ -285,6 +287,13 @@ ELENCO = [
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import personagens
+def _mat_linha_fina():
+    m = bpy.data.materials.new("linha_fina"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+    em = nt.nodes.new("ShaderNodeEmission"); em.inputs[0].default_value = (*COR_LINHA, 1)
+    out = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(em.outputs[0], out.inputs[0])
+    m.use_backface_culling = True
+    return m
+MAT_LINHA_FINA = _mat_linha_fina()   # contorno fino dos detalhes (casco invertido)
 
 def montar(e):
     md = TargetService.get_default_macro_info_dict(); md.update(e["macro"])
@@ -300,7 +309,8 @@ def montar(e):
         per.objects.link(o)
     bpy.context.view_layer.objects.active = corpo
     for p in corpo.data.polygons: p.use_smooth = True
-    pecas = personagens.vestir(corpo, rig, per, lambda n, h: toon(n, srgb(h)), srgb, e["pele"], e["fig"])
+    pecas = personagens.vestir(corpo, rig, per, lambda n, h: toon(n, srgb(h)), srgb, e["pele"], e["fig"],
+                              material_linha=MAT_LINHA_FINA)
     print(f"FIGURINO {e['nome']}: {len(pecas)} peças: " + ", ".join(p.name.split("_", 1)[1] for p in pecas))
     return corpo, rig
 
@@ -391,19 +401,22 @@ for fc in cam.animation_data.action.fcurves:
     for k in fc.keyframe_points: k.interpolation = "LINEAR"
 
 # ---------------------------------------------------------------- contorno só nos personagens
+LINHA_GROSSA = 0.0096   # m: silhueta e roupa (~4 px com o personagem a ~900 px; Estudo C)
+
 def contorno_lineart():
+    """Linha grossa: Line Art na cena toda, com o cenário excluído (cenário sem contorno) e os detalhes só tapando."""
+    cen.lineart_usage = "EXCLUDE"
     bpy.context.view_layer.active_layer_collection = bpy.context.view_layer.layer_collection
-    bpy.ops.object.grease_pencil_add(type="LINEART_COLLECTION" if False else "LINEART_SCENE")
+    bpy.ops.object.grease_pencil_add(type="LINEART_SCENE")
     gp = bpy.context.object; gp.name = "contorno"
     ok = False
     for mod in gp.modifiers:
         if "LINEART" in mod.type:
-            mod.source_type = "COLLECTION"; mod.source_collection = per
             try:
                 mod.use_intersection = False   # sem linhas onde roupa e pele se cruzam (manchas no teste de 21/12)
             except AttributeError:
                 pass
-            mod.radius = 0.012 * 0.8   # METROS (achado em 21/12: com 3 a tela fica preta); ~3-4 px a 1080p a 6 m
+            mod.radius = LINHA_GROSSA   # METROS (achado em 21/12: com 3 a tela fica preta)
             ok = True
     for mat in gp.data.materials:
         if mat and mat.grease_pencil: mat.grease_pencil.color = (*COR_LINHA, 1)
@@ -428,6 +441,16 @@ if A.contorno == "lineart":
         print("CONTORNO lineart falhou:", ex, "-> casco invertido"); contorno_casco()
 elif A.contorno == "casco":
     contorno_casco(); print("CONTORNO casco")
+
+# ---------------------------------------------------------------- retrato (conferência de rosto e cabelo)
+if A.retrato:
+    alvo = next(r for e, c, r in elenco if e["nome"] == A.retrato)
+    f0 = ([int(x) for x in A.quadros.split(",") if x.strip()] or [1])[0]
+    sc.frame_set(f0)
+    cab = alvo.matrix_world @ alvo.pose.bones["head"].head
+    cam.animation_data_clear(); cam.data.animation_data_clear()
+    cam.location = cab + Vector((0, -1.1, 0.08)); cam.rotation_euler = (math.radians(90), 0, 0)
+    cam.data.dof.use_dof = False; cam.data.lens = 50
 
 # ---------------------------------------------------------------- salvar e renderizar
 if A.blend:
