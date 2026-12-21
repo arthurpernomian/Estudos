@@ -39,3 +39,11 @@ Pedido do usuário: "Eu preciso garantir que você use as melhores fontes de pes
    `producao-visual/referencias/camadas-de-analise.md`), com o que foi feito e o que falta.
 5. **Detecção automática nunca é verdade final:** itens "semi" exigem conferência humana anotada na ficha.
 6. Ao escolher entre métodos, dizer quais alternativas existem e por que uma foi escolhida.
+
+## Padrão de identidade — PROPOSTA (21/12/2026), aguardando aprovação do usuário
+- A identidade das produções está em `padrao/identidade.yaml` (versionado, ver `padrao/README.md`).
+  **Ler antes de produzir qualquer coisa.** Só o usuário altera; cada mudança sobe a versão e entra em
+  `padrao/CHANGELOG.md` e `docs/DECISOES.md`.
+- **Portão de entrega:** nenhum vídeo é entregue sem `ferramentas/verificar_identidade.py` aprovado
+  (código 0) e a conferência manual marcada. Recriações passam também por `ferramentas/comparar.py`.
+- Ativos só de `padrao/ativos/`; prompts de IA registrados em `padrao/prompts/` (modelo, versão, seed, referências).

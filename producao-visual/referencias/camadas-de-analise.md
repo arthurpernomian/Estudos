@@ -77,7 +77,7 @@ Algumas perguntas só fazem sentido cruzando camadas. A ficha só aceita um cruz
 
 ## 4. Como garantir que a extração deu certo: 4 níveis de verificação
 
-1. **A ferramenta está calibrada?** `ferramentas/teste_calibracao.py` gera um vídeo com respostas conhecidas (cortes, batidas, silêncio, texto, fala, plano repetido, movimento, fade). Depois roda o extrator e compara com o gabarito. Também planta 8 tipos de erro numa ficha para ver se o verificador pega todos. **Resultado de 21/12/2026: 27/27 checagens passaram, em duas rodadas seguidas** ([`../../ferramentas/calibracao-resultado.md`](../../ferramentas/calibracao-resultado.md)).
+1. **A ferramenta está calibrada?** `ferramentas/teste_calibracao.py` gera um vídeo com respostas conhecidas (cortes, batidas, silêncio, texto, fala, plano repetido, movimento, fade). Depois roda o extrator e compara com o gabarito. Também planta 8 tipos de erro numa ficha para ver se o verificador pega todos. **Resultado de 21/12/2026: 27/27 checagens passaram, em duas rodadas seguidas; com o comparador e o verificador de identidade, 39/39** ([`../../ferramentas/calibracao-resultado.md`](../../ferramentas/calibracao-resultado.md)).
 2. **A extração deste vídeo está íntegra?** O próprio extrator confere:
    - se todos os arquivos existem;
    - se os planos cobrem o vídeo sem buraco;
@@ -103,6 +103,7 @@ Algumas perguntas só fazem sentido cruzando camadas. A ficha só aceita um cruz
 | problema achado | o que foi feito | o que ainda falta |
 |---|---|---|
 | Corte entre dois planos de cor parecida teve pontuação 0,27 (limiar 0,30) e passou despercebido | o extrator lista "cortes fracos" (0,15 a 0,30) para conferência em MON.01 | calibrar o limiar num vídeo real anotado à mão |
+| Corte entre laranja e verde de **brilho parecido** não foi detectado: a detecção de cena do FFmpeg mede só a luminância (pontuação 0,23) | segunda medida, em RGB (`--limiar-cor 0.5`): os cortes passaram a pontuar 0,85 a 1,0, e o maior valor fora de corte foi 0,047 | o limiar de cor não foi calibrado em vídeo real (risco de falso positivo com flash ou movimento rápido) |
 | Fusões e transições graduais não viram corte | o fade para preto é achado pelo `blackdetect` | fusões continuam sendo conferência visual (MON.05) |
 | OCR leu "PAUAVRA" no lugar de "PALAVRA" (texto branco sobre amarelo) e cortou letras de texto que encostava na borda | lê a imagem normal e a invertida e fica com a leitura de maior confiança; só amplia quadros pequenos | fontes estilizadas e texto animado continuam frágeis; OCR é sempre "semi" |
 | Transcrição de voz sintética curta detectou o idioma errado | opção `--idioma pt` | conferir nomes próprios e gírias |

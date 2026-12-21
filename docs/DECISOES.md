@@ -13,3 +13,7 @@
 - Pergunta sobre limites da recriação, linguagens e gargalos (respondida com proposta em
   `producao-visual/referencias/recriacao-limites-e-linguagens.md`, **não aprovada**; as aprovações anteriores seguem pendentes):
   > "Ao recriar esses elementos existe algum limite. Qual a linguagem de programação obtem o melhor resultado? As kinguagens tem usos específicos? Você tem algum gargalo para conseguir replicar essas informações? Como resolver?"
+- Pedido de construir o comparador e de um padrão de identidade que não se perca entre sessões
+  (atendido: `ferramentas/comparar.py`, `ferramentas/verificar_identidade.py`, pasta `padrao/` com
+  `identidade.yaml` VAZIO e recomendações em `padrao/README.md`; regra proposta no `CLAUDE.md`, **não aprovada**):
+  > "Construa o comparador. Fora isso, eu preciso desenvolver um padrão para que mesmo mudando de sessão e passando tempo a produção não saia do padrão e continue com a mesma identidade. Além de bibliotecas visuais o que você recomenda"

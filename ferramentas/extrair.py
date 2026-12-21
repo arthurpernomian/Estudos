@@ -126,9 +126,9 @@ def resumo_tecnico(meta):
 
 
 # ----------------------------------------------------------------- 4. cortes
-def detectar_cortes(video, limiar):
+def _scores_de_cena(video, fmt, minimo):
     log = ffmpeg_log(["-i", str(video), "-an", "-vf",
-                      f"scale=320:-2,select='gt(scene,{limiar})',metadata=print", ])
+                      f"scale=320:-2{fmt},select='gt(scene,{minimo})',metadata=print"])
     tempos, scores = [], []
     for linha in log.splitlines():
         m = re.search(r"pts_time:([\d.]+)", linha)
@@ -137,7 +137,21 @@ def detectar_cortes(video, limiar):
         m = re.search(r"lavfi\.scene_score=([\d.]+)", linha)
         if m:
             scores.append(float(m.group(1)))
-    return [(t, s) for t, s in zip(tempos, scores)]
+    return dict(zip(tempos, scores))
+
+
+def detectar_cortes(video, limiar, limiar_cor):
+    """Duas medidas de mudança de cena: em luminância (padrão do ffmpeg) e em RGB.
+    A de RGB pega cortes entre planos de brilho parecido e cor diferente, que a de
+    luminância perde (achado na calibração de 21/12/2026). Devolve
+    [(tempo, score_luma, score_cor, é_corte)] com todos os candidatos."""
+    luma = _scores_de_cena(video, "", min(0.15, limiar / 2))
+    cor = _scores_de_cena(video, ",format=gbrp", min(0.25, limiar_cor / 2))
+    saida = []
+    for t in sorted(set(luma) | set(cor)):
+        l, c = luma.get(t, 0.0), cor.get(t, 0.0)
+        saida.append((t, l, c, l > limiar or c > limiar_cor))
+    return saida
 
 
 def detectores_visuais(video):
@@ -312,7 +326,10 @@ def analisar_audio(video, tmp, tem_audio, duracao):
     espectro = {k: round(float(S[(freqs >= a) & (freqs < b)].sum() / tot), 3) for k, (a, b) in faixas.items()}
     centroide = float(librosa.feature.spectral_centroid(y=y, sr=sr).mean())
 
-    audio = {"loudness": loud, "silencios": sil, "estereo": estereo,
+    # curva de energia reduzida a 10 pontos por segundo (usada pelo comparador)
+    passo = max(1, int(round((sr / hop) / 10)))
+    curva = {"t": [round(float(x), 2) for x in rms_t[::passo]], "db": [round(float(x), 1) for x in rms_db[::passo]]}
+    audio = {"loudness": loud, "silencios": sil, "estereo": estereo, "curva_energia_10hz": curva,
              "bpm": round(tempo, 1), "batidas": [round(float(b), 3) for b in beats],
              "tonalidade_estimada": melhores[0][1], "tonalidade_confianca": round(melhores[0][0], 2),
              "tonalidade_alternativa": melhores[1][1],
@@ -519,7 +536,7 @@ def montar_ficha(saida, video, tec, planos, cortes, audio, transc, vis, corr, se
     dados["MON.01"] = (f"{len(cortes)} corte(s) detectado(s): " + ", ".join(tc(t) for t in cortes[:40])
                        + (" ..." if len(cortes) > 40 else "") + " — ver planos.csv e folha-de-contato.jpg"
                        + (f". CONFERIR {len(fr)} candidato(s) fraco(s) (podem ser cortes entre planos parecidos): "
-                          + ", ".join(f"{tc(c['t'])} ({c['score']})" for c in fr[:20]) if fr else ""))
+                          + ", ".join(f"{tc(c['t'])} (luma {c['score']}, cor {c['score_cor']})" for c in fr[:20]) if fr else ""))
     dados["MON.02"] = (f"{len(planos)} planos; média {durs.mean():.2f} s, mediana {np.median(durs):.2f} s, "
                        f"mín {durs.min():.2f} s, máx {durs.max():.2f} s")
     dados["MON.03"] = "ver linha-do-tempo.png (linha 'duração plano')"
@@ -595,6 +612,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("video"); ap.add_argument("saida")
     ap.add_argument("--limiar", type=float, default=0.3, help="sensibilidade da detecção de corte (0-1; menor = mais cortes)")
+    ap.add_argument("--limiar-cor", type=float, default=0.5,
+                    help="sensibilidade da detecção de corte por cor/RGB (0-1); ainda não calibrada em vídeo real")
     ap.add_argument("--sem-transcricao", action="store_true")
     ap.add_argument("--modelo-whisper", default="small", help="tiny, base, small, medium, large-v3 (maior = melhor e mais lento)")
     ap.add_argument("--idioma", default=None, help="idioma da fala (pt, en, es...); sem isso, detecta sozinho")
@@ -618,11 +637,11 @@ def main():
     (saida / "metadados.json").write_text(json.dumps({"resumo": tec, "ffprobe": meta}, ensure_ascii=False, indent=2), encoding="utf-8")
 
     etapa("cortes")
-    det = detectar_cortes(video, min(0.15, a.limiar / 2))
-    cortes = [t for t, sc in det if 0.05 < t < dur - 0.05 and sc > a.limiar]
-    # candidatos fracos: mudança de imagem abaixo do limiar (corte entre planos parecidos, ou flash/movimento)
-    fracos = [(t, sc) for t, sc in det if 0.05 < t < dur - 0.05 and sc <= a.limiar]
-    vis_fracos = [{"t": round(t, 3), "score": round(sc, 3)} for t, sc in fracos]
+    det = detectar_cortes(video, a.limiar, a.limiar_cor)
+    cortes = [t for t, l, c, e in det if 0.05 < t < dur - 0.05 and e]
+    # candidatos fracos: mudança de imagem abaixo dos limiares (corte entre planos parecidos, ou flash/movimento)
+    vis_fracos = [{"t": round(t, 3), "score": round(l, 3), "score_cor": round(c, 3)}
+                  for t, l, c, e in det if 0.05 < t < dur - 0.05 and not e]
     etapa("tarjas, telas pretas, congelamentos")
     vis = detectores_visuais(video)
     vis["cortes_fracos"] = vis_fracos

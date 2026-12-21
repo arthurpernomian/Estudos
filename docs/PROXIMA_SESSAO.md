@@ -10,8 +10,12 @@ _Última atualização: 21/12/2026_
 - Explicação completa (camadas, extração, correlações, 4 níveis de verificação, limites, fontes):
   `producao-visual/referencias/camadas-de-analise.md` (proposta).
 - Ferramentas em `ferramentas/`: `extrair.py`, `verificar_ficha.py`, `teste_calibracao.py`.
-  Calibração: **27/27 ok** em 2 rodadas (`ferramentas/calibracao-resultado.md`).
+  Calibração: **39/39 ok** (`ferramentas/calibracao-resultado.md`), incluindo comparador e identidade.
 - Regra de fontes e métodos proposta no `CLAUDE.md`.
+- `ferramentas/comparar.py` (original × recriação, nota de aderência) e `ferramentas/verificar_identidade.py`.
+- Extrator: detecção de corte agora também por cor (RGB), após a calibração achar um corte perdido.
+- Padrão de identidade: `padrao/` (identidade.yaml VAZIO v0.0.0, README com 14 recomendações, CHANGELOG,
+  ativos/, templates/, prompts/, referencias-ouro/). Portão de entrega proposto no `CLAUDE.md`.
 - Limites da recriação, linguagens por uso e meus gargalos (com soluções):
   `producao-visual/referencias/recriacao-limites-e-linguagens.md` (proposta).
 
@@ -25,7 +29,9 @@ _Última atualização: 21/12/2026_
 3. Fazer o gabarito humano desse vídeo (cortes marcados à mão) para calibrar em vídeo real.
    A calibração atual é sintética e não mede falsos positivos.
 4. Conferir os links das fontes (ainda não abertos).
-5. Construir `ferramentas/comparar.py` (original × recriação: cortes, BPM, loudness, ΔE de cor, SSIM, vídeo lado a lado), se aprovado.
+5. Preencher `padrao/identidade.yaml` com o usuário. Melhor caminho: ele aponta 2–3 vídeos que já são "a cara" desejada,
+   extrair as medidas e propor os valores; ele aprova; os vídeos viram referências-ouro.
+6. Criar templates (Remotion/FFmpeg) que leiam o `identidade.yaml`, depois que houver identidade definida.
 
 ## Ambiente (container novo precisa reinstalar)
 Fatos verificados: sem GPU, 4 CPUs, 15 GB RAM, Node 22 presente, Blender ausente,

@@ -63,7 +63,7 @@ Não existe "a melhor linguagem". Na prática, vídeo é feito por **várias cam
 
 ## 4. Como saber se a recriação ficou boa
 
-É o mesmo princípio da calibração: **comparar com o gabarito**, que aqui é o próprio original. Proposta de ferramenta (ainda não construída): `ferramentas/comparar.py ORIGINAL RECRIACAO`.
+É o mesmo princípio da calibração: **comparar com o gabarito**, que aqui é o próprio original. Ferramenta construída em 21/12/2026: `ferramentas/comparar.py ORIGINAL RECRIACAO SAIDA`, calibrada com uma cópia recodificada e uma variante com diferenças conhecidas.
 
 1. **Rodar o `extrair.py` nos dois vídeos.**
 2. **Comparar os números:**

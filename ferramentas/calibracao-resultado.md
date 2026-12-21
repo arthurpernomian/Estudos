@@ -1,6 +1,6 @@
 # Resultado da calibração
 
-_Rodado em 21/12/2026 sobre o vídeo sintético gerado por `teste_calibracao.py`._
+_Rodado em 21/12/2026: vídeo sintético (extrator, verificador de ficha), cópia recodificada e variante com diferenças conhecidas (comparador), padrões de teste (identidade)._
 
 | checagem | ok | detalhe |
 |---|---|---|
@@ -31,3 +31,15 @@ _Rodado em 21/12/2026 sobre o vídeo sintético gerado por `teste_calibracao.py`
 | verificador pega erro plantado: correlação com dependência pendente | ✅ | depende de AUD.06 |
 | verificador pega erro plantado: item removido | ✅ | ausente na ficha |
 | verificador pega erro plantado: arquivo da extração adulterado | ✅ | foi alterado |
+| comparador: cópia recodificada não tem nenhum ❌ | ✅ | [] |
+| comparador: cópia recodificada tem aderência ≥ 95 | ✅ | 98 |
+| comparador: SSIM da cópia ≥ 0,95 em todos os planos | ✅ | mín 0.995044 |
+| comparador acha o corte movido (6,0 sem par e 6,5 a mais) | ✅ | 6.00 / 6.50 |
+| comparador acha a cor trocada só no plano 3 (ΔE alto no 3, baixo nos outros) | ✅ | plano 3 ΔE 57.0, outros máx 0.0 |
+| comparador mede o áudio 6 dB mais baixo (−6 ± 0,5 LU) | ✅ | -5.8 |
+| comparador não acusa o que não mudou (BPM e texto ✅) | ✅ | BPM ✅ texto ✅ |
+| comparador gera o vídeo lado a lado | ✅ |  |
+| identidade: vídeo dentro do padrão é aprovado | ✅ | Padrão: `/tmp/claude-0/s/770806419132/scratchpad/calib/padrao-cumpre.yaml` vteste · **DENTRO DO PADRÃO ✅** — 9/9 regras  |
+| identidade: comparação com referência-ouro idêntica dá aderência 100 | ✅ |  |
+| identidade: campos não definidos são listados | ✅ |  |
+| identidade: violações reprovam (proporção, loudness, cor fora da paleta) | ✅ | 3 falhas |

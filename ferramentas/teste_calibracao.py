@@ -41,12 +41,16 @@ def texto(t):
     return f"drawtext=fontfile={FONTE}:text='{t}':fontsize=70:fontcolor=white:borderw=6:x=(w-tw)/2:y=h*0.4"
 
 
-def gerar(pasta):
+def gerar(pasta, nome="calibracao", diferente=False):
+    """diferente=True cria a variante com diferenças conhecidas para testar o comparador:
+    plano 3 laranja em vez de azul, corte de 6,0 s movido para 6,5 s e áudio 6 dB mais baixo."""
+    pasta = Path(pasta) / nome
+    pasta.mkdir(parents=True, exist_ok=True)
     segs = [  # (duração, fonte lavfi, filtro)
         (2.0, f"color=c=0xd02020:s={W}x{H}:r={FPS}", texto("TESTE GANCHO")),
         (1.5, f"testsrc2=s={W}x{H}:r={FPS}", None),
-        (2.5, f"color=c=0x2040c0:s={W}x{H}:r={FPS}", None),
-        (3.0, f"color=c=0x20a040:s={W}x{H}:r={FPS}", "MOVER"),  # quadrado branco atravessando
+        (3.0 if diferente else 2.5, f"color=c={'0xe07020' if diferente else '0x2040c0'}:s={W}x{H}:r={FPS}", None),
+        (2.5 if diferente else 3.0, f"color=c=0x20a040:s={W}x{H}:r={FPS}", "MOVER"),  # quadrado branco atravessando
         (2.5, f"color=c=0xe0c020:s={W}x{H}:r={FPS}", texto("PALAVRA")),
         (3.5, f"color=c=0x2040c0:s={W}x{H}:r={FPS}", None),  # repete o plano 3
         (5.0, f"gradients=s={W}x{H}:r={FPS}:speed=0.02:seed=7:c0=0xff8000:c1=0x8000ff", "fade=t=out:st=4.0:d=1.0"),
@@ -71,11 +75,12 @@ def gerar(pasta):
        "-filter_complex",
        f"[1:a]aresample=44100,adelay={int(FALA_EM * 1000)}|{int(FALA_EM * 1000)},volume=2.5[v];"
        f"[0:a][v]amix=inputs=2:duration=first:normalize=0,"
-       f"volume=enable='between(t,{SILENCIO[0]},{SILENCIO[1]})':volume=0,aformat=channel_layouts=stereo[a]",
+       f"volume=enable='between(t,{SILENCIO[0]},{SILENCIO[1]})':volume=0,volume={-6 if diferente else 0}dB,"
+       f"aformat=channel_layouts=stereo[a]",
        "-map", "[a]", str(pasta / "audio.wav"))
     ff("-i", str(pasta / "video.mp4"), "-i", str(pasta / "audio.wav"), "-c:v", "copy", "-c:a", "aac",
-       "-shortest", str(pasta / "calibracao.mp4"))
-    return pasta / "calibracao.mp4"
+       "-shortest", str(pasta / f"{nome}.mp4"))
+    return pasta / f"{nome}.mp4"
 
 
 def main():
@@ -173,6 +178,67 @@ def main():
     plantar("arquivo da extração adulterado",
             lambda f: f["arquivos_extracao"].update({"planos.csv": "0" * 64}), "foi alterado")
     tmp.unlink(missing_ok=True)
+
+    # ---------------- comparador
+    comp = [sys.executable, str(AQUI / "comparar.py")]
+    copia = base / "copia.mp4"  # mesmo conteúdo, recodificado com outra qualidade
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-c:v", "libx264", "-crf", "30",
+                    "-c:a", "aac", "-b:a", "96k", str(copia)], check=True)
+    rc = subprocess.run(comp + [str(saida), str(copia), str(base / "comp-igual"), "--idioma", "pt", "--sem-video"],
+                        capture_output=True, text=True)
+    cj = json.loads((base / "comp-igual" / "comparacao.json").read_text())
+    ruins = [m["medida"] for m in cj["medidas"] if m["status"] == "❌"]
+    chk("comparador: cópia recodificada não tem nenhum ❌", not ruins, str(ruins))
+    chk("comparador: cópia recodificada tem aderência ≥ 95", cj["aderencia"] >= 95, str(cj["aderencia"]))
+    ss = [d["ssim"] for d in cj["planos"] if d.get("ssim") is not None]
+    chk("comparador: SSIM da cópia ≥ 0,95 em todos os planos", ss and min(ss) >= 0.95, f"mín {min(ss) if ss else None}")
+
+    dif = gerar(base, "diferente", diferente=True)
+    rd = subprocess.run(comp + [str(saida), str(dif), str(base / "comp-diferente"), "--idioma", "pt"],
+                        capture_output=True, text=True)
+    dj = json.loads((base / "comp-diferente" / "comparacao.json").read_text())
+    med = {m["medida"]: m for m in dj["medidas"]}
+    falt = med.get("cortes do original sem par", {}); sob = med.get("cortes a mais na recriação", {})
+    chk("comparador acha o corte movido (6,0 sem par e 6,5 a mais)",
+        "6.00" in str(falt.get("original")) and "6.50" in str(sob.get("recriacao")), f"{falt.get('original')} / {sob.get('recriacao')}")
+    p3 = next((d for d in dj["planos"] if d["orig"] == 3), {})
+    outros = [d.get("delta_e", 99) for d in dj["planos"] if d["orig"] != 3]
+    chk("comparador acha a cor trocada só no plano 3 (ΔE alto no 3, baixo nos outros)",
+        p3.get("delta_e", 0) > 30 and max(outros) < 5, f"plano 3 ΔE {p3.get('delta_e')}, outros máx {max(outros)}")
+    lu = med.get("loudness integrado (LUFS)", {})
+    chk("comparador mede o áudio 6 dB mais baixo (−6 ± 0,5 LU)", abs(float(lu.get("diferenca", 0)) + 6) <= 0.5, str(lu.get("diferenca")))
+    chk("comparador não acusa o que não mudou (BPM e texto ✅)",
+        med["BPM"]["status"] == "✅" and med["texto na tela (semelhança)"]["status"] == "✅",
+        f"BPM {med['BPM']['status']} texto {med['texto na tela (semelhança)']['status']}")
+    chk("comparador gera o vídeo lado a lado", (base / "comp-diferente" / "lado-a-lado.mp4").exists())
+
+    # ---------------- verificador de identidade
+    vid = [sys.executable, str(AQUI / "verificar_identidade.py")]
+    cumpre = {"versao": "teste", "formato": {"proporcao": "9:16", "fps": 30, "duracao_s": [15, 25]},
+              "cor": {"paleta": ["#d02020", "#2040c0", "#20a040", "#e0c020"], "delta_e_max": 12,
+                      "tempo_na_paleta_min_pct": 60},
+              "ritmo": {"duracao_media_plano_s": [2, 4], "primeiro_corte_max_s": 2.5, "cortes_na_batida_min_pct": 50},
+              "som": {"bpm": [110, 130]}, "referencias_ouro": ["extracao"],
+              "conferencia_manual": ["item manual de teste"]}
+    viola = copy.deepcopy(cumpre)
+    viola["formato"]["proporcao"] = "16:9"
+    viola["som"]["loudness_lufs"] = -14
+    viola["cor"]["tempo_na_paleta_min_pct"] = 80
+    viola["referencias_ouro"] = []
+    for nome, pad in (("cumpre", cumpre), ("viola", viola)):
+        (base / f"padrao-{nome}.yaml").write_text(yaml.safe_dump(pad, allow_unicode=True), encoding="utf-8")
+    r1 = subprocess.run(vid + [str(saida), str(base / "id-cumpre"), "--padrao", str(base / "padrao-cumpre.yaml")],
+                        capture_output=True, text=True)
+    rel1 = (base / "id-cumpre" / "identidade.md").read_text()
+    chk("identidade: vídeo dentro do padrão é aprovado", r1.returncode == 0, r1.stdout.splitlines()[2] if r1.stdout else r1.stderr[-200:])
+    chk("identidade: comparação com referência-ouro idêntica dá aderência 100", "| 100 |" in rel1)
+    chk("identidade: campos não definidos são listados", "não definidos" in rel1 and "`tipografia.titulo`" in rel1)
+    r2 = subprocess.run(vid + [str(saida), str(base / "id-viola"), "--padrao", str(base / "padrao-viola.yaml")],
+                        capture_output=True, text=True)
+    rel2 = (base / "id-viola" / "identidade.md").read_text()
+    falhas = [l for l in rel2.splitlines() if "| ❌ |" in l]
+    chk("identidade: violações reprovam (proporção, loudness, cor fora da paleta)", r2.returncode == 1 and len(falhas) == 3
+        and "proporção" in rel2 and "loudness" in rel2 and "#2 " in rel2 and "#7 " in rel2, f"{len(falhas)} falhas")
 
     ok = sum(1 for _, o, _ in res if o)
     print(f"\nCalibração: {ok}/{len(res)} checagens ok")

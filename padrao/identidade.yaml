@@ -1,0 +1,70 @@
+# PADRÃO DE IDENTIDADE — fonte única da identidade das produções.
+# Versão do padrão: 0.0.0 (MODELO VAZIO, 21/12/2026). Nenhum valor foi definido pelo usuário ainda.
+#
+# Regras:
+# - Só o usuário aprova mudanças aqui. Cada mudança sobe a versão e entra no CHANGELOG.md
+#   e em docs/DECISOES.md, com data e as palavras dele.
+# - Campo com valor null = "ainda não definido". O verificador lista esses campos e não os cobra.
+# - Os números são checados automaticamente por ferramentas/verificar_identidade.py.
+#   O que não dá para medir fica em "conferencia_manual" e é checado por pessoa.
+
+versao: "0.0.0"
+nome: null                     # nome do canal, marca ou projeto
+
+formato:
+  proporcao: null              # ex.: "9:16"
+  resolucao_min: null          # ex.: [1080, 1920]
+  fps: null                    # ex.: 30
+  duracao_s: null              # ex.: [20, 60]  (mínimo, máximo)
+
+cor:
+  paleta: null                 # ex.: ["#0f0f12", "#f5f1e8", "#e4572e"]  cores oficiais
+  delta_e_max: 12              # distância CIEDE2000 máxima para uma cor contar como "da paleta"
+  tempo_na_paleta_min_pct: null  # ex.: 70 → em 70% do tempo a cor dominante do plano é da paleta
+  brilho_medio: null           # ex.: [70, 160]  (0-255)
+  saturacao_media: null        # ex.: [60, 160]  (0-255)
+  lut: null                    # ex.: "ativos/luts/oficial.cube"
+
+tipografia:                    # conferência manual (OCR não identifica fonte)
+  titulo: null                 # ex.: {fonte: "ativos/fontes/X-Bold.ttf", altura_pct_do_quadro: 6, cor: "#f5f1e8", contorno: "#0f0f12 6px"}
+  legenda: null                # ex.: {fonte: ..., estilo: "palavra a palavra", destaque: "#e4572e", posicao: "terço inferior"}
+
+layout:
+  zona_segura: null            # ex.: {topo_pct: 12, base_pct: 20, laterais_pct: 6}  (área coberta pela interface da plataforma)
+
+movimento:                     # conferência manual
+  entrada_texto: null          # ex.: "escala 90%→100% em 6 quadros, ease-out"
+  transicoes_permitidas: null  # ex.: ["corte seco", "whip pan"]
+
+ritmo:
+  duracao_media_plano_s: null  # ex.: [1.2, 2.5]
+  primeiro_corte_max_s: null   # ex.: 2.0
+  cortes_na_batida_min_pct: null  # ex.: 50 (se a identidade é editar na batida)
+  palavras_por_minuto: null    # ex.: [150, 190]
+
+som:
+  loudness_lufs: null          # ex.: -14   (alvo integrado)
+  loudness_tol_lu: 1.0
+  pico_real_max_dbtp: null     # ex.: -1.0
+  bpm: null                    # ex.: [90, 130]
+  voz: null                    # ex.: {tipo: "própria" | "sintética", voice_id: "...", modelo: "..."}
+  vinheta: null                # ex.: "ativos/sons/vinheta.wav"
+  efeitos: null                # ex.: "ativos/sons/"  (biblioteca fechada de efeitos)
+
+estrutura:                     # receitas por tipo de vídeo (conferência manual)
+  receitas: null               # ex.: {tutorial: ["gancho 0-3s", "problema", "3 passos", "resultado", "CTA"]}
+
+texto_e_tom:                   # conferência manual
+  voz_da_marca: null           # ex.: "direto, bem-humorado, sem jargão"
+  usar: null                   # palavras e expressões da marca
+  evitar: null                 # palavras proibidas
+
+referencias_ouro: []           # vídeos aprovados que definem o padrão, ex.: ["referencias-ouro/2026-12-video-01"]
+
+conferencia_manual:            # itens que uma pessoa confere em toda entrega
+  - "Fontes, tamanhos e cores de texto conforme 'tipografia'"
+  - "Nada importante dentro das áreas cobertas pela interface (zona_segura)"
+  - "Animações e transições conforme 'movimento'"
+  - "Estrutura segue a receita do tipo de vídeo"
+  - "Texto e fala seguem 'texto_e_tom'"
+  - "Comparado com pelo menos uma referência-ouro (ferramentas/comparar.py) e julgado de olho e ouvido"
