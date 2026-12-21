@@ -1,0 +1,33 @@
+fundo: fundo.png
+referencia: referencia_plano40.png
+mascara_referencia: mascara_personagens.png
+personagens:
+- img: alta.png
+  caixa:
+  - 0.15
+  - 0.2481
+  - 0.2516
+  - 0.9361
+- img: bruto.png
+  caixa:
+  - 0.3026
+  - 0.2676
+  - 0.5
+  - 0.9343
+- img: colosso.png
+  caixa:
+  - 0.5417
+  - 0.3324
+  - 0.6651
+  - 0.9361
+- img: veloz.png
+  caixa:
+  - 0.776
+  - 0.3176
+  - 0.9099
+  - 0.9407
+integracao:
+  desfoque_fundo: auto
+  cor_linha: auto
+  tingir: 0.4
+  sombra_contato: 0.3

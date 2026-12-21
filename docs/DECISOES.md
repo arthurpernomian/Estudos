@@ -68,3 +68,7 @@
 - Hipótese do usuário, confirmada por medição (personagem com 4–5x mais contorno e muito mais nítido que o fundo):
   personagens e cenário são camadas diferentes. Proposta de produção em camadas (v5), **aguardando o ok do usuário**:
   > "Os bonecos não são gerados como imagem? Acho que é isso. O que você acha? Só os cenários são imagens?"
+- Aprovado construir a v5 em camadas:
+  > "Build layered v5"
+  Feito para o plano 40: máscaras pelo contorno, `ferramentas/compor.py` (calibrado; 4 erros meus achados e corrigidos),
+  pacote com placa de fundo + 4 personagens (pose + recorte de estilo) e `cena.yaml` pronta para compor.

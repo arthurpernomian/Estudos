@@ -42,6 +42,8 @@ Opções do extrator:
 | `verificar_ficha.py` | checklist: completude, evidência, conferência, dependências, integridade; `--catalogo` gera o catálogo legível |
 | `comparar.py` | original × recriação: ritmo, som, cor (ΔE2000), SSIM, texto, fala, encaixe; nota de aderência, pares de planos, curvas, vídeo lado a lado |
 | `verificar_identidade.py` | vídeo novo × `padrao/identidade.yaml` + referências-ouro |
+| `mascara_personagem.py` | recorta personagens desenhados pelo contorno fechado (o cenário 3D quase não tem linha) |
+| `compor.py` | junta placa de fundo + personagens e integra com medidas do original (desfoque do fundo, cor da linha, luz e croma, sombra de contato); relatório contra a referência |
 | `estilo.py` | estilo aprendido (CLIP + exemplos): **ordena** variantes e aponta o quadrante que foge; calibrado contra vazamentos; NÃO aprova sozinho |
 | `ficha_visual.py` | por plano: cor e espessura da linha, nº de tons, cor de sombra e de luz, recortes 1:1 e desenho de linhas |
 | `portao.py` | portão de entrega: regras do padrão + estilo (informativo) + aprovação humana registrada; registra a entrega |
