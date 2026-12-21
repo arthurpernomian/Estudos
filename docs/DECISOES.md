@@ -110,3 +110,5 @@
 - Regra de troca de sessão (eu abro a sessão nova; integridade e qualidade preservadas, local e nuvem), gravada no `CLAUDE.md`
   com a checagem `ferramentas/checar_integridade.py`:
   > "Regra: Sempre que eu pedir para continuar o projeto em outra sessão, voce que vai abrir ela para mim. eu preciso garantir também a integridade do projeto. mesmo mudando de sessão eu preciso que as informaçoes fiquem salvas e que o projeto não perca qualidade com o tempo. Isso vale para a sessão local e na nuvem."
+- Sessão local aberta no PC do usuário (aprovada por ele: "Yes, do it. Open the local session" e "Approved"). Dados coletados
+  só por leitura; RTX 5060 Ti 16 GB e Blender 5.3.1 mudam a divisão: o render 3D final passa a ser LOCAL.

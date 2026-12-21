@@ -77,7 +77,13 @@ _Última atualização: 21/12/2026_
 - **Nuvem:** ambiente env_01TkWh7Qi2ngH7DankB94gru (o desta sessão); repositório arthurpernomian/Estudos.
 - **Local:** computador PICHAUP-GJ8S4KT, ambiente env_01SHR3tWLjDdruVmXZB3Sdx8 (pasta "Recriando-videos"). O app do Claude
   precisa estar aberto no computador. Acesso liberado pelo usuário em 21/12/2026.
-- **1ª sessão local:** session_013mA3F66EDJ6orKA356tEMh, coleta do ambiente (só leitura); o resultado volta por mensagem.
+- **1ª sessão local:** session_013mA3F66EDJ6orKA356tEMh, coleta do ambiente (só leitura). Resultado: Windows 11 Pro,
+  i5-12400F, 31,8 GB de RAM, **RTX 5060 Ti 16 GB**, Blender 5.3.1, git, Python 3.12, ffmpeg; G: = Google Drive; nenhum
+  programa 2D ou Adobe. A pasta "Recriando-videos" é OUTRO repositório: para a sessão local do Estudos, clonar
+  arthurpernomian/Estudos no PC e incluir a pasta no Remote Control. A mensagem local → nuvem precisa de aprovação no app;
+  na falta dela, vale a passagem por arquivo no repositório.
+- **Divisão definida:** a nuvem escreve as cenas (scripts) e faz análise e estudos; a local renderiza no Blender com a
+  placa de vídeo e guarda os vídeos no Drive (G:). Ver `docs/prompt-duas-sessoes.md`.
 
 ## Ambiente (container novo precisa reinstalar)
 Cheque tudo com: `python3 ferramentas/checar_integridade.py` (rápido) ou `--completo` (inclui calibrações).
