@@ -4,7 +4,8 @@ _Iniciada em 21/12/2026. Original: arquivo do Google Drive do usuário (14:52, 1
 
 | arquivo | o que é |
 |---|---|
-| `prompts.md` | **um prompt por plano para o ChatGPT**, dividido em tópicos, com a imagem de referência ao lado |
+| `prompts.md` | **v2**: método de 3 mensagens (analisar, gerar, autoavaliar), DNA do estilo, o que manter, mudar e nunca fazer; um bloco por plano |
+| `imagens-geradas/avaliacao-v1.md` | medição das 3 imagens v1 do usuário: todas fora do estilo (fichas chapadas; estádio com contraste e detalhe demais) |
 | `referencias-originais/` | quadro-chave de cada plano do original (1280 px), para anexar como guia de enquadramento |
 | `imagens-geradas/` | onde salvar o que o ChatGPT gerar (`estilo.png`, `ficha_maru.png`, `ficha_elenco.png`, `plano_NN.png`) |
 | `montagem.csv` | tempo exato de cada plano + nota de edição (movimento, transição): roteiro da montagem |

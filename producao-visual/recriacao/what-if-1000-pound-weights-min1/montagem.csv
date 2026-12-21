@@ -1,40 +1,40 @@
 plano,inicio,fim,duracao,imagem,edicao,funcao
-1,0.0,2.067,2.067,imagens-geradas/plano_01.png,push-in rápido + tremor de câmera; linhas de velocidade animadas,Gancho: o peso voando em direção à câmera
-2,2.067,3.067,1.0,imagens-geradas/plano_02.png,leve giro de câmera acompanhando o golpe,Apresenta o homem mais forte
-3,3.067,5.333,2.267,imagens-geradas/plano_03.png,câmera estável; flare animado,Arremesso no estádio
-4,5.333,6.4,1.067,imagens-geradas/plano_04.png,corte seco; pequeno zoom-in,"Apresenta o protagonista, impassível"
-5,6.4,6.467,0.067,imagens-geradas/plano_05.png,"dura 2 quadros (0,07 s); emenda com dissolução de 1 quadro para o plano 7",Quadro de impacto (flash)
+1,0.0,2.067,2.067,plano_01.png,push-in rápido + tremor de câmera; linhas de velocidade animadas,Gancho: o peso voando em direção à câmera
+2,2.067,3.067,1.0,plano_02.png,leve giro de câmera acompanhando o golpe,Apresenta o homem mais forte
+3,3.067,5.333,2.267,plano_03.png,câmera estável; flare animado,Arremesso no estádio
+4,5.333,6.4,1.067,plano_04.png,corte seco; pequeno zoom-in,"Apresenta o protagonista, impassível"
+5,6.4,6.467,0.067,plano_05.png,"dura 2 quadros (0,07 s); emenda com dissolução de 1 quadro para o plano 7",Quadro de impacto (flash)
 6,6.467,6.5,0.033,(edição),fazer na edição: fusão de 1 quadro entre 5 e 7,Dissolução (1 quadro) entre 5 e 7
-7,6.5,8.733,2.233,imagens-geradas/plano_07.png,tremor curto no impacto; clarão branco que se dissipa,O peso não move o protagonista
-8,8.733,9.433,0.7,imagens-geradas/plano_08.png,zoom-in rápido,Reação do forte: segura o ferro torto
-9,9.433,10.267,0.833,imagens-geradas/plano_09.png,corte seco,Close no protagonista
-10,10.267,12.9,2.633,imagens-geradas/plano_10.png,leve push-in,Revela a pulseira de 1000 lb
-11,12.9,17.867,4.967,imagens-geradas/plano_11.png,o desenho de giz se desenha sozinho (animação de traço),Comparação: a pulseira pesa quase um recorde mundial
-12,17.867,19.467,1.6,imagens-geradas/plano_12.png,travelling lateral lento,Estabelece o estádio lotado
-13,19.467,20.1,0.633,imagens-geradas/plano_13.png,tilt para cima,Mão do protagonista contra o céu
-14,20.1,22.6,2.5,imagens-geradas/plano_14.png,grama balançando,As tornozeleiras: quatro pesos
-15,22.6,23.0,0.4,imagens-geradas/plano_15.png,"estático, 0,4 s",Plano geral da academia
-16,23.0,23.067,0.067,imagens-geradas/plano_16.png,dura 2 quadros; leva ao plano 18,Quadro de impacto: o olho
+7,6.5,8.733,2.233,plano_07.png,tremor curto no impacto; clarão branco que se dissipa,O peso não move o protagonista
+8,8.733,9.433,0.7,plano_08.png,zoom-in rápido,Reação do forte: segura o ferro torto
+9,9.433,10.267,0.833,plano_09.png,corte seco,Close no protagonista
+10,10.267,12.9,2.633,plano_10.png,leve push-in,Revela a pulseira de 1000 lb
+11,12.9,17.867,4.967,plano_11.png,o desenho de giz se desenha sozinho (animação de traço),Comparação: a pulseira pesa quase um recorde mundial
+12,17.867,19.467,1.6,plano_12.png,travelling lateral lento,Estabelece o estádio lotado
+13,19.467,20.1,0.633,plano_13.png,tilt para cima,Mão do protagonista contra o céu
+14,20.1,22.6,2.5,plano_14.png,grama balançando,As tornozeleiras: quatro pesos
+15,22.6,23.0,0.4,plano_15.png,"estático, 0,4 s",Plano geral da academia
+16,23.0,23.067,0.067,plano_16.png,dura 2 quadros; leva ao plano 18,Quadro de impacto: o olho
 17,23.067,23.1,0.033,(edição),use a imagem do plano 18 (dura 1 quadro),Primeiro quadro do 18
-18,23.1,24.6,1.5,imagens-geradas/plano_18.png,micro zoom-in,Olho do protagonista reflete o campo
-19,24.6,26.167,1.567,imagens-geradas/plano_19.png,corte seco,"Close no rosto, mão com a ponta no queixo"
-20,26.167,34.1,7.933,imagens-geradas/plano_20.png,"travelling lento para a frente (7,9 s; o plano mais longo)",Três semanas antes: a pista na chuva
-21,34.1,35.4,1.3,imagens-geradas/plano_21.png,corte seco,Placar: 41 segundos
-22,35.4,39.9,4.5,imagens-geradas/plano_22.png,o contorno do carro se desenha; leve travelling lateral,Comparação: carregando o peso de um carro
-23,39.9,40.8,0.9,imagens-geradas/plano_23.png,leve tremor de mão,Plateia filma e ri
-24,40.8,41.533,0.733,imagens-geradas/plano_24.png,corte seco,Barra fixa: zero
-25,41.533,42.2,0.667,imagens-geradas/plano_25.png,o 0 sendo escrito,Prancheta com o zero
-26,42.2,43.067,0.867,imagens-geradas/plano_26.png,tremor; barra entortando,A barra entorta antes dos braços
-27,43.067,44.233,1.167,imagens-geradas/plano_27.png,corte seco,Outro aluno comemora
-28,44.233,45.8,1.567,imagens-geradas/plano_28.png,pan lento,O ranking da academia
-29,45.8,47.4,1.6,imagens-geradas/plano_29.png,ondulação na poça,Olhando para baixo: o ranking refletido na poça
-30,47.4,49.767,2.367,imagens-geradas/plano_30.png,push-in lento,O ranking de perto: último lugar
-31,49.767,53.6,3.833,imagens-geradas/plano_31.png,travelling para trás,Os quatro campeões vêm até ele
-32,53.6,54.367,0.767,imagens-geradas/plano_32.png,corte no passo,O velocista
-33,54.367,54.633,0.267,imagens-geradas/plano_33.png,"0,27 s",Largada: atletas nos blocos
-34,54.633,54.667,0.033,imagens-geradas/plano_34.png,1 quadro. Alternativa sem gerar: inverter e posterizar o plano 33 na edição,Quadro de impacto da largada (opcional)
-35,54.667,54.967,0.3,imagens-geradas/plano_35.png,"0,3 s",O tiro de largada
-36,54.967,56.433,1.467,imagens-geradas/plano_36.png,números trocando,Placar de reação
-37,56.433,57.133,0.7,imagens-geradas/plano_37.png,corte seco,O juiz com a fumaça
-38,57.133,59.633,2.5,imagens-geradas/plano_38.png,bandeira tremulando,Queima de largada: bandeira vermelha
-39,59.633,60.0,0.367,imagens-geradas/plano_39.png,"0,37 s; corte no fim",Atletas voltam caminhando
+18,23.1,24.6,1.5,plano_18.png,micro zoom-in,Olho do protagonista reflete o campo
+19,24.6,26.167,1.567,plano_19.png,corte seco,"Close no rosto, mão com a ponta no queixo"
+20,26.167,34.1,7.933,plano_20.png,"travelling lento para a frente (7,9 s; o plano mais longo)",Três semanas antes: a pista na chuva
+21,34.1,35.4,1.3,plano_21.png,corte seco,Placar: 41 segundos
+22,35.4,39.9,4.5,plano_22.png,o contorno do carro se desenha; leve travelling lateral,Comparação: carregando o peso de um carro
+23,39.9,40.8,0.9,plano_23.png,leve tremor de mão,Plateia filma e ri
+24,40.8,41.533,0.733,plano_24.png,corte seco,Barra fixa: zero
+25,41.533,42.2,0.667,plano_25.png,o 0 sendo escrito,Prancheta com o zero
+26,42.2,43.067,0.867,plano_26.png,tremor; barra entortando,A barra entorta antes dos braços
+27,43.067,44.233,1.167,plano_27.png,corte seco,Outro aluno comemora
+28,44.233,45.8,1.567,plano_28.png,pan lento,O ranking da academia
+29,45.8,47.4,1.6,plano_29.png,ondulação na poça,Olhando para baixo: o ranking refletido na poça
+30,47.4,49.767,2.367,plano_30.png,push-in lento,O ranking de perto: último lugar
+31,49.767,53.6,3.833,plano_31.png,travelling para trás,Os quatro campeões vêm até ele
+32,53.6,54.367,0.767,plano_32.png,corte no passo,O velocista
+33,54.367,54.633,0.267,plano_33.png,"0,27 s",Largada: atletas nos blocos
+34,54.633,54.667,0.033,plano_34.png,1 quadro. Alternativa sem gerar: inverter e posterizar o plano 33 na edição,Quadro de impacto da largada (opcional)
+35,54.667,54.967,0.3,plano_35.png,"0,3 s",O tiro de largada
+36,54.967,56.433,1.467,plano_36.png,números trocando,Placar de reação
+37,56.433,57.133,0.7,plano_37.png,corte seco,O juiz com a fumaça
+38,57.133,59.633,2.5,plano_38.png,bandeira tremulando,Queima de largada: bandeira vermelha
+39,59.633,60.0,0.367,plano_39.png,"0,37 s; corte no fim",Atletas voltam caminhando

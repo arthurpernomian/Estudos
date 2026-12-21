@@ -28,3 +28,8 @@
 - O usuário não conseguiu usar as referências no ChatGPT (os caminhos do repositório não abrem fora daqui).
   Gerado `pacote-chatgpt.zip` (referências + um prompt .txt por imagem + LEIA-ME), entregue como arquivo:
   > "O gpt não achou as imagens referencia. Onde elas estão? eu não consigo abrir isso: imagens-geradas/plano_NN.png"
+- O usuário avaliou as 3 primeiras imagens (v1) como fora do padrão, com o estádio como o mais próximo, e pediu um
+  método que diga ao ChatGPT o que olhar na referência. Feito: prompts v2 (3 mensagens), `ferramentas/verificar_imagem.py`
+  e `producao-visual/referencias/metodo-geracao-com-referencia.md` (**proposta**). COLOSSO redesenhado (a v1 lembrava um
+  personagem conhecido de animação):
+  > "Não acho que as imagens estão no padrão correto. Crie um método para que explique detalhadamente o que o chat tem que olhar na imagem de referencia. Diga o que ele tem que manter, quais detalhes tem que seguir e outras instrucões. A única que seguiu melhor foi a do estadio. O que você acha; está dentro ou fora do padrão do vídeo que te mandei?"

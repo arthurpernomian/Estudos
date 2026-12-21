@@ -26,7 +26,8 @@ _Última atualização: 21/12/2026_
   - Recriação: `producao-visual/recriacao/what-if-1000-pound-weights-min1/`. `prompts.md` tem 3 folhas de referência
     e 37 prompts para o ChatGPT, com quadros de referência. O usuário decidiu gerar no ChatGPT, **sem gastar créditos** dos serviços.
   - Personagens próprios: MARU (protagonista), BRUTO, VELOZ, ALTA, COLOSSO, JUIZ (descritos em `gerar_prompts.py`).
-  - Aguardando o usuário gerar as imagens. Ele recebeu `pacote-chatgpt.zip` (refazer com o bloco de empacotamento
+  - v1 das 3 folhas: fora do estilo (medido em `imagens-geradas/avaliacao-v1.md`). Prompts v2 com método de 3 mensagens.
+  - Aguardando o usuário gerar as folhas com a v2. Ele recebeu `pacote-chatgpt.zip` (refazer com o bloco de empacotamento
     descrito no README da recriação, se precisar). Ele vai mandar as imagens geradas de volta (anexo ou Drive).
 - Para baixar o original de novo: o arquivo do Drive tem id 1SEp0hQ2-MhhGTeh6045wIMSpGHTgZBsJ e baixa direto por
   `https://drive.usercontent.google.com/download?id=<id>&export=download&confirm=t` (testado em 21/12/2026).

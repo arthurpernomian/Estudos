@@ -11,25 +11,39 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 PLANOS = AQUI.parents[1] / "desmontagem" / "what-if-1000-pound-weights-min1" / "planos.csv"
 
-ESTILO = (
-    "STYLE: stylized animated-film still. Clean 3D-rendered environments with soft painterly textures, "
-    "combined with cel-shaded 2D-looking characters drawn with bold dark-navy outlines (#1d1f2e), flat shading "
-    "with a single soft shadow tone, crisp graphic shapes, gentle bloom and atmospheric haze, cinematic depth "
-    "of field. The look of a high-end animated YouTube story/explainer. Rich but controlled saturation."
-)
-EVITAR_BASE = ("photorealism, anime screentones, watermark, logos, brand names, extra fingers, deformed hands, "
-               "blurry faces, cropped heads, random unreadable text, borders or frames around the image")
-REF_USO = ("REFERENCE USE: the attached ORIGINAL FRAME is only a guide for camera position, framing, composition "
-           "and light direction. Do NOT copy its characters, faces, costumes, buildings or logos. Characters must "
-           "follow the attached CHARACTER SHEET(S) exactly.")
+VERSAO = "v2"
+# DNA do estilo: observado nos quadros originais em 21/12/2026 (recortes ampliados dos planos 2, 9, 31)
+# e nas medições (saturação média ~37%, contraste moderado, 33-39% de pixels com gradiente suave).
+ESTILO = """STYLE DNA - match the RENDERING of the attached ORIGINAL FRAME exactly (not its characters):
+- WORLD: looks 3D-rendered with soft global illumination, painted textures, atmospheric haze and aerial perspective; distant things are softer and paler; very subtle film grain. Colors are muted and pastel-leaning (average saturation around 35-40%), never neon or candy-colored.
+- CHARACTERS: 2D cel-shaded figures placed in that 3D world. Each surface has exactly two tones: base color plus ONE shadow tone with crisp, hard-edged shadow shapes (not airbrushed), and a thin warm cream rim light (#e8dbcf) on the side facing the sun. Characters are lit by the same light and haze as the scene.
+- LINES: dark navy outlines (#1d1f2e), never pure black, medium weight (about 3 px at 1080p): a bit thicker on the outer silhouette, thinner inside. Few interior lines.
+- HUMAN PROPORTIONS: semi-realistic adults; head about 1/7.5 of body height; small realistic eyes with small irises; angular faces with a few structure lines (cheekbones, brow, nasolabial folds); realistic hands with 5 fingers. NOT chibi, NOT big cartoon eyes, NOT caricature.
+- PROTAGONIST: the ONLY deliberately simple, geometric character (minimal face), drawn with the same lines and two-tone shading so he still belongs in the world.
+- LIGHT: hazy sunlight with gentle bloom and soft backlight; shadows are cool lavender-grey, not black."""
+NUNCA = ("chibi or super-deformed proportions, big shiny anime/cartoon eyes, flat vector clip-art with no shadows, "
+         "thick uniform black outlines, neon or oversaturated colors, glossy plastic 3D characters (Pixar look), "
+         "anime-background painting style, copying any character, face, costume, logo or building from the reference")
+EVITAR_BASE = ("watermark, logos, brand names, extra or missing fingers, deformed hands, cropped heads, "
+               "random unreadable text, borders, split panels")
+OLHAR = ("LOOK AT THE ATTACHED ORIGINAL FRAME AND KEEP EXACTLY: (1) camera height and angle; (2) lens feel (wide/normal/tele) "
+         "and perspective; (3) framing and crop - what the frame edges cut; (4) where each element sits in the frame "
+         "(left/center/right, thirds, foreground/midground/background); (5) light direction, haze and time of day; "
+         "(6) color temperature, brightness and saturation level; (7) amount of detail and texture; (8) the line and "
+         "two-tone shading style described in STYLE DNA.")
+MUDAR = ("CHANGE (make it ours): every character must be OUR character from the attached sheet(s); buildings become our "
+         "terracotta-brick academy hall with a teal copper dome; remove all logos; show only the text written in "
+         "TEXT IN IMAGE.")
+REF_USO = ""
 
 # ---------------------------------------------------------------- elenco (desenhos próprios)
 ELENCO = {
-    "MARU": ("MARU, the protagonist (see character sheet): small, skinny humanoid with a large smooth egg-shaped "
-             "head, pale mint skin (#cfe8dc), short spiky charcoal hair, thick dark eyebrows, big round dark eyes "
-             "with white highlights, tiny simple mouth; teal sleeveless training top (#2b8a8a) with white trim, "
-             "navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved "
-             "'1000 LB'"),
+    "MARU": ("MARU, the protagonist (see character sheet): the only simple, geometric character. Slim body with "
+             "believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin "
+             "(#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; "
+             "SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one "
+             "short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white "
+             "sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'"),
     "BRUTO": ("BRUTO, the strongman/thrower (see cast sheet): huge muscular man, shaved head, thick black braided "
               "beard, warm tan skin, olive-green singlet (#5f7a3a), brown leather lifting belt, chalk on his hands, "
               "cocky grin"),
@@ -37,8 +51,9 @@ ELENCO = {
               "and white track jacket (#6b3fa0 / #ffffff), confident smirk"),
     "ALTA": ("ALTA, the tall one (see cast sheet): extremely tall slender woman, high black bun, deep brown skin, "
              "teal-and-orange jersey (#1f8a8a / #e8822e)"),
-    "COLOSSO": ("COLOSSO, the giant (see cast sheet): enormous gentle-looking man, twice the width of a normal "
-                "athlete, red curly hair, rust-orange tracksuit (#b4502d)"),
+    "COLOSSO": ("COLOSSO, the giant (see cast sheet): enormous man, twice the width of a normal athlete, "
+                "semi-realistic proportions, short black flat-top haircut, dark stubble, calm serious face, "
+                "slate-grey sleeveless compression top and charcoal track pants (#5a616c / #2e3440)"),
     "JUIZ": ("the STARTER, an older official (see cast sheet): white cap, beige jacket, grey moustache, "
              "holds a starting pistol or a red flag"),
 }
@@ -289,60 +304,137 @@ FOLHAS = [
 ]
 
 
+MSG1 = """MESSAGE 1 of 3 - ANALYSE (do not generate an image yet).
+Study the attached ORIGINAL FRAME{extra}. Answer in short bullet points:
+1. Camera: height, angle, lens feel (wide/normal/tele).
+2. Framing: what is cut by each frame edge.
+3. Layout: what is in the foreground, midground and background, and where (left/center/right, thirds).
+4. Light: direction, hardness, haze, time of day, color of the shadows.
+5. Color: the 5 dominant colors, warm or cool, how saturated (muted/medium/vivid).
+6. Lines: color, thickness, outer vs inner lines.
+7. Shading: how many tones per surface, hard or soft shadow edges, rim light.
+8. Characters: body proportions (head-to-body ratio), eye size, face detail.
+9. Texture and detail: amount of detail, grain, softness in the distance.
+Then list the 5 things that most define this frame's look. Do not draw anything yet."""
+
+MSG3 = """MESSAGE 3 of 3 - SELF-CHECK AND FIX.
+Compare the image you generated with the attached ORIGINAL FRAME and with your analysis from message 1.
+Score each point from 1 to 5 and say what differs: (1) camera height and angle, (2) framing and crop,
+(3) position of each element, (4) light direction and haze, (5) colors and saturation, (6) line color and weight,
+(7) two-tone cel shading with hard-edged shadows and cream rim light, (8) body proportions, (9) face and eye style,
+(10) world rendering (3D look, haze, grain), (11) our characters match the attached sheet(s), (12) nothing copied
+from the original characters.
+Then generate ONE corrected image that fixes every point scored below 4, keeping everything else the same."""
+
+
+def montar(n, d, r, pal_txt):
+    """Bloco da mensagem 2 (geração) para um plano."""
+    descr = "; ".join(ELENCO[c] for c in d["chars"])
+    sat = float(r["saturacao"]) / 255
+    nivel = "muted" if sat < 0.33 else "medium" if sat < 0.45 else "fairly vivid"
+    brilho = float(r["brilho"]) / 255
+    expo = "dark" if brilho < 0.35 else "mid-tone" if brilho < 0.6 else "bright"
+    return "\n".join([
+        "MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.",
+        ESTILO, "",
+        OLHAR, MUDAR, "",
+        f"SUBJECT: {d['s']}." + (f" CHARACTER DESIGN: {descr}." if descr else ""),
+        f"ACTION / MOMENT: {d['a']}.",
+        f"FRAMING: {d['e']}.",
+        f"CAMERA ANGLE & LENS: {d['c']}.",
+        f"COMPOSITION: {d['p']}.",
+        f"LIGHTING: {d['l']}.",
+        f"COLOR PALETTE (measured in the original, dominant first): {pal_txt}. Overall {expo} exposure "
+        f"(~{brilho:.0%} brightness) and {nivel} saturation (~{sat:.0%}), like the reference.",
+        f"MOOD: {d['m']}.",
+        f"TEXT IN IMAGE: {d['t']}.",
+        "FORMAT: 16:9 landscape, one single frame.",
+        f"NEVER: {NUNCA}.",
+        f"AVOID: {(d['x'] + ', ') if d.get('x') else ''}{EVITAR_BASE}.",
+    ])
+
+
+FOLHA_FUNDO = ("BACKGROUND: a softly blurred sunny athletics field with light haze (so the character is lit like in the "
+               "film); characters stand on the grass, evenly spaced.")
+
+
+def folhas():
+    """(id, título, nome do arquivo a salvar, anexos, mensagem 2, referências originais p/ análise)."""
+    return [
+        ("00a", "Quadro de estilo", "estilo.png", ["referencias/plano_15.jpg", "referencias/plano_20.jpg"],
+         "\n".join(["MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.", ESTILO, "",
+                    "SUBJECT: an empty sunlit athletics field beside OUR terracotta-brick academy hall with a teal copper dome and white trim; "
+                    "green lawn, red running track with white lanes, distant stands with a soft impression of a crowd.",
+                    "FRAMING: wide establishing shot. CAMERA: eye-level, 28mm lens.",
+                    "LIGHTING: hazy midday sun from the top-right, gentle bloom, aerial perspective (distance paler and softer).",
+                    "COLOR PALETTE (measured): sky #5da2df / #9dc3e2, grass #779d45, track #853634, brick #874a43, stone #d6c2b7, shadows #515c5e. "
+                    "Medium saturation (~40%), not vivid; soft contrast.",
+                    "DETAIL: moderate - fewer, larger shapes than a detailed anime background; crowd as soft color noise, not individual heads.",
+                    "FORMAT: 16:9 landscape.", f"NEVER: {NUNCA}.", f"AVOID: people in the foreground, {EVITAR_BASE}."])),
+        ("00b", "Ficha do protagonista MARU", "ficha_maru.png", ["referencias/plano_04.jpg", "referencias/plano_09.jpg", "estilo.png"],
+         "\n".join(["MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.", ESTILO, "",
+                    f"SUBJECT: character turnaround sheet of {ELENCO['MARU'].replace(' (see character sheet)', '')}.",
+                    "LAYOUT: five full-body views in a row (front, three-quarter, side, back, three-quarter back) and, below, four head "
+                    "close-ups: deadpan, determined frown, strained effort, small smile.",
+                    "STYLE CHECK: copy the line weight, two-tone hard-edged shading, cream rim light and muted colors of the attached "
+                    "original frames - but NOT their character design.", FOLHA_FUNDO,
+                    "FORMAT: 16:9 landscape.", f"NEVER: {NUNCA}.", f"AVOID: text labels, {EVITAR_BASE}."])),
+        ("00c", "Ficha do elenco", "ficha_elenco.png", ["referencias/plano_31.jpg", "referencias/plano_02.jpg", "estilo.png", "ficha_maru.png"],
+         "\n".join(["MESSAGE 2 of 3 - GENERATE. Use your analysis from message 1.", ESTILO, "",
+                    "SUBJECT: cast line-up, full-body front views side by side, to scale: "
+                    + "; ".join(ELENCO[k] for k in ("BRUTO", "VELOZ", "ALTA", "COLOSSO", "JUIZ"))
+                    + ". MARU from the attached sheet stands at the far left for scale (the smallest).",
+                    "STYLE CHECK: the humans must look like the people in the attached original frames - semi-realistic adult "
+                    "proportions (head ~1/7.5 of height), small realistic eyes, angular faces with a few structure lines, two-tone "
+                    "hard-edged cel shading, cream rim light, muted colors - but with OUR designs, not theirs.", FOLHA_FUNDO,
+                    "FORMAT: 16:9 landscape.", f"NEVER: {NUNCA}.", f"AVOID: text labels, {EVITAR_BASE}."])),
+    ]
+
+
 def main():
     dados = {int(r["plano"]): r for r in csv.DictReader(open(PLANOS, encoding="utf-8"))}
-    L = ["# Prompts para gerar as imagens no ChatGPT — 1º minuto",
-         "",
-         "_Gerado por `gerar_prompts.py` a partir da desmontagem (`producao-visual/desmontagem/what-if-1000-pound-weights-min1/`). "
-         "PROPOSTA de 21/12/2026._",
-         "",
-         "**Princípio:** recriar a *técnica* (enquadramento, ritmo, luz, paleta, recursos gráficos) com personagens e cenário "
-         "**próprios**. O mascote, o roteiro e a arte pertencem ao canal original. O quadro original vai anexado só como guia de "
-         "enquadramento.",
-         "",
-         "## Como usar (leia antes)",
-         "",
-         "1. **Gere primeiro as 3 folhas de referência (00a, 00b, 00c)** e salve em `imagens-geradas/`. Elas garantem que o "
-         "personagem e o estilo fiquem iguais em todas as imagens.",
-         "2. **Para cada plano:** abra um chat, anexe as imagens listadas em *Anexar*, cole o bloco do prompt inteiro e gere.",
-         "3. **Uma imagem por mensagem.** Para corrigir, peça só a mudança: *\"Keep everything exactly the same, only change ...\"*.",
-         "4. **Mantenha um chat por personagem principal** (por exemplo, todos os planos do MARU no mesmo chat): a consistência melhora.",
-         "5. **Proporção:** os prompts pedem 16:9. Se vier em 3:2 ou quadrado, peça *\"extend to 16:9 landscape\"* ou recorte "
-         "na edição (deixe margem). _Os tamanhos aceitos pelo ChatGPT vêm de memória, não conferidos._",
-         "6. **Salve como `imagens-geradas/plano_NN.png`** (NN com dois dígitos). Esse é o nome que a montagem espera (`montagem.csv`).",
-         "7. **Confira cada imagem** com a lista no fim deste arquivo antes de seguir.",
-         "",
-         "Os códigos de cor (hex) de cada plano foram **medidos no original** (cores dominantes, da mais para a menos presente).",
-         "Os planos 6 e 17 não precisam de imagem: são feitos na edição. O plano 34 é opcional.",
-         "",
-         "---", ""]
+    pac = AQUI / "pacote-chatgpt"
+    (pac / "prompts").mkdir(parents=True, exist_ok=True)
+    (pac / "referencias").mkdir(exist_ok=True)
+    for f in (AQUI / "referencias-originais").glob("*.jpg"):
+        (pac / "referencias" / f.name).write_bytes(f.read_bytes())
+    for f in (pac / "prompts").glob("*.txt"):
+        f.unlink()
 
-    # folhas de referência
-    L += ["## 00a — Quadro de estilo", "", "**Anexar:** `referencias-originais/plano_03.jpg` e `plano_20.jpg` (só como guia de técnica).", "",
-          "```", ESTILO,
-          "SUBJECT: an empty sunlit athletics stadium beside a terracotta-brick academy hall with a teal copper dome and white trim; "
-          "green lawn, red running track with white lanes, packed stands.",
-          "FRAMING: wide establishing shot. CAMERA: eye-level, 28mm lens.",
-          "LIGHTING: bright midday sun from the top-right with soft lens flare and light haze.",
-          "COLOR PALETTE: sky #2578c6 / #6f9ed2, grass #7b8b52 / #6b9d3e, track #853634, brick #874a43, outlines #1d1f2e, highlights #dbd5cd.",
-          "PURPOSE: this image is the STYLE REFERENCE for a whole animated short; make the rendering style very clear and consistent.",
-          "FORMAT: 16:9 landscape.",
-          f"AVOID: people, {EVITAR_BASE}.", "```", "",
-          "## 00b — Ficha do protagonista (MARU)", "", "**Anexar:** `imagens-geradas/estilo.png`.", "",
-          "```", ESTILO,
-          f"SUBJECT: character turnaround sheet of {ELENCO['MARU']}.",
-          "LAYOUT: five full-body views on a plain light-grey background (front, three-quarter, side, back, three-quarter back), "
-          "plus a row of four head close-ups with expressions: neutral deadpan, determined frown, strained effort, small smile.",
-          "CONSISTENCY: same proportions in every view; head about 1/3 of total body height; skinny arms and legs.",
-          "FORMAT: 16:9 landscape.",
-          f"AVOID: text labels, background scenery, {EVITAR_BASE}.", "```", "",
-          "## 00c — Ficha do elenco", "", "**Anexar:** `imagens-geradas/estilo.png` e `imagens-geradas/ficha_maru.png` (para escala).", "",
-          "```", ESTILO,
-          "SUBJECT: cast line-up sheet, full-body front views side by side on a plain light-grey background, to scale with each other: "
-          + "; ".join(ELENCO[k] for k in ("BRUTO", "VELOZ", "ALTA", "COLOSSO", "JUIZ")) + ".",
-          "Include MARU from the attached sheet at the far left for scale (he is the smallest).",
-          "FORMAT: 16:9 landscape.",
-          f"AVOID: text labels, background scenery, {EVITAR_BASE}.", "```", "", "---", ""]
+    def txt(nome, anexos, msg2, salvar):
+        extra = "" if len(anexos) <= 1 else " (and the other attached images)"
+        corpo = (f"PROMPT {nome} ({VERSAO}) - salve o resultado final como: {salvar}\n"
+                 f"ANEXE NA MENSAGEM 1: {', '.join(anexos)}\n"
+                 "Mande as 3 mensagens em sequência, no mesmo chat. Copie só o texto entre as linhas.\n\n"
+                 "-------- MENSAGEM 1 --------\n" + MSG1.format(extra=extra) +
+                 "\n\n-------- MENSAGEM 2 --------\n" + msg2 +
+                 "\n\n-------- MENSAGEM 3 --------\n" + MSG3 + "\n")
+        (pac / "prompts" / f"{nome}.txt").write_text(corpo, encoding="utf-8")
+
+    L = [f"# Prompts para o ChatGPT — 1º minuto ({VERSAO})", "",
+         "_Gerado por `gerar_prompts.py`. v2 de 21/12/2026, depois de a v1 sair fora do estilo "
+         "(fichas chapadas, olhos grandes, proporções de desenho infantil). PROPOSTA._", "",
+         "## O método: 3 mensagens por imagem, no mesmo chat", "",
+         "1. **Analisar.** Anexe a referência e peça ao ChatGPT para descrever, em 9 pontos, o que vê: câmera, enquadramento, "
+         "posição dos elementos, luz, cor, linhas, sombreamento, proporções e textura. Ele **não desenha** ainda. Isso obriga o "
+         "modelo a olhar a referência antes de gerar.",
+         "2. **Gerar.** O prompt tem: o **DNA do estilo** (como o original é desenhado), **o que manter** da referência (8 itens), "
+         "**o que mudar** (personagens e prédios próprios), os tópicos do plano e **o que nunca fazer**.",
+         "3. **Autoavaliar e corrigir.** O ChatGPT dá nota de 1 a 5 em 12 pontos, comparando o resultado com a referência, e gera "
+         "**uma** versão corrigida.",
+         "4. **Medir (comigo).** Mande a imagem final; eu rodo `ferramentas/verificar_imagem.py` contra o quadro original do plano "
+         "(brilho, saturação, contraste, sombreamento, detalhe, contorno, paleta). Fora da tolerância, a ferramenta diz o que pedir ao ChatGPT.",
+         "",
+         "**Ordem:** 00a → 00b → 00c → planos. As fichas agora são feitas sobre um fundo de campo desfocado e com a luz do filme, "
+         "para já nascerem no estilo certo.", "",
+         "## DNA do estilo (vai dentro de todo prompt)", "", "```", ESTILO, "```", "",
+         "**O que manter da referência:** " + OLHAR.split(": ", 1)[1], "",
+         "**O que mudar:** " + MUDAR.split(": ", 1)[1], "",
+         "**Nunca:** " + NUNCA + ".", "", "---", ""]
+    for fid, tit, arq, anexos, msg2, in [(f[0], f[1], f[2], f[3], f[4]) for f in folhas()]:
+        txt(fid, anexos, msg2, arq)
+        L += [f"## {fid} — {tit}", "", f"**Anexar:** {', '.join(anexos)} · **salvar como:** `{arq}` · texto completo em `pacote-chatgpt/prompts/{fid}.txt`", "",
+              "```", msg2, "```", "", "---", ""]
 
     linhas_csv = []
     for n in sorted(P):
@@ -350,58 +442,48 @@ def main():
         ini, fim, dur = float(r["inicio"]), float(r["fim"]), float(r["duracao"])
         pal = [x.split(":") for x in r["paleta"].split()]
         pal_txt = ", ".join(f"{h} ({float(q):.0%})" for h, q in pal[:5])
-        arq = f"imagens-geradas/plano_{n:02d}.png"
-        linhas_csv.append([n, ini, fim, round(dur, 3), arq if d.get("gerar", True) else "(edição)",
-                           d.get("ed", ""), d["f"]])
+        gerar = d.get("gerar", True)
+        linhas_csv.append([n, ini, fim, round(dur, 3), f"plano_{n:02d}.png" if gerar else "(edição)", d.get("ed", ""), d["f"]])
         L += [f"## Plano {n:02d} — {int(ini // 60)}:{ini % 60:05.2f} → {int(fim // 60)}:{fim % 60:05.2f} ({dur:.2f} s)", "",
               f"**Função:** {d['f']}  ", f"**Edição:** {d.get('ed', '-')}", ""]
-        if not d.get("gerar", True):
+        if not gerar:
             L += ["_Não gerar imagem._", "", "---", ""]
             continue
-        anexos = [f"`referencias-originais/plano_{n:02d}.jpg` (enquadramento)", "`imagens-geradas/estilo.png`"]
+        anexos = [f"referencias/plano_{n:02d}.jpg", "estilo.png"]
         if "MARU" in d["chars"]:
-            anexos.append("`imagens-geradas/ficha_maru.png`")
+            anexos.append("ficha_maru.png")
         if any(c != "MARU" for c in d["chars"]):
-            anexos.append("`imagens-geradas/ficha_elenco.png`")
-        L += [f"**Anexar:** {', '.join(anexos)}", "",
-              f"![referência plano {n:02d}](referencias-originais/plano_{n:02d}.jpg)", ""]
-        sujeito = d["s"]
-        for c in d["chars"]:
-            if sujeito.startswith(c) or c in sujeito:
-                pass
-        descr = "; ".join(ELENCO[c] for c in d["chars"])
-        L += ["```", ESTILO,
-              f"SUBJECT: {sujeito}." + (f" CHARACTER DESIGN: {descr}." if descr else ""),
-              f"ACTION / MOMENT: {d['a']}.",
-              f"FRAMING: {d['e']}.",
-              f"CAMERA ANGLE & LENS: {d['c']}.",
-              f"COMPOSITION: {d['p']}.",
-              f"LIGHTING: {d['l']}.",
-              f"COLOR PALETTE (measured from the reference, dominant first): {pal_txt}. Keep the overall brightness and "
-              f"saturation close to the reference.",
-              f"MOOD: {d['m']}.",
-              f"TEXT IN IMAGE: {d['t']}.",
-              REF_USO,
-              "FORMAT: 16:9 landscape, single frame, no panels.",
-              f"AVOID: {(d['x'] + ', ') if d.get('x') else ''}{EVITAR_BASE}.",
-              "```", "", "---", ""]
-
-    L += ["## Conferência de cada imagem (antes de salvar)", "",
-          "- [ ] Enquadramento e ângulo batem com o quadro original (compare lado a lado).",
-          "- [ ] Personagem igual à ficha (cor da pele, cabelo, roupa, **4 pulseiras/tornozeleiras \"1000 LB\"** no MARU).",
-          "- [ ] Nenhum personagem, rosto ou logo copiado do original.",
-          "- [ ] Paleta próxima da medida (luz e saturação do momento: sol → chuva → fim de tarde dourado).",
-          "- [ ] Texto na imagem correto e legível só onde pedido (1000 LB, 41, 412 OF 412, REACTION 0.110).",
-          "- [ ] Mãos e dedos corretos; nada cortado na borda.",
-          "- [ ] 16:9 (ou com margem para recortar).", "",
-          "Depois de gerar tudo: eu monto o vídeo no tempo exato de cada plano (`montagem.csv`), com os movimentos de câmera e "
-          "as transições da coluna *Edição*, e rodo `ferramentas/comparar.py` contra o original."]
+            anexos.append("ficha_elenco.png")
+        msg2 = montar(n, d, r, pal_txt)
+        txt(f"plano_{n:02d}", anexos, msg2, f"plano_{n:02d}.png")
+        L += [f"**Anexar:** {', '.join(anexos)} · **salvar como:** `plano_{n:02d}.png` · texto completo em `pacote-chatgpt/prompts/plano_{n:02d}.txt`", "",
+              f"![referência plano {n:02d}](referencias-originais/plano_{n:02d}.jpg)", "",
+              "```", msg2, "```", "", "---", ""]
+    L += ["## Mensagens 1 e 3 (iguais para todos)", "", "```", MSG1.format(extra=" (and the other attached images)"), "```", "",
+          "```", MSG3, "```"]
     (AQUI / "prompts.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    (pac / "LEIA-ME.txt").write_text(LEIA_ME, encoding="utf-8")
     with open(AQUI / "montagem.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["plano", "inicio", "fim", "duracao", "imagem", "edicao", "funcao"])
         w.writerows(linhas_csv)
-    print(f"prompts.md: {sum(1 for n in P if P[n].get('gerar', True))} planos + 3 folhas; montagem.csv: {len(linhas_csv)} linhas")
+    import shutil
+    zipf = shutil.make_archive(str(AQUI / "pacote-chatgpt"), "zip", AQUI, "pacote-chatgpt")
+    print(f"{VERSAO}: {len(list((pac / 'prompts').glob('*.txt')))} prompts; zip: {zipf}")
+
+
+LEIA_ME = """COMO USAR (versão 2)
+
+1. Descompacte. Pasta "prompts": um arquivo por imagem. Pasta "referencias": os quadros do vídeo original.
+2. Para cada imagem, abra UM chat e mande 3 mensagens em sequência (estão separadas no arquivo .txt):
+   MENSAGEM 1: anexe as imagens indicadas na 2ª linha do arquivo e cole o texto. O ChatGPT só analisa a referência.
+   MENSAGEM 2: cole o texto. Ele gera a imagem.
+   MENSAGEM 3: cole o texto. Ele compara com a referência, dá notas e gera a versão corrigida.
+3. Baixe a versão final e salve com o nome indicado na 1ª linha (estilo.png, ficha_maru.png, ficha_elenco.png, plano_01.png...).
+   Esses arquivos são os que VOCÊ gera; eles não existem antes.
+4. Ordem: 00a, depois 00b (anexe estilo.png), depois 00c (anexe estilo.png e ficha_maru.png), depois os planos.
+5. Me mande cada imagem final. Eu meço o estilo contra o original e digo o que corrigir antes de seguir.
+"""
 
 
 if __name__ == "__main__":
