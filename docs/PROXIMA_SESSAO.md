@@ -20,6 +20,9 @@ _Última atualização: 21/12/2026_
   `producao-visual/referencias/recriacao-limites-e-linguagens.md` (proposta).
 
 ## Onde parou
+- **21/12 17:20 — troca de sessão pedida pelo usuário ("Open both sessions").** Esta sessão (session_013mA3F3ruTnoAawUuJ2QEde)
+  ficou grande e foi encerrada. Abertas: uma sessão NOVA da nuvem (continua T03 e T05) e uma LOCAL no PC (T01 e T02).
+  Quadro: `docs/QUADRO.md`. Primeira passagem: `docs/passagens/2026-12-21_1720_nuvem-para-local.md`.
 - **Caminho 3D escolhido.** Blender 4.5 instalado em /opt (o container novo precisa reinstalar: baixar
   blender-4.5.18-linux-x64.tar.xz de download.blender.org; `apt-get install -y xvfb libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1`;
   renderizar com `xvfb-run -a blender -b --python ...`). Teste com o visual de desenho ok: `3d/teste_toon.py`.
