@@ -20,6 +20,11 @@ _Última atualização: 21/12/2026_
   `producao-visual/referencias/recriacao-limites-e-linguagens.md` (proposta).
 
 ## Onde parou
+- **Caminho 3D escolhido.** Blender 4.5 instalado em /opt (o container novo precisa reinstalar: baixar
+  blender-4.5.18-linux-x64.tar.xz de download.blender.org; `apt-get install -y xvfb libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1`;
+  renderizar com `xvfb-run -a blender -b --python ...`). Teste com o visual de desenho ok: `3d/teste_toon.py`.
+  Próximo: plano 40 em 3D (estádio, 4 corpos MPFB, caminhada da CMU, câmera avançando, sombra de 2 tons, contorno, névoa e foco).
+  Ferramentas por tarefa: `producao-visual/referencias/ferramentas-por-tarefa.md`.
 - **21/12 (mais recente): Bíblia 1.1 montada** (`producao-visual/referencias/biblia-producao-audiovisual-1.1.md`, gerada por
   `producao-visual/referencias/estudos/montar_biblia.py` a partir das partes em `estudos/`). Estudos C, D, E e F aguardam aprovação.
   Pendências que eles abriram: aprovar os testes (§9 de C, §7 de D, §7-8 de E, §9 de F); protocolo de avaliação cega proposto em E;

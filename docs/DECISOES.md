@@ -92,3 +92,15 @@
   mais o anexo de medição (o catálogo fundido). Achados que mudam decisões anteriores: personagens provavelmente 3D com
   cel shading (C); métricas contra o original medem preservação, não estilo (E); a edição com seleção do ChatGPT altera
   pixels fora da seleção (F); o guia de tom deve aceitar 3ª pessoa e passado em trechos (D, proposta).
+- Revisão do Estudo C pelo usuário:
+  > "1 - Não tem número fixo, depende do personagem, da ação que ele estiver realizando, da intensidade. pode variar para mais ou menos. se ficar ruim, use o padrao que você analisar; nesse caso foi o de 30 poses por segundo."
+  > "Vamos usar todas essas ferramentas. identifique qual é a melhor e para qual tarefa. Não tenho conta em algumas delas, então, se precisar, vamos criar"
+  > "2 - vamos testar esse jeito" (personagens 3D com sombreamento de desenho)
+  > "3- Ok. Faça assim." (cenário 3D)
+  > "4- sim, quero isso." (integração: sombra de contato, névoa, foco)
+  > "Vamos seguir o 3D"
+  Regra de cadência: varia por personagem, ação e intensidade; sem número fixo. Se ficar ruim, usar o padrão medido na
+  referência (no What If: 30 poses/s na maior parte).
+  Feito: Blender 4.5 LTS instalado e testado aqui (3D com sombra de 2 tons e borda dura, sombra projetada, contorno com a cor
+  medida, névoa pela distância), em `producao-visual/recriacao/what-if-1000-pound-weights-min1/3d/`. O mapa de ferramentas
+  por tarefa está em `producao-visual/referencias/ferramentas-por-tarefa.md`. Nenhuma conta é necessária agora.

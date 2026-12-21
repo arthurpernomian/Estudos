@@ -1013,6 +1013,10 @@ regulares. A pose fixa e os uns têm a mesma razão: a distinção entre eles é
 - **Poses únicas por segundo (medido):** ~30 nos planos em uns,
   ~15 no plano 3. Não há plano medido em três.
 
+**Decisão do usuário sobre cadência (21/12/2026):** não há número fixo. A cadência varia com o personagem, a ação e a
+intensidade, para mais ou para menos. Se o resultado ficar ruim, use o padrão medido na referência (no What If, 30 poses
+por segundo na maior parte dos personagens).
+
 ### 9.3 2D com rig, 3D com cel shading ou quadro a quadro?
 | Indício | Onde | Rótulo | Favorece |
 |---|---|---|---|
