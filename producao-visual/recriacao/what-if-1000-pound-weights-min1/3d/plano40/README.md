@@ -12,6 +12,7 @@ para a câmera no estádio. Referência: `../../v5/plano40/referencia_plano40.pn
 | cenário sem contorno | gramado, linhas, muro, arquibancada, prédio de tijolos, árvores, traves de rúgbi, postes, torcida simples | Estudo C §9.4; referência |
 | céu | degradê: amarelo no horizonte, cinza-azulado no alto | referência |
 | corpos | MPFB 2.0.18 (corpo-base + esqueleto "game_engine"), macros por personagem | designs de `gerar_prompts.py` |
+| figurino, cabelo, rosto | modelados por código em `../personagens.py`: cada peça é uma malha própria (blusa, short, calça, tênis, cinto, faixa, gola, cabelo, coque, barba, sobrancelhas, olhos), tirada de uma região do corpo e afastada da pele; herda o esqueleto | decisão do usuário "Modelar por codigo" (21/12) |
 | caminhada | CMU sujeito 08, tomada 01 (BVH, 120 qps), lida pelo próprio script; 1 pose por quadro (em uns) | Estudo C §9.2 (plano 40 medido em uns) |
 | redirecionamento | cada osso aponta na direção do osso da captura; a bacia copia o giro; um pé sempre no chão | — |
 | câmera | lente 50 mm, 1,15 m de altura, 6,5 m dos atletas, recua para os atletas crescerem ×1,2 na tela | estimado da referência e de C04 |
@@ -36,8 +37,13 @@ para a câmera no estádio. Referência: `../../v5/plano40/referencia_plano40.pn
   a câmera recua 2,6 m.
 
 ## Limites conhecidos (não esconder do usuário)
-- **Personagens provisórios:** corpo-base do MPFB sem rosto desenhado, sem cabelo modelado e sem roupa. A "roupa" é cor pintada
-  por região do corpo, com bordas serrilhadas. O design final é do usuário (ou de um artista); nada aqui é "o ideal".
+- **Personagens, 1ª versão modelada por código (21/12, 18:50; PROPOSTA):** roupa, cabelo, barba, olhos e sobrancelhas são peças
+  reais com borda alisada (`teste_personagens_v1.jpg`). Ainda falta: cabelo curto parece touca (VELOZ) e o flat-top parece um
+  gorro (COLOSSO); trança da barba do BRUTO e giz nas mãos; listras da jaqueta do VELOZ; detalhes do rosto (boca e nariz vêm
+  só da forma do corpo). A aparência final é aprovação do usuário; nada aqui é "o ideal".
+- Achados ao modelar: a "meia-calça" auxiliar do MPFB (`helper-tights`) cobre o corpo inteiro, braços incluídos; por isso
+  as peças são filtradas pelo osso dominante. O Line Art desenhava linhas onde roupa e pele se cruzam (manchas): desligado.
+  As mãos entravam na barriga (o ator da captura é mais estreito): cada personagem tem uma abertura mínima de braço (`abrir`).
 - **Corrigido (21/12, 18:20):** ombros erguidos e mãos abertas para fora. Clavícula e mão agora ficam na pose de repouso do MPFB
   (`teste_ombros_maos_antes_depois.jpg`; a imagem da esquerda é anterior ao ajuste da câmera). O giro dos ossos e os dedos
   continuam sem vir da captura.

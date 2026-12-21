@@ -37,3 +37,8 @@ Ainda é PROPOSTA: personagens provisórios (corpo-base do MPFB, sem rosto, cabe
 - Use `--python-exit-code 1` em todas as rodadas (achado da local).
 - **18:20 — `plano40.py` atualizado:** clavícula e mão não são mais copiadas da captura (ombros e mãos ficaram naturais).
   Faça `git pull` antes da T04.
+- **18:50 — personagens modelados por código** (decisão do usuário "Modelar por codigo"): `plano40.py` agora importa
+  `3d/personagens.py` (os dois arquivos precisam estar no lugar do repositório). Faça `git pull` antes da T04.
+  Tempo na CPU subiu para ≈15–19 s por quadro em 1080p com 8 amostras.
+- **Novas tarefas para a local:** T08 (programas gratuitos) e T09 (programas pagos ou com conta; o usuário faz contas e
+  pagamento). Detalhes no `docs/QUADRO.md`.
