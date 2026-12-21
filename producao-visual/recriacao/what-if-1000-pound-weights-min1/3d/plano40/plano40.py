@@ -6,8 +6,8 @@
 #   - cenário 3D sem contorno, névoa pela distância, desfoque de fundo (C §9.4, §9.5);
 #   - cadência: o plano 40 foi medido "em uns" (~30 poses/s, C §9.2) -> 1 pose por quadro;
 #   - cor da linha: nos planos de pôr do sol (37–48) a linha medida fica avermelhada (#603a36; C §9.5, conferência humana pendente).
-# Personagens: corpos-base do MPFB (MakeHuman para Blender), com as cores dos designs próprios do projeto
-# (gerar_prompts.py). São PROVISÓRIOS: sem rosto, cabelo nem roupa modelada; o design final é decisão do usuário.
+# Personagens: corpos-base do MPFB (MakeHuman para Blender) vestidos por código (3d/personagens.py), com os designs
+# próprios do projeto (gerar_prompts.py). PROPOSTA: a aparência final é aprovada pelo usuário.
 # Movimento: captura de movimento da CMU (sujeito 08, tomada 01, caminhada), conversão BVH de B. Hahne.
 #
 # Compatível com Blender 4.5 LTS (testado aqui) e 5.x (escrito para ele; testar na sessão local):
@@ -262,47 +262,28 @@ TargetService = __import__(mod_mpfb + ".services.targetservice", fromlist=["Targ
 per = bpy.data.collections.new("PERSONAGENS"); sc.collection.children.link(per)
 bpy.context.view_layer.active_layer_collection = bpy.context.view_layer.layer_collection.children["PERSONAGENS"]
 
-# designs próprios do projeto (gerar_prompts.py). x = posição lateral tirada das caixas do v5/plano40 (caixas.json)
+# designs próprios do projeto (gerar_prompts.py). x = posição lateral tirada das caixas do v5/plano40 (caixas.json).
+# Figurino modelado por código (3d/personagens.py; decisão do usuário "Modelar por codigo", 21/12/2026). PROPOSTA.
 ELENCO = [
-    dict(nome="ALTA", x=-1.40, fase=0, macro=dict(gender=0.0, height=0.8, weight=0.25, muscle=0.45, proportions=0.9,
-         race=dict(african=1.0, asian=0.0, caucasian=0.0)), pele="escura", cima="#1f8a8a", detalhe="#e8822e",
-         baixo="#1f8a8a", pernas="pele", sapato="#f0f0f0", cabelo="#1b1b1f"),
-    dict(nome="BRUTO", x=-0.47, fase=28, macro=dict(gender=1.0, height=0.55, weight=0.85, muscle=1.0, proportions=0.6,
-         race=dict(african=0.0, asian=0.0, caucasian=1.0)), pele="morena", cima="#5f7a3a", detalhe="#6b4226",
-         baixo="#5f7a3a", pernas="pele", sapato="#f0f0f0", cabelo=None),
-    dict(nome="COLOSSO", x=0.47, fase=12, macro=dict(gender=1.0, height=0.75, weight=1.0, muscle=0.9, proportions=0.5,
-         race=dict(african=0.6, asian=0.0, caucasian=0.4)), pele="morena", cima="#5a616c", detalhe="#5a616c",
-         baixo="#2e3440", pernas="#2e3440", sapato="#2e3440", cabelo="#1b1b1f"),
-    dict(nome="VELOZ", x=1.62, fase=44, macro=dict(gender=1.0, height=0.55, weight=0.35, muscle=0.7, proportions=0.7,
-         race=dict(african=0.0, asian=0.0, caucasian=1.0)), pele="clara", cima="#6b3fa0", detalhe="#ffffff",
-         baixo="#2b2b33", pernas="#2b2b33", sapato="#6b3fa0", cabelo="#ece6c8", manga=True),
+    dict(nome="ALTA", abrir=0.22, x=-1.40, fase=0, macro=dict(gender=0.0, height=0.8, weight=0.25, muscle=0.45, proportions=0.9,
+         race=dict(african=1.0, asian=0.0, caucasian=0.0)), pele="#6b4128",
+         fig=dict(blusa="#1f8a8a", faixa="#e8822e", short="#1f8a8a", short_comp=0.35, tenis="#f0f0f0",
+                  cabelo="#1b1b1f", estilo="coque")),
+    dict(nome="BRUTO", abrir=0.3, x=-0.47, fase=28, macro=dict(gender=1.0, height=0.55, weight=0.85, muscle=1.0, proportions=0.6,
+         race=dict(african=0.0, asian=0.0, caucasian=1.0)), pele="#c48a5c",
+         fig=dict(blusa="#5f7a3a", short="#5f7a3a", short_comp=0.4, cinto="#6b4226", tenis="#f0f0f0",
+                  barba="#1b1b1f")),
+    dict(nome="COLOSSO", abrir=0.28, x=0.47, fase=12, macro=dict(gender=1.0, height=0.75, weight=1.0, muscle=0.9, proportions=0.5,
+         race=dict(african=0.6, asian=0.0, caucasian=0.4)), pele="#a8714a",
+         fig=dict(blusa="#5a616c", calca="#2e3440", tenis="#2e3440", cabelo="#1b1b1f", estilo="topete_reto")),
+    dict(nome="VELOZ", abrir=0.24, x=1.62, fase=44, macro=dict(gender=1.0, height=0.55, weight=0.35, muscle=0.7, proportions=0.7,
+         race=dict(african=0.0, asian=0.0, caucasian=1.0)), pele="#e0b48f",
+         fig=dict(blusa="#6b3fa0", manga=True, gola="#ffffff", calca="#2b2b33", tenis="#6b3fa0",
+                  cabelo="#ece6c8", sobrancelha="#b8ad8a")),
 ]
 
-def pintar(corpo, e):
-    """Pinta 'roupa' por regiões do corpo (altura e distância ao eixo). Provisório: não é roupa modelada."""
-    me = corpo.data; vs = me.vertices
-    zs = [v.co.z for v in vs]; z0, h = min(zs), max(zs) - min(zs)
-    # meia largura do tronco: maior |x| contíguo a partir do centro numa fatia na altura do peito
-    xs = sorted(abs(v.co.x) for v in vs if abs(v.co.z - (z0 + 0.62 * h)) < 0.01 * h)
-    meia = xs[-1]
-    for a, b in zip(xs, xs[1:]):
-        if b - a > 0.012 * h: meia = a; break
-    mats = {}
-    def mat(k, cor):
-        if k not in mats:
-            me.materials.append(toon(f"{e['nome']}_{k}", COR_PELE[e["pele"]] if cor == "pele" else srgb(cor))); mats[k] = len(me.materials) - 1
-        return mats[k]
-    for p in me.polygons:
-        c = p.center; t = (c.z - z0) / h; braco = abs(c.x) > meia * 1.02 and 0.45 < t < 0.85
-        if t > 0.95 and e["cabelo"]: k = mat("cabelo", e["cabelo"])
-        elif t > 0.83: k = mat("pele", "pele")
-        elif braco: k = mat("cima", e["cima"]) if e.get("manga") and t > 0.52 else mat("pele", "pele")
-        elif t > 0.60: k = mat("cima", e["cima"])
-        elif t > 0.555: k = mat("detalhe", e["detalhe"])      # cinto, faixa
-        elif t > 0.40: k = mat("baixo", e["baixo"])
-        elif t > 0.05: k = mat("pernas", e["pernas"])
-        else: k = mat("sapato", e["sapato"])
-        p.material_index = k
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import personagens
 
 def montar(e):
     md = TargetService.get_default_macro_info_dict(); md.update(e["macro"])
@@ -318,7 +299,8 @@ def montar(e):
         per.objects.link(o)
     bpy.context.view_layer.objects.active = corpo
     for p in corpo.data.polygons: p.use_smooth = True
-    pintar(corpo, e)
+    pecas = personagens.vestir(corpo, rig, per, lambda n, h: toon(n, srgb(h)), srgb, e["pele"], e["fig"])
+    print(f"FIGURINO {e['nome']}: {len(pecas)} peças: " + ", ".join(p.name.split("_", 1)[1] for p in pecas))
     return corpo, rig
 
 def animar(rig, e, cam_y):
@@ -354,6 +336,12 @@ def animar(rig, e, cam_y):
             elif b.name in MAPA:
                 d = R_ALINHA @ direcao(q, MAPA[b.name])
                 if d.length < 0.5: raise ValueError(f"direção nula na captura para {b.name}")
+                if b.name.startswith(("upperarm", "lowerarm")):
+                    # o ator da captura é mais estreito que os atletas: sem isto a mão entra na barriga (teste de 21/12).
+                    # Garante um mínimo de abertura do braço para fora (x positivo no lado esquerdo).
+                    lado = 1 if b.name.endswith("_l") else -1
+                    if d.x * lado < e.get("abrir", 0.12):
+                        d.x = lado * e.get("abrir", 0.12); d.normalize()
                 atual = base.col[1].to_3d().normalized()
                 giro = atual.rotation_difference(d).to_matrix()
                 alvo = Matrix.Translation(base.to_translation()) @ (giro @ base.to_3x3()).to_4x4()
@@ -410,6 +398,10 @@ def contorno_lineart():
     for mod in gp.modifiers:
         if "LINEART" in mod.type:
             mod.source_type = "COLLECTION"; mod.source_collection = per
+            try:
+                mod.use_intersection = False   # sem linhas onde roupa e pele se cruzam (manchas no teste de 21/12)
+            except AttributeError:
+                pass
             mod.radius = 0.012 * 0.8   # METROS (achado em 21/12: com 3 a tela fica preta); ~3-4 px a 1080p a 6 m
             ok = True
     for mat in gp.data.materials:

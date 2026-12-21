@@ -135,3 +135,10 @@
   > "A lista era essa: [tabela do PC] Acho que é a mesma lista que voce esta falando. Depois de completar e adicionar os itens da lista, continue as suas tarefas"
   Feito: T08 no quadro (sessão local instala os gratuitos via winget; os pagos ou com conta ficam para o usuário decidir:
   eu não crio contas nem compro no nome dele). Dados da tabela já estavam em `docs/prompt-duas-sessoes.md`.
+- Completar também a lista dos programas pagos ou com conta (T09) e escolha de quem faz os personagens definitivos (T07):
+  > "eu quero que você complete essa outra lista também."
+  > "Modelar por codigo"
+  Feito/encaminhado: T09 para a sessão local (instala o que não pede conta; o que pede conta, login ou pagamento fica com o
+  usuário, guiado pela sessão local: eu não crio contas nem pago no nome dele). T07: personagens modelados por código em
+  `producao-visual/recriacao/what-if-1000-pound-weights-min1/3d/personagens.py` (roupa, cabelo, barba, olhos e sobrancelhas
+  como peças próprias sobre o corpo do MPFB), **proposta aguardando aprovação**.

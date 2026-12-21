@@ -1,0 +1,256 @@
+# Personagens modelados por código sobre o corpo-base do MPFB. PROPOSTA (21/12/2026): aguarda aprovação do usuário.
+# Decisão do usuário (T07, 21/12/2026): "Modelar por codigo".
+#
+# Ideia: cada peça (blusa, short, calça, tênis, cinto, cabelo, barba, sobrancelha, olho) é uma malha própria, tirada
+# de uma região do corpo e afastada da pele. Como a peça é cópia do corpo, herda os pesos do esqueleto e se move junto.
+# Resultado: bordas de roupa reais (o contorno desenha a barra da blusa, a cava, o cinto), cores chapadas por peça.
+#
+# Regiões usadas:
+#   - osso dominante de cada vértice (pesos do esqueleto "game_engine" do MPFB): tronco, braço, perna, pé, cabeça;
+#   - juntas do MPFB (grupos "joint-*"): alturas de joelho, quadril, pescoço, olhos, boca;
+#   - geometrias auxiliares do MPFB: "helper-tights" (meia-calça: calça e short), "helper-hair" (casca de cabelo),
+#     "helper-l-eye"/"helper-r-eye" (globos oculares).
+# Nada aqui é "o ideal": cores e formas vêm dos designs do projeto (gerar_prompts.py) e mudam com o usuário.
+import bpy, bmesh
+from mathutils import Vector
+
+TRONCO = {"pelvis", "spine_01", "spine_02", "spine_03", "clavicle_l", "clavicle_r"}
+BRACO_SUP = {"upperarm_l", "upperarm_r"}
+BRACO = BRACO_SUP | {"lowerarm_l", "lowerarm_r"}
+PE = {"foot_l", "foot_r", "ball_l", "ball_r"}
+PERNA = {"pelvis", "thigh_l", "thigh_r", "calf_l", "calf_r"}
+
+
+def _junta(corpo, nome):
+    g = corpo.vertex_groups.get(nome)
+    if g is None:
+        return None
+    vs = [v.co for v in corpo.data.vertices if any(x.group == g.index and x.weight > 0.5 for x in v.groups)]
+    return sum(vs, Vector()) / len(vs) if vs else None
+
+
+def _dominante(corpo, ossos):
+    idx = {g.index: g.name for g in corpo.vertex_groups if g.name in ossos}
+    dom = {}
+    for v in corpo.data.vertices:
+        melhor = max(((x.weight, idx[x.group]) for x in v.groups if x.group in idx), default=(0, None))
+        dom[v.index] = melhor[1]
+    return dom
+
+
+def _grupo(corpo, nome):
+    g = corpo.vertex_groups.get(nome)
+    if g is None:
+        return set()
+    return {v.index for v in corpo.data.vertices if any(x.group == g.index and x.weight > 0.5 for x in v.groups)}
+
+
+class Alfaiate:
+    """Mede o corpo uma vez e corta as peças."""
+
+    def __init__(self, corpo, rig, colecao, material):
+        self.corpo, self.rig, self.col, self.material = corpo, rig, colecao, material
+        self.dom = _dominante(corpo, {b.name for b in rig.data.bones})
+        self.aux = _grupo(corpo, "HelperGeometry")
+        J = lambda n: _junta(corpo, n)
+        self.j = {k: J(v) for k, v in dict(
+            joelho="joint-l-knee", quadril="joint-l-upper-leg", pelve="joint-pelvis", pescoco="joint-neck",
+            olho_l="joint-l-eye", olho_r="joint-r-eye", boca="joint-mouth", cabeca="joint-head", cabeca2="joint-head-2",
+            tornozelo="joint-l-ankle", ombro="joint-l-shoulder", coluna1="joint-spine-1", coluna2="joint-spine-2").items()}
+        corpo_vs = [v.co for v in corpo.data.vertices if v.index not in self.aux]
+        self.topo = max(c.z for c in corpo_vs)
+        self.centro_cabeca = self.j["cabeca"] if self.j["cabeca"] else Vector((0, 0, self.topo - 0.1))
+
+    # ------------------------------------------------------------------ utilitário central
+    def peca(self, nome, cor, cond, afastar=0.006, espessura=0.004, fonte="corpo", suave=True):
+        """Copia as faces que satisfazem cond(face, centro) e afasta da pele pela normal."""
+        ob = self.corpo.copy(); ob.data = self.corpo.data.copy(); ob.name = f"{self.corpo.name}_{nome}"
+        self.col.objects.link(ob)
+        for m in list(ob.modifiers):
+            if m.type == "MASK":
+                ob.modifiers.remove(m)
+        bm = bmesh.new(); bm.from_mesh(ob.data); bm.verts.ensure_lookup_table(); bm.faces.ensure_lookup_table()
+        apagar = []
+        for f in bm.faces:
+            vids = [v.index for v in f.verts]
+            eh_aux = all(i in self.aux for i in vids)
+            if (fonte == "corpo" and eh_aux) or (fonte != "corpo" and not all(i in fonte for i in vids)):
+                apagar.append(f); continue
+            if not cond(f, vids):
+                apagar.append(f)
+        bmesh.ops.delete(bm, geom=apagar, context="FACES")
+        sobra = [v for v in bm.verts if not v.link_faces]
+        bmesh.ops.delete(bm, geom=sobra, context="VERTS")
+        if not bm.faces:
+            bm.free(); bpy.data.objects.remove(ob); print("aviso: peça vazia", nome); return None
+        bm.normal_update()
+        # borda lisa: a seleção por face deixa a barra serrilhada; alisa só os vértices da borda, ao longo da própria borda
+        borda = [v for v in bm.verts if any(e.is_boundary for e in v.link_edges)]
+        for _ in range(8):
+            novo = {}
+            for v in borda:
+                viz = [e.other_vert(v) for e in v.link_edges if e.is_boundary]
+                if len(viz) == 2:
+                    novo[v] = v.co * 0.5 + (viz[0].co + viz[1].co) * 0.25
+            for v, c in novo.items():
+                v.co = c
+        bm.normal_update()
+        for v in bm.verts:
+            v.co += v.normal * afastar
+        bm.to_mesh(ob.data); bm.free()
+        ob.data.materials.clear(); ob.data.materials.append(self.material(f"{self.corpo.name}_{nome}", cor))
+        for p in ob.data.polygons:
+            p.use_smooth = suave; p.material_index = 0
+        if espessura:
+            s = ob.modifiers.new("espessura", "SOLIDIFY"); s.thickness = espessura; s.offset = 1
+        return ob
+
+    def media_z(self, vids):
+        return sum(self.corpo.data.vertices[i].co.z for i in vids) / len(vids)
+
+    def ossos(self, vids):
+        return {self.dom.get(i) for i in vids}
+
+    # ------------------------------------------------------------------ peças
+    def blusa(self, cor, manga=False, gola=0.035, barra=None):
+        """Regata (manga=False) ou blusa/jaqueta de manga longa (manga=True)."""
+        z_pesc = self.j["pescoco"].z - gola
+        z_barra = barra if barra is not None else self.j["pelve"].z + 0.02
+        permitidos = TRONCO | (BRACO if manga else set())
+        meia = _grupo(self.corpo, "helper-tights")   # casca do corpo inteiro, já afastada da pele (achado de 21/12)
+        def cond(f, vids):
+            if not self.ossos(vids) <= permitidos:
+                return False
+            z = self.media_z(vids)
+            return z_barra < z < z_pesc
+        return self.peca("blusa", cor, cond, afastar=0.006, espessura=0.004, fonte=meia)
+
+    def faixa(self, nome, cor, z_baixo, z_cima, permitidos=TRONCO, afastar=0.012):
+        def cond(f, vids):
+            return self.ossos(vids) <= permitidos and z_baixo < self.media_z(vids) < z_cima
+        return self.peca(nome, cor, cond, afastar=afastar, espessura=0.006)
+
+    def short(self, cor, comprimento=0.45):
+        """Short a partir da meia-calça auxiliar do MPFB; comprimento = fração entre quadril (0) e joelho (1)."""
+        meia = _grupo(self.corpo, "helper-tights")
+        zq, zj = self.j["quadril"].z, self.j["joelho"].z
+        z_corte = zq - comprimento * (zq - zj)
+        z_cos = self.j["pelve"].z + 0.07
+        cond = lambda f, vids: self.ossos(vids) <= PERNA and z_corte < self.media_z(vids) < z_cos
+        return self.peca("short", cor, cond, afastar=0.004, espessura=0.004, fonte=meia)
+
+    def calca(self, cor):
+        meia = _grupo(self.corpo, "helper-tights")
+        z_barra = self.j["tornozelo"].z + 0.03
+        z_cos = self.j["pelve"].z + 0.07
+        cond = lambda f, vids: self.ossos(vids) <= PERNA | PE and z_barra < self.media_z(vids) < z_cos
+        return self.peca("calca", cor, cond, afastar=0.006, espessura=0.004, fonte=meia)
+
+    def tenis(self, cor, cano=0.05):
+        z_cano = self.j["tornozelo"].z + cano
+        def cond(f, vids):
+            os_ = self.ossos(vids)
+            return os_ <= PE | {"calf_l", "calf_r"} and self.media_z(vids) < z_cano
+        ob = self.peca("tenis", cor, cond, afastar=0.010, espessura=0)
+        if ob:   # casca fechada em volta de cada pé: sem dedos, forma de calçado
+            bm = bmesh.new(); bm.from_mesh(ob.data)
+            for lado in (1, -1):
+                vs = [v for v in bm.verts if v.co.x * lado > 0]
+                if len(vs) > 4:
+                    bmesh.ops.convex_hull(bm, input=vs, use_existing_faces=False)
+            # as faces originais ficam dentro do casco (não aparecem)
+            bm.to_mesh(ob.data); bm.free()
+            for p in ob.data.polygons: p.use_smooth = True
+            sub = ob.modifiers.new("arredondar", "SUBSURF"); sub.levels = sub.render_levels = 2
+        return ob
+
+    def cabelo(self, cor, estilo="curto", volume=0.012):
+        """Casca de cabelo do MPFB recortada. estilo: curto, topete_reto (flat-top), coque (casca rente + coque alto)."""
+        couro = _grupo(self.corpo, "scalp")      # couro cabeludo do corpo: touca rente, sem "franja de cuia"
+        ob = self.peca("cabelo", cor, lambda f, vids: True, afastar=volume, espessura=0.006, fonte=couro)
+        if ob and estilo == "topete_reto":
+            # achata o alto da cabeça num plano: o "flat-top"
+            z_plano = self.topo + 0.025
+            for v in ob.data.vertices:
+                if v.co.z > z_plano - 0.05:
+                    v.co.z = max(v.co.z, z_plano)
+        if ob and estilo == "coque":
+            c = self.centro_cabeca
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=0.065, location=(c.x, c.y + 0.03, self.topo + 0.05), segments=24, ring_count=12)
+            coque = bpy.context.object; coque.name = f"{self.corpo.name}_coque"
+            for col in list(coque.users_collection): col.objects.unlink(coque)
+            self.col.objects.link(coque); coque.data.materials.append(ob.data.materials[0])
+            for p in coque.data.polygons: p.use_smooth = True
+            self.prender_na_cabeca(coque)
+        return ob
+
+    def barba(self, cor):
+        zb, zo = self.j["boca"].z, self.j["olho_l"].z
+        cy = self.centro_cabeca.y
+        def cond(f, vids):
+            if self.ossos(vids) - {"head", "neck_01"}:
+                return False
+            c = f.calc_center_median()
+            return c.y < cy + 0.02 and c.z < zo - 0.045 and c.z > zb - 0.085 and not (abs(c.x) < 0.022 and abs(c.z - zb) < 0.012)
+        return self.peca("barba", cor, cond, afastar=0.006, espessura=0.006)
+
+    def sobrancelhas(self, cor):
+        ze = self.j["olho_l"].z; xs = (self.j["olho_l"].x, self.j["olho_r"].x)
+        def cond(f, vids):
+            if self.ossos(vids) != {"head"}:
+                return False
+            c = f.calc_center_median()
+            return ze + 0.014 < c.z < ze + 0.026 and min(abs(c.x - x) for x in xs) < 0.024 and c.y < self.centro_cabeca.y
+        return self.peca("sobrancelhas", cor, cond, afastar=0.002, espessura=0.003)
+
+    def olhos(self, cor_iris="#2b1e18"):
+        """Globos oculares auxiliares do MPFB: branco + íris escura na parte da frente."""
+        obs = []
+        for lado in ("l", "r"):
+            g = _grupo(self.corpo, f"helper-{lado}-eye")
+            ob = self.peca(f"olho_{lado}", "#f4f1ea", lambda f, v: True, afastar=0.0, espessura=0, fonte=g)
+            if not ob:
+                continue
+            ob.data.materials.append(self.material(f"{self.corpo.name}_iris", cor_iris))
+            cy = min(v.co.y for v in ob.data.vertices)
+            for p in ob.data.polygons:
+                if p.center.y < cy + 0.0035:
+                    p.material_index = 1
+            obs.append(ob)
+        return obs
+
+    def prender_na_cabeca(self, ob):
+        ob.parent = self.rig; ob.parent_type = "BONE"; ob.parent_bone = "head"
+        cab = self.rig.data.bones["head"]
+        ob.matrix_parent_inverse = (self.rig.matrix_world @ cab.matrix_local @ __import__("mathutils").Matrix.Translation((0, cab.length, 0))).inverted()
+
+
+def vestir(corpo, rig, colecao, material, srgb, pele, fig):
+    """Aplica o figurino 'fig' (dicionário do elenco). material(nome, cor_hex) -> material de desenho."""
+    a = Alfaiate(corpo, rig, colecao, material)
+    corpo.data.materials.clear(); corpo.data.materials.append(material(corpo.name + "_pele", pele))
+    for p in corpo.data.polygons:
+        p.material_index = 0
+    pecas = []
+    if fig.get("calca"):
+        pecas.append(a.calca(fig["calca"]))
+    if fig.get("short"):
+        pecas.append(a.short(fig["short"], fig.get("short_comp", 0.45)))
+    pecas.append(a.blusa(fig["blusa"], manga=fig.get("manga", False), barra=fig.get("barra")))
+    if fig.get("gola"):
+        zp = a.j["pescoco"].z
+        pecas.append(a.faixa("gola", fig["gola"], zp - 0.07, zp - 0.025, TRONCO, afastar=0.020))
+    if fig.get("faixa"):
+        z0 = a.j["coluna2"].z
+        pecas.append(a.faixa("faixa", fig["faixa"], z0 - 0.03, z0 + 0.03, TRONCO, afastar=0.022))
+    if fig.get("cinto"):
+        zc = a.j["pelve"].z + 0.06
+        pecas.append(a.faixa("cinto", fig["cinto"], zc - 0.045, zc + 0.045, TRONCO, afastar=0.020))
+    pecas.append(a.tenis(fig["tenis"]))
+    if fig.get("cabelo"):
+        pecas.append(a.cabelo(fig["cabelo"], fig.get("estilo", "curto")))
+    if fig.get("barba"):
+        pecas.append(a.barba(fig["barba"]))
+    pecas.append(a.sobrancelhas(fig.get("sobrancelha", fig.get("cabelo") or fig.get("barba") or "#2a211c")))
+    pecas += a.olhos()
+    return [p for p in pecas if p]
