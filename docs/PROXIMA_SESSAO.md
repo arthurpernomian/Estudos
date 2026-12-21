@@ -20,6 +20,9 @@ _Última atualização: 21/12/2026_
   `producao-visual/referencias/recriacao-limites-e-linguagens.md` (proposta).
 
 ## Onde parou
+- **21/12 (último):** etapa 0 da v4 avaliada (juiz próximo; atletas fora → anti-exemplo v4; MARU no estilo, mas parecido
+  demais com o mascote). Prompts v4.1 (um personagem por edição). Medido: personagem 2D com contorno sobre fundo 3D sem
+  contorno → proposta v5 em camadas, aguardando o usuário.
 - **21/12 (mais recente):** conserto feito e skill criada (`.claude/skills/recriar-video-no-padrao/SKILL.md`).
   - Conferência: `estilo.py`. Calibração honesta: achados e corrigidos 3 vazamentos (conteúdo, nitidez, JPEG). Hoje só ORDENA
     variantes; quadros originais novos variam de 0,34 a 1,00. Para virar portão: mais referências-ouro de OUTROS vídeos do mesmo estilo.

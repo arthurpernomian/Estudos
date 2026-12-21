@@ -17,6 +17,17 @@ computador, mas cada cenário, personagem e câmera foi construído e animado po
 animação 2D para personagens, composição e edição por cima. Não são imagens soltas geradas por um prompt. Não dá para
 saber pelo vídeo quais programas usaram, nem se usaram IA em alguma etapa.
 
+## Personagem e cenário são camadas diferentes (medido em 21/12/2026, por sugestão do usuário)
+| plano | contorno escuro: personagem × fundo | nitidez: personagem × fundo |
+|---|---|---|
+| 40 | 10,9% × 2,6% | 1379 × 242 |
+| 47 | 11,4% × 2,4% | 1167 × 20 |
+| 4 | 12,6% × 8,5% | 382 × 89 |
+
+Os personagens são **desenhos 2D com contorno**, nítidos. O cenário é um **render 3D sem contorno**, com névoa e desfoque
+de profundidade. As duas camadas são juntadas na composição. Gerar a cena inteira numa imagem só mistura os dois
+jeitos de desenhar; por isso os personagens "escorregam" para o estilo do modelo.
+
 ## Por que o ChatGPT sozinho não chega lá
 - Ele gera **imagens paradas e independentes**: cada uma reinventa o prédio, a luz e o personagem. No original, tudo vem do mesmo modelo 3D.
 - Não há **movimento**: câmera, paralaxe, animação do personagem e efeitos são metade da identidade do vídeo.

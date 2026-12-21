@@ -43,6 +43,25 @@ Estado: PROPOSTA (21/12/2026), construída depois de o usuário reprovar a 1ª t
 | 10. Portão | regras numéricas + estilo (informativo) + `aprovacao.yaml` preenchido pelo usuário | `python3 ferramentas/portao.py VIDEO SAIDA` |
 | 11. Deriva | a cada ~4 entregas, ou por mês | `python3 ferramentas/revisar_deriva.py` |
 
+## Regras de edição de imagem (aprendidas na etapa 0 da v4, 21/12/2026)
+- **Um personagem por edição, com seleção pequena.** Na edição de 4 atletas de uma vez, o modelo redesenhou os corpos
+  no estilo dele. No juiz, que é uma troca pequena, o estilo ficou.
+- **Não anexar imagens em outro estilo como "referência de design".** A imagem passa o estilo junto. Descreva o design
+  em palavras, ou use só referências que já estejam no estilo-alvo.
+- **Ancorar o estilo no que ficou intacto na mesma imagem:** "draw them exactly like the untouched people in this
+  image", com as regras de simplificação do original (rosto, anatomia, sombra).
+- **Palavras de tamanho puxam anatomia:** "huge, muscular, enormous" geraram fisiculturistas detalhados. Use
+  "grande, com formas simples, sem definição muscular".
+- **Edição em cadeia:** cada passo edita o resultado do anterior, e os personagens originais restantes servem de âncora.
+- **Desenho próprio não é recolorir o original:** o MARU editado no plano 4 ficou no estilo certo, mas é o mascote
+  original recolorido. Serve no modo estudo; no autoral, o desenho tem que se afastar.
+
+## Camadas (medido no original)
+Personagens = 2D com contorno e nítidos (4–5x mais contorno, 4–58x mais nitidez que o fundo); cenário = 3D sem contorno,
+com névoa e desfoque. Produzir em camadas: (1) placa de fundo sem personagens; (2) personagem a partir de um modelo de
+personagem único, na pose do plano; (3) composição por código, ajustando o contraste de nitidez e contorno, a névoa e o
+brilho de borda medidos no original. A composição só junta e integra as camadas: não anima recortes.
+
 ## Padrão de identidade (`padrao/`)
 | item | arquivo |
 |---|---|

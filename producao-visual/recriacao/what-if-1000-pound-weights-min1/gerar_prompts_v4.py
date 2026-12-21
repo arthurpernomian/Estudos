@@ -25,7 +25,7 @@ from gerar_prompts import ELENCO, P  # noqa: E402
 
 DESM = AQUI.parents[1] / "desmontagem" / "what-if-1000-pound-weights-min1"
 ATTR = json.loads((DESM / "fichas-visuais" / "atributos.json").read_text())
-VERSAO = "v4"
+VERSAO = "v4.1"
 
 # quem, no quadro original, ocupa o lugar de cada personagem nosso
 NO_ORIGINAL = {
@@ -55,6 +55,12 @@ CONFERIR = """Put your result side by side with the ORIGINAL reference frame. Li
 changed outside what was asked. Then make ONE new image that fixes every difference."""
 
 
+ANCORA = ("Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, "
+          "one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow "
+          "planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only "
+          "2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.")
+
+
 def estudo(n, d):
     chars = d.get("chars", [])
     if not chars:
@@ -62,7 +68,7 @@ def estudo(n, d):
     alvo = "; ".join(f"replace {NO_ORIGINAL[c]} with {c} from the attached character reference" for c in chars)
     return (f"Edit ONLY the selected area of this image. {alvo[0].upper() + alvo[1:]}: same pose, same size, same position, "
             f"same lighting direction. Everything outside the selection must stay exactly as it is.\n"
-            f"Draw the new character(s) in this image's own style, measured on this frame: {medidas(n)}.\n"
+            f"{ANCORA}\nMeasured on this frame: {medidas(n)}.\n"
             f"Do not change camera, framing, background, light, colors or line style. Our character designs: "
             + "; ".join(ELENCO[c].replace(" (see character sheet)", "").replace(" (see cast sheet)", "") for c in chars) + ".")
 
@@ -78,21 +84,31 @@ def autoral(n, d):
             + "Buildings become our terracotta-brick academy hall with a teal copper dome. No logos. 16:9, one single frame.")
 
 
-ETAPA0 = [
-    ("00a_maru", 4, ["MARU"], "maru_ref.png"),
-    ("00b_elenco", 40, ["BRUTO", "VELOZ", "ALTA", "COLOSSO"], "elenco_ref.png"),
-    ("00c_juiz", 47, ["JUIZ"], "juiz_ref.png"),
+ETAPA0 = [  # (nome, plano, personagens editados NESTA passada, arquivo a salvar, passo)
+    ("00a_maru", 4, ["MARU"], "maru_ref.png", ""),
+    ("00b1_alta", 40, ["ALTA"], "elenco_passo1.png", "edite o quadro original do plano 40"),
+    ("00b2_bruto", 40, ["BRUTO"], "elenco_passo2.png", "edite o resultado do passo 1 (elenco_passo1.png)"),
+    ("00b3_colosso", 40, ["COLOSSO"], "elenco_passo3.png", "edite o resultado do passo 2"),
+    ("00b4_veloz", 40, ["VELOZ"], "elenco_ref.png", "edite o resultado do passo 3"),
+    ("00c_juiz", 47, ["JUIZ"], "juiz_ref.png", ""),
 ]
 
-LEIA_ME = """COMO USAR (versão 4) — a imagem parte do QUADRO ORIGINAL, não do texto
+LEIA_ME = """COMO USAR (versão 4.1) — a imagem parte do QUADRO ORIGINAL, não do texto
+
+O QUE MUDOU NA 4.1 (depois da etapa 0 da v4):
+  - UM personagem por edição: seleções grandes fazem o modelo redesenhar no estilo dele.
+  - NÃO anexe as fichas antigas (v1/v2): a imagem de referência transfere o estilo junto com o design.
+    Foi isso que deixou os 4 atletas com cara de quadrinho.
+  - O prompt manda copiar o desenho das pessoas que ficaram intactas na mesma imagem.
+  - BRUTO e COLOSSO agora são "fortes com formas simples", não fisiculturistas.
 
 Pastas:  referencias/ = quadros originais · linhas/ = desenho de linhas de cada plano · fichas/ = recortes do estilo
          prompts/ = um arquivo por imagem
 
 ETAPA 0 — personagens no estilo do vídeo (faça primeiro):
-  00a_maru, 00b_elenco, 00c_juiz: anexe o quadro indicado, use a ferramenta de SELEÇÃO do ChatGPT (pincel)
-  para marcar só os personagens a trocar e cole o texto. Salve como maru_ref.png, elenco_ref.png, juiz_ref.png.
-  Para o MARU, anexe também a sua ficha_maru_v2.png, que é a mais próxima até agora.
+  00a_maru e 00c_juiz: já feitos na v4 (juiz aprovado como próximo; MARU no estilo, mas parecido demais com o mascote original
+  para o modo autoral). 00b1→00b4: os 4 atletas, UM POR VEZ, cada passo editando o resultado do anterior.
+  O último salva como elenco_ref.png.
 
 PLANOS — cada arquivo tem 2 modos:
   MODO ESTUDO (comece por ele): anexe o quadro original e a(s) ficha(s) de personagem, selecione só o personagem e cole.
@@ -121,11 +137,13 @@ def main():
           "_Gerado por `gerar_prompts_v4.py`. 21/12/2026. PROPOSTA. Ver o LEIA-ME do pacote para o passo a passo._", "",
           "**Modo estudo** = editar o quadro original e trocar só o personagem (mais fiel; **contém a arte original: não publicar**). "
           "**Modo autoral** = gerar a partir do desenho de linhas + ficha de estilo (publicável, menos fiel).", "", "## Etapa 0 — personagens no estilo", ""]
-    for nome, n, chars, salvar in ETAPA0:
-        txt = estudo(n, {"chars": chars})
-        corpo = (f"{nome} ({VERSAO}) — salve como {salvar}\nANEXE: referencias/plano_{n:02d}.jpg"
-                 + (" + sua ficha_maru_v2.png (design do MARU)" if "MARU" in chars else " + sua ficha_elenco_v2.png (designs)")
-                 + "\nSelecione SÓ os personagens a trocar e cole:\n\n" + txt.replace("from the attached character reference", "from the attached design sheet")
+    for nome, n, chars, salvar, passo in ETAPA0:
+        txt = estudo(n, {"chars": chars}).replace(" from the attached character reference", " (design described below)")
+        corpo = (f"{nome} ({VERSAO}) — salve como {salvar}\n"
+                 + (f"PASSO: {passo}.\n" if passo else "")
+                 + f"ANEXE SÓ a imagem a editar ({'referencias/plano_%02d.jpg' % n if not passo or 'original' in passo else 'o resultado anterior'}). "
+                   "NÃO anexe fichas antigas: imagem de referência passa o ESTILO junto com o design.\n"
+                 + "Selecione SÓ este personagem (seleção pequena, só o corpo dele) e cole:\n\n" + txt
                  + "\n\n-------- CONFERÊNCIA --------\n" + CONFERIR + "\n")
         (pac / "prompts" / f"{nome}.txt").write_text(corpo, encoding="utf-8")
         md += [f"### {nome} → `{salvar}` (editar o plano {n})", "", "```", corpo, "```", ""]

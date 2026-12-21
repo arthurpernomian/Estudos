@@ -1,4 +1,4 @@
-# Prompts v4 — a imagem parte do quadro original
+# Prompts v4.1 — a imagem parte do quadro original
 
 _Gerado por `gerar_prompts_v4.py`. 21/12/2026. PROPOSTA. Ver o LEIA-ME do pacote para o passo a passo._
 
@@ -9,12 +9,13 @@ _Gerado por `gerar_prompts_v4.py`. 21/12/2026. PROPOSTA. Ver o LEIA-ME do pacote
 ### 00a_maru → `maru_ref.png` (editar o plano 4)
 
 ```
-00a_maru (v4) — salve como maru_ref.png
-ANEXE: referencias/plano_04.jpg + sua ficha_maru_v2.png (design do MARU)
-Selecione SÓ os personagens a trocar e cole:
+00a_maru (v4.1) — salve como maru_ref.png
+ANEXE SÓ a imagem a editar (referencias/plano_04.jpg). NÃO anexe fichas antigas: imagem de referência passa o ESTILO junto com o design.
+Selecione SÓ este personagem (seleção pequena, só o corpo dele) e cole:
 
-Edit ONLY the selected area of this image. Replace the small character with the round white head and yellow tank top with MARU from the attached design sheet: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #3f394b; outline thickness about 6 px at 1920x1080 (up to 14 px on outer silhouettes); about 5 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #5c5d5f; light/rim color #afb0af; median saturation about 47%.
+Edit ONLY the selected area of this image. Replace the small character with the round white head and yellow tank top with MARU (design described below): same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #3f394b; outline thickness about 6 px at 1920x1080 (up to 14 px on outer silhouettes); about 5 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #5c5d5f; light/rim color #afb0af; median saturation about 47%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: MARU, the protagonist: the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
 
 -------- CONFERÊNCIA --------
@@ -25,16 +26,81 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 
 ```
 
-### 00b_elenco → `elenco_ref.png` (editar o plano 40)
+### 00b1_alta → `elenco_passo1.png` (editar o plano 40)
 
 ```
-00b_elenco (v4) — salve como elenco_ref.png
-ANEXE: referencias/plano_40.jpg + sua ficha_elenco_v2.png (designs)
-Selecione SÓ os personagens a trocar e cole:
+00b1_alta (v4.1) — salve como elenco_passo1.png
+PASSO: edite o quadro original do plano 40.
+ANEXE SÓ a imagem a editar (referencias/plano_40.jpg). NÃO anexe fichas antigas: imagem de referência passa o ESTILO junto com o design.
+Selecione SÓ este personagem (seleção pequena, só o corpo dele) e cole:
 
-Edit ONLY the selected area of this image. Replace the red-haired bearded strongman in the blue singlet with BRUTO from the attached design sheet; replace the blond sprinter in the red-and-white jacket with VELOZ from the attached design sheet; replace the tall slim woman in the teal top with ALTA from the attached design sheet; replace the big muscular bald man with COLOSSO from the attached design sheet: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #413c42; outline thickness about 4 px at 1920x1080 (up to 11 px on outer silhouettes); about 7 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #554f58; light/rim color #bdb7a8; median saturation about 14%.
-Do not change camera, framing, background, light, colors or line style. Our character designs: BRUTO, the strongman/thrower: huge muscular man, shaved head, thick black braided beard, warm tan skin, olive-green singlet (#5f7a3a), brown leather lifting belt, chalk on his hands, cocky grin; VELOZ, the sprinter: lean athletic young man, short platinum hair, electric-purple and white track jacket (#6b3fa0 / #ffffff), confident smirk; ALTA, the tall one: extremely tall slender woman, high black bun, deep brown skin, teal-and-orange jersey (#1f8a8a / #e8822e); COLOSSO, the giant: enormous man, twice the width of a normal athlete, semi-realistic proportions, short black flat-top haircut, dark stubble, calm serious face, slate-grey sleeveless compression top and charcoal track pants (#5a616c / #2e3440).
+Edit ONLY the selected area of this image. Replace the tall slim woman in the teal top with ALTA (design described below): same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #413c42; outline thickness about 4 px at 1920x1080 (up to 11 px on outer silhouettes); about 7 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #554f58; light/rim color #bdb7a8; median saturation about 14%.
+Do not change camera, framing, background, light, colors or line style. Our character designs: ALTA, the tall one: extremely tall slender woman, high black bun, deep brown skin, teal-and-orange jersey (#1f8a8a / #e8822e).
+
+-------- CONFERÊNCIA --------
+Put your result side by side with the ORIGINAL reference frame. List every difference in: (1) camera and framing,
+(2) position and size of each element, (3) outline color and thickness, (4) shading: number of tones and hard edges,
+(5) shadow and light colors, (6) saturation and contrast, (7) character proportions and face style, (8) anything
+changed outside what was asked. Then make ONE new image that fixes every difference.
+
+```
+
+### 00b2_bruto → `elenco_passo2.png` (editar o plano 40)
+
+```
+00b2_bruto (v4.1) — salve como elenco_passo2.png
+PASSO: edite o resultado do passo 1 (elenco_passo1.png).
+ANEXE SÓ a imagem a editar (o resultado anterior). NÃO anexe fichas antigas: imagem de referência passa o ESTILO junto com o design.
+Selecione SÓ este personagem (seleção pequena, só o corpo dele) e cole:
+
+Edit ONLY the selected area of this image. Replace the red-haired bearded strongman in the blue singlet with BRUTO (design described below): same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #413c42; outline thickness about 4 px at 1920x1080 (up to 11 px on outer silhouettes); about 7 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #554f58; light/rim color #bdb7a8; median saturation about 14%.
+Do not change camera, framing, background, light, colors or line style. Our character designs: BRUTO, the strongman/thrower: big, strong man drawn with SIMPLE broad shapes (not a bodybuilder: no individual muscle lines), shaved head, short thick black beard with one braid, warm tan skin, olive-green singlet (#5f7a3a), brown leather lifting belt, chalk on his hands, cocky grin.
+
+-------- CONFERÊNCIA --------
+Put your result side by side with the ORIGINAL reference frame. List every difference in: (1) camera and framing,
+(2) position and size of each element, (3) outline color and thickness, (4) shading: number of tones and hard edges,
+(5) shadow and light colors, (6) saturation and contrast, (7) character proportions and face style, (8) anything
+changed outside what was asked. Then make ONE new image that fixes every difference.
+
+```
+
+### 00b3_colosso → `elenco_passo3.png` (editar o plano 40)
+
+```
+00b3_colosso (v4.1) — salve como elenco_passo3.png
+PASSO: edite o resultado do passo 2.
+ANEXE SÓ a imagem a editar (o resultado anterior). NÃO anexe fichas antigas: imagem de referência passa o ESTILO junto com o design.
+Selecione SÓ este personagem (seleção pequena, só o corpo dele) e cole:
+
+Edit ONLY the selected area of this image. Replace the big muscular bald man with COLOSSO (design described below): same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #413c42; outline thickness about 4 px at 1920x1080 (up to 11 px on outer silhouettes); about 7 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #554f58; light/rim color #bdb7a8; median saturation about 14%.
+Do not change camera, framing, background, light, colors or line style. Our character designs: COLOSSO, the giant: the tallest and heaviest athlete, drawn as one heavy simple silhouette (no muscle definition), short black flat-top haircut, calm serious face, slate-grey sleeveless top and charcoal track pants (#5a616c / #2e3440).
+
+-------- CONFERÊNCIA --------
+Put your result side by side with the ORIGINAL reference frame. List every difference in: (1) camera and framing,
+(2) position and size of each element, (3) outline color and thickness, (4) shading: number of tones and hard edges,
+(5) shadow and light colors, (6) saturation and contrast, (7) character proportions and face style, (8) anything
+changed outside what was asked. Then make ONE new image that fixes every difference.
+
+```
+
+### 00b4_veloz → `elenco_ref.png` (editar o plano 40)
+
+```
+00b4_veloz (v4.1) — salve como elenco_ref.png
+PASSO: edite o resultado do passo 3.
+ANEXE SÓ a imagem a editar (o resultado anterior). NÃO anexe fichas antigas: imagem de referência passa o ESTILO junto com o design.
+Selecione SÓ este personagem (seleção pequena, só o corpo dele) e cole:
+
+Edit ONLY the selected area of this image. Replace the blond sprinter in the red-and-white jacket with VELOZ (design described below): same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #413c42; outline thickness about 4 px at 1920x1080 (up to 11 px on outer silhouettes); about 7 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #554f58; light/rim color #bdb7a8; median saturation about 14%.
+Do not change camera, framing, background, light, colors or line style. Our character designs: VELOZ, the sprinter: lean athletic young man, short platinum hair, electric-purple and white track jacket (#6b3fa0 / #ffffff), confident smirk.
 
 -------- CONFERÊNCIA --------
 Put your result side by side with the ORIGINAL reference frame. List every difference in: (1) camera and framing,
@@ -47,12 +113,13 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ### 00c_juiz → `juiz_ref.png` (editar o plano 47)
 
 ```
-00c_juiz (v4) — salve como juiz_ref.png
-ANEXE: referencias/plano_47.jpg + sua ficha_elenco_v2.png (designs)
-Selecione SÓ os personagens a trocar e cole:
+00c_juiz (v4.1) — salve como juiz_ref.png
+ANEXE SÓ a imagem a editar (referencias/plano_47.jpg). NÃO anexe fichas antigas: imagem de referência passa o ESTILO junto com o design.
+Selecione SÓ este personagem (seleção pequena, só o corpo dele) e cole:
 
-Edit ONLY the selected area of this image. Replace the older starter official in the cap with JUIZ from the attached design sheet: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #523438; outline thickness about 8 px at 1920x1080 (up to 12 px on outer silhouettes); about 9 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #5f4852; light/rim color #d2be99; median saturation about 36%.
+Edit ONLY the selected area of this image. Replace the older starter official in the cap with JUIZ (design described below): same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #523438; outline thickness about 8 px at 1920x1080 (up to 12 px on outer silhouettes); about 9 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #5f4852; light/rim color #d2be99; median saturation about 36%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: the STARTER, an older official: white cap, beige jacket, grey moustache, holds a starting pistol or a red flag.
 
 -------- CONFERÊNCIA --------
@@ -68,7 +135,7 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_01.jpg)
 
 ```
-plano_01 (v4) — Gancho: o peso voando em direção à câmera — 2.07 s — salve como plano_01.png
+plano_01 (v4.1) — Gancho: o peso voando em direção à câmera — 2.07 s — salve como plano_01.png
 
 ==== MODO AUTORAL (publicável) ====
 ANEXE: linhas/plano_01.png (composição) + fichas/plano_01.jpg (estilo)
@@ -90,15 +157,16 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_02.jpg)
 
 ```
-plano_02 (v4) — Apresenta o homem mais forte — 1.00 s — salve como plano_02.png
+plano_02 (v4.1) — Apresenta o homem mais forte — 1.00 s — salve como plano_02.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_02.jpg (a imagem a editar) + elenco_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the red-haired bearded strongman in the blue singlet with BRUTO from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #36262b; outline thickness about 8 px at 1920x1080 (up to 12 px on outer silhouettes); about 9 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #573b41; light/rim color #bea399; median saturation about 65%.
-Do not change camera, framing, background, light, colors or line style. Our character designs: BRUTO, the strongman/thrower: huge muscular man, shaved head, thick black braided beard, warm tan skin, olive-green singlet (#5f7a3a), brown leather lifting belt, chalk on his hands, cocky grin.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #36262b; outline thickness about 8 px at 1920x1080 (up to 12 px on outer silhouettes); about 9 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #573b41; light/rim color #bea399; median saturation about 65%.
+Do not change camera, framing, background, light, colors or line style. Our character designs: BRUTO, the strongman/thrower: big, strong man drawn with SIMPLE broad shapes (not a bodybuilder: no individual muscle lines), shaved head, short thick black beard with one braid, warm tan skin, olive-green singlet (#5f7a3a), brown leather lifting belt, chalk on his hands, cocky grin.
 
 ==== MODO AUTORAL (publicável) ====
 ANEXE: linhas/plano_02.png (composição) + fichas/plano_02.jpg (estilo) + elenco_ref.png
@@ -121,15 +189,16 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_03.jpg)
 
 ```
-plano_03 (v4) — Arremesso no estádio — 2.27 s — salve como plano_03.png
+plano_03 (v4.1) — Arremesso no estádio — 2.27 s — salve como plano_03.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_03.jpg (a imagem a editar) + elenco_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the red-haired bearded strongman in the blue singlet with BRUTO from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #353347; outline thickness about 4 px at 1920x1080 (up to 12 px on outer silhouettes); about 8 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #383c49; light/rim color #a8a89f; median saturation about 55%.
-Do not change camera, framing, background, light, colors or line style. Our character designs: BRUTO, the strongman/thrower: huge muscular man, shaved head, thick black braided beard, warm tan skin, olive-green singlet (#5f7a3a), brown leather lifting belt, chalk on his hands, cocky grin.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #353347; outline thickness about 4 px at 1920x1080 (up to 12 px on outer silhouettes); about 8 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #383c49; light/rim color #a8a89f; median saturation about 55%.
+Do not change camera, framing, background, light, colors or line style. Our character designs: BRUTO, the strongman/thrower: big, strong man drawn with SIMPLE broad shapes (not a bodybuilder: no individual muscle lines), shaved head, short thick black beard with one braid, warm tan skin, olive-green singlet (#5f7a3a), brown leather lifting belt, chalk on his hands, cocky grin.
 
 ==== MODO AUTORAL (publicável) ====
 ANEXE: linhas/plano_03.png (composição) + fichas/plano_03.jpg (estilo) + elenco_ref.png
@@ -152,14 +221,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_04.jpg)
 
 ```
-plano_04 (v4) — Apresenta o protagonista, impassível — 1.07 s — salve como plano_04.png
+plano_04 (v4.1) — Apresenta o protagonista, impassível — 1.07 s — salve como plano_04.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_04.jpg (a imagem a editar) + maru_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the small character with the round white head and yellow tank top with MARU from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #3f394b; outline thickness about 6 px at 1920x1080 (up to 14 px on outer silhouettes); about 5 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #5c5d5f; light/rim color #afb0af; median saturation about 47%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #3f394b; outline thickness about 6 px at 1920x1080 (up to 14 px on outer silhouettes); about 5 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #5c5d5f; light/rim color #afb0af; median saturation about 47%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: MARU, the protagonist: the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
 
 ==== MODO AUTORAL (publicável) ====
@@ -183,14 +253,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_05.jpg)
 
 ```
-plano_05 (v4) — Quadro de impacto (flash) — 0.07 s — salve como plano_05.png
+plano_05 (v4.1) — Quadro de impacto (flash) — 0.07 s — salve como plano_05.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_05.jpg (a imagem a editar) + maru_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the small character with the round white head and yellow tank top with MARU from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #3a3948; outline thickness about 12 px at 1920x1080 (up to 21 px on outer silhouettes); about 5 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #41414f; light/rim color #d7cdb8; median saturation about 19%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #3a3948; outline thickness about 12 px at 1920x1080 (up to 21 px on outer silhouettes); about 5 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #41414f; light/rim color #d7cdb8; median saturation about 19%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: MARU, the protagonist: the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
 
 ==== MODO AUTORAL (publicável) ====
@@ -218,15 +289,16 @@ fazer na edição: fusão de 1 quadro entre 5 e 7
 ![original](referencias-originais/plano_07.jpg)
 
 ```
-plano_07 (v4) — O peso não move o protagonista — 2.23 s — salve como plano_07.png
+plano_07 (v4.1) — O peso não move o protagonista — 2.23 s — salve como plano_07.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_07.jpg (a imagem a editar) + elenco_ref.png, maru_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the small character with the round white head and yellow tank top with MARU from the attached character reference; replace the red-haired bearded strongman in the blue singlet with BRUTO from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #443c53; outline thickness about 4 px at 1920x1080 (up to 10 px on outer silhouettes); about 7 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #605b68; light/rim color #bcb9b2; median saturation about 24%.
-Do not change camera, framing, background, light, colors or line style. Our character designs: MARU, the protagonist: the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'; BRUTO, the strongman/thrower: huge muscular man, shaved head, thick black braided beard, warm tan skin, olive-green singlet (#5f7a3a), brown leather lifting belt, chalk on his hands, cocky grin.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #443c53; outline thickness about 4 px at 1920x1080 (up to 10 px on outer silhouettes); about 7 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #605b68; light/rim color #bcb9b2; median saturation about 24%.
+Do not change camera, framing, background, light, colors or line style. Our character designs: MARU, the protagonist: the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'; BRUTO, the strongman/thrower: big, strong man drawn with SIMPLE broad shapes (not a bodybuilder: no individual muscle lines), shaved head, short thick black beard with one braid, warm tan skin, olive-green singlet (#5f7a3a), brown leather lifting belt, chalk on his hands, cocky grin.
 
 ==== MODO AUTORAL (publicável) ====
 ANEXE: linhas/plano_07.png (composição) + fichas/plano_07.jpg (estilo) + elenco_ref.png, maru_ref.png
@@ -249,15 +321,16 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_08.jpg)
 
 ```
-plano_08 (v4) — Reação do forte: segura o ferro torto — 0.70 s — salve como plano_08.png
+plano_08 (v4.1) — Reação do forte: segura o ferro torto — 0.70 s — salve como plano_08.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_08.jpg (a imagem a editar) + elenco_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the red-haired bearded strongman in the blue singlet with BRUTO from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #3f3847; outline thickness about 6 px at 1920x1080 (up to 10 px on outer silhouettes); about 8 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #4c465e; light/rim color #b9ad9d; median saturation about 46%.
-Do not change camera, framing, background, light, colors or line style. Our character designs: BRUTO, the strongman/thrower: huge muscular man, shaved head, thick black braided beard, warm tan skin, olive-green singlet (#5f7a3a), brown leather lifting belt, chalk on his hands, cocky grin.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #3f3847; outline thickness about 6 px at 1920x1080 (up to 10 px on outer silhouettes); about 8 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #4c465e; light/rim color #b9ad9d; median saturation about 46%.
+Do not change camera, framing, background, light, colors or line style. Our character designs: BRUTO, the strongman/thrower: big, strong man drawn with SIMPLE broad shapes (not a bodybuilder: no individual muscle lines), shaved head, short thick black beard with one braid, warm tan skin, olive-green singlet (#5f7a3a), brown leather lifting belt, chalk on his hands, cocky grin.
 
 ==== MODO AUTORAL (publicável) ====
 ANEXE: linhas/plano_08.png (composição) + fichas/plano_08.jpg (estilo) + elenco_ref.png
@@ -280,14 +353,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_09.jpg)
 
 ```
-plano_09 (v4) — Close no protagonista — 0.83 s — salve como plano_09.png
+plano_09 (v4.1) — Close no protagonista — 0.83 s — salve como plano_09.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_09.jpg (a imagem a editar) + maru_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the small character with the round white head and yellow tank top with MARU from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #2c2739; outline thickness about 10 px at 1920x1080 (up to 13 px on outer silhouettes); about 5 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #454454; light/rim color #b2afb2; median saturation about 27%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #2c2739; outline thickness about 10 px at 1920x1080 (up to 13 px on outer silhouettes); about 5 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #454454; light/rim color #b2afb2; median saturation about 27%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: MARU, the protagonist: the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
 
 ==== MODO AUTORAL (publicável) ====
@@ -311,14 +385,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_10.jpg)
 
 ```
-plano_10 (v4) — Revela a pulseira de 1000 lb — 2.63 s — salve como plano_10.png
+plano_10 (v4.1) — Revela a pulseira de 1000 lb — 2.63 s — salve como plano_10.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_10.jpg (a imagem a editar) + maru_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the small character with the round white head and yellow tank top with MARU from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #2e2b35; outline thickness about 8 px at 1920x1080 (up to 13 px on outer silhouettes); about 6 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #72645e; light/rim color #d1cdce; median saturation about 29%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #2e2b35; outline thickness about 8 px at 1920x1080 (up to 13 px on outer silhouettes); about 6 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #72645e; light/rim color #d1cdce; median saturation about 29%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: MARU, the protagonist: the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
 
 ==== MODO AUTORAL (publicável) ====
@@ -342,14 +417,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_11.jpg)
 
 ```
-plano_11 (v4) — Comparação: a pulseira pesa quase um recorde mundial — 4.97 s — salve como plano_11.png
+plano_11 (v4.1) — Comparação: a pulseira pesa quase um recorde mundial — 4.97 s — salve como plano_11.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_11.jpg (a imagem a editar) + maru_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the small character with the round white head and yellow tank top with MARU from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #454862; outline thickness about 8 px at 1920x1080 (up to 13 px on outer silhouettes); about 9 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #585c76; light/rim color #ccc8c4; median saturation about 37%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #454862; outline thickness about 8 px at 1920x1080 (up to 13 px on outer silhouettes); about 9 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #585c76; light/rim color #ccc8c4; median saturation about 37%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: MARU, the protagonist: the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
 
 ==== MODO AUTORAL (publicável) ====
@@ -381,7 +457,7 @@ plano 14 com linhas radiais de impacto desenhadas na edição
 ![original](referencias-originais/plano_14.jpg)
 
 ```
-plano_14 (v4) — Estabelece o estádio lotado — 1.43 s — salve como plano_14.png
+plano_14 (v4.1) — Estabelece o estádio lotado — 1.43 s — salve como plano_14.png
 
 ==== MODO AUTORAL (publicável) ====
 ANEXE: linhas/plano_14.png (composição) + fichas/plano_14.jpg (estilo)
@@ -403,14 +479,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_15.jpg)
 
 ```
-plano_15 (v4) — Mão do protagonista contra o céu — 0.63 s — salve como plano_15.png
+plano_15 (v4.1) — Mão do protagonista contra o céu — 0.63 s — salve como plano_15.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_15.jpg (a imagem a editar) + maru_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the small character with the round white head and yellow tank top with MARU from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #34344a; outline thickness about 8 px at 1920x1080 (up to 11 px on outer silhouettes); about 7 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #5a627d; light/rim color #cbcbd1; median saturation about 35%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #34344a; outline thickness about 8 px at 1920x1080 (up to 11 px on outer silhouettes); about 7 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #5a627d; light/rim color #cbcbd1; median saturation about 35%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: MARU, the protagonist: the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
 
 ==== MODO AUTORAL (publicável) ====
@@ -434,14 +511,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_16.jpg)
 
 ```
-plano_16 (v4) — Braço do protagonista avança (entra o chicote) — 0.50 s — salve como plano_16.png
+plano_16 (v4.1) — Braço do protagonista avança (entra o chicote) — 0.50 s — salve como plano_16.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_16.jpg (a imagem a editar) + maru_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the small character with the round white head and yellow tank top with MARU from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #2e2735; outline thickness about 10 px at 1920x1080 (up to 12 px on outer silhouettes); about 6 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #6e6c80; light/rim color #e4dbd9; median saturation about 25%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #2e2735; outline thickness about 10 px at 1920x1080 (up to 12 px on outer silhouettes); about 6 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #6e6c80; light/rim color #e4dbd9; median saturation about 25%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: MARU, the protagonist: the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
 
 ==== MODO AUTORAL (publicável) ====
@@ -465,14 +543,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_17.jpg)
 
 ```
-plano_17 (v4) — Pulseira de 1000 lb em movimento — 0.43 s — salve como plano_17.png
+plano_17 (v4.1) — Pulseira de 1000 lb em movimento — 0.43 s — salve como plano_17.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_17.jpg (a imagem a editar) + maru_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the small character with the round white head and yellow tank top with MARU from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #404144; outline thickness about 9 px at 1920x1080 (up to 13 px on outer silhouettes); about 8 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #54545e; light/rim color #bdbab7; median saturation about 45%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #404144; outline thickness about 9 px at 1920x1080 (up to 13 px on outer silhouettes); about 8 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #54545e; light/rim color #bdbab7; median saturation about 45%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: MARU, the protagonist: the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
 
 ==== MODO AUTORAL (publicável) ====
@@ -496,14 +575,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_18.jpg)
 
 ```
-plano_18 (v4) — As tornozeleiras: quatro pesos — 0.53 s — salve como plano_18.png
+plano_18 (v4.1) — As tornozeleiras: quatro pesos — 0.53 s — salve como plano_18.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_18.jpg (a imagem a editar) + maru_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the small character with the round white head and yellow tank top with MARU from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #333b38; outline thickness about 6 px at 1920x1080 (up to 12 px on outer silhouettes); about 7 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #51694c; light/rim color #acbd83; median saturation about 45%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #333b38; outline thickness about 6 px at 1920x1080 (up to 12 px on outer silhouettes); about 7 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #51694c; light/rim color #acbd83; median saturation about 45%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: MARU, the protagonist: the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
 
 ==== MODO AUTORAL (publicável) ====
@@ -527,14 +607,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_19.jpg)
 
 ```
-plano_19 (v4) — Chicote: a mão varre a tela — 1.03 s — salve como plano_19.png
+plano_19 (v4.1) — Chicote: a mão varre a tela — 1.03 s — salve como plano_19.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_19.jpg (a imagem a editar) + maru_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the small character with the round white head and yellow tank top with MARU from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #2b242f; outline thickness about 9 px at 1920x1080 (up to 13 px on outer silhouettes); about 8 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #787692; light/rim color #dcd4d3; median saturation about 25%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #2b242f; outline thickness about 9 px at 1920x1080 (up to 13 px on outer silhouettes); about 8 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #787692; light/rim color #dcd4d3; median saturation about 25%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: MARU, the protagonist: the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
 
 ==== MODO AUTORAL (publicável) ====
@@ -558,7 +639,7 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_20.jpg)
 
 ```
-plano_20 (v4) — Plano geral da academia — 0.40 s — salve como plano_20.png
+plano_20 (v4.1) — Plano geral da academia — 0.40 s — salve como plano_20.png
 
 ==== MODO AUTORAL (publicável) ====
 ANEXE: linhas/plano_20.png (composição) + fichas/plano_20.jpg (estilo)
@@ -580,7 +661,7 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_21.jpg)
 
 ```
-plano_21 (v4) — Quadro de impacto: o olho — 0.07 s — salve como plano_21.png
+plano_21 (v4.1) — Quadro de impacto: o olho — 0.07 s — salve como plano_21.png
 
 ==== MODO AUTORAL (publicável) ====
 ANEXE: linhas/plano_21.png (composição) + fichas/plano_21.jpg (estilo)
@@ -606,14 +687,15 @@ use a imagem do plano 23 (dura 1 quadro)
 ![original](referencias-originais/plano_23.jpg)
 
 ```
-plano_23 (v4) — Olho do protagonista reflete o campo — 1.50 s — salve como plano_23.png
+plano_23 (v4.1) — Olho do protagonista reflete o campo — 1.50 s — salve como plano_23.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_23.jpg (a imagem a editar) + maru_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the small character with the round white head and yellow tank top with MARU from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #342e42; outline thickness about 12 px at 1920x1080 (up to 13 px on outer silhouettes); about 5 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #655f74; light/rim color #dbd4e2; median saturation about 5%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #342e42; outline thickness about 12 px at 1920x1080 (up to 13 px on outer silhouettes); about 5 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #655f74; light/rim color #dbd4e2; median saturation about 5%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: MARU, the protagonist: the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
 
 ==== MODO AUTORAL (publicável) ====
@@ -637,14 +719,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_24.jpg)
 
 ```
-plano_24 (v4) — Close no rosto, mão com a ponta no queixo — 1.57 s — salve como plano_24.png
+plano_24 (v4.1) — Close no rosto, mão com a ponta no queixo — 1.57 s — salve como plano_24.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_24.jpg (a imagem a editar) + maru_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the small character with the round white head and yellow tank top with MARU from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #221b2f; outline thickness about 11 px at 1920x1080 (up to 13 px on outer silhouettes); about 5 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #534d6b; light/rim color #dfd7e4; median saturation about 6%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #221b2f; outline thickness about 11 px at 1920x1080 (up to 13 px on outer silhouettes); about 5 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #534d6b; light/rim color #dfd7e4; median saturation about 6%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: MARU, the protagonist: the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
 
 ==== MODO AUTORAL (publicável) ====
@@ -668,14 +751,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_25.jpg)
 
 ```
-plano_25 (v4) — Olhar desconfiado — 0.77 s — salve como plano_25.png
+plano_25 (v4.1) — Olhar desconfiado — 0.77 s — salve como plano_25.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_25.jpg (a imagem a editar) + maru_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the small character with the round white head and yellow tank top with MARU from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #262137; outline thickness about 10 px at 1920x1080 (up to 13 px on outer silhouettes); about 4 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #48425b; light/rim color #ddd8e2; median saturation about 2%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #262137; outline thickness about 10 px at 1920x1080 (up to 13 px on outer silhouettes); about 4 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #48425b; light/rim color #ddd8e2; median saturation about 2%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: MARU, the protagonist: the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
 
 ==== MODO AUTORAL (publicável) ====
@@ -699,14 +783,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_26.jpg)
 
 ```
-plano_26 (v4) — Três semanas antes: zombaria na pista — 3.17 s — salve como plano_26.png
+plano_26 (v4.1) — Três semanas antes: zombaria na pista — 3.17 s — salve como plano_26.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_26.jpg (a imagem a editar) + maru_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the small character with the round white head and yellow tank top with MARU from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #543b44; outline thickness about 5 px at 1920x1080 (up to 12 px on outer silhouettes); about 7 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #533e44; light/rim color #ada797; median saturation about 47%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #543b44; outline thickness about 5 px at 1920x1080 (up to 12 px on outer silhouettes); about 7 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #533e44; light/rim color #ada797; median saturation about 47%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: MARU, the protagonist: the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
 
 ==== MODO AUTORAL (publicável) ====
@@ -730,14 +815,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_27.jpg)
 
 ```
-plano_27 (v4) — Três semanas antes: a pista na chuva — 4.00 s — salve como plano_27.png
+plano_27 (v4.1) — Três semanas antes: a pista na chuva — 4.00 s — salve como plano_27.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_27.jpg (a imagem a editar) + maru_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the small character with the round white head and yellow tank top with MARU from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #5f424e; outline thickness about 4 px at 1920x1080 (up to 10 px on outer silhouettes); about 5 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #7c595e; light/rim color #c2b5b3; median saturation about 23%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #5f424e; outline thickness about 4 px at 1920x1080 (up to 10 px on outer silhouettes); about 5 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #7c595e; light/rim color #c2b5b3; median saturation about 23%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: MARU, the protagonist: the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
 
 ==== MODO AUTORAL (publicável) ====
@@ -761,7 +847,7 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_28.jpg)
 
 ```
-plano_28 (v4) — Placar: 41 segundos — 1.30 s — salve como plano_28.png
+plano_28 (v4.1) — Placar: 41 segundos — 1.30 s — salve como plano_28.png
 
 ==== MODO AUTORAL (publicável) ====
 ANEXE: linhas/plano_28.png (composição) + fichas/plano_28.jpg (estilo)
@@ -783,14 +869,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_29.jpg)
 
 ```
-plano_29 (v4) — Comparação: carregando o peso de um carro — 4.50 s — salve como plano_29.png
+plano_29 (v4.1) — Comparação: carregando o peso de um carro — 4.50 s — salve como plano_29.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_29.jpg (a imagem a editar) + maru_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the small character with the round white head and yellow tank top with MARU from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #3d3947; outline thickness about 6 px at 1920x1080 (up to 12 px on outer silhouettes); about 8 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #313143; light/rim color #898386; median saturation about 27%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #3d3947; outline thickness about 6 px at 1920x1080 (up to 12 px on outer silhouettes); about 8 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #313143; light/rim color #898386; median saturation about 27%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: MARU, the protagonist: the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
 
 ==== MODO AUTORAL (publicável) ====
@@ -814,14 +901,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_30.jpg)
 
 ```
-plano_30 (v4) — Plateia filma e ri — 0.90 s — salve como plano_30.png
+plano_30 (v4.1) — Plateia filma e ri — 0.90 s — salve como plano_30.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_30.jpg (a imagem a editar) + maru_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the small character with the round white head and yellow tank top with MARU from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #433840; outline thickness about 9 px at 1920x1080 (up to 13 px on outer silhouettes); about 7 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #5e4950; light/rim color #aca39c; median saturation about 35%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #433840; outline thickness about 9 px at 1920x1080 (up to 13 px on outer silhouettes); about 7 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #5e4950; light/rim color #aca39c; median saturation about 35%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: MARU, the protagonist: the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
 
 ==== MODO AUTORAL (publicável) ====
@@ -845,14 +933,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_31.jpg)
 
 ```
-plano_31 (v4) — Barra fixa: zero — 0.73 s — salve como plano_31.png
+plano_31 (v4.1) — Barra fixa: zero — 0.73 s — salve como plano_31.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_31.jpg (a imagem a editar) + maru_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the small character with the round white head and yellow tank top with MARU from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #3e415e; outline thickness about 4 px at 1920x1080 (up to 8 px on outer silhouettes); about 7 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #576086; light/rim color #bebac2; median saturation about 17%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #3e415e; outline thickness about 4 px at 1920x1080 (up to 8 px on outer silhouettes); about 7 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #576086; light/rim color #bebac2; median saturation about 17%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: MARU, the protagonist: the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
 
 ==== MODO AUTORAL (publicável) ====
@@ -876,14 +965,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_32.jpg)
 
 ```
-plano_32 (v4) — Prancheta com o zero — 0.67 s — salve como plano_32.png
+plano_32 (v4.1) — Prancheta com o zero — 0.67 s — salve como plano_32.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_32.jpg (a imagem a editar) + maru_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the small character with the round white head and yellow tank top with MARU from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #48404c; outline thickness about 8 px at 1920x1080 (up to 10 px on outer silhouettes); about 7 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #6d6876; light/rim color #dacec7; median saturation about 15%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #48404c; outline thickness about 8 px at 1920x1080 (up to 10 px on outer silhouettes); about 7 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #6d6876; light/rim color #dacec7; median saturation about 15%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: MARU, the protagonist: the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
 
 ==== MODO AUTORAL (publicável) ====
@@ -907,14 +997,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_33.jpg)
 
 ```
-plano_33 (v4) — A barra entorta antes dos braços — 0.87 s — salve como plano_33.png
+plano_33 (v4.1) — A barra entorta antes dos braços — 0.87 s — salve como plano_33.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_33.jpg (a imagem a editar) + maru_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the small character with the round white head and yellow tank top with MARU from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #42415c; outline thickness about 4 px at 1920x1080 (up to 11 px on outer silhouettes); about 6 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #666a89; light/rim color #cbc2c3; median saturation about 22%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #42415c; outline thickness about 4 px at 1920x1080 (up to 11 px on outer silhouettes); about 6 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #666a89; light/rim color #cbc2c3; median saturation about 22%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: MARU, the protagonist: the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
 
 ==== MODO AUTORAL (publicável) ====
@@ -938,14 +1029,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_34.jpg)
 
 ```
-plano_34 (v4) — A barra fixa vista de longe — 0.60 s — salve como plano_34.png
+plano_34 (v4.1) — A barra fixa vista de longe — 0.60 s — salve como plano_34.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_34.jpg (a imagem a editar) + maru_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the small character with the round white head and yellow tank top with MARU from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #424864; outline thickness about 4 px at 1920x1080 (up to 10 px on outer silhouettes); about 8 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #58607e; light/rim color #b9b4ac; median saturation about 33%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #424864; outline thickness about 4 px at 1920x1080 (up to 10 px on outer silhouettes); about 8 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #58607e; light/rim color #b9b4ac; median saturation about 33%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: MARU, the protagonist: the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
 
 ==== MODO AUTORAL (publicável) ====
@@ -969,14 +1061,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_35.jpg)
 
 ```
-plano_35 (v4) — Outro aluno comemora — 0.57 s — salve como plano_35.png
+plano_35 (v4.1) — Outro aluno comemora — 0.57 s — salve como plano_35.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_35.jpg (a imagem a editar) + elenco_ref.png, maru_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the small character with the round white head and yellow tank top with MARU from the attached character reference; replace the tall slim woman in the teal top with ALTA from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #474762; outline thickness about 4 px at 1920x1080 (up to 8 px on outer silhouettes); about 8 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #616583; light/rim color #beb4b1; median saturation about 30%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #474762; outline thickness about 4 px at 1920x1080 (up to 8 px on outer silhouettes); about 8 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #616583; light/rim color #beb4b1; median saturation about 30%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: MARU, the protagonist: the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'; ALTA, the tall one: extremely tall slender woman, high black bun, deep brown skin, teal-and-orange jersey (#1f8a8a / #e8822e).
 
 ==== MODO AUTORAL (publicável) ====
@@ -1000,7 +1093,7 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_36.jpg)
 
 ```
-plano_36 (v4) — O ranking da academia — 1.57 s — salve como plano_36.png
+plano_36 (v4.1) — O ranking da academia — 1.57 s — salve como plano_36.png
 
 ==== MODO AUTORAL (publicável) ====
 ANEXE: linhas/plano_36.png (composição) + fichas/plano_36.jpg (estilo)
@@ -1022,14 +1115,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_37.jpg)
 
 ```
-plano_37 (v4) — Olhando para baixo: o ranking refletido na poça — 1.60 s — salve como plano_37.png
+plano_37 (v4.1) — Olhando para baixo: o ranking refletido na poça — 1.60 s — salve como plano_37.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_37.jpg (a imagem a editar) + maru_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the small character with the round white head and yellow tank top with MARU from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #603a36; outline thickness about 4 px at 1920x1080 (up to 12 px on outer silhouettes); about 7 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #5c3536; light/rim color #baa37c; median saturation about 56%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #603a36; outline thickness about 4 px at 1920x1080 (up to 12 px on outer silhouettes); about 7 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #5c3536; light/rim color #baa37c; median saturation about 56%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: MARU, the protagonist: the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
 
 ==== MODO AUTORAL (publicável) ====
@@ -1053,14 +1147,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_38.jpg)
 
 ```
-plano_38 (v4) — O ranking de perto: último lugar — 2.37 s — salve como plano_38.png
+plano_38 (v4.1) — O ranking de perto: último lugar — 2.37 s — salve como plano_38.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_38.jpg (a imagem a editar) + maru_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the small character with the round white head and yellow tank top with MARU from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #543d37; outline thickness about 4 px at 1920x1080 (up to 10 px on outer silhouettes); about 7 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #62433f; light/rim color #d5b77a; median saturation about 55%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #543d37; outline thickness about 4 px at 1920x1080 (up to 10 px on outer silhouettes); about 7 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #62433f; light/rim color #d5b77a; median saturation about 55%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: MARU, the protagonist: the only simple, geometric character. Slim body with believable limbs (not chibi); a large smooth egg-shaped head about 1/3 of his height, pale mint skin (#cfe8dc) with a lavender-grey shadow tone and cream rim light; a single tuft of spiky charcoal hair on top; SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'.
 
 ==== MODO AUTORAL (publicável) ====
@@ -1084,15 +1179,16 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_39.jpg)
 
 ```
-plano_39 (v4) — A multidão se abre — 1.90 s — salve como plano_39.png
+plano_39 (v4.1) — A multidão se abre — 1.90 s — salve como plano_39.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_39.jpg (a imagem a editar) + elenco_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the blond sprinter in the red-and-white jacket with VELOZ from the attached character reference; replace the red-haired bearded strongman in the blue singlet with BRUTO from the attached character reference; replace the tall slim woman in the teal top with ALTA from the attached character reference; replace the big muscular bald man with COLOSSO from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #494142; outline thickness about 6 px at 1920x1080 (up to 10 px on outer silhouettes); about 7 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #625a60; light/rim color #bbb393; median saturation about 22%.
-Do not change camera, framing, background, light, colors or line style. Our character designs: VELOZ, the sprinter: lean athletic young man, short platinum hair, electric-purple and white track jacket (#6b3fa0 / #ffffff), confident smirk; BRUTO, the strongman/thrower: huge muscular man, shaved head, thick black braided beard, warm tan skin, olive-green singlet (#5f7a3a), brown leather lifting belt, chalk on his hands, cocky grin; ALTA, the tall one: extremely tall slender woman, high black bun, deep brown skin, teal-and-orange jersey (#1f8a8a / #e8822e); COLOSSO, the giant: enormous man, twice the width of a normal athlete, semi-realistic proportions, short black flat-top haircut, dark stubble, calm serious face, slate-grey sleeveless compression top and charcoal track pants (#5a616c / #2e3440).
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #494142; outline thickness about 6 px at 1920x1080 (up to 10 px on outer silhouettes); about 7 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #625a60; light/rim color #bbb393; median saturation about 22%.
+Do not change camera, framing, background, light, colors or line style. Our character designs: VELOZ, the sprinter: lean athletic young man, short platinum hair, electric-purple and white track jacket (#6b3fa0 / #ffffff), confident smirk; BRUTO, the strongman/thrower: big, strong man drawn with SIMPLE broad shapes (not a bodybuilder: no individual muscle lines), shaved head, short thick black beard with one braid, warm tan skin, olive-green singlet (#5f7a3a), brown leather lifting belt, chalk on his hands, cocky grin; ALTA, the tall one: extremely tall slender woman, high black bun, deep brown skin, teal-and-orange jersey (#1f8a8a / #e8822e); COLOSSO, the giant: the tallest and heaviest athlete, drawn as one heavy simple silhouette (no muscle definition), short black flat-top haircut, calm serious face, slate-grey sleeveless top and charcoal track pants (#5a616c / #2e3440).
 
 ==== MODO AUTORAL (publicável) ====
 ANEXE: linhas/plano_39.png (composição) + fichas/plano_39.jpg (estilo) + elenco_ref.png
@@ -1115,15 +1211,16 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_40.jpg)
 
 ```
-plano_40 (v4) — Os quatro campeões vêm até ele — 1.93 s — salve como plano_40.png
+plano_40 (v4.1) — Os quatro campeões vêm até ele — 1.93 s — salve como plano_40.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_40.jpg (a imagem a editar) + elenco_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the blond sprinter in the red-and-white jacket with VELOZ from the attached character reference; replace the red-haired bearded strongman in the blue singlet with BRUTO from the attached character reference; replace the tall slim woman in the teal top with ALTA from the attached character reference; replace the big muscular bald man with COLOSSO from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #413c42; outline thickness about 4 px at 1920x1080 (up to 11 px on outer silhouettes); about 7 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #554f58; light/rim color #bdb7a8; median saturation about 14%.
-Do not change camera, framing, background, light, colors or line style. Our character designs: VELOZ, the sprinter: lean athletic young man, short platinum hair, electric-purple and white track jacket (#6b3fa0 / #ffffff), confident smirk; BRUTO, the strongman/thrower: huge muscular man, shaved head, thick black braided beard, warm tan skin, olive-green singlet (#5f7a3a), brown leather lifting belt, chalk on his hands, cocky grin; ALTA, the tall one: extremely tall slender woman, high black bun, deep brown skin, teal-and-orange jersey (#1f8a8a / #e8822e); COLOSSO, the giant: enormous man, twice the width of a normal athlete, semi-realistic proportions, short black flat-top haircut, dark stubble, calm serious face, slate-grey sleeveless compression top and charcoal track pants (#5a616c / #2e3440).
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #413c42; outline thickness about 4 px at 1920x1080 (up to 11 px on outer silhouettes); about 7 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #554f58; light/rim color #bdb7a8; median saturation about 14%.
+Do not change camera, framing, background, light, colors or line style. Our character designs: VELOZ, the sprinter: lean athletic young man, short platinum hair, electric-purple and white track jacket (#6b3fa0 / #ffffff), confident smirk; BRUTO, the strongman/thrower: big, strong man drawn with SIMPLE broad shapes (not a bodybuilder: no individual muscle lines), shaved head, short thick black beard with one braid, warm tan skin, olive-green singlet (#5f7a3a), brown leather lifting belt, chalk on his hands, cocky grin; ALTA, the tall one: extremely tall slender woman, high black bun, deep brown skin, teal-and-orange jersey (#1f8a8a / #e8822e); COLOSSO, the giant: the tallest and heaviest athlete, drawn as one heavy simple silhouette (no muscle definition), short black flat-top haircut, calm serious face, slate-grey sleeveless top and charcoal track pants (#5a616c / #2e3440).
 
 ==== MODO AUTORAL (publicável) ====
 ANEXE: linhas/plano_40.png (composição) + fichas/plano_40.jpg (estilo) + elenco_ref.png
@@ -1146,14 +1243,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_41.jpg)
 
 ```
-plano_41 (v4) — O velocista — 0.77 s — salve como plano_41.png
+plano_41 (v4.1) — O velocista — 0.77 s — salve como plano_41.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_41.jpg (a imagem a editar) + elenco_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the blond sprinter in the red-and-white jacket with VELOZ from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #4e3c3f; outline thickness about 5 px at 1920x1080 (up to 12 px on outer silhouettes); about 8 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #5b5057; light/rim color #bdb7a5; median saturation about 16%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #4e3c3f; outline thickness about 5 px at 1920x1080 (up to 12 px on outer silhouettes); about 8 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #5b5057; light/rim color #bdb7a5; median saturation about 16%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: VELOZ, the sprinter: lean athletic young man, short platinum hair, electric-purple and white track jacket (#6b3fa0 / #ffffff), confident smirk.
 
 ==== MODO AUTORAL (publicável) ====
@@ -1177,14 +1275,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_42.jpg)
 
 ```
-plano_42 (v4) — Largada: atletas nos blocos — 0.27 s — salve como plano_42.png
+plano_42 (v4.1) — Largada: atletas nos blocos — 0.27 s — salve como plano_42.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_42.jpg (a imagem a editar) + elenco_ref.png, juiz_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the blond sprinter in the red-and-white jacket with VELOZ from the attached character reference; replace the older starter official in the cap with JUIZ from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #6a4240; outline thickness about 4 px at 1920x1080 (up to 10 px on outer silhouettes); about 9 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #764a42; light/rim color #d5b191; median saturation about 33%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #6a4240; outline thickness about 4 px at 1920x1080 (up to 10 px on outer silhouettes); about 9 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #764a42; light/rim color #d5b191; median saturation about 33%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: VELOZ, the sprinter: lean athletic young man, short platinum hair, electric-purple and white track jacket (#6b3fa0 / #ffffff), confident smirk; the STARTER, an older official: white cap, beige jacket, grey moustache, holds a starting pistol or a red flag.
 
 ==== MODO AUTORAL (publicável) ====
@@ -1208,7 +1307,7 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_43.jpg)
 
 ```
-plano_43 (v4) — Quadro de impacto da largada (opcional) — 0.03 s — salve como plano_43.png
+plano_43 (v4.1) — Quadro de impacto da largada (opcional) — 0.03 s — salve como plano_43.png
 
 ==== MODO AUTORAL (publicável) ====
 ANEXE: linhas/plano_43.png (composição) + fichas/plano_43.jpg (estilo)
@@ -1230,14 +1329,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_44.jpg)
 
 ```
-plano_44 (v4) — O tiro de largada — 0.30 s — salve como plano_44.png
+plano_44 (v4.1) — O tiro de largada — 0.30 s — salve como plano_44.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_44.jpg (a imagem a editar) + elenco_ref.png, juiz_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the blond sprinter in the red-and-white jacket with VELOZ from the attached character reference; replace the older starter official in the cap with JUIZ from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #5e3f3e; outline thickness about 4 px at 1920x1080 (up to 10 px on outer silhouettes); about 8 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #654240; light/rim color #c5a890; median saturation about 29%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #5e3f3e; outline thickness about 4 px at 1920x1080 (up to 10 px on outer silhouettes); about 8 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #654240; light/rim color #c5a890; median saturation about 29%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: VELOZ, the sprinter: lean athletic young man, short platinum hair, electric-purple and white track jacket (#6b3fa0 / #ffffff), confident smirk; the STARTER, an older official: white cap, beige jacket, grey moustache, holds a starting pistol or a red flag.
 
 ==== MODO AUTORAL (publicável) ====
@@ -1261,7 +1361,7 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_45.jpg)
 
 ```
-plano_45 (v4) — Placar de reação — 1.47 s — salve como plano_45.png
+plano_45 (v4.1) — Placar de reação — 1.47 s — salve como plano_45.png
 
 ==== MODO AUTORAL (publicável) ====
 ANEXE: linhas/plano_45.png (composição) + fichas/plano_45.jpg (estilo)
@@ -1283,14 +1383,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_46.jpg)
 
 ```
-plano_46 (v4) — O juiz com a fumaça — 0.70 s — salve como plano_46.png
+plano_46 (v4.1) — O juiz com a fumaça — 0.70 s — salve como plano_46.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_46.jpg (a imagem a editar) + juiz_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the older starter official in the cap with JUIZ from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #56353d; outline thickness about 4 px at 1920x1080 (up to 12 px on outer silhouettes); about 10 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #684c51; light/rim color #c3af9b; median saturation about 28%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #56353d; outline thickness about 4 px at 1920x1080 (up to 12 px on outer silhouettes); about 10 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #684c51; light/rim color #c3af9b; median saturation about 28%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: the STARTER, an older official: white cap, beige jacket, grey moustache, holds a starting pistol or a red flag.
 
 ==== MODO AUTORAL (publicável) ====
@@ -1314,14 +1415,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_47.jpg)
 
 ```
-plano_47 (v4) — Queima de largada: bandeira vermelha — 2.50 s — salve como plano_47.png
+plano_47 (v4.1) — Queima de largada: bandeira vermelha — 2.50 s — salve como plano_47.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_47.jpg (a imagem a editar) + juiz_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the older starter official in the cap with JUIZ from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #523438; outline thickness about 8 px at 1920x1080 (up to 12 px on outer silhouettes); about 9 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #5f4852; light/rim color #d2be99; median saturation about 36%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #523438; outline thickness about 8 px at 1920x1080 (up to 12 px on outer silhouettes); about 9 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #5f4852; light/rim color #d2be99; median saturation about 36%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: the STARTER, an older official: white cap, beige jacket, grey moustache, holds a starting pistol or a red flag.
 
 ==== MODO AUTORAL (publicável) ====
@@ -1345,14 +1447,15 @@ changed outside what was asked. Then make ONE new image that fixes every differe
 ![original](referencias-originais/plano_48.jpg)
 
 ```
-plano_48 (v4) — Atletas voltam caminhando — 0.37 s — salve como plano_48.png
+plano_48 (v4.1) — Atletas voltam caminhando — 0.37 s — salve como plano_48.png
 
 ==== MODO ESTUDO (mais fiel; contém a arte original — NÃO PUBLICAR) ====
 ANEXE: referencias/plano_48.jpg (a imagem a editar) + elenco_ref.png
 Selecione só o(s) personagem(ns) a trocar e cole:
 
 Edit ONLY the selected area of this image. Replace the blond sprinter in the red-and-white jacket with VELOZ from the attached character reference: same pose, same size, same position, same lighting direction. Everything outside the selection must stay exactly as it is.
-Draw the new character(s) in this image's own style, measured on this frame: outline color #6f3637; outline thickness about 4 px at 1920x1080 (up to 12 px on outer silhouettes); about 10 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #6f4242; light/rim color #d1b89d; median saturation about 32%.
+Draw them EXACTLY like the untouched people and objects in this same image: the same simplified faces (small dark eyes, one short line for the nose, a short mouth line, very few wrinkles), the same flat two-tone shading with large shadow planes and hard edges, the same line weight and line color, the same light and haze. Bodies are simple shapes with only 2-3 contour lines per limb: no muscle definition, no skin texture, no extra facial detail, no anime or comic-book rendering.
+Measured on this frame: outline color #6f3637; outline thickness about 4 px at 1920x1080 (up to 12 px on outer silhouettes); about 10 distinct tone steps; cel shading with hard-edged shadow shapes; shadow color #6f4242; light/rim color #d1b89d; median saturation about 32%.
 Do not change camera, framing, background, light, colors or line style. Our character designs: VELOZ, the sprinter: lean athletic young man, short platinum hair, electric-purple and white track jacket (#6b3fa0 / #ffffff), confident smirk.
 
 ==== MODO AUTORAL (publicável) ====

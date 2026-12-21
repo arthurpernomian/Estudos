@@ -44,16 +44,16 @@ ELENCO = {
              "SMALL dark oval eyes with a tiny highlight (not big anime eyes); short thick eyebrow strokes; mouth is one "
              "short line; no nose, no ears; teal sleeveless training top (#2b8a8a) with white trim, navy shorts, white "
              "sneakers; matte gunmetal cuffs on BOTH wrists and BOTH ankles, each engraved '1000 LB'"),
-    "BRUTO": ("BRUTO, the strongman/thrower (see cast sheet): huge muscular man, shaved head, thick black braided "
-              "beard, warm tan skin, olive-green singlet (#5f7a3a), brown leather lifting belt, chalk on his hands, "
-              "cocky grin"),
+    "BRUTO": ("BRUTO, the strongman/thrower (see cast sheet): big, strong man drawn with SIMPLE broad shapes (not a "
+              "bodybuilder: no individual muscle lines), shaved head, short thick black beard with one braid, warm tan skin, "
+              "olive-green singlet (#5f7a3a), brown leather lifting belt, chalk on his hands, cocky grin"),
     "VELOZ": ("VELOZ, the sprinter (see cast sheet): lean athletic young man, short platinum hair, electric-purple "
               "and white track jacket (#6b3fa0 / #ffffff), confident smirk"),
     "ALTA": ("ALTA, the tall one (see cast sheet): extremely tall slender woman, high black bun, deep brown skin, "
              "teal-and-orange jersey (#1f8a8a / #e8822e)"),
-    "COLOSSO": ("COLOSSO, the giant (see cast sheet): enormous man, twice the width of a normal athlete, "
-                "semi-realistic proportions, short black flat-top haircut, dark stubble, calm serious face, "
-                "slate-grey sleeveless compression top and charcoal track pants (#5a616c / #2e3440)"),
+    "COLOSSO": ("COLOSSO, the giant (see cast sheet): the tallest and heaviest athlete, drawn as one heavy simple silhouette "
+                "(no muscle definition), short black flat-top haircut, calm serious face, slate-grey sleeveless top and "
+                "charcoal track pants (#5a616c / #2e3440)"),
     "JUIZ": ("the STARTER, an older official (see cast sheet): white cap, beige jacket, grey moustache, "
              "holds a starting pistol or a red flag"),
 }

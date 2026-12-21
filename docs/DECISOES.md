@@ -60,3 +60,11 @@
 - Pedido de estudo de produção amadora × profissional usando filmes da Marvel, com teorias validadas da indústria
   (**na fila**; os filmes precisam ser fornecidos pelo usuário: o YouTube bloqueia o download aqui e há direitos autorais):
   > "Você vai pegar os filmes da marvel e ver tudo o que tem nele. Separando em cada uma das divisões que você fez e completar no nosso arquivo. Eu quero que você entenda a diferenca de uma producao amadora de uma profissional. O que uma tem que a outra nao tem? porque? qual a diferença entre elas? Busque teorias validadas na industria cinematografica sobre todas essas informacoes"
+- Etapa 0 da v4: juiz "acertou ou está bem próximo"; os 4 atletas ficaram em estilo diferente. Causa: minhas instruções
+  (4 personagens numa edição, ficha v2 anexada transferindo estilo, "huge/enormous" puxando anatomia de fisiculturista),
+  somadas ao limite do modelo em edições grandes. Corrigido na v4.1 (um personagem por edição, sem anexos em outro estilo,
+  âncora nas pessoas intactas, designs com formas simples):
+  > "Na imagem dos 4 atletas chegando, o estilo deles ficou diferente. Na imagem do velho da bandeira, ele acertou ou está bem próximo. A falha é do GPT ou suas instruções estão incompletas?"
+- Hipótese do usuário, confirmada por medição (personagem com 4–5x mais contorno e muito mais nítido que o fundo):
+  personagens e cenário são camadas diferentes. Proposta de produção em camadas (v5), **aguardando o ok do usuário**:
+  > "Os bonecos não são gerados como imagem? Acho que é isso. O que você acha? Só os cenários são imagens?"
