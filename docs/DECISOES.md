@@ -271,3 +271,5 @@
   escrito. Criei `producao-visual/referencias/licoes-geracao-imagem.md` (14 lições com evidência), lido antes de cada
   prompt novo. Proposta, aguardando aprovação.
 - **Lições aprovadas (22/12/2026):** "Aprovar e gerar B5". `licoes-geracao-imagem.md` passa a valer, agora com L15 e L16.
+- **Reabrir a sessão local (22/12/2026):** "Reabrir sessao local". Serve para o render do piloto do plano 40 (projeto
+  what-if-producao-3d).

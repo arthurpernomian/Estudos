@@ -20,6 +20,8 @@ _Última atualização: 22/12/2026 (sessão da nuvem session_013mA3F74U4j2e32Pb5
   `producao-visual/referencias/recriacao-limites-e-linguagens.md` (proposta).
 
 ## Onde parou
+- **22/12, projeto what-if-producao-3d:** o piloto do plano 40 em 3D (BRUTO + cena three.js) está pronto para render. A
+  sessão local renderiza (ver `producao/web/plano40/README.md` daquele repositório).
 - **22/12, base e molde.**
   - Pacote v2.10 do GPT fundido, sem cópia cega: 14 arquivos mantidos (o v2.10 desfazia as correções aprovadas);
     registro em `producao-visual/referencias/estudos/revisoes/2026-12-22-gpt-v2.10/verificacao.md`.
