@@ -270,3 +270,4 @@
 - **Pergunta do usuário (22/12/2026):** "Você está aprendendo com a geração de imagens?" Resposta: só aprendo o que fica
   escrito. Criei `producao-visual/referencias/licoes-geracao-imagem.md` (14 lições com evidência), lido antes de cada
   prompt novo. Proposta, aguardando aprovação.
+- **Lições aprovadas (22/12/2026):** "Aprovar e gerar B5". `licoes-geracao-imagem.md` passa a valer, agora com L15 e L16.
