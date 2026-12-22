@@ -76,3 +76,7 @@ Palavras do usuário: "Nunca mais faça isso! SE VOCÊ SABE QUE ESTÁ ERRADA, PO
 2. Nunca entregar como avanço algo que eu sei que está abaixo do pedido. Cada entrega é comparada com o **original e com o
    nível pedido**, nunca com a versão anterior.
 3. Pesquisa só conta com fonte aberta e citada. O que vem de memória é marcado "de memória, não conferido".
+
+## Regra fixa: entregar em arquivo (usuário, 22/12/2026)
+Palavras do usuário: "mande em forma de arquivo sempre. Já falei que não quero texto solto".
+Prompts, moldes, relatórios e qualquer texto para o usuário usar vão como arquivo enviado (SendUserFile), não colados no chat.

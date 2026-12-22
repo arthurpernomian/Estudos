@@ -234,3 +234,7 @@
   > "está muito ruim, longe dos parametros de referencia. Eu acho que voce não está sabendo pedir e gerar o prompt certo. Vamos arrumar isso. Como criar o prompt perfeito para uma geração de imagens. Partindo do pressuposto que voce conseguiu extrair as informacoes do vídeo referencia. Faça o prompt extremamente detalhado"
   Feito: proposta `producao-visual/referencias/metodo-prompt-imagem.md` (12 regras e diagnóstico dos erros) e prompt v3 do
   BRUTO no projeto what-if-producao-3d (`producao/higgsfield/prompt-bruto-v3.md`). Nada gerado; aguardando o usuário.
+- **Entregas sempre em arquivo (22/12/2026)**, palavras do usuário:
+  > "eu quero o prompt bruto, não esse que já está personalizado. Quero o molde que você usou para preencher essas informações. mande em forma de arquivo sempre. Já falei que não quero texto solto"
+  Regra: prompts, moldes e textos para o usuário vão como arquivo (SendUserFile), não colados no chat.
+  Feito: `producao-visual/referencias/molde-prompt-personagem.md` (molde vazio com a tabela de origem de cada campo).
