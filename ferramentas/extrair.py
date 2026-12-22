@@ -35,7 +35,7 @@ from pathlib import Path
 
 import numpy as np
 
-VERSAO = "1.1"
+VERSAO = "1.3"
 RAIZ = Path(__file__).resolve().parent.parent
 MODELO = RAIZ / "producao-visual" / "modelos" / "checklist.yaml"
 
@@ -171,20 +171,59 @@ def detectores_visuais(video):
 
 
 # ----------------------------------------------------------------- 3. visual
-def amostrar_visual(video, fps_amostra=5.0):
-    """Série temporal: brilho, contraste, saturação, matiz e movimento (fluxo óptico)."""
+def para_bgr(quadro):
+    frame = quadro.to_ndarray(format="bgr24")
+    rotacao = quadro.rotation % 360
+    if rotacao in (90, 180, 270):
+        frame = np.rot90(frame, int(rotacao // 90)).copy()
+    return frame
+
+
+def amostrar_visual(video, fps_amostra=5.0, *, limites=None, pasta=None, chaves=None):
+    """Usa o PTS do quadro apresentado. Amostra o primeiro quadro de cada janela, sem inventar tempos."""
+    import av
     import cv2
-    cap = cv2.VideoCapture(str(video))
-    fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
-    passo = max(1, int(round(fps / fps_amostra)))
-    serie, anterior, i = [], None, 0
-    while True:
-        if not cap.grab():
-            break
-        if i % passo == 0:
-            ok, frame = cap.retrieve()
-            if not ok:
-                break
+    if not np.isfinite(fps_amostra) or fps_amostra <= 0:
+        raise ValueError("A taxa de amostragem precisa ser positiva e finita")
+    from bisect import bisect_right
+    serie, anterior, ultimo, janela = [], None, None, None
+    melhor = None
+    if limites is not None and (pasta is None or chaves is None or chaves):
+        raise ValueError("O registro dos quadros-chave exige pasta e uma lista vazia")
+
+    def salvar(candidato):
+        n, distancia, i, t, quadro = candidato
+        if not cv2.imwrite(str(Path(pasta) / f"q{n}.png"), para_bgr(quadro)):
+            raise OSError(f"Falha na gravação do quadro-chave do plano {n}")
+        chaves.append({"plano": n, "quadro_base_zero": i, "t": t, "distancia_ao_meio_s": round(distancia, 9)})
+
+    with av.open(str(video)) as container:
+        origem = (container.start_time or 0) / av.time_base
+        for i, quadro in enumerate(container.decode(video=0)):
+            if quadro.pts is None or quadro.time_base is None:
+                raise ValueError(f"Quadro {i} sem tempo de apresentação. Audite a linha do tempo antes de medir.")
+            pts = float(quadro.pts * quadro.time_base)
+            t = round(pts - origem, 9)
+            if ultimo is not None and t < ultimo:
+                raise ValueError(f"Tempo de apresentação regressivo no quadro {i}")
+            ultimo = t
+            if t < 0:
+                continue
+            # O CSV guarda milissegundos. Tolera até meio milissegundo de arredondamento no corte.
+            if limites is not None:
+                n = bisect_right(limites, t + 0.0005)
+                if 0 < n < len(limites):
+                    if melhor is not None and melhor[0] != n:
+                        salvar(melhor)
+                        melhor = None
+                    d = abs(t - (limites[n-1] + limites[n]) / 2)
+                    if melhor is None or d < melhor[1] - 1e-8:
+                        melhor = (n, d, i, t, quadro)
+            atual = int(np.floor(t * fps_amostra + 1e-8))
+            if janela == atual:
+                continue
+            janela = atual
+            frame = para_bgr(quadro)
             h, w = frame.shape[:2]
             peq = cv2.resize(frame, (160, max(2, int(160 * h / w))), interpolation=cv2.INTER_AREA)
             cinza = cv2.cvtColor(peq, cv2.COLOR_BGR2GRAY)
@@ -197,19 +236,20 @@ def amostrar_visual(video, fps_amostra=5.0):
             ang = hsv[..., 0].astype(float) * 2 * np.pi / 180
             peso = hsv[..., 1].astype(float) + 1e-6
             matiz = (np.degrees(np.arctan2((np.sin(ang) * peso).sum(), (np.cos(ang) * peso).sum())) + 360) % 360
-            serie.append({"t": i / fps, "luma": float(cinza.mean()), "contraste": float(cinza.std()),
+            serie.append({"t": t, "quadro_base_zero": i, "pts_s": pts,
+                          "intervalo_s": round(t - serie[-1]["t"], 9) if serie else None,
+                          "luma": float(cinza.mean()), "contraste": float(cinza.std()),
                           "saturacao": float(hsv[..., 1].mean()), "matiz": float(matiz), "movimento": mov})
             anterior = cinza
-        i += 1
-    cap.release()
+        if melhor is not None:
+            salvar(melhor)
+    if limites is not None:
+        sem_quadro = set(range(1, len(limites))) - {q["plano"] for q in chaves}
+        if sem_quadro:
+            raise ValueError(f"Planos sem quadro de apresentação. Confira a lista de cortes e os PTS de {sorted(sem_quadro)}")
+    if not serie:
+        raise ValueError("Nenhum quadro com tempo de apresentação utilizável")
     return serie
-
-
-def extrair_quadro(video, t, destino, largura=None):
-    vf = ["-vf", f"scale={largura}:-2"] if largura else []
-    rodar(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{t:.3f}", "-i", str(video),
-           "-frames:v", "1", *vf, "-q:v", "3", str(destino)])
-    return Path(destino).exists()
 
 
 def paleta(img_rgb, k=5, amostras=6000, semente=0):
@@ -231,7 +271,7 @@ def assinatura(img_bgr):
 
 
 def ocr(caminho):
-    """Texto na tela de um quadro. Tenta a imagem em cinza e invertida e fica com a leitura mais longa."""
+    """Texto na tela de um quadro. Tenta a imagem em cinza e invertida e fica com a maior confiança média."""
     if not shutil.which("tesseract"):
         return None
     import cv2
@@ -242,22 +282,26 @@ def ocr(caminho):
         img = cv2.resize(img, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
     melhor, melhor_conf = "", -1.0
     for variante in (img, 255 - img):
-        base = str(caminho) + ".ocr"
-        cv2.imwrite(base + ".png", variante)
-        rodar(["tesseract", base + ".png", base, "-l", "por+eng", "--psm", "11", "tsv"])
+        # Solicita TSV diretamente. Algumas instalações contêm os idiomas mas não o arquivo configs/tsv.
+        ok, png = cv2.imencode(".png", variante)
+        if not ok:
+            raise RuntimeError(f"Falha ao preparar {caminho} para o OCR")
+        r = subprocess.run(["tesseract", "stdin", "stdout", "-l", "por+eng", "--psm", "11",
+                            "-c", "tessedit_create_tsv=1"], input=png.tobytes(), capture_output=True)
+        linhas = r.stdout.decode("utf-8", errors="replace").splitlines()
+        if r.returncode or not linhas or not linhas[0].startswith("level\tpage_num"):
+            msg = r.stderr.decode("utf-8", errors="replace").strip()
+            raise RuntimeError(f"Tesseract sem saída TSV válida. Confira os idiomas por e eng. {msg}")
         palavras, confs = [], []
-        if os.path.exists(base + ".tsv"):
-            for linha in open(base + ".tsv", encoding="utf-8", errors="replace").read().splitlines()[1:]:
-                c = linha.split("\t")
-                if len(c) == 12 and len(re.sub(r"\W", "", c[11])) >= 2:
-                    try:
-                        conf = float(c[10])
-                    except ValueError:
-                        continue
-                    if conf >= 20:
-                        palavras.append(c[11].strip()); confs.append(conf)
-            os.remove(base + ".tsv")
-        os.remove(base + ".png")
+        for linha in linhas[1:]:
+            c = linha.split("\t")
+            if len(c) == 12 and len(re.sub(r"\W", "", c[11])) >= 2:
+                try:
+                    conf = float(c[10])
+                except ValueError:
+                    continue
+                if conf >= 20:
+                    palavras.append(c[11].strip()); confs.append(conf)
         # fica com a variante (normal ou invertida) em que o OCR tem mais confiança
         media = float(np.mean(confs)) if confs else -1.0
         if media > melhor_conf:
@@ -627,7 +671,7 @@ def main():
     ap.add_argument("--cortes-conferidos", help="CSV (tempo, conferido=sim/nao) com os cortes conferidos por pessoa; "
                     "substitui a detecção automática na divisão em planos (a detecção continua registrada em visual.json)")
     ap.add_argument("--sem-transcricao", action="store_true")
-    ap.add_argument("--modelo-whisper", default="small", help="tiny, base, small, medium, large-v3 (maior = melhor e mais lento)")
+    ap.add_argument("--modelo-whisper", default=os.environ.get("WHISPER_MODEL") or "small", help="Nome do modelo ou diretório local. Aceita também WHISPER_MODEL.")
     ap.add_argument("--idioma", default=None, help="idioma da fala (pt, en, es...); sem isso, detecta sozinho")
     a = ap.parse_args()
     video, saida = Path(a.video), Path(a.saida)
@@ -664,27 +708,40 @@ def main():
         vis["cortes_conferidos_de"] = str(a.cortes_conferidos)
         cortes = sorted(t for t in conf if 0.05 < t < dur - 0.05)
     etapa("série visual (brilho, cor, movimento)")
-    serie = amostrar_visual(video)
+    limites = [0.0] + cortes + [dur]
+    vis["quadros_chave"] = []
+    serie = amostrar_visual(video, limites=limites, pasta=tmp, chaves=vis["quadros_chave"])
+    vis["amostragem_visual"] = {"taxa_alvo_hz": 5.0, "origem": "PTS menos início do contêiner",
+                               "metodo": "primeiro quadro de cada janela com imagem",
+                               "movimento": "magnitude média do fluxo em pixels entre amostras, largura de 160 px",
+                               "amostras": serie}
 
     etapa("planos e quadros-chave (+ OCR)")
     import cv2
-    limites = [0.0] + cortes + [dur]
     planos, hashes, pix_geral = [], [], []
     for n, (ini, fim) in enumerate(zip(limites[:-1], limites[1:]), 1):
-        meio = (ini + fim) / 2
         cheio = Path(tmp) / f"q{n}.png"
-        extrair_quadro(video, meio, cheio)
         nome = f"quadros/plano_{n:03d}.jpg"
         img = cv2.imread(str(cheio))
-        if img is None:  # quadro final às vezes falha; tenta um pouco antes
-            extrair_quadro(video, max(ini, meio - 0.1), cheio); img = cv2.imread(str(cheio))
+        if img is None:
+            raise OSError(f"Quadro-chave ilegível no plano {n}")
         h, w = img.shape[:2]
         cv2.imwrite(str(saida / nome), cv2.resize(img, (480, int(480 * h / w))), [cv2.IMWRITE_JPEG_QUALITY, 85])
         rgb = cv2.cvtColor(cv2.resize(img, (160, int(160 * h / w))), cv2.COLOR_BGR2RGB)
         pal = paleta(rgb)
         pix_geral.append((rgb, fim - ini))
         hashes.append(assinatura(img))
-        am = [s for s in serie if ini <= s["t"] < fim] or [min(serie, key=lambda s: abs(s["t"] - meio))]
+        am = [s for s in serie if ini <= s["t"] + 0.0005 < fim]
+        vis["quadros_chave"][n-1]["amostras_regulares"] = len(am)
+        if not am:
+            # Um plano mais curto que a janela pode não ter amostra. Usar a própria imagem, sem fluxo entre planos.
+            g = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
+            hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
+            ang = hsv[..., 0].astype(float) * 2 * np.pi / 180
+            peso = hsv[..., 1].astype(float) + 1e-6
+            matiz = np.degrees(np.arctan2((np.sin(ang) * peso).sum(), (np.cos(ang) * peso).sum())) % 360
+            am = [{"luma": float(g.mean()), "contraste": float(g.std()), "saturacao": float(hsv[..., 1].mean()),
+                   "matiz": float(matiz), "movimento": None}]
         movs = [s["movimento"] for s in am[1:] if s["movimento"] is not None]  # ignora a amostra que cruza o corte
         planos.append({"n": n, "inicio": round(ini, 3), "fim": round(fim, 3), "duracao": round(fim - ini, 3),
                        "quadro": nome, "luma": round(float(np.mean([s["luma"] for s in am])), 1),

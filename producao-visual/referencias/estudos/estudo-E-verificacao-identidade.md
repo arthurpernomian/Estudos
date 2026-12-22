@@ -158,12 +158,40 @@ Para cada métrica: **o que mede**, **com o que se correlaciona**, **onde falha*
 | C08 | **Calibração contra o decisor** | A medida concorda com quem aprova? | Correlação de postos (Spearman, Kendall), acerto em pares, AUC — sempre em rodada nova | Que concorda com o público | Proposta da seção 8 |
 | C09 | **Escolha de limiar** | Qual valor separa "passa" de "volta"? | Curva ROC na rodada de teste; custo de cada erro | Que o limiar vale em outro vídeo | Nenhum limiar do `estilo.py` separa todo original de todo erro |
 | C10 | **Âncoras de escala** | O que é "idêntico", "mesmo estilo" e "outro estilo" para esta medida? | Medir original × ele mesmo recodificado; original × outro plano do mesmo estilo; original × anti-exemplo | — | Seção 7: sem âncoras, 0,79 de SSIM parecia "razoável" |
-| C11 | **Gabarito humano em material real** | A detecção automática acerta em vídeo real? | Marcar à mão (cortes, texto) e comparar | — | Pendente: só existe a lista de 48 cortes conferidos |
+| C11 | **Gabarito humano em material real** | A detecção automática acerta em vídeo real? | Marcar à mão (cortes, texto) e comparar | — | O CSV contém 47 cortes aceitos e seis rejeições em 53 candidatos. O vídeo e a lista foram conferidos nesta rodada. O conjunto depende dos candidatos propostos pelo detector. |
 | C12 | **Recalibração por mudança** | Mudou código, versão de biblioteca ou modelo? | Rodar de novo C01–C04 | — | Regra 3 da proposta de fontes e métodos (`CLAUDE.md`) |
 | C13 | **Lei de Goodhart** (Strathern 1997, *não conferido*) | O processo passou a otimizar a medida e não a qualidade? | Variar as medidas; manter o olho humano no fim | — | Risco real: gerar até o `estilo.py` dar 1,00 |
 | C14 | **Rotulagem da evidência** | Cada afirmação diz de onde veio? | Observado, medido, inferido, indeterminado, proposto | — | `verificar_ficha.py` cobra evidência e conferência |
 
 **Regra prática:** uma medida só vira **portão** depois de passar por C03 (invariância), C04/C05 (rodada nova e sem vazamento), C06/C07 (pela razão certa) e C08 (concorda com o decisor em material novo). Antes disso, ela é **triagem** ou **indício**.
+
+---
+
+### 5.1. Sensibilidade nos 53 quadros de arquivo
+
+**Rodada de 21/12/2026, pacote 2.10 do GPT (recebido e conferido contra os dados do pacote em 22/12/2026).** A calibração audiovisual passou nas 39 checagens do vídeo sintético e suas variantes. Nos testes de imagem, as duas versões do plano 31 responderam como esperado nos cinco controles. Para verificar se o resultado se mantinha, reaplicamos os cinco controles aos 53 arquivos distintos disponíveis. Os dois planos 31 pertencem a esse conjunto. Uma mesma cena pode aparecer várias vezes, por isso a contagem descreve este material e não estima acurácia em outros vídeos.
+
+| Alteração aplicada | O que deveria ocorrer | Resultado observado |
+|---|---|---|
+| Recorte central de 92% em cada dimensão e JPEG 70 | Aceitar a variação leve | 51 de 53 aceitos. Os planos 22 e 23 da v4 saíram da faixa de sombreamento |
+| Saturação multiplicada por 1,6 | Alertar em saturação | 53 de 53 |
+| Acréscimo de 45 níveis por canal, limitado ao teto digital | Alertar em brilho | 48 de 53 |
+| Suavização e redução dos níveis de cor | Alertar em sombreamento suave | 48 de 53 |
+| Contornos escurecidos e engrossados | Alertar em contorno escuro | 52 de 53 |
+
+**Separe a decisão da causa.** As quatro alterações fortes geraram alertas em todos os 212 ensaios. Em 11, só outras medidas saíram da faixa. Com os recortes leves, houve 263 decisões gerais esperadas em 265 controles. Exigir também a medida prevista reduz o total para 252. Para registrar uma alteração forte como acerto específico, a medida-alvo deve falhar. Uma segunda medida pode falhar junto.
+
+**Exemplo de leitura.** No plano 22, o acréscimo de 45 níveis levou o brilho médio de 201,3 para 229,7. O aumento observado ficou em 14% e a tolerância local é de 20%. O verificador sinalizou saturação e contorno escuro. Se o artista alterar apenas o contorno por causa desse alerta, poderá afastar a reprodução da referência. Examine a exposição junto com a saturação, o recorte e as áreas que atingiram o teto. Use os alertas para orientar a inspeção. Mantenha o limite até validar uma mudança em cenas independentes.
+
+Os cinco controles passam por JPEG de qualidade 70. A variação de recorte também altera a escala. O ensaio mede a resposta ao conjunto dessas mudanças, sem isolar o efeito de cada uma. A tabela completa está em `validacao/lote.csv` (pacote 2.10, fora do git). O programa `ferramentas/testar_lote_imagem.py` repete a rodada quando a pasta `validacao/` do pacote está presente. Os resultados de avaliação humana do estudo anterior continuam separados.
+
+---
+
+### 5.2. Conferência com os tempos originais
+
+O vídeo fornecido permitiu extrair um quadro de cada um dos 48 planos do primeiro minuto. Aplique os mesmos cinco controles e registre tanto a decisão como a medida que a motivou. A decisão geral coincidiu em 238 dos 240 casos. A resposta específica coincidiu em 228. A ferramenta rejeitou as 192 alterações fortes e também dois recortes leves, dos planos 5 e 23. Em três clareamentos e sete reduções de gradiente, houve alerta por outra medida.
+
+As seleções antiga e nova usam a mesma obra e compartilham cenas. Não some os dois resultados como amostras independentes. Use a nova seleção para conferir os planos e o inventário antigo para reproduzir o diagnóstico de arquivo. Relatórios em `validacao/what-if/quadros/` (pacote 2.10, fora do git).
 
 ---
 
@@ -220,6 +248,8 @@ Identidade é o que permite reconhecer a série sem ver o logo. Ela vive em trê
 O método deste estudo é testado em vídeos reais, cada um num anexo de caso em `casos/<video>/estudo-E.md`.
 Casos feitos: What If, 1º minuto (`casos/what-if/estudo-E.md`; medições em `evidencias/E/`). O caso tem só 2 veredictos do usuário
 sobre imagens paradas: serve de exemplo do método, não para generalizar.
+
+**Conferência do pacote 2.10 do GPT (recebido em 22/12/2026; texto do GPT, números conferidos contra os dados do pacote em `revisoes/2026-12-22-gpt-v2.10/verificacao.md`).** No quadro do juiz, a semelhança estrutural (SSIM) foi 0,963 na imagem inteira e 0,669 na caixa estimada da cabeça. No elenco, o valor global foi 0,794. O fundo compartilhado pode elevar substancialmente a nota do quadro. Para decisões sobre o desenho, examine também regiões definidas antes da comparação. Na tabela histórica do anexo E, §7.1, leia “9 de 47 cortes perdidos” onde consta “9 de 48”. Há 48 planos. Os julgamentos citados continuam históricos. Ver `casos/what-if/CONFERENCIA.md`.
 
 ## 8. Protocolo de avaliação humana para calibrar as ferramentas
 

@@ -425,6 +425,8 @@ marcas recorrentes "may occasionally struggle"; "composition control" em layouts
 O método deste estudo é testado em vídeos reais, cada um num anexo de caso em `casos/<video>/estudo-F.md`.
 Casos feitos: What If, 1º minuto (`casos/what-if/estudo-F.md`). As imagens v1, v2 e v4 estão no repositório; as da v5 não estão (o anexo registra isso). As rodadas ainda não foram refeitas por outra pessoa.
 
+**Conferência do pacote 2.10 do GPT (recebido em 22/12/2026; texto do GPT, números conferidos contra os dados do pacote em `revisoes/2026-12-22-gpt-v2.10/verificacao.md`).** Comparamos as três imagens v4 disponíveis com os quadros 47, 40 e 4 nas áreas descritas no anexo F, §9.3. A diferença absoluta média fora da seleção foi 3,93 níveis no juiz, 4,64 no céu do elenco e 8,12 no Maru, na escala de 0 a 255. No Maru, o vermelho subiu em média 7,11 níveis e o verde 9,45. Para separar uma mudança de cor de um deslocamento geométrico, examine bordas e superfícies uniformes separadamente. O controle de reamostragem e compressão quantifica parte da mudança. A comparação não permite atribuir toda a diferença a uma etapa interna do gerador. Ver `casos/what-if/CONFERENCIA.md`.
+
 ## 10. Do problema visível à correção
 
 | Sinal | Limite provável | Correção a testar | Como conferir |

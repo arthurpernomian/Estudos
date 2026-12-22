@@ -11,7 +11,6 @@ Rode sempre que mudar o extrator ou o ambiente. Sai com código 0 se tudo passar
 """
 import copy
 import json
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -66,7 +65,7 @@ def gerar(pasta, nome="calibracao", diferente=False):
             ff("-f", "lavfi", "-i", f"{src}:d={d}", *(["-vf", filt] if filt else []),
                "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast", str(p))
         partes.append(p)
-    (pasta / "lista.txt").write_text("".join(f"file '{p}'\n" for p in partes))
+    (pasta / "lista.txt").write_text("".join(f"file '{p.name}'\n" for p in partes))
     ff("-f", "concat", "-safe", "0", "-i", str(pasta / "lista.txt"), "-c", "copy", str(pasta / "video.mp4"))
     voz = pasta / "voz.wav"
     subprocess.run(["espeak-ng", "-v", "pt-br", "-s", "150", "-w", str(voz), FRASE], check=True)
@@ -84,12 +83,15 @@ def gerar(pasta, nome="calibracao", diferente=False):
 
 
 def main():
-    base = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tempfile.mkdtemp(prefix="calib-"))
+    base = Path(sys.argv[1]).expanduser().resolve() if len(sys.argv) > 1 else Path(tempfile.mkdtemp(prefix="calib-"))
     base.mkdir(parents=True, exist_ok=True)
     print(f"pasta de trabalho: {base}")
+    if any((base / nome).exists() for nome in ("extracao", "calibracao", "comp-igual", "comp-diferente",
+                                                "diferente", "copia.mp4", "padrao-cumpre.yaml",
+                                                "padrao-viola.yaml", "id-cumpre", "id-viola", "calibracao-resultado.md")):
+        sys.exit("A pasta já contém saídas da calibração. Use uma pasta nova para preservar os resultados.")
     video = gerar(base)
     saida = base / "extracao"
-    shutil.rmtree(saida, ignore_errors=True)
     r = subprocess.run([sys.executable, str(AQUI / "extrair.py"), str(video), str(saida), "--idioma", "pt"], capture_output=True, text=True)
     print(r.stdout[-800:], r.stderr[-1500:])
 
@@ -99,6 +101,8 @@ def main():
         res.append((nome, bool(ok), det)); print(("✅" if ok else "❌"), nome, det)
 
     chk("extrator terminou com todas as checagens internas ok", r.returncode == 0, f"código {r.returncode}")
+    if r.returncode != 0:
+        sys.exit("Extração incompleta. Veja o erro acima.")
     meta = json.loads((saida / "metadados.json").read_text())["resumo"]
     planos = list(__import__("csv").DictReader(open(saida / "planos.csv", encoding="utf-8")))
     audio = json.loads((saida / "audio.json").read_text())
@@ -186,6 +190,8 @@ def main():
                     "-c:a", "aac", "-b:a", "96k", str(copia)], check=True)
     rc = subprocess.run(comp + [str(saida), str(copia), str(base / "comp-igual"), "--idioma", "pt", "--sem-video"],
                         capture_output=True, text=True)
+    if rc.returncode != 0:
+        sys.exit("Falha no comparador. " + rc.stderr[-1500:])
     cj = json.loads((base / "comp-igual" / "comparacao.json").read_text())
     ruins = [m["medida"] for m in cj["medidas"] if m["status"] == "❌"]
     chk("comparador: cópia recodificada não tem nenhum ❌", not ruins, str(ruins))
@@ -196,6 +202,8 @@ def main():
     dif = gerar(base, "diferente", diferente=True)
     rd = subprocess.run(comp + [str(saida), str(dif), str(base / "comp-diferente"), "--idioma", "pt"],
                         capture_output=True, text=True)
+    if rd.returncode != 0:
+        sys.exit("Falha no comparador. " + rd.stderr[-1500:])
     dj = json.loads((base / "comp-diferente" / "comparacao.json").read_text())
     med = {m["medida"]: m for m in dj["medidas"]}
     falt = med.get("cortes do original sem par", {}); sob = med.get("cortes a mais na recriação", {})
@@ -207,9 +215,10 @@ def main():
         p3.get("delta_e", 0) > 30 and max(outros) < 5, f"plano 3 ΔE {p3.get('delta_e')}, outros máx {max(outros)}")
     lu = med.get("loudness integrado (LUFS)", {})
     chk("comparador mede o áudio 6 dB mais baixo (−6 ± 0,5 LU)", abs(float(lu.get("diferenca", 0)) + 6) <= 0.5, str(lu.get("diferenca")))
+    bpm_status = med.get("BPM", {}).get("status", "ausente")
+    texto_status = med.get("texto na tela (semelhança)", {}).get("status", "ausente")
     chk("comparador não acusa o que não mudou (BPM e texto ✅)",
-        med["BPM"]["status"] == "✅" and med["texto na tela (semelhança)"]["status"] == "✅",
-        f"BPM {med['BPM']['status']} texto {med['texto na tela (semelhança)']['status']}")
+        bpm_status == "✅" and texto_status == "✅", f"BPM {bpm_status} texto {texto_status}")
     chk("comparador gera o vídeo lado a lado", (base / "comp-diferente" / "lado-a-lado.mp4").exists())
 
     # ---------------- verificador de identidade
@@ -244,7 +253,7 @@ def main():
     print(f"\nCalibração: {ok}/{len(res)} checagens ok")
     (base / "calibracao-resultado.md").write_text(
         "# Resultado da calibração\n\n| checagem | ok | detalhe |\n|---|---|---|\n"
-        + "".join(f"| {n} | {'✅' if o else '❌'} | {str(d)[:120].replace('|', '/')} |\n" for n, o, d in res), encoding="utf-8")
+        + "".join(f"| {n} | {'✅' if o else '❌'} | {str(d).replace(str(base) + '/', '').replace('|', '/')} |\n" for n, o, d in res), encoding="utf-8")
     sys.exit(0 if ok == len(res) else 1)
 
 

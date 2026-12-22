@@ -523,6 +523,10 @@ olhar 7%, plano 2D 5%, espaço 3D 4%). Use como lembrete de prioridade, não com
 O método deste estudo é testado em vídeos reais, cada um num anexo de caso em `casos/<video>/estudo-D.md`.
 Casos feitos: What If, 1º minuto (`casos/what-if/estudo-D.md`), com script e resultados em `evidencias/D/` (`analise_texto.py`, `metricas_min1.json`, `metricas_video_inteiro.json`, transcrição automática). O vídeo fica fora do git por regra do projeto; para repetir as medições é preciso baixá-lo de novo.
 
+**Conferência do pacote 2.10 do GPT (recebido em 22/12/2026; texto do GPT, números conferidos contra os dados do pacote em `revisoes/2026-12-22-gpt-v2.10/verificacao.md`).** O anexo e a mídia foram recuperados. A nova transcrição do recorte tem 157 palavras pela separação por espaços e 159 entradas com tempo. As entradas do transcritor podem subdividir uma palavra escrita. A mesma janela na transcrição do filme inteiro contém 158 entradas iniciadas antes de 60 s. Registre o tipo de contagem, a janela, o idioma e se o modelo processou o trecho separado ou a obra completa.
+
+Em 47 cortes conferidos, 16 caem estritamente no interior de um intervalo de palavra. Excluir 30 ms de cada extremidade reduz esse total a 15. Com 50 ms o total é 11, com 100 ms é quatro. Uma margem maior também elimina palavras curtas do conjunto elegível. Para comparar com uma distribuição de cortes ao acaso, aplique a mesma margem à duração ocupada e aos cortes. A posição em relação à fala permanece sujeita à escuta e à confirmação dos tempos. Detalhes em `casos/what-if/CONFERENCIA.md`.
+
 ## 8. Modelo de entrega para outra IA
 
 ### Para análise de referência (texto)

@@ -11,6 +11,8 @@ Use esta Bíblia para analisar referências, planejar uma gravação ou animaç�
 
 Os Estudos A (imagem) e B (som) partem do texto escrito pelo usuário (edição 1.0, guardada intacta). As correções desta edição, incluindo as da revisão de 21/12/2026, foram **aprovadas pelo usuário em 21/12/2026** (registro em `docs/DECISOES.md`). As notas de proposta e os testes antigos registram o histórico dos estudos. Aceitar uma produção exige evidência daquela produção: os exemplos desta Bíblia não substituem as referências que faltam. Os critérios de qualidade dos estudos estão em `estudos/padrao-de-estudo.md` (v2.0, em vigor desde 21/12/2026; a v1 fica como histórico) e os testes de caso ficam em `estudos/casos/`.
 
+A conferência do pacote 2.10 do GPT (recebido em 22/12/2026) acrescentou uma nova calibração com o vídeo original do caso What If: ver o Estudo E, §5.1 e §5.2, e `estudos/casos/what-if/CONFERENCIA.md`. As medições, os vídeos de controle e a página `RESULTADOS.html` do pacote ficam fora do git; o registro da fusão está em `estudos/revisoes/2026-12-22-gpt-v2.10/verificacao.md`.
+
 ## 1. O que permanece em qualquer produção
 
 | Critério permanente | O que pode variar | Como conferir |
@@ -234,7 +236,7 @@ Uma troca de foco, conhecida como rack focus, pode transferir a atenção sem de
 O objetivo aqui é separar o que se move por conta própria (o personagem) do que se move porque a câmera se mexeu (o cenário inteiro).
 
 1. **Escolha os pontos.** Em cada objeto que importa, escolha um ponto fácil de reconhecer (um olho, a ponta de um pé). No cenário, escolha vários pontos parados, de preferência em profundidades diferentes (um perto, um no meio, um ao fundo). Anote quando um ponto some atrás de algo (oclusão) ou quando o rastreio se perde.
-2. **Registre o tempo certo de cada quadro.** Para cada ponto e cada quadro, anote: identificação do ponto, camada (personagem, cenário próximo, fundo), instante, posição x e y, largura, altura e confiança. O instante deve ser o PTS (*presentation timestamp*, o momento em que o quadro deve aparecer na tela), lido com `ffprobe -show_frames` ou com `ferramentas/auditar_midia.py`. Não calcule o instante como "número do quadro ÷ taxa de quadros": em vídeo de taxa variável (VFR, comum em gravações de celular e de tela), essa conta pode deslocar eventos no tempo. Se não houver tempo confiável, descreva só a ordem dos acontecimentos e marque o resultado como aproximado.
+2. **Registre o tempo certo de cada quadro.** Para cada ponto e cada quadro, anote: identificação do ponto, camada (personagem, cenário próximo, fundo), instante, posição x e y, largura, altura e confiança. O instante deve ser o PTS (*presentation timestamp*, o momento em que o quadro deve aparecer na tela), lido com `ffprobe -show_frames` ou com `ferramentas/auditar_midia.py`. Não calcule o instante como "número do quadro ÷ taxa de quadros": em vídeo de taxa variável (VFR, comum em gravações de celular e de tela), essa conta pode deslocar eventos no tempo. Desde o pacote 2.10 (22/12/2026), o extrator 1.3 (`ferramentas/extrair.py`) registra em `visual.json` o PTS, o índice do quadro e o intervalo entre amostras. Confira esse intervalo antes de comparar a intensidade do movimento: o mesmo deslocamento de seis pixels em 0,6 s e em 0,2 s indica velocidades diferentes. Se não houver tempo confiável, descreva só a ordem dos acontecimentos e marque o resultado como aproximado.
 3. **Converta para porcentagem da tela.** Posição horizontal = 100 × x ÷ largura da imagem; vertical = 100 × y ÷ altura. Assim, vídeos de tamanhos diferentes ficam comparáveis.
 4. **Calcule as velocidades.** Velocidade média num eixo = diferença de posição ÷ tempo real entre os dois quadros. Para a velocidade na diagonal, os dois eixos precisam estar na mesma escala (em pixels, corrigindo pixels não quadrados, quando o arquivo os tiver). Aceleração = diferença entre duas velocidades seguidas ÷ tempo entre os meios dos dois intervalos. Diga se suavizou os dados e o que se perdeu com isso.
 
@@ -244,7 +246,7 @@ O objetivo aqui é separar o que se move por conta própria (o personagem) do qu
 | Movimento global (o da câmera, que desloca o cenário inteiro) | Filmagem ou câmera virtual com cenário estável | Medir o movimento do fundo sem o personagem; estimar linhas de fuga e horizonte. Se a distância focal da lente for conhecida em pixels (fx), o campo de visão horizontal é 2 × arctan(largura ÷ (2 × fx)), num modelo de lente simples (pinhole), de memória, não conferido na documentação do OpenCV. Sem essa calibração, várias combinações de lente e posição explicam a mesma imagem: teste mais de uma | O operador ajusta posição, perspectiva e campo de visão antes de recortar | Projetar de novo pontos que não foram usados no ajuste, em várias profundidades, e medir o erro em pixels |
 | Fluxo óptico denso (o movimento de todos os pixels) | Triagem de ação, multidões e efeitos | Comparar regiões e vetores de movimento. O extrator do projeto reduz a imagem para 160 px de largura, tira cerca de cinco amostras por segundo e calcula a média do movimento em pixels por amostra | Ajustar a distribuição de movimentos por camada | Conferir com pontos rastreados à parte e revisar os cortes. O número global mistura câmera, personagem e partículas |
 
-Controle proposto para o rastreio: testar com um quadro parado, com um deslocamento conhecido e com um personagem que se move diante de câmera fixa. Relatar o erro em cada eixo, as perdas e os trechos indeterminados. O extrator atual (`ferramentas/extrair.py`) ainda calcula o tempo das amostras visuais como "índice ÷ taxa de quadros". Para medidas de tempo, use `ferramentas/auditar_midia.py`, que lê os PTS; essa ferramenta é nova e **ainda não foi calibrada** (regra 3 do projeto: nenhum método é aceito sem calibração). [OpenCV](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html) · [Fluxo óptico](https://docs.opencv.org/4.x/d4/dee/tutorial_optical_flow.html) · [FFprobe](https://ffmpeg.org/ffprobe.html) · [OpenTimelineIO](https://opentimelineio.readthedocs.io/en/latest/tutorials/time-ranges.html). OpenTimelineIO aberto e conferido em 21/12/2026; OpenCV e FFprobe citados pela revisão do GPT, não conferidos pelo revisor Claude.
+Controle proposto para o rastreio: testar com um quadro parado, com um deslocamento conhecido e com um personagem que se move diante de câmera fixa. Relatar o erro em cada eixo, as perdas e os trechos indeterminados. Até o extrator 1.1, as amostras visuais usavam "índice ÷ taxa de quadros"; o extrator 1.3 (pacote 2.10, 22/12/2026) passou a ler o PTS de cada quadro e foi recalibrado neste repositório (39/39). Para auditar a linha do tempo de um arquivo, use também `ferramentas/auditar_midia.py`, que lê os PTS; essa ferramenta é nova e **ainda não foi calibrada** (regra 3 do projeto: nenhum método é aceito sem calibração). [OpenCV](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html) · [Fluxo óptico](https://docs.opencv.org/4.x/d4/dee/tutorial_optical_flow.html) · [FFprobe](https://ffmpeg.org/ffprobe.html) · [OpenTimelineIO](https://opentimelineio.readthedocs.io/en/latest/tutorials/time-ranges.html). OpenTimelineIO aberto e conferido em 21/12/2026; OpenCV e FFprobe citados pela revisão do GPT, não conferidos pelo revisor Claude.
 
 ### Montagem e transições
 
@@ -1142,6 +1144,12 @@ Aplicação e resultados num caso real: `casos/what-if/estudo-C.md`.
 O método deste estudo é testado em vídeos reais, cada um num anexo de caso em `casos/<video>/estudo-C.md`.
 Casos feitos: What If, 1º minuto (`casos/what-if/estudo-C.md`), com evidências em `evidencias/C/` (13 imagens anotadas). O vídeo (`min1.mp4`) fica fora do git por regra do projeto; para repetir as medições é preciso baixá-lo de novo.
 
+**Conferência do pacote 2.10 do GPT (recebido em 22/12/2026; texto do GPT, números conferidos contra os dados do pacote em `revisoes/2026-12-22-gpt-v2.10/verificacao.md`).** A versão 2.10 dispõe do vídeo consultado, das marcações e do anexo original. A revisão está em `casos/what-if/CONFERENCIA.md`. Dos 48 planos, sete têm de um a três quadros. Portanto, o recorte com 41 planos considera durações **maiores que três quadros**. Ao arredondar o tempo e procurar o próximo quadro, uma seleção pode invadir o plano seguinte. A comparação das miniaturas encontrou esse indício nos planos 5, 6, 21, 22 e 43 da v4.
+
+Para evitar o problema, delimite cada plano do primeiro quadro até antes do início do próximo. Selecione, entre os quadros exibidos nesse intervalo, o mais próximo do meio. Registre o índice e o tempo de apresentação. A nova extração confirmou 48 de 48 quadros nos respectivos intervalos. A série regular de 5 Hz deixou quatro planos sem amostra. A ferramenta agora usa a própria imagem do plano nessas situações e mantém o movimento indeterminado quando falta um segundo instante. O índice dos quadros (`validacao/what-if/quadros/indice.csv`) está no pacote 2.10, fora do git.
+
+**Limite da inferência.** Poucos quadros quase iguais sustentam a descrição da composição final em movimento. Eles não permitem contar poses individuais nem identificar o programa usado na produção.
+
 ## 10. Modelo de entrega para outra IA
 
 ### Para análise de referência
@@ -1261,7 +1269,7 @@ resultado de busca nesta sessão. "Não conferido" = veio de memória.
 | 3 | Taxonomia completa sem "ideal" | cumprido | §5, 12 tabelas com "funciona em" e "atrapalha em" |
 | 4 | Visões divergentes e limites | cumprido | §6 |
 | 5 | Método passo a passo | cumprido | §7 |
-| 6 | Teste num caso real | cumprido, aguardando aprovação | anexo de caso, com calibração, intervalos, rótulos e evidências em `evidencias/C/` |
+| 6 | Teste num caso real | cumprido, aguardando aprovação | anexo de caso, com calibração, intervalos, rótulos e evidências em `evidencias/C/`. Repetição pelo pacote 2.10 (22/12/2026): **parcial** — vídeo, anexo, pares de quadros e tempos conferidos; o rastreio de personagens e a análise de paralaxe ainda dependem de registros específicos |
 | 7 | Fecho prático | cumprido | §8 (problema → correção → conferência), §11 (checklist), §12 (lacunas) |
 
 ## 15. Ensaio de personagem e cenário por camada (proposto)
@@ -1839,6 +1847,10 @@ olhar 7%, plano 2D 5%, espaço 3D 4%). Use como lembrete de prioridade, não com
 O método deste estudo é testado em vídeos reais, cada um num anexo de caso em `casos/<video>/estudo-D.md`.
 Casos feitos: What If, 1º minuto (`casos/what-if/estudo-D.md`), com script e resultados em `evidencias/D/` (`analise_texto.py`, `metricas_min1.json`, `metricas_video_inteiro.json`, transcrição automática). O vídeo fica fora do git por regra do projeto; para repetir as medições é preciso baixá-lo de novo.
 
+**Conferência do pacote 2.10 do GPT (recebido em 22/12/2026; texto do GPT, números conferidos contra os dados do pacote em `revisoes/2026-12-22-gpt-v2.10/verificacao.md`).** O anexo e a mídia foram recuperados. A nova transcrição do recorte tem 157 palavras pela separação por espaços e 159 entradas com tempo. As entradas do transcritor podem subdividir uma palavra escrita. A mesma janela na transcrição do filme inteiro contém 158 entradas iniciadas antes de 60 s. Registre o tipo de contagem, a janela, o idioma e se o modelo processou o trecho separado ou a obra completa.
+
+Em 47 cortes conferidos, 16 caem estritamente no interior de um intervalo de palavra. Excluir 30 ms de cada extremidade reduz esse total a 15. Com 50 ms o total é 11, com 100 ms é quatro. Uma margem maior também elimina palavras curtas do conjunto elegível. Para comparar com uma distribuição de cortes ao acaso, aplique a mesma margem à duração ocupada e aos cortes. A posição em relação à fala permanece sujeita à escuta e à confirmação dos tempos. Detalhes em `casos/what-if/CONFERENCIA.md`.
+
 ## 8. Modelo de entrega para outra IA
 
 ### Para análise de referência (texto)
@@ -2163,12 +2175,40 @@ Para cada métrica: **o que mede**, **com o que se correlaciona**, **onde falha*
 | C08 | **Calibração contra o decisor** | A medida concorda com quem aprova? | Correlação de postos (Spearman, Kendall), acerto em pares, AUC — sempre em rodada nova | Que concorda com o público | Proposta da seção 8 |
 | C09 | **Escolha de limiar** | Qual valor separa "passa" de "volta"? | Curva ROC na rodada de teste; custo de cada erro | Que o limiar vale em outro vídeo | Nenhum limiar do `estilo.py` separa todo original de todo erro |
 | C10 | **Âncoras de escala** | O que é "idêntico", "mesmo estilo" e "outro estilo" para esta medida? | Medir original × ele mesmo recodificado; original × outro plano do mesmo estilo; original × anti-exemplo | — | Seção 7: sem âncoras, 0,79 de SSIM parecia "razoável" |
-| C11 | **Gabarito humano em material real** | A detecção automática acerta em vídeo real? | Marcar à mão (cortes, texto) e comparar | — | Pendente: só existe a lista de 48 cortes conferidos |
+| C11 | **Gabarito humano em material real** | A detecção automática acerta em vídeo real? | Marcar à mão (cortes, texto) e comparar | — | O CSV contém 47 cortes aceitos e seis rejeições em 53 candidatos. O vídeo e a lista foram conferidos nesta rodada. O conjunto depende dos candidatos propostos pelo detector. |
 | C12 | **Recalibração por mudança** | Mudou código, versão de biblioteca ou modelo? | Rodar de novo C01–C04 | — | Regra 3 da proposta de fontes e métodos (`CLAUDE.md`) |
 | C13 | **Lei de Goodhart** (Strathern 1997, *não conferido*) | O processo passou a otimizar a medida e não a qualidade? | Variar as medidas; manter o olho humano no fim | — | Risco real: gerar até o `estilo.py` dar 1,00 |
 | C14 | **Rotulagem da evidência** | Cada afirmação diz de onde veio? | Observado, medido, inferido, indeterminado, proposto | — | `verificar_ficha.py` cobra evidência e conferência |
 
 **Regra prática:** uma medida só vira **portão** depois de passar por C03 (invariância), C04/C05 (rodada nova e sem vazamento), C06/C07 (pela razão certa) e C08 (concorda com o decisor em material novo). Antes disso, ela é **triagem** ou **indício**.
+
+---
+
+### 5.1. Sensibilidade nos 53 quadros de arquivo
+
+**Rodada de 21/12/2026, pacote 2.10 do GPT (recebido e conferido contra os dados do pacote em 22/12/2026).** A calibração audiovisual passou nas 39 checagens do vídeo sintético e suas variantes. Nos testes de imagem, as duas versões do plano 31 responderam como esperado nos cinco controles. Para verificar se o resultado se mantinha, reaplicamos os cinco controles aos 53 arquivos distintos disponíveis. Os dois planos 31 pertencem a esse conjunto. Uma mesma cena pode aparecer várias vezes, por isso a contagem descreve este material e não estima acurácia em outros vídeos.
+
+| Alteração aplicada | O que deveria ocorrer | Resultado observado |
+|---|---|---|
+| Recorte central de 92% em cada dimensão e JPEG 70 | Aceitar a variação leve | 51 de 53 aceitos. Os planos 22 e 23 da v4 saíram da faixa de sombreamento |
+| Saturação multiplicada por 1,6 | Alertar em saturação | 53 de 53 |
+| Acréscimo de 45 níveis por canal, limitado ao teto digital | Alertar em brilho | 48 de 53 |
+| Suavização e redução dos níveis de cor | Alertar em sombreamento suave | 48 de 53 |
+| Contornos escurecidos e engrossados | Alertar em contorno escuro | 52 de 53 |
+
+**Separe a decisão da causa.** As quatro alterações fortes geraram alertas em todos os 212 ensaios. Em 11, só outras medidas saíram da faixa. Com os recortes leves, houve 263 decisões gerais esperadas em 265 controles. Exigir também a medida prevista reduz o total para 252. Para registrar uma alteração forte como acerto específico, a medida-alvo deve falhar. Uma segunda medida pode falhar junto.
+
+**Exemplo de leitura.** No plano 22, o acréscimo de 45 níveis levou o brilho médio de 201,3 para 229,7. O aumento observado ficou em 14% e a tolerância local é de 20%. O verificador sinalizou saturação e contorno escuro. Se o artista alterar apenas o contorno por causa desse alerta, poderá afastar a reprodução da referência. Examine a exposição junto com a saturação, o recorte e as áreas que atingiram o teto. Use os alertas para orientar a inspeção. Mantenha o limite até validar uma mudança em cenas independentes.
+
+Os cinco controles passam por JPEG de qualidade 70. A variação de recorte também altera a escala. O ensaio mede a resposta ao conjunto dessas mudanças, sem isolar o efeito de cada uma. A tabela completa está em `validacao/lote.csv` (pacote 2.10, fora do git). O programa `ferramentas/testar_lote_imagem.py` repete a rodada quando a pasta `validacao/` do pacote está presente. Os resultados de avaliação humana do estudo anterior continuam separados.
+
+---
+
+### 5.2. Conferência com os tempos originais
+
+O vídeo fornecido permitiu extrair um quadro de cada um dos 48 planos do primeiro minuto. Aplique os mesmos cinco controles e registre tanto a decisão como a medida que a motivou. A decisão geral coincidiu em 238 dos 240 casos. A resposta específica coincidiu em 228. A ferramenta rejeitou as 192 alterações fortes e também dois recortes leves, dos planos 5 e 23. Em três clareamentos e sete reduções de gradiente, houve alerta por outra medida.
+
+As seleções antiga e nova usam a mesma obra e compartilham cenas. Não some os dois resultados como amostras independentes. Use a nova seleção para conferir os planos e o inventário antigo para reproduzir o diagnóstico de arquivo. Relatórios em `validacao/what-if/quadros/` (pacote 2.10, fora do git).
 
 ---
 
@@ -2225,6 +2265,8 @@ Identidade é o que permite reconhecer a série sem ver o logo. Ela vive em trê
 O método deste estudo é testado em vídeos reais, cada um num anexo de caso em `casos/<video>/estudo-E.md`.
 Casos feitos: What If, 1º minuto (`casos/what-if/estudo-E.md`; medições em `evidencias/E/`). O caso tem só 2 veredictos do usuário
 sobre imagens paradas: serve de exemplo do método, não para generalizar.
+
+**Conferência do pacote 2.10 do GPT (recebido em 22/12/2026; texto do GPT, números conferidos contra os dados do pacote em `revisoes/2026-12-22-gpt-v2.10/verificacao.md`).** No quadro do juiz, a semelhança estrutural (SSIM) foi 0,963 na imagem inteira e 0,669 na caixa estimada da cabeça. No elenco, o valor global foi 0,794. O fundo compartilhado pode elevar substancialmente a nota do quadro. Para decisões sobre o desenho, examine também regiões definidas antes da comparação. Na tabela histórica do anexo E, §7.1, leia “9 de 47 cortes perdidos” onde consta “9 de 48”. Há 48 planos. Os julgamentos citados continuam históricos. Ver `casos/what-if/CONFERENCIA.md`.
 
 ## 8. Protocolo de avaliação humana para calibrar as ferramentas
 
@@ -2916,6 +2958,8 @@ marcas recorrentes "may occasionally struggle"; "composition control" em layouts
 ## 9. Teste em caso real
 O método deste estudo é testado em vídeos reais, cada um num anexo de caso em `casos/<video>/estudo-F.md`.
 Casos feitos: What If, 1º minuto (`casos/what-if/estudo-F.md`). As imagens v1, v2 e v4 estão no repositório; as da v5 não estão (o anexo registra isso). As rodadas ainda não foram refeitas por outra pessoa.
+
+**Conferência do pacote 2.10 do GPT (recebido em 22/12/2026; texto do GPT, números conferidos contra os dados do pacote em `revisoes/2026-12-22-gpt-v2.10/verificacao.md`).** Comparamos as três imagens v4 disponíveis com os quadros 47, 40 e 4 nas áreas descritas no anexo F, §9.3. A diferença absoluta média fora da seleção foi 3,93 níveis no juiz, 4,64 no céu do elenco e 8,12 no Maru, na escala de 0 a 255. No Maru, o vermelho subiu em média 7,11 níveis e o verde 9,45. Para separar uma mudança de cor de um deslocamento geométrico, examine bordas e superfícies uniformes separadamente. O controle de reamostragem e compressão quantifica parte da mudança. A comparação não permite atribuir toda a diferença a uma etapa interna do gerador. Ver `casos/what-if/CONFERENCIA.md`.
 
 ## 10. Do problema visível à correção
 

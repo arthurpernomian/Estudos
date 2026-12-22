@@ -36,8 +36,9 @@ O script `ferramentas/extrair.py` faz tudo localmente: o vídeo e os dados extra
 | cortes | diferença entre quadros consecutivos (*scene score*), com limiar | ffmpeg `select=gt(scene,…)` |
 | cortes fracos | mesma medida abaixo do limiar, listada para conferência | idem |
 | tarjas, telas pretas, congelamentos | `cropdetect`, `blackdetect`, `freezedetect` | ffmpeg |
-| brilho, contraste, saturação, matiz | estatística de pixels a aproximadamente 5 quadros/s | OpenCV |
-| movimento | fluxo óptico de Farnebäck (magnitude média) | OpenCV |
+| brilho, contraste, saturação, matiz | primeiro quadro disponível por janela de 0,2 s, com PTS e intervalo entre amostras em `visual.json` | PyAV e OpenCV |
+| quadro-chave | PTS mais próximo do meio entre os quadros do próprio plano. Se a janela regular não o amostrou, a imagem também fornece as estatísticas visuais do plano | PyAV e OpenCV |
+| movimento | magnitude média do fluxo de Farnebäck em pixels entre amostras, largura reduzida a 160 px. Comparar intervalos equivalentes | OpenCV |
 | paleta | k-means nas cores dos quadros-chave | scikit-learn |
 | planos repetidos | comparação de miniaturas 16×16 coloridas | numpy |
 | texto na tela | OCR na imagem normal e na invertida; fica a leitura de maior confiança | Tesseract |
@@ -77,7 +78,9 @@ Algumas perguntas só fazem sentido cruzando camadas. A ficha só aceita um cruz
 
 ## 4. Como garantir que a extração deu certo: 4 níveis de verificação
 
-1. **A ferramenta está calibrada?** `ferramentas/teste_calibracao.py` gera um vídeo com respostas conhecidas (cortes, batidas, silêncio, texto, fala, plano repetido, movimento, fade). Depois roda o extrator e compara com o gabarito. Também planta 8 tipos de erro numa ficha para ver se o verificador pega todos. **Resultado de 21/12/2026: 27/27 checagens passaram, em duas rodadas seguidas; com o comparador e o verificador de identidade, 39/39** ([`../../ferramentas/calibracao-resultado.md`](../../ferramentas/calibracao-resultado.md)).
+**Conferência da versão 2.10.** A [análise do primeiro minuto](estudos/casos/what-if/CONFERENCIA.md) distingue os 53 candidatos automáticos dos 47 cortes aceitos. As medidas do vídeo completo abrangem o áudio transcrito. O primeiro minuto recebeu análise de imagem e som.
+
+1. **A ferramenta está calibrada?** `ferramentas/teste_calibracao.py` gera um vídeo com respostas conhecidas (cortes, batidas, silêncio, texto, fala, plano repetido, movimento, fade). Depois roda o extrator e compara com o gabarito. Também planta 8 tipos de erro numa ficha para ver se o verificador pega todos. **Resultado de 21/12/2026: 27/27 checagens passaram, em duas rodadas seguidas; com o comparador e o verificador de identidade, 39/39.** Com o extrator 1.3 (pacote 2.10 do GPT): 39/39 na rodada do GPT e 39/39 de novo neste repositório em 22/12/2026 ([`../../ferramentas/calibracao-resultado.md`](../../ferramentas/calibracao-resultado.md)). O pacote 2.10 traz ainda um ensaio de cadência variável (35 quadros comparados com o gabarito e o FFprobe) e uma avaliação separada das imagens reais; esses dados ficam na pasta `validacao/` do pacote, fora do git (guia em [`estudos/revisoes/2026-12-22-gpt-v2.10/validacao/README.md`](estudos/revisoes/2026-12-22-gpt-v2.10/validacao/README.md)).
 2. **A extração deste vídeo está íntegra?** O próprio extrator confere:
    - se todos os arquivos existem;
    - se os planos cobrem o vídeo sem buraco;

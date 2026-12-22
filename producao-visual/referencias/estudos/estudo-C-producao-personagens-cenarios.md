@@ -466,6 +466,12 @@ Aplicação e resultados num caso real: `casos/what-if/estudo-C.md`.
 O método deste estudo é testado em vídeos reais, cada um num anexo de caso em `casos/<video>/estudo-C.md`.
 Casos feitos: What If, 1º minuto (`casos/what-if/estudo-C.md`), com evidências em `evidencias/C/` (13 imagens anotadas). O vídeo (`min1.mp4`) fica fora do git por regra do projeto; para repetir as medições é preciso baixá-lo de novo.
 
+**Conferência do pacote 2.10 do GPT (recebido em 22/12/2026; texto do GPT, números conferidos contra os dados do pacote em `revisoes/2026-12-22-gpt-v2.10/verificacao.md`).** A versão 2.10 dispõe do vídeo consultado, das marcações e do anexo original. A revisão está em `casos/what-if/CONFERENCIA.md`. Dos 48 planos, sete têm de um a três quadros. Portanto, o recorte com 41 planos considera durações **maiores que três quadros**. Ao arredondar o tempo e procurar o próximo quadro, uma seleção pode invadir o plano seguinte. A comparação das miniaturas encontrou esse indício nos planos 5, 6, 21, 22 e 43 da v4.
+
+Para evitar o problema, delimite cada plano do primeiro quadro até antes do início do próximo. Selecione, entre os quadros exibidos nesse intervalo, o mais próximo do meio. Registre o índice e o tempo de apresentação. A nova extração confirmou 48 de 48 quadros nos respectivos intervalos. A série regular de 5 Hz deixou quatro planos sem amostra. A ferramenta agora usa a própria imagem do plano nessas situações e mantém o movimento indeterminado quando falta um segundo instante. O índice dos quadros (`validacao/what-if/quadros/indice.csv`) está no pacote 2.10, fora do git.
+
+**Limite da inferência.** Poucos quadros quase iguais sustentam a descrição da composição final em movimento. Eles não permitem contar poses individuais nem identificar o programa usado na produção.
+
 ## 10. Modelo de entrega para outra IA
 
 ### Para análise de referência
@@ -585,7 +591,7 @@ resultado de busca nesta sessão. "Não conferido" = veio de memória.
 | 3 | Taxonomia completa sem "ideal" | cumprido | §5, 12 tabelas com "funciona em" e "atrapalha em" |
 | 4 | Visões divergentes e limites | cumprido | §6 |
 | 5 | Método passo a passo | cumprido | §7 |
-| 6 | Teste num caso real | cumprido, aguardando aprovação | anexo de caso, com calibração, intervalos, rótulos e evidências em `evidencias/C/` |
+| 6 | Teste num caso real | cumprido, aguardando aprovação | anexo de caso, com calibração, intervalos, rótulos e evidências em `evidencias/C/`. Repetição pelo pacote 2.10 (22/12/2026): **parcial** — vídeo, anexo, pares de quadros e tempos conferidos; o rastreio de personagens e a análise de paralaxe ainda dependem de registros específicos |
 | 7 | Fecho prático | cumprido | §8 (problema → correção → conferência), §11 (checklist), §12 (lacunas) |
 
 ## 15. Ensaio de personagem e cenário por camada (proposto)

@@ -1,4 +1,5 @@
-# versões testadas em 21/12/2026 (Python 3.13)
+# Núcleo testado em 21/12/2026 com Python 3.13. O arquivo requirements-calibracao.txt fixa o ambiente da rodada.
+av==19.1.0
 numpy==2.5.3
 scipy==1.18.1
 opencv-python-headless==5.1.0.95

@@ -238,3 +238,18 @@
   > "eu quero o prompt bruto, não esse que já está personalizado. Quero o molde que você usou para preencher essas informações. mande em forma de arquivo sempre. Já falei que não quero texto solto"
   Regra: prompts, moldes e textos para o usuário vão como arquivo (SendUserFile), não colados no chat.
   Feito: `producao-visual/referencias/molde-prompt-personagem.md` (molde vazio com a tabela de origem de cada campo).
+- **Pacote 2.10 do GPT aplicado por fusão (22/12/2026)**, palavras do usuário:
+  > "Tem dois arquivos que o gpt não tinha conseguido fazer a revisão ontem. substitua por esses novos que eu mandei aqui"
+  Arquivos: `Estudos-v2.10.zip` (com a etapa 10, Calibração) e `Calibracao-v2.10.pdf`. Aplicado por fusão de três vias
+  (v2.9 do GPT × repositório aprovado × v2.10), nunca por cópia cega. Resumo:
+  - Em 14 arquivos o v2.10 é igual ao v2.9 (a versão do GPT **sem** as correções de 21/12): todos mantidos do repositório
+    (estado aprovado, citações do usuário, regra "nenhum ideal", 7/28/59, teste 07, SSIM que redimensiona, ambiente datado etc.).
+  - Aceitos: extrator 1.3 (tempo pelo PTS, quadro-chave dentro do plano), testes de calibração mais rígidos, correção da referência
+    zero no `verificar_imagem.py`, `av` no requirements. Recalibrado aqui: 39/39 e 5/5.
+  - Fundidos: Bíblia-base, Estudos C–F (conferência do caso What If; Estudo E §5.1–5.2; "47 cortes", não 48), evidências,
+    camadas de análise, README das ferramentas. Rejeitados de novo: "autorização editorial", remissões a `REVISOES/`/`LEIA-ME.md`
+    na raiz, e dois "ausentes" falsos (`evidencias/D/analise_texto.py` e `padrao/estilo-modelo.npz` existem).
+  - Novos: ferramentas de conferência, `casos/what-if/CONFERENCIA.md`, `cortes-conferidos.csv` (igual ao do usuário), relatórios do GPT.
+    PDF, MP4, `RESULTADOS.html` e a pasta `validacao/` ficam fora do git (só o README dela, como referência).
+  Registro: `producao-visual/referencias/estudos/revisoes/2026-12-22-gpt-v2.10/verificacao.md`. O estado da base continua o
+  aprovado em 21/12/2026; os acréscimos do 2.10 são registros de conferência, não mudam regras nem padrão.

@@ -10,7 +10,7 @@ Mede nos dois arquivos e compara:
   bordas (%)                         densidade de contornos e detalhe
   contorno escuro (%)                pixels quase pretos (linhas grossas e escuras)
   paleta (ΔE2000)                    distância entre as 5 cores dominantes de cada imagem
-Cada medida tem uma tolerância (proposta, calibrada no teste_calibracao.py).
+O teste_verificar_imagem.py confere as tolerâncias locais em controles com alterações conhecidas.
 Sai com código 0 se tudo estiver dentro da tolerância.
 
 Mede estilo, não conteúdo: uma imagem pode passar aqui e estar com o enquadramento errado.
@@ -64,6 +64,10 @@ def verificar(gerada, referencia):
 
     def rel(nome, chave, dica_alto, dica_baixo):
         r, g = R[chave], G[chave]
+        if r == 0 and g != 0:
+            linhas.append((nome, r, round(g, 3), "indefinida", "base zero", False,
+                           "A diferença percentual não existe com referência zero. Conferir a diferença absoluta."))
+            return
         dif = (g - r) / r if r else 0.0
         ok = abs(dif) <= TOL[chave]
         dica = "" if ok else (dica_alto if dif > 0 else dica_baixo)
