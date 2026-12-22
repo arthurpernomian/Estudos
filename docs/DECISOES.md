@@ -230,3 +230,7 @@
   Gerar no Higgsfield gasta créditos: antes de cada geração, mostrar o custo e pedir o ok.
   Login concluído em 21/12/2026: plano Plus, 1010 créditos, área de trabalho "Private" selecionada. O login vale só
   nesta máquina da nuvem.
+- **Método de prompt de imagem (22/12/2026)**, palavras do usuário:
+  > "está muito ruim, longe dos parametros de referencia. Eu acho que voce não está sabendo pedir e gerar o prompt certo. Vamos arrumar isso. Como criar o prompt perfeito para uma geração de imagens. Partindo do pressuposto que voce conseguiu extrair as informacoes do vídeo referencia. Faça o prompt extremamente detalhado"
+  Feito: proposta `producao-visual/referencias/metodo-prompt-imagem.md` (12 regras e diagnóstico dos erros) e prompt v3 do
+  BRUTO no projeto what-if-producao-3d (`producao/higgsfield/prompt-bruto-v3.md`). Nada gerado; aguardando o usuário.
