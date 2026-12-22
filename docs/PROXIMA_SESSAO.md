@@ -1,6 +1,6 @@
 # Próxima sessão — estado atual
 
-_Última atualização: 21/12/2026 18:00 (sessão da nuvem session_013mA3F74U4j2e32Pb5pvPy6)_
+_Última atualização: 22/12/2026 (sessão da nuvem session_013mA3F74U4j2e32Pb5pvPy6)_
 
 ## Feito
 - Estrutura do repositório, `CLAUDE.md`, registro de decisões.
@@ -20,6 +20,17 @@ _Última atualização: 21/12/2026 18:00 (sessão da nuvem session_013mA3F74U4j2
   `producao-visual/referencias/recriacao-limites-e-linguagens.md` (proposta).
 
 ## Onde parou
+- **22/12, base e molde.**
+  - Pacote v2.10 do GPT fundido, sem cópia cega: 14 arquivos mantidos (o v2.10 desfazia as correções aprovadas);
+    registro em `producao-visual/referencias/estudos/revisoes/2026-12-22-gpt-v2.10/verificacao.md`.
+  - Molde de prompt de personagem v2 em `producao-visual/referencias/molde-prompt-personagem.md` (a v1 ficou guardada)
+    e oficina em `oficina-recriacao-v2.html`.
+  - Checagens: integridade 13/13, revisão 7/7.
+- **22/12, BRUTO (projeto what-if-producao-3d).**
+  - Teste do molde v2: proporção e enquadramento perto do original, mas com musculatura de fisiculturista.
+  - Padrão novo do usuário: pele clara e barba curta.
+  - Prompt B3 pronto, em scratchpad e no relatório.
+  - Aguarda o ok do usuário para gastar: os modelos "ilimitados" cobram pela CLI.
 - **21/12 — skill nova `iniciar-projeto-audiovisual`** (`.claude/skills/iniciar-projeto-audiovisual/`): geral, para o começo de
   qualquer projeto novo; leva a base aprovada (referencias/), o kit de ferramentas (kit/, calibração 39/39 isolada) e os
   modelos (CLAUDE do projeto, decisões, estado, ficha do projeto). A skill `recriar-video-no-padrao` continua como está.

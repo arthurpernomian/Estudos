@@ -253,3 +253,17 @@
     PDF, MP4, `RESULTADOS.html` e a pasta `validacao/` ficam fora do git (só o README dela, como referência).
   Registro: `producao-visual/referencias/estudos/revisoes/2026-12-22-gpt-v2.10/verificacao.md`. O estado da base continua o
   aprovado em 21/12/2026; os acréscimos do 2.10 são registros de conferência, não mudam regras nem padrão.
+- **Molde de prompt v2 e teste (22/12/2026)**, palavras do usuário:
+  > "Tem dois arquivos que o gpt não tinha conseguido fazer a revisão ontem. substitua por esses novos que eu mandei aqui e tem o molde do prompt de imagens. teste usar ele para gerar o avatar do bruto"
+  Feito:
+  - `molde-prompt-personagem.md` substituído pela v2 (a v1 foi guardada como `-v1`);
+  - revisão do GPT em `estudos/revisoes/2026-12-22-gpt-molde/`;
+  - oficina interativa em `oficina-recriacao-v2.html`;
+  - pacote v2.10 fundido (ver a entrada da fusão).
+  Teste do BRUTO com o molde v2 registrado no projeto what-if-producao-3d.
+- **Padrão de personagens (22/12/2026)**, palavras do usuário:
+  > "no nosso avatar eu não quero essa barba longa e quero que todos eles sejam brancos  ou um pouco pardos só. esse está muito escuro fora do padrao"
+  Regra: pele clara, branca ou levemente parda; barba curta e rente no BRUTO. Vale para todos os personagens do projeto.
+- **Modelos "ilimitados" (22/12/2026)**, palavras do usuário:
+  > "Eu tenho esses modelos ilimitados por uma semana. aproveite o máximo deles e pode gerar o quanto quiser"
+  Conferido: pela CLI eles cobram (Nano Banana 3 descontou 0,75 crédito). Continua valendo pedir ok antes de gastar.
