@@ -267,3 +267,6 @@
 - **Modelos "ilimitados" (22/12/2026)**, palavras do usuário:
   > "Eu tenho esses modelos ilimitados por uma semana. aproveite o máximo deles e pode gerar o quanto quiser"
   Conferido: pela CLI eles cobram (Nano Banana 3 descontou 0,75 crédito). Continua valendo pedir ok antes de gastar.
+- **Pergunta do usuário (22/12/2026):** "Você está aprendendo com a geração de imagens?" Resposta: só aprendo o que fica
+  escrito. Criei `producao-visual/referencias/licoes-geracao-imagem.md` (14 lições com evidência), lido antes de cada
+  prompt novo. Proposta, aguardando aprovação.
