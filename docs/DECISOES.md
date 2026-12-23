@@ -284,3 +284,6 @@
   "Revisor profissional" (session_013mA3F7GA3ERUzAAYXKjEv9), sem repositório e separada dos estudos. Ela só revisa:
   acha erros e indica correções de nível profissional, em qualquer assunto, com relatório em arquivo. As instruções
   dela ficam na própria sessão e não mudam nenhuma regra deste projeto.
+- **Quatro sites oficiais liberados no ambiente "Default" (23/12/2026):** decisão dada por aprovação no cartão que a
+  sessão do revisor abriu (foi um clique; não há palavras dele). Liberados: `support.google.com`,
+  `www.planalto.gov.br`, `tech.ebu.ch` e `www12.senado.leg.br`. Vale para todas as sessões que usam o "Default".

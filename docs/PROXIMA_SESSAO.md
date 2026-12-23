@@ -141,10 +141,18 @@ Pergunta do usuário (21/12/2026): "tudo que definimos e estamos montando aqui n
   estudo, abrir a sessão no ambiente da linha acima.
 - **Revisor profissional (23/12):** sessão da nuvem session_013mA3F7GA3ERUzAAYXKjEv9, título "Revisor profissional",
   ambiente "Default", sem repositório. Não faz parte dos estudos: o usuário manda para lá qualquer material que queira
-  revisar. As instruções dela ficam na própria sessão. Teste com gabarito em 23/12 (um plano de vídeo inventado, com 12
-  erros plantados e 3 trechos certos que parecem errados): achou 12 de 12, não acusou nenhum trecho certo e não inventou
-  defeito; levou 22 minutos. O teste cobre um material de texto só; vídeo, imagem, áudio e código não foram testados.
-  No ambiente "Default" ela pesquisa na web, mas só abre página de site liberado; cada site novo pede aprovação do usuário.
+  revisar. As instruções dela ficam na própria sessão; o texto completo foi entregue ao usuário em arquivo
+  (`revisor-profissional-como-usar.md`, Apêndice A) e não está neste repositório, porque ele pediu o revisor separado
+  dos estudos. Teste com gabarito em 23/12 (um plano de vídeo inventado, com 12 erros plantados e 3 trechos certos que
+  parecem errados): achou 12 de 12, não acusou nenhum trecho certo e não inventou defeito. O relatório dele teve duas
+  imprecisões de redação; uma só apareceu quando ele abriu a página oficial, antes vista só pela busca. Levou 22 minutos
+  e o sistema registrou o equivalente a US$ 12,36 a preço de tabela (sai do limite de uso do plano); o usuário não foi
+  avisado desse custo antes do teste. O teste cobre um material de texto só; vídeo, imagem, áudio e código não foram
+  testados. No ambiente "Default" ela pesquisa na web, mas só abre página de site liberado; cada site novo pede
+  aprovação do usuário.
+- **Sites liberados no "Default" (23/12):** o usuário aprovou, no cartão aberto pela sessão do revisor, a liberação de
+  `support.google.com`, `www.planalto.gov.br`, `tech.ebu.ch` e `www12.senado.leg.br`. Vale para todas as sessões que
+  usam o "Default". Conferido com a ferramenta de ambiente depois da aprovação.
 - **Local:** computador PICHAUP-GJ8S4KT, ambiente env_01SHR3tWLjDdruVmXZB3Sdx8 (pasta "Recriando-videos"). O app do Claude
   precisa estar aberto no computador. Acesso liberado pelo usuário em 21/12/2026. Em 23/12 a lista de ambientes também
   mostrava env_01515aAaEEKfBMz2fUFFUYX4 (pasta "Estudos" no mesmo computador), ativo.
