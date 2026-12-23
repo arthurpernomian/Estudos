@@ -292,7 +292,8 @@
 
   O que aconteceu: a sessão do revisor foi criada já com um teste de calibração como primeiro trabalho (um plano de
   vídeo inventado, com erros plantados). O usuário abriu a sessão para mandar um material dele e encontrou o teste.
-  O aviso tinha sido só uma linha de andamento no chat. O custo do teste (22 minutos e o equivalente a US$ 12,36 a
-  preço de tabela, tirados do limite de uso dele) não foi avisado antes.
+  Os avisos tinham sido só linhas curtas de andamento no chat ("a sessão do revisor foi aberta e está fazendo o
+  teste"), sem dizer que teste era nem o que ele ia encontrar. O custo do teste (22 minutos e o equivalente a
+  US$ 12,36 a preço de tabela, tirados do limite de uso dele) não foi avisado antes.
   Leitura de quem errou, ainda não é regra ditada pelo usuário: teste de calibração de uma sessão que ele pediu para
   uso próprio roda em sessão separada, com tempo e custo avisados antes; a sessão dele é entregue vazia.
