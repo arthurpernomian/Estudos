@@ -150,6 +150,10 @@ Pergunta do usuário (21/12/2026): "tudo que definimos e estamos montando aqui n
   avisado desse custo antes do teste. O teste cobre um material de texto só; vídeo, imagem, áudio e código não foram
   testados. No ambiente "Default" ela pesquisa na web, mas só abre página de site liberado; cada site novo pede
   aprovação do usuário.
+- **Erro de 23/12 com a sessão do revisor:** o teste foi posto como primeiro trabalho dentro da sessão que o usuário
+  pediu para uso próprio. Ele abriu a sessão para mandar um material dele, encontrou o teste e reclamou (palavras dele
+  em `docs/DECISOES.md`). A sessão ficou carregando a conversa do teste (cerca de 386 mil tokens). Foi oferecida uma
+  sessão limpa do revisor, que só será aberta se ele pedir.
 - **Sites liberados no "Default" (23/12):** o usuário aprovou, no cartão aberto pela sessão do revisor, a liberação de
   `support.google.com`, `www.planalto.gov.br`, `tech.ebu.ch` e `www12.senado.leg.br`. Vale para todas as sessões que
   usam o "Default". Conferido com a ferramenta de ambiente depois da aprovação.

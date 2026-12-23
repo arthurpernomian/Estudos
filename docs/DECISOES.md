@@ -287,3 +287,12 @@
 - **Quatro sites oficiais liberados no ambiente "Default" (23/12/2026):** decisão dada por aprovação no cartão que a
   sessão do revisor abriu (foi um clique; não há palavras dele). Liberados: `support.google.com`,
   `www.planalto.gov.br`, `tech.ebu.ch` e `www12.senado.leg.br`. Vale para todas as sessões que usam o "Default".
+- **Reclamação sobre o teste dentro da sessão do revisor (23/12/2026)**, palavras do usuário na sessão do revisor:
+  > "[…] Esta tudo errado. Eu pedi para você revisar um arquivo de identidade visual ou fotográfica. Como você começou a ir para esse lado? Você está misturando os vídeos do Kromo com isso?"
+
+  O que aconteceu: a sessão do revisor foi criada já com um teste de calibração como primeiro trabalho (um plano de
+  vídeo inventado, com erros plantados). O usuário abriu a sessão para mandar um material dele e encontrou o teste.
+  O aviso tinha sido só uma linha de andamento no chat. O custo do teste (22 minutos e o equivalente a US$ 12,36 a
+  preço de tabela, tirados do limite de uso dele) não foi avisado antes.
+  Leitura de quem errou, ainda não é regra ditada pelo usuário: teste de calibração de uma sessão que ele pediu para
+  uso próprio roda em sessão separada, com tempo e custo avisados antes; a sessão dele é entregue vazia.
