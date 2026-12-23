@@ -1,6 +1,7 @@
 # Próxima sessão — estado atual
 
-_Última atualização: 22/12/2026 (sessão da nuvem session_013mA3F74U4j2e32Pb5pvPy6)_
+_Última atualização: 23/12/2026 (sessão da nuvem session_013mA3F82kAP89eEMvKQKnAU). O estado dos estudos continua o de
+22/12/2026 (sessão da nuvem session_013mA3F74U4j2e32Pb5pvPy6)._
 
 ## Feito
 - Estrutura do repositório, `CLAUDE.md`, registro de decisões.
@@ -20,6 +21,9 @@ _Última atualização: 22/12/2026 (sessão da nuvem session_013mA3F74U4j2e32Pb5
   `producao-visual/referencias/recriacao-limites-e-linguagens.md` (proposta).
 
 ## Onde parou
+- **23/12, sem trabalho de estudo.** A sessão de 23/12 só registrou uma decisão (modelo e esforço não viram regra dos
+  estudos) e abriu a sessão própria do revisor profissional (ver "Sessões e ambientes"). O ponto de parada dos estudos
+  continua o de 22/12, logo abaixo.
 - **22/12, projeto what-if-producao-3d:** o piloto do plano 40 em 3D (BRUTO + cena three.js) está pronto para render. A
   sessão local renderiza (ver `producao/web/plano40/README.md` daquele repositório).
 - **22/12, base e molde.**
@@ -128,9 +132,19 @@ Pergunta do usuário (21/12/2026): "tudo que definimos e estamos montando aqui n
 6. Criar templates (Remotion/FFmpeg) que leiam o `identidade.yaml`, depois que houver identidade definida.
 
 ## Sessões e ambientes (para abrir sessões novas)
-- **Nuvem:** ambiente env_01TkWh7Qi2ngH7DankB94gru (o desta sessão); repositório arthurpernomian/Estudos.
+- **Nuvem:** ambiente env_01TkWh7Qi2ngH7DankB94gru (o das sessões de 21 e 22/12; rede aberta, conferido em 23/12);
+  repositório arthurpernomian/Estudos.
+- **Atenção (23/12):** a sessão de 23/12 abriu em outro ambiente, o "Default" (env_012yrVASTxhwZpMZLVmZgyEV). Ele tem
+  rede limitada e vem sem as ferramentas: faltam yt-dlp, tesseract, espeak-ng, blender e as bibliotecas de
+  `ferramentas/requirements.txt`. Nele `download.blender.org`, `extensions.blender.org`, `huggingface.co` e
+  `drive.usercontent.google.com` dão 403. Por isso a checagem `--completo` não foi rodada em 23/12. Para trabalho de
+  estudo, abrir a sessão no ambiente da linha acima.
+- **Revisor profissional (23/12):** sessão da nuvem session_013mA3F7GA3ERUzAAYXKjEv9, título "Revisor profissional",
+  ambiente "Default", sem repositório. Não faz parte dos estudos: o usuário manda para lá qualquer material que queira
+  revisar. As instruções dela ficam na própria sessão.
 - **Local:** computador PICHAUP-GJ8S4KT, ambiente env_01SHR3tWLjDdruVmXZB3Sdx8 (pasta "Recriando-videos"). O app do Claude
-  precisa estar aberto no computador. Acesso liberado pelo usuário em 21/12/2026.
+  precisa estar aberto no computador. Acesso liberado pelo usuário em 21/12/2026. Em 23/12 a lista de ambientes também
+  mostrava env_01515aAaEEKfBMz2fUFFUYX4 (pasta "Estudos" no mesmo computador), ativo.
 - **1ª sessão local:** session_013mA3F66EDJ6orKA356tEMh, coleta do ambiente (só leitura). Resultado: Windows 11 Pro,
   i5-12400F, 31,8 GB de RAM, **RTX 5060 Ti 16 GB**, Blender 5.3.1, git, Python 3.12, ffmpeg; G: = Google Drive; nenhum
   programa 2D ou Adobe. A pasta "Recriando-videos" é OUTRO repositório: para a sessão local do Estudos, clonar
@@ -160,3 +174,7 @@ O modelo do Whisper (small) é baixado do Hugging Face no primeiro uso.
 
 ## Pendências
 - Aprovações acima.
+- 23/12: o registro deste dia está no branch `claude/kind-bardeen-u6n17s`, com PR aberto contra o branch padrão
+  (`claude/pensive-pascal-8b15sy`). Sem juntar o PR, uma sessão nova que parta do branch padrão não vê este registro.
+  Juntar depende do ok do usuário.
+- 23/12: o repositório está público no GitHub (conferido pela API). Decisão do usuário: manter público ou tornar privado.

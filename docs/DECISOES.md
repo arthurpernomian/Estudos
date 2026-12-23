@@ -273,3 +273,14 @@
 - **Lições aprovadas (22/12/2026):** "Aprovar e gerar B5". `licoes-geracao-imagem.md` passa a valer, agora com L15 e L16.
 - **Reabrir a sessão local (22/12/2026):** "Reabrir sessao local". Serve para o render do piloto do plano 40 (projeto
   what-if-producao-3d).
+- **Modelo e esforço não viram regra dos estudos (23/12/2026)**, palavras do usuário:
+  > "use o fable no máximo"
+
+  e, na mensagem seguinte (a sessão em que ele escreveu está ligada a este repositório):
+  > "Essa sessão está conectada com os estudos que estamos fazendo? Se sim, não quero como regra usar o fable maximo. Quero criar uma sessão própria apenas para você atuar como um revisor profissional. encontrando erros e indicando sugestoes profissionais idependente do assunto que você estiver corrigindo."
+
+  Feito: nenhuma regra de modelo ou de esforço foi gravada no `CLAUDE.md` nem em outro arquivo de regras.
+- **Revisor profissional em sessão própria (23/12/2026):** pedido na mesma mensagem acima. Aberta a sessão da nuvem
+  "Revisor profissional" (session_013mA3F7GA3ERUzAAYXKjEv9), sem repositório e separada dos estudos. Ela só revisa:
+  acha erros e indica correções de nível profissional, em qualquer assunto, com relatório em arquivo. As instruções
+  dela ficam na própria sessão e não mudam nenhuma regra deste projeto.
