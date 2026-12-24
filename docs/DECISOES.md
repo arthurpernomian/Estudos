@@ -297,3 +297,21 @@
   US$ 12,36 a preço de tabela, tirados do limite de uso dele) não foi avisado antes.
   Leitura de quem errou, ainda não é regra ditada pelo usuário: teste de calibração de uma sessão que ele pediu para
   uso próprio roda em sessão separada, com tempo e custo avisados antes; a sessão dele é entregue vazia.
+- **Mais 15 sites liberados no ambiente "Default" (23/12/2026, registrado em 24/12):** decisão dada por aprovação no
+  segundo cartão que a sessão do revisor abriu, às 17:32 UTC (foi um clique; não há palavras dele). Motivo escrito no
+  cartão: "Liberar os sites das referências do guia [...] e das fontes técnicas para o revisor abrir e ler cada
+  página." Liberados: `lightroom.adobe.com`, `helpx.adobe.com`, `www.airbnb.com`, `broncolor.swiss`,
+  `help.instagram.com`, `developers.facebook.com`, `www.cambridgeincolour.com`, `www.usa.canon.com`,
+  `physicslabs.colorado.edu`, `colorusage.arc.nasa.gov`, `www.w3.org`, `web.dev`, `support.apple.com`,
+  `faq.whatsapp.com` e `petapixel.com`. Vale para todas as sessões que usam o "Default".
+- **Prompt do revisor profissional, versão melhorada (24/12/2026)**, palavras do usuário:
+  > "qual prompt eu te mandei para você atuar como um revisor profissional? mande ele melhorado aqui"
+
+  Leitura adotada: o prompt é a parte do pedido de 23/12 sobre o revisor ("Quero criar uma sessão própria apenas para
+  você atuar como um revisor profissional. [...]"). Entregue em dois arquivos enviados a ele:
+  `Prompt-Revisor-Profissional.txt` (o prompt melhorado, que serve em qualquer conversa) e
+  `Prompt-Revisor-Profissional-o-que-mudou.md` (o que ele mandou, o que mudou e por quê, como usar, limites e fontes).
+  Os arquivos não estão neste repositório, porque ele pediu o revisor separado dos estudos. Avisado na entrega: o
+  prompt novo não foi testado, e teste só roda com pedido dele, em sessão separada, com tempo e custo ditos antes.
+  Também avisado: se ele se referia ao prompt do guia de fotografia que mandou à sessão do revisor, esse não foi
+  alterado.

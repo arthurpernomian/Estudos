@@ -1,6 +1,6 @@
 # Próxima sessão — estado atual
 
-_Última atualização: 23/12/2026 (sessão da nuvem session_013mA3F82kAP89eEMvKQKnAU). O estado dos estudos continua o de
+_Última atualização: 24/12/2026 (sessão da nuvem session_013mA3F82kAP89eEMvKQKnAU). O estado dos estudos continua o de
 22/12/2026 (sessão da nuvem session_013mA3F74U4j2e32Pb5pvPy6)._
 
 ## Feito
@@ -21,9 +21,9 @@ _Última atualização: 23/12/2026 (sessão da nuvem session_013mA3F82kAP89eEMvK
   `producao-visual/referencias/recriacao-limites-e-linguagens.md` (proposta).
 
 ## Onde parou
-- **23/12, sem trabalho de estudo.** A sessão de 23/12 só registrou uma decisão (modelo e esforço não viram regra dos
-  estudos) e abriu a sessão própria do revisor profissional (ver "Sessões e ambientes"). O ponto de parada dos estudos
-  continua o de 22/12, logo abaixo.
+- **23 e 24/12, sem trabalho de estudo.** A sessão de 23/12 só registrou uma decisão (modelo e esforço não viram regra
+  dos estudos) e abriu a sessão própria do revisor profissional. Em 24/12 ela entregou ao usuário o prompt do revisor
+  melhorado (ver "Sessões e ambientes"). O ponto de parada dos estudos continua o de 22/12, logo abaixo.
 - **22/12, projeto what-if-producao-3d:** o piloto do plano 40 em 3D (BRUTO + cena three.js) está pronto para render. A
   sessão local renderiza (ver `producao/web/plano40/README.md` daquele repositório).
 - **22/12, base e molde.**
@@ -154,9 +154,26 @@ Pergunta do usuário (21/12/2026): "tudo que definimos e estamos montando aqui n
   pediu para uso próprio. Ele abriu a sessão para mandar um material dele, encontrou o teste e reclamou (palavras dele
   em `docs/DECISOES.md`). A sessão ficou carregando a conversa do teste (cerca de 386 mil tokens). Foi oferecida uma
   sessão limpa do revisor, que só será aberta se ele pedir.
-- **Sites liberados no "Default" (23/12):** o usuário aprovou, no cartão aberto pela sessão do revisor, a liberação de
-  `support.google.com`, `www.planalto.gov.br`, `tech.ebu.ch` e `www12.senado.leg.br`. Vale para todas as sessões que
-  usam o "Default". Conferido com a ferramenta de ambiente depois da aprovação.
+- **Uso real do revisor em 23/12 (lido em 24/12):** o usuário mandou para a sessão do revisor um guia de fotografia de
+  outro projeto dele, com um prompt próprio de revisão. A primeira entrega saiu 48 minutos depois do envio (11 deles à
+  espera da aprovação dos sites). Uma leitura independente terminou depois da entrega e achou 20 pontos, entre eles
+  contradições criadas pela versão corrigida; o guia foi reenviado. Os registros de fim de turno marcam o equivalente
+  a US$ 31,11 a preço de tabela para essa revisão (total da sessão: US$ 43,47), sem cobrança extra. Em 24/12 a conversa
+  dela ocupava 770 mil de 1 milhão de tokens; aos 784 mil ela é resumida automaticamente. Para um material novo vale
+  mais uma sessão limpa, que continua dependendo do pedido dele.
+- **Prompt do revisor melhorado (24/12):** pedido do usuário em `docs/DECISOES.md`. Entregue a ele em dois arquivos:
+  `Prompt-Revisor-Profissional.txt` (o prompt, que serve em qualquer conversa) e
+  `Prompt-Revisor-Profissional-o-que-mudou.md` (o que ele tinha mandado, o que mudou, como usar, limites e fontes). Não
+  estão neste repositório, pelo mesmo motivo das instruções de 23/12. O prompt novo não foi testado; um teste só roda
+  se ele pedir, em sessão separada e com tempo e custo avisados antes. Ficou em aberto se ele se referia a esse prompt
+  ou ao prompt do guia de fotografia (`Prompt-Revisao-Guia-Fotografico.txt`), que não foi alterado.
+- **Sites liberados no "Default" (23/12):** o usuário aprovou dois cartões abertos pela sessão do revisor. Primeiro
+  cartão: `support.google.com`, `www.planalto.gov.br`, `tech.ebu.ch` e `www12.senado.leg.br`. Segundo cartão (17:32 UTC,
+  para a revisão do guia de fotografia): `lightroom.adobe.com`, `helpx.adobe.com`, `www.airbnb.com`, `broncolor.swiss`,
+  `help.instagram.com`, `developers.facebook.com`, `www.cambridgeincolour.com`, `www.usa.canon.com`,
+  `physicslabs.colorado.edu`, `colorusage.arc.nasa.gov`, `www.w3.org`, `web.dev`, `support.apple.com`,
+  `faq.whatsapp.com` e `petapixel.com`. Vale para todas as sessões que usam o "Default". Conferido com a ferramenta de
+  ambiente em 24/12: a lista tem 23 sites, contando os 4 que já existiam antes de 23/12.
 - **Local:** computador PICHAUP-GJ8S4KT, ambiente env_01SHR3tWLjDdruVmXZB3Sdx8 (pasta "Recriando-videos"). O app do Claude
   precisa estar aberto no computador. Acesso liberado pelo usuário em 21/12/2026. Em 23/12 a lista de ambientes também
   mostrava env_01515aAaEEKfBMz2fUFFUYX4 (pasta "Estudos" no mesmo computador), ativo.
