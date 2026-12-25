@@ -315,3 +315,45 @@
   prompt novo não foi testado, e teste só roda com pedido dele, em sessão separada, com tempo e custo ditos antes.
   Também avisado: se ele se referia ao prompt do guia de fotografia que mandou à sessão do revisor, esse não foi
   alterado.
+- **Revisão de um parecer nesta sessão (25/12/2026)**, palavras do usuário, com o arquivo
+  `Revisao-Cores-Luz-e-Emocoes.md` anexado:
+  > "revise"
+
+  Leitura adotada, dita a ele antes de começar: revisar o arquivo como revisor profissional. O arquivo é um parecer
+  de revisão sobre um estudo de cor e luz em fotos, de outro projeto dele; a entrega é a revisão desse parecer (os
+  achados estão certos, as fontes dizem o que ele afirma, dá para aplicar). Teto dito antes: o estudo original não
+  veio, então as linhas e os trechos do estudo que o parecer cita não foram conferidos; se ele quiser o estudo
+  revisado, precisa enviá-lo. Entregue em arquivo enviado a ele, `Revisao-do-Parecer-Cores-Luz-e-Emocoes.md`:
+  veredito, 12 achados com correção pronta, o que está certo, pendências, fontes e três anexos. O arquivo não está
+  neste repositório: o revisor é separado dos estudos e o material é de outro projeto. Conferência antes do envio:
+  citações, linhas e contas checadas por programa. A primeira versão passou por leitura independente de outro agente,
+  que apontou 27 problemas; a versão entregue foi reescrita depois deles. Uma segunda leitura independente, sobre a
+  versão reescrita, ainda rodava na hora do envio (20:34 UTC); ele foi avisado disso. Dos 89 endereços citados no
+  parecer, 18 não abriram neste ambiente; a lista está no anexo do relatório.
+- **Liberação de sites no ambiente "Default" para essa revisão (25/12/2026)**, palavras do usuário, em duas mensagens
+  seguidas:
+  > "autoriza"
+
+  > "o a mudança de ambiente"
+
+  Contexto: o primeiro cartão de liberação foi interrompido por ele; depois ele repetiu "revise" e escreveu as duas
+  mensagens acima. Leitura adotada: ele autoriza liberar, no "Default", os sites das fontes citadas no parecer. As
+  liberações saíram por aprovação em quatro cartões (cliques). Cartões 1 a 3, 59 sites:
+  `99app.com`, `academic.oup.com`, `b2find.eudat.eu`, `blog-parceiros.ifood.com.br`, `cie.co.at`, `dergipark.org.tr`,
+  `doi.org`, `eprints.soton.ac.uk`, `eprints.whiterose.ac.uk`, `expertphotography.com`, `forrt.org`,
+  `helda.helsinki.fi`, `higherbookings.com`, `ideas.repec.org`, `institucional.ifood.com.br`,
+  `intellectum.unisabana.edu.co`, `journals.plos.org`, `library.imaging.org`, `link.springer.com`,
+  `madoc.bib.uni-mannheim.de`, `merchants.doordash.com`, `news.osu.edu`, `nkonstantinou.com`, `nowbam.com`,
+  `nvlpubs.nist.gov`, `onlinelibrary.wiley.com`, `ora.ox.ac.uk`, `orca.cardiff.ac.uk`, `palmerlab.berkeley.edu`,
+  `patents.google.com`, `photographyforrealestate.net`, `pmc.ncbi.nlm.nih.gov`,
+  `public-pages-files-2025.frontiersin.org`, `pubmed.ncbi.nlm.nih.gov`, `repository.tudelft.nl`, `research.tue.nl`,
+  `research.utwente.nl`, `sebrae.com.br`, `static.ifood.com.br`, `www.cg.tuwien.ac.at`, `www.colorcom.com`,
+  `www.contrib.andrew.cmu.edu`, `www.frontiersin.org`, `www.gov.uk`, `www.gutenberg.org`, `www.jecr.org`,
+  `www.jstage.jst.go.jp`, `www.pnnl.gov`, `www.scielo.br`, `www.scribd.com`, `www.staff.uni-mainz.de`,
+  `www.swissubase.ch`, `www.ucf.edu`, `www.zurnalai.vu.lt`, `yoksis.bilkent.edu.tr`, `zillow.mediaroom.com`,
+  `pubsonline.informs.org`, `journals.sagepub.com` e `api.crossref.org`.
+  Cartão 4, 5 sites:
+  `www.andrew.cmu.edu`, `www.cmu.edu`, `core.ac.uk`, `eutils.ncbi.nlm.nih.gov` e `www.airbnb.com.br`.
+  Conferido com a ferramenta de ambiente em 25/12: a lista tem 87 sites (os 23 de 24/12 mais estes 64). Vale para
+  todas as sessões que usam o "Default". Oferecido a ele: remover esses sites depois, se quiser; ainda sem resposta.
+  Não foram pedidos outros sites além desses; o que não abriu ficou marcado no relatório como não aberto.
