@@ -357,3 +357,37 @@
   Conferido com a ferramenta de ambiente em 25/12: a lista tem 87 sites (os 23 de 24/12 mais estes 64). Vale para
   todas as sessões que usam o "Default". Oferecido a ele: remover esses sites depois, se quiser; ainda sem resposta.
   Não foram pedidos outros sites além desses; o que não abriu ficou marcado no relatório como não aberto.
+- **Entrega do parecer já corrigido, em vez do relatório refeito (25/12/2026)**, palavras do usuário, no meio do
+  trabalho:
+  > "Não precisa mandar um novo arquivo. mande um arquivo pronto com as correções"
+
+  Leitura adotada, dita a ele: em vez de reenviar o relatório de revisão, entregar o próprio parecer com as correções
+  aplicadas, em um arquivo pronto, com o original dele intacto; onde a correção depende de decisão dele, aplicar a
+  opção recomendada e marcar no arquivo. Contexto: a segunda leitura independente do relatório enviado às 20:34 UTC
+  deu 21 pontos como resolvidos, 6 como resolvidos em parte e apontou 25 novos (8 erros, 10 duvidosos, 7 de clareza).
+  Ele foi avisado no chat para não aplicar os achados P02, P03 e P07 daquele relatório. O relatório refeito não foi
+  enviado, por essa decisão dele.
+- **Ordem de parar a revisão, por consumo do limite de uso (25/12/2026, recebida por volta de 23:25 UTC)**, palavras
+  do usuário, em quatro mensagens seguidas:
+  > "Eu não quero que você faça mais a revisão. Está gastando demais do meu limite. Tá louco véi"
+
+  > "Atingi meu limite de uso enquanto você trabalhava, mas ele já foi reiniciado. Por favor, continue de onde parou."
+
+  > "Quanto do limite voçê gastou? e como?"
+
+  > "Se estiver fazendo a revisão pare agora"
+
+  Leitura adotada: vale a última mensagem; a revisão parou. O que aconteceu: o limite de uso da janela de 5 horas
+  dele acabou por volta de 21:50 UTC, com esta sessão trabalhando. Duas leituras independentes que rodavam (uma dos
+  blocos de correção, outra do que mudou no parecer) foram cortadas pelo limite e não foram retomadas. Entregue a ele,
+  como estava, o parecer com as correções aplicadas (`Revisao-Cores-Luz-e-Emocoes-corrigido.md`, fora deste
+  repositório): montado por programa a partir do original, com o registro do que mudou no fim do arquivo. Passou nas
+  checagens por programa (cada troca no lugar certo, citações, etiquetas, tabelas, endereços). Não passou por leitura
+  independente; isso está escrito no arquivo e foi dito a ele.
+  Consumo de 25/12, medido pelo registro da conversa: 656 respostas do modelo (330 desta sessão e 326 de agentes,
+  quase todas das leituras independentes) e cerca de 174 milhões de tokens processados: 166 milhões de releitura de
+  contexto em cache, 6,7 milhões de contexto novo e 1,8 milhão de saída. Na janela que estourou (18:20 a 23:20 UTC),
+  os agentes responderam por pouco mais da metade. A porcentagem do plano dele não é visível daqui.
+  Leitura minha, não regra dele (confirmar com ele antes de tratar como regra): antes de um caminho que gaste muito
+  do limite de uso (outros agentes, esforço máximo, sessão longa), dizer o tamanho do gasto e esperar o ok dele; não
+  abrir leituras independentes por conta própria.

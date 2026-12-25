@@ -23,7 +23,8 @@ _Última atualização: 25/12/2026 (sessão da nuvem session_013mA3F82kAP89eEMvK
 ## Onde parou
 - **23 a 25/12, sem trabalho de estudo.** A sessão de 23/12 só registrou uma decisão (modelo e esforço não viram regra
   dos estudos) e abriu a sessão própria do revisor profissional. Em 24/12 ela entregou ao usuário o prompt do revisor
-  melhorado. Em 25/12 ela revisou, a pedido dele, um parecer de outro projeto (ver "Sessões e ambientes"). O ponto de
+  melhorado. Em 25/12 ela revisou, a pedido dele, um parecer de outro projeto (ver "Sessões e ambientes"); no fim do dia ele
+  mandou parar essa revisão, por consumo do limite de uso. O ponto de
   parada dos estudos continua o de 22/12, logo abaixo.
 - **22/12, projeto what-if-producao-3d:** o piloto do plano 40 em 3D (BRUTO + cena three.js) está pronto para render. A
   sessão local renderiza (ver `producao/web/plano40/README.md` daquele repositório).
@@ -174,6 +175,14 @@ Pergunta do usuário (21/12/2026): "tudo que definimos e estamos montando aqui n
   89 endereços citados não abriram daqui. Depende dele: enviar o estudo, se quiser a revisão do estudo; baixar pelo
   navegador dele o artigo publicado e o apêndice que não abrem daqui, se quiser fechar dois pontos; dizer se quer a
   versão corrigida do parecer. Uma segunda leitura independente da versão entregue ainda rodava na hora do envio.
+- **Revisão encerrada por ordem do usuário (25/12, por volta de 23:25 UTC):** ele mandou parar ("Está gastando demais
+  do meu limite"; palavras em `docs/DECISOES.md`). O limite de uso da janela de 5 horas dele acabou por volta de
+  21:50 UTC com esta sessão trabalhando. Entregue como estava: o parecer com as correções aplicadas
+  (`Revisao-Cores-Luz-e-Emocoes-corrigido.md`, fora deste repositório), conferido só por programa. Duas leituras
+  independentes foram cortadas pelo limite e não foram retomadas. O relatório de revisão refeito não foi enviado
+  (decisão dele). **Não retomar a revisão, não abrir outros agentes e não refazer checagens sem pedido dele.** Antes
+  de trabalho que gaste muito do limite, dizer o tamanho do gasto e esperar o ok (leitura minha; ele ainda não
+  confirmou como regra).
 - **Sites liberados no "Default" (25/12):** quatro cartões aprovados pelo usuário, 64 sites das fontes citadas no
   parecer (lista em `docs/DECISOES.md`). Conferido com a ferramenta de ambiente em 25/12: a lista tem 87 sites. Foi
   oferecido a ele remover esses sites depois; ainda sem resposta. `helpx.adobe.com` já estava liberado desde 23/12,
@@ -224,3 +233,5 @@ O modelo do Whisper (small) é baixado do Hugging Face no primeiro uso.
 - 23/12: o repositório está público no GitHub (conferido pela API). Decisão do usuário: manter público ou tornar privado.
 - 25/12: os 64 sites liberados no "Default" para a revisão do parecer continuam liberados. Decisão do usuário: manter
   ou remover.
+- 25/12: revisão do parecer parada por ordem do usuário. Só retomar (leitura independente do arquivo corrigido ou
+  revisão do estudo) se ele pedir, com o custo dito antes.
